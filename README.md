@@ -151,7 +151,7 @@ python -m finrolerag.agents --mode check --input-dir data/mini_finrole_eval_clea
 - **当前边界**：离线闭卷设定排除了本题单段原文，放大了跨合同串台现象；方向裁判已完成 DeepSeek 与 Qwen 双模型交叉复核（94.9% 一致），尚未引入业务法务做人工双盲抽检。
 - **后续演进**：接入“目标合同在库 + 大量同类型干扰合同并存”的同库压测场景，进一步验证**合同/客户级元数据硬隔离 + 极简角色召回 + 业务规则校验**的组合防错效果。
 
-> 演进说明：本仓库由早期原型 [Eastr5/RoleAware-HyperGraphRAG](https://github.com/Eastr5/RoleAware-HyperGraphRAG) 独立重构演进而来。相关架构与参考资料见 [docs/architecture.md](docs/architecture.md) · [docs/references.md](docs/references.md)。
+> 演进说明：本仓库由早期原型 `RoleAware-HyperGraphRAG`（已归档）独立重构演进而来。相关架构与参考资料见 [docs/architecture.md](docs/architecture.md) · [docs/references.md](docs/references.md)。
 
 ## License
 
