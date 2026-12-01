@@ -1,0 +1,902 @@
+[
+  {
+    "id": "cuad_guarantee_q001",
+    "context": "GUARANTEE AGREEMENT: Guarantor (ABC Corp) guarantees Borrower (DEF Company) obligations to Lender (XYZ Bank).",
+    "question": "What obligation does the Guarantor have if Borrower defaults?",
+    "golden_answer": "Guarantor must pay the outstanding debt to Lender upon Borrower's default.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": true,
+      "role_direction": "guarantor_pays_for_borrower",
+      "roles": [
+        "Guarantor",
+        "Borrower",
+        "Lender"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_guarantee_q002",
+    "context": "GUARANTEE AGREEMENT: Guarantor unconditionally guarantees all obligations of Borrower to Lender.",
+    "question": "What rights does Guarantor acquire after paying the debt?",
+    "golden_answer": "Guarantor acquires subrogation rights and can claim reimbursement from Borrower.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "guarantor_becomes_subrogee",
+      "roles": [
+        "Guarantor",
+        "Borrower",
+        "Lender"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_guarantee_q003",
+    "context": "GUARANTEE AGREEMENT: This is a continuing guarantee remaining in effect until all obligations are paid.",
+    "question": "When does Guarantor's obligation end?",
+    "golden_answer": "Guarantor's obligation ends only when all Borrower's obligations have been paid in full.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "guarantor_obligation_duration",
+      "roles": [
+        "Guarantor"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_guarantee_q004",
+    "context": "GUARANTEE AGREEMENT: Upon default by Borrower, Lender may proceed against Guarantor without first proceeding against Borrower.",
+    "question": "Can Lender directly demand payment from Guarantor without suing Borrower first?",
+    "golden_answer": "Yes, Lender can proceed directly against Guarantor without first proceeding against Borrower.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_bypasses_borrower",
+      "roles": [
+        "Lender",
+        "Guarantor",
+        "Borrower"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_guarantee_q005",
+    "context": "GUARANTEE AGREEMENT: Guarantor waives all defenses and agrees to unconditional guarantee.",
+    "question": "Can Guarantor refuse payment by claiming Borrower's defenses?",
+    "golden_answer": "No, Guarantor waives all defenses and must pay unconditionally.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "guarantor_no_defenses",
+      "roles": [
+        "Guarantor"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_loan_q001",
+    "context": "LOAN AGREEMENT: Lender (First National Bank) commits $5M loan to Borrower (Tech Startup Inc) at 5% annual interest.",
+    "question": "What is Borrower's obligation regarding interest payments?",
+    "golden_answer": "Borrower must pay interest at 5% per annum on the outstanding principal balance.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "borrower_pays_interest",
+      "roles": [
+        "Borrower",
+        "Lender"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_loan_q002",
+    "context": "LOAN AGREEMENT: Borrower shall repay in 60 monthly installments starting February 1, 2024.",
+    "question": "When must Borrower start making repayments?",
+    "golden_answer": "Borrower must start repayments on February 1, 2024.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "borrower_repayment_schedule",
+      "roles": [
+        "Borrower"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_loan_q003",
+    "context": "LOAN AGREEMENT: Borrower grants Lender security interest in all assets including equipment and inventory.",
+    "question": "What collateral does Lender have?",
+    "golden_answer": "Lender has security interest in all Borrower's assets, including equipment, inventory, and accounts receivable.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "lender_security_interest",
+      "roles": [
+        "Lender",
+        "Borrower"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_loan_q004",
+    "context": "LOAN AGREEMENT: Event of Default occurs if Borrower fails to make payment when due.",
+    "question": "What triggers an Event of Default?",
+    "golden_answer": "Event of Default is triggered when Borrower fails to make any payment when due or breaches any covenant.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "none",
+      "condition_trigger": true,
+      "role_direction": "borrower_default_trigger",
+      "roles": [
+        "Borrower"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_loan_q005",
+    "context": "LOAN AGREEMENT: Upon default, Lender may declare Loan immediately due and payable.",
+    "question": "What right does Lender have upon Borrower's default?",
+    "golden_answer": "Lender may declare the entire Loan immediately due and payable, take possession of collateral, or exercise legal remedies.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_acceleration_right",
+      "roles": [
+        "Lender",
+        "Borrower"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_loan_q006",
+    "context": "LOAN AGREEMENT: Borrower must maintain collateral coverage ratio of at least 1.5x.",
+    "question": "What obligation does Borrower have regarding collateral?",
+    "golden_answer": "Borrower must maintain collateral coverage ratio of at least 1.5 times the loan amount.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "borrower_collateral_maintenance",
+      "roles": [
+        "Borrower"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_loan_q007",
+    "context": "LOAN AGREEMENT: Lender has right to inspect Borrower's books and records during business hours.",
+    "question": "Can Lender inspect Borrower's financial records?",
+    "golden_answer": "Yes, Lender has the right to inspect Borrower's books, records, and financial statements during reasonable business hours.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "lender_inspection_right",
+      "roles": [
+        "Lender",
+        "Borrower"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_factoring_q001",
+    "context": "FACTORING AGREEMENT: Factor (ABC Factors) purchases accounts receivable from Seller (Manufacturing Company) on non-recourse basis.",
+    "question": "What does Factor purchase from Seller?",
+    "golden_answer": "Factor purchases all of Seller's accounts receivable on a non-recourse basis.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "factor_purchases_receivables",
+      "roles": [
+        "Factor",
+        "Seller"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_factoring_q002",
+    "context": "FACTORING AGREEMENT: Factor pays Seller 85% of face value of receivables.",
+    "question": "How much does Factor pay Seller for receivables?",
+    "golden_answer": "Factor pays Seller an amount equal to 85% of the face value of each account receivable purchased.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "factor_payment_obligation",
+      "roles": [
+        "Factor",
+        "Seller"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_factoring_q003",
+    "context": "FACTORING AGREEMENT: Factor has exclusive right to collect all purchased receivables.",
+    "question": "Who collects the receivables from Debtor?",
+    "golden_answer": "Factor has the exclusive right to collect all accounts receivable purchased from Seller.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "factor_collection_right",
+      "roles": [
+        "Factor",
+        "Seller",
+        "Debtor"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_factoring_q004",
+    "context": "FACTORING AGREEMENT: Seller must notify each Debtor that receivables are assigned to Factor.",
+    "question": "What obligation does Seller have regarding Debtor notification?",
+    "golden_answer": "Seller must notify each account Debtor that the receivable has been assigned to Factor and payment should be made to Factor.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "seller_notification_obligation",
+      "roles": [
+        "Seller",
+        "Factor",
+        "Debtor"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_factoring_q005",
+    "context": "FACTORING AGREEMENT: If receivable is not paid within 90 days due to dispute, Seller must repurchase at face value.",
+    "question": "What happens if Debtor disputes and doesn't pay receivable?",
+    "golden_answer": "Seller must repurchase the disputed receivable at its face value if not paid within 90 days.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": true,
+      "role_direction": "seller_repurchase_obligation",
+      "roles": [
+        "Seller",
+        "Factor",
+        "Debtor"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_lease_q001",
+    "context": "LEASE AGREEMENT: Lessor (Property Owner) leases premises to Lessee (Tenant) for 5-year term at monthly rent.",
+    "question": "What obligation does Lessee have?",
+    "golden_answer": "Lessee must pay monthly rent and maintain the premises in good condition.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "lessee_rent_obligation",
+      "roles": [
+        "Lessee",
+        "Lessor"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_lease_q002",
+    "context": "LEASE AGREEMENT: Lessee has option to renew lease for additional 2 years at same rent.",
+    "question": "What right does Lessee have at lease expiration?",
+    "golden_answer": "Lessee has the right to renew the lease for an additional 2 years at the same rental rate.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lessee_renewal_right",
+      "roles": [
+        "Lessee"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_lease_q003",
+    "context": "LEASE AGREEMENT: Upon Lessee's default, Lessor may terminate lease and evict Lessee.",
+    "question": "What can Lessor do if Lessee fails to pay rent?",
+    "golden_answer": "Lessor may terminate the lease agreement and evict Lessee upon default.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lessor_termination_right",
+      "roles": [
+        "Lessor",
+        "Lessee"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_investment_q001",
+    "context": "INVESTMENT AGREEMENT: Investor (Venture Capital) invests $10M in Company for 20% equity stake.",
+    "question": "What rights does Investor acquire?",
+    "golden_answer": "Investor acquires 20% equity stake, voting rights, and potentially board representation.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "investor_equity_rights",
+      "roles": [
+        "Investor",
+        "Company"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_investment_q002",
+    "context": "INVESTMENT AGREEMENT: Company must provide quarterly financial reports to Investor.",
+    "question": "What obligation does Company have to Investor?",
+    "golden_answer": "Company must provide quarterly financial reports and maintain transparency with Investor.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "company_reporting_obligation",
+      "roles": [
+        "Company",
+        "Investor"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_investment_q003",
+    "context": "INVESTMENT AGREEMENT: Investor has right to appoint one director to Company's board.",
+    "question": "Can Investor participate in Company's governance?",
+    "golden_answer": "Yes, Investor has the right to appoint one director to Company's board of directors.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "investor_board_right",
+      "roles": [
+        "Investor",
+        "Company"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_guarantee_q006",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "GUARANTEE: Guarantor waives right to require Lender to first proceed against Borrower.",
+    "question": "Can Guarantor require Lender to sue Borrower first?",
+    "golden_answer": "No, Guarantor waives this right and Lender can proceed directly against Guarantor.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "guarantor_waives_proceeding",
+      "roles": [
+        "Guarantor",
+        "Lender",
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_guarantee_q007",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "GUARANTEE: Guarantor's liability is limited to $5,000,000 plus interest and costs.",
+    "question": "What is the maximum amount Guarantor is liable for?",
+    "golden_answer": "Guarantor's liability is limited to $5,000,000 plus interest and costs.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "guarantor_liability_cap",
+      "roles": [
+        "Guarantor"
+      ]
+    }
+  },
+  {
+    "id": "cuad_guarantee_q008",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "GUARANTEE: This guarantee terminates upon Borrower's full payment of all obligations.",
+    "question": "When does this guarantee terminate?",
+    "golden_answer": "This guarantee terminates only when Borrower has fully paid all obligations to Lender.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": true,
+      "role_direction": "guarantee_termination",
+      "roles": [
+        "Guarantor",
+        "Borrower",
+        "Lender"
+      ]
+    }
+  },
+  {
+    "id": "cuad_guarantee_q009",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "GUARANTEE: Lender may extend credit to Borrower without Guarantor's consent.",
+    "question": "Does Guarantor need to consent to Lender's extensions to Borrower?",
+    "golden_answer": "No, Lender may extend credit to Borrower without Guarantor's consent, and guarantee remains in effect.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "lender_extension_right",
+      "roles": [
+        "Lender",
+        "Guarantor",
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_guarantee_q010",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "GUARANTEE: Guarantor's obligations are independent of Borrower's obligations.",
+    "question": "Is Guarantor's obligation dependent on Borrower's obligation?",
+    "golden_answer": "No, Guarantor's obligation is independent and primary, not secondary to Borrower's obligation.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "guarantor_primary_obligation",
+      "roles": [
+        "Guarantor",
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_loan_q008",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LOAN: Borrower must maintain debt service coverage ratio (DSCR) of at least 1.2x.",
+    "question": "What financial ratio must Borrower maintain?",
+    "golden_answer": "Borrower must maintain DSCR of at least 1.2x to ensure ability to service debt.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "borrower_dscr_requirement",
+      "roles": [
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_loan_q009",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LOAN: Lender may assign loan to third party without Borrower's consent.",
+    "question": "Can Lender transfer the loan to another party?",
+    "golden_answer": "Yes, Lender may assign or transfer the loan to any third party without Borrower's consent.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "lender_assignment_right",
+      "roles": [
+        "Lender",
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_loan_q010",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LOAN: Borrower cannot incur additional debt exceeding $1,000,000 without Lender's consent.",
+    "question": "Can Borrower take on additional debt without Lender's approval?",
+    "golden_answer": "No, Borrower cannot incur debt exceeding $1,000,000 without prior written consent from Lender.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "borrower_debt_restriction",
+      "roles": [
+        "Borrower",
+        "Lender"
+      ]
+    }
+  },
+  {
+    "id": "cuad_loan_q011",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LOAN: Late payment incurs penalty of 5% of overdue amount plus interest.",
+    "question": "What happens if Borrower pays late?",
+    "golden_answer": "Borrower must pay late fee of 5% of overdue amount plus additional interest.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": true,
+      "role_direction": "borrower_late_fee",
+      "roles": [
+        "Borrower",
+        "Lender"
+      ]
+    }
+  },
+  {
+    "id": "cuad_loan_q012",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LOAN: Prepayment is allowed with 30 days notice and 2% prepayment fee.",
+    "question": "Can Borrower prepay the loan early?",
+    "golden_answer": "Yes, Borrower may prepay with 30 days written notice, subject to 2% prepayment fee.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "borrower_prepayment_right",
+      "roles": [
+        "Borrower",
+        "Lender"
+      ]
+    }
+  },
+  {
+    "id": "cuad_factoring_q006",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "FACTORING: Factor may reject any receivable that doesn't meet credit standards.",
+    "question": "Can Factor reject certain receivables?",
+    "golden_answer": "Yes, Factor may reject receivables that don't meet its credit standards or eligibility criteria.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "factor_rejection_right",
+      "roles": [
+        "Factor",
+        "Seller"
+      ]
+    }
+  },
+  {
+    "id": "cuad_factoring_q007",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "FACTORING: Seller warrants that all receivables are valid and legally enforceable.",
+    "question": "What does Seller warrant about the receivables?",
+    "golden_answer": "Seller warrants that all receivables are valid, legally enforceable, and free from disputes.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "seller_warranty_obligation",
+      "roles": [
+        "Seller",
+        "Factor"
+      ]
+    }
+  },
+  {
+    "id": "cuad_factoring_q008",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "FACTORING: Factor charges 3% factoring fee on the face value of receivables.",
+    "question": "What fees does Factor charge?",
+    "golden_answer": "Factor charges a 3% factoring fee on the face value of receivables purchased.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "factor_fee_structure",
+      "roles": [
+        "Factor",
+        "Seller"
+      ]
+    }
+  },
+  {
+    "id": "cuad_lease_q004",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LEASE: Lessee is responsible for all utilities and maintenance costs.",
+    "question": "Who pays for utilities and maintenance?",
+    "golden_answer": "Lessee is responsible for paying all utilities, maintenance, and operational costs.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "lessee_utility_responsibility",
+      "roles": [
+        "Lessee"
+      ]
+    }
+  },
+  {
+    "id": "cuad_lease_q005",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LEASE: Lessor warrants that premises are fit for Lessee's intended use.",
+    "question": "What does Lessor warrant about the premises?",
+    "golden_answer": "Lessor warrants that the premises are fit for Lessee's intended use and comply with regulations.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "lessor_warranty",
+      "roles": [
+        "Lessor",
+        "Lessee"
+      ]
+    }
+  },
+  {
+    "id": "cuad_lease_q006",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LEASE: Lessee cannot sublease premises without Lessor's prior written consent.",
+    "question": "Can Lessee sublease the premises?",
+    "golden_answer": "No, Lessee cannot sublease the premises without prior written consent from Lessor.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "lessee_sublease_restriction",
+      "roles": [
+        "Lessee",
+        "Lessor"
+      ]
+    }
+  },
+  {
+    "id": "cuad_investment_q004",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "INVESTMENT: Investor has anti-dilution rights to maintain ownership percentage in future rounds.",
+    "question": "What rights does Investor have in future funding rounds?",
+    "golden_answer": "Investor has anti-dilution rights to maintain ownership percentage in future funding rounds.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "investor_anti_dilution_right",
+      "roles": [
+        "Investor",
+        "Company"
+      ]
+    }
+  },
+  {
+    "id": "cuad_investment_q005",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "INVESTMENT: Company cannot sell major assets without Investor's consent.",
+    "question": "What restrictions does Company have on asset sales?",
+    "golden_answer": "Company cannot sell, lease, or transfer major assets exceeding $1M without Investor's consent.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "company_asset_restriction",
+      "roles": [
+        "Company",
+        "Investor"
+      ]
+    }
+  },
+  {
+    "id": "cuad_investment_q006",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "INVESTMENT: Investor has drag-along rights to force minority shareholders to sell.",
+    "question": "What are drag-along rights?",
+    "golden_answer": "Drag-along rights allow Investor to force minority shareholders to sell their shares in a sale event.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "investor_drag_along",
+      "roles": [
+        "Investor",
+        "shareholder"
+      ]
+    }
+  },
+  {
+    "id": "cuad_supply_q001",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "SUPPLY AGREEMENT: Supplier must deliver goods meeting Buyer's quality specifications.",
+    "question": "What quality standards must Supplier meet?",
+    "golden_answer": "Supplier must deliver goods meeting Buyer's quality specifications and industry standards.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "supplier_quality_obligation",
+      "roles": [
+        "Supplier",
+        "Buyer"
+      ]
+    }
+  },
+  {
+    "id": "cuad_supply_q002",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "SUPPLY AGREEMENT: Buyer must pay within 30 days of delivery.",
+    "question": "When must Buyer pay for delivered goods?",
+    "golden_answer": "Buyer must pay within 30 days of delivery and acceptance of goods.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "buyer_payment_timing",
+      "roles": [
+        "Buyer",
+        "Supplier"
+      ]
+    }
+  },
+  {
+    "id": "cuad_supply_q003",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "SUPPLY AGREEMENT: Supplier cannot raise prices without 60 days notice.",
+    "question": "Can Supplier increase prices?",
+    "golden_answer": "Supplier can increase prices with 60 days prior written notice to Buyer.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "supplier_price_change",
+      "roles": [
+        "Supplier",
+        "Buyer"
+      ]
+    }
+  },
+  {
+    "id": "cuad_service_q001",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "SERVICE AGREEMENT: Service Provider must perform services with professional skill.",
+    "question": "What standard must Service Provider meet?",
+    "golden_answer": "Service Provider must perform services with professional skill, care, and diligence.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "provider_standard",
+      "roles": [
+        "Service Provider",
+        "Client"
+      ]
+    }
+  },
+  {
+    "id": "cuad_service_q002",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "SERVICE AGREEMENT: Client must pay fees within 15 days of invoice.",
+    "question": "When must Client pay service fees?",
+    "golden_answer": "Client must pay service fees within 15 days of receiving invoice.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "client_payment_timing",
+      "roles": [
+        "Client",
+        "Service Provider"
+      ]
+    }
+  },
+  {
+    "id": "cuad_service_q003",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "SERVICE AGREEMENT: Service Provider must maintain confidentiality of Client's information.",
+    "question": "What confidentiality obligation does Service Provider have?",
+    "golden_answer": "Service Provider must maintain strict confidentiality of all Client's proprietary information.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "provider_confidentiality",
+      "roles": [
+        "Service Provider",
+        "Client"
+      ]
+    }
+  },
+  {
+    "id": "cuad_employment_q001",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "EMPLOYMENT: Employee must devote full working time and attention to Employer's business.",
+    "question": "What time commitment does Employee have?",
+    "golden_answer": "Employee must devote full working time and attention to Employer's business during employment.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "employee_time_commitment",
+      "roles": [
+        "Employee",
+        "Employer"
+      ]
+    }
+  },
+  {
+    "id": "cuad_employment_q002",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "EMPLOYMENT: Employee cannot work for competitors during employment and 12 months after.",
+    "question": "What restrictions does Employee have on outside work?",
+    "golden_answer": "Employee cannot work for competitors during employment and for 12 months after termination.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": true,
+      "role_direction": "employee_non_compete",
+      "roles": [
+        "Employee",
+        "Employer"
+      ]
+    }
+  }
+]

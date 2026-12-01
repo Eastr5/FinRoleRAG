@@ -1,0 +1,35 @@
+__pycache__/
+*.py[cod]
+*$py.class
+
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Packaging
+*.egg-info/
+build/
+dist/
+
+# Local IDE / AI tool state
+.claude/
+.trae/
+.vscode/
+.idea/
+
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+
+# Large regenerable caches & embeddings
+data/role_hyperedges/embeddings_cache.npy
+data/**/embeddings_cache.npy
+data/shared_corpus/shared_corpus_with_embeddings.json
+
+# Experiment runs & temporary artifacts (regenerable)
+results/runs/
+results/**/checkpoints/
+results/**/logs/
+*.log
+*.xlsx

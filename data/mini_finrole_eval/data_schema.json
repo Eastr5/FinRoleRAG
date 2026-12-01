@@ -1,0 +1,122 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Mini-FinRoleEval Question Schema",
+  "description": "JSON Schema for Mini-FinRoleEval dataset questions",
+  "type": "object",
+  "required": ["id", "domain", "source", "context", "question", "golden_answer", "hidden_labels"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(cuad|fr2kg|omnieval|selfbuilt)_(guarantee|factoring|leasing|contract|general)_\\d+$",
+      "description": "Unique identifier for the question, format: {source}_{domain}_{seq}",
+      "examples": [
+        "cuad_contract_001",
+        "fr2kg_guarantee_042",
+        "selfbuilt_factoring_015"
+      ]
+    },
+    "domain": {
+      "type": "string",
+      "enum": ["guarantee", "factoring", "leasing", "contract", "general"],
+      "description": "Financial domain category"
+    },
+    "source": {
+      "type": "string",
+      "enum": ["cuad", "fr2kg", "omnieval", "selfbuilt"],
+      "description": "Data source identifier"
+    },
+    "context": {
+      "type": "string",
+      "minLength": 50,
+      "maxLength": 1000,
+      "description": "Text passage for retrieval (recommended 200-500 characters)"
+    },
+    "question": {
+      "type": "string",
+      "minLength": 10,
+      "description": "Natural language question from user"
+    },
+    "golden_answer": {
+      "type": "string",
+      "minLength": 5,
+      "description": "Reference answer for evaluation"
+    },
+    "golden_answers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Alternative: multiple acceptable answers"
+    },
+    "hidden_labels": {
+      "type": "object",
+      "required": ["role_sensitive", "right_obligation", "condition_trigger", "roles"],
+      "properties": {
+        "role_sensitive": {
+          "type": "boolean",
+          "description": "Whether the question is role-sensitive"
+        },
+        "right_obligation": {
+          "type": "string",
+          "enum": ["right", "obligation", "both", "none"],
+          "description": "Whether the question involves rights or obligations"
+        },
+        "condition_trigger": {
+          "type": "boolean",
+          "description": "Whether the question involves condition triggers"
+        },
+        "role_direction": {
+          "type": "string",
+          "description": "Description of role direction relationship",
+          "examples": [
+            "lender_claims_against_borrower",
+            "guarantor_pays_for_borrower",
+            "factor_receives_from_debtor"
+          ]
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "description": "List of roles involved in the question"
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "difficulty": {
+          "type": "string",
+          "enum": ["easy", "medium", "hard"],
+          "default": "medium"
+        },
+        "hop_type": {
+          "type": "string",
+          "enum": ["nary", "nhop"],
+          "description": "Question type: n-ary relation or multi-hop"
+        },
+        "nary": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of entities in n-ary relation (0 if not applicable)"
+        },
+        "nhop": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of hops for multi-hop reasoning (0 if not applicable)"
+        },
+        "created_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "verified": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether the question has been verified by human"
+        }
+      }
+    }
+  }
+}

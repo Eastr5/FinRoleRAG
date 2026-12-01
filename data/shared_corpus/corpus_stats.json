@@ -1,0 +1,37 @@
+{
+  "total_questions": 541,
+  "unique_contexts": 490,
+  "contexts_with_multiple_questions": 42,
+  "sample_contexts": [
+    {
+      "context": "Under the terms of the Guarantee Agreement, ABC Corp acts as the guarantor for DEF Company's financi",
+      "qids": [
+        "cuad_guarantee_q001"
+      ]
+    },
+    {
+      "context": "Under the Guarantee Agreement, the Guarantor unconditionally guarantees all obligations of the Borro",
+      "qids": [
+        "cuad_guarantee_q002"
+      ]
+    },
+    {
+      "context": "GUARANTEE AGREEMENT: This is a continuing guarantee remaining in effect until all obligations are pa",
+      "qids": [
+        "cuad_guarantee_q003"
+      ]
+    },
+    {
+      "context": "The Guarantee Agreement specifies that if the Borrower defaults, the Lender is entitled to pursue cl",
+      "qids": [
+        "cuad_guarantee_q004"
+      ]
+    },
+    {
+      "context": "Under the Guarantee Agreement, the Guarantor has waived all defenses and agreed to provide an uncond",
+      "qids": [
+        "cuad_guarantee_q005"
+      ]
+    }
+  ]
+}

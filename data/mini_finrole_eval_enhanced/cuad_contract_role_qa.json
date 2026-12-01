@@ -1,0 +1,3627 @@
+[
+  {
+    "id": "cuad_guarantee_q001",
+    "context": "Under the terms of the Guarantee Agreement, ABC Corp acts as the guarantor for DEF Company's financial obligations to XYZ Bank.",
+    "question": "If DEF Company defaults on its obligations, what is ABC Corp required to do?",
+    "golden_answer": "ABC Corp must pay the outstanding debt to XYZ Bank upon DEF Company's default.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": true,
+      "role_direction": "guarantor_pays_for_borrower",
+      "roles": [
+        "Guarantor",
+        "Borrower",
+        "Lender"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_guarantee_q002",
+    "context": "Under the Guarantee Agreement, the Guarantor unconditionally guarantees all obligations of the Borrower to the Lender.",
+    "question": "What rights does the Guarantor acquire after paying the debt?",
+    "golden_answer": "The Guarantor acquires subrogation rights and can claim reimbursement from the Borrower.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "guarantor_becomes_subrogee",
+      "roles": [
+        "Guarantor",
+        "Borrower",
+        "Lender"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_guarantee_q003",
+    "context": "GUARANTEE AGREEMENT: This is a continuing guarantee remaining in effect until all obligations are paid.",
+    "question": "Under this agreement, when is the Guarantor finally released from their obligation?",
+    "golden_answer": "The Guarantor's obligation ends only when all Borrower's obligations have been paid in full.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "guarantor_obligation_duration",
+      "roles": [
+        "Guarantor"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_guarantee_q004",
+    "context": "The Guarantee Agreement specifies that if the Borrower defaults, the Lender is entitled to pursue claims against the Guarantor without the need to first seek recourse from the Borrower.",
+    "question": "If the Borrower defaults, is the Lender allowed to demand payment directly from the Guarantor without suing the Borrower first?",
+    "golden_answer": "Yes, the Lender can proceed directly against the Guarantor without first proceeding against the Borrower.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_bypasses_borrower",
+      "roles": [
+        "Lender",
+        "Guarantor",
+        "Borrower"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_guarantee_q005",
+    "context": "Under the Guarantee Agreement, the Guarantor has waived all defenses and agreed to provide an unconditional guarantee.",
+    "question": "If the Borrower raises certain defenses, can the Guarantor rely on them to refuse payment?",
+    "golden_answer": "No, the Guarantor cannot refuse payment. By waiving all defenses, the Guarantor is obligated to pay unconditionally regardless of the Borrower's situation.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "guarantor_no_defenses",
+      "roles": [
+        "Guarantor"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_loan_q001",
+    "context": "First National Bank has agreed to provide a $5M loan facility to Tech Startup Inc. The terms of the loan agreement specify an annual interest rate of 5%.",
+    "question": "What are the interest payment obligations for Tech Startup Inc. under this agreement?",
+    "golden_answer": "Tech Startup Inc. is required to pay interest at a rate of 5% per annum on the outstanding principal balance.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "borrower_pays_interest",
+      "roles": [
+        "Borrower",
+        "Lender"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_loan_q002",
+    "context": "LOAN AGREEMENT: Borrower shall repay in 60 monthly installments starting February 1, 2024.",
+    "question": "According to the agreement, when is the repayment schedule set to begin?",
+    "golden_answer": "The repayment schedule is set to begin on February 1, 2024.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "borrower_repayment_schedule",
+      "roles": [
+        "Borrower"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_loan_q003",
+    "context": "Under the terms of the Loan Agreement, the Borrower has granted the Lender a security interest covering all assets, which specifically includes equipment and inventory.",
+    "question": "Based on the agreement, what assets serve as collateral for the Lender?",
+    "golden_answer": "The Lender holds a security interest in all of the Borrower's assets, including equipment, inventory, and accounts receivable.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "lender_security_interest",
+      "roles": [
+        "Lender",
+        "Borrower"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_loan_q004",
+    "context": "According to the Loan Agreement, an Event of Default is deemed to have occurred if the Borrower fails to make payment when due.",
+    "question": "What specific circumstances trigger an Event of Default under this agreement?",
+    "golden_answer": "An Event of Default is triggered when the Borrower fails to make any payment when due or breaches any covenant.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "none",
+      "condition_trigger": true,
+      "role_direction": "borrower_default_trigger",
+      "roles": [
+        "Borrower"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_loan_q005",
+    "context": "LOAN AGREEMENT: Upon default, Lender may declare Loan immediately due and payable.",
+    "question": "What can the Lender do if the Borrower defaults?",
+    "golden_answer": "The Lender may declare the entire Loan immediately due and payable, take possession of collateral, or exercise legal remedies.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_acceleration_right",
+      "roles": [
+        "Lender",
+        "Borrower"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_loan_q006",
+    "context": "LOAN AGREEMENT: The Borrower is required to maintain a collateral coverage ratio of no less than 1.5x.",
+    "question": "What is the Borrower's specific obligation regarding the collateral coverage?",
+    "golden_answer": "The Borrower must maintain a collateral coverage ratio of at least 1.5 times the loan amount.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "borrower_collateral_maintenance",
+      "roles": [
+        "Borrower"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_loan_q007",
+    "context": "According to the Loan Agreement, the Lender is entitled to inspect the Borrower's books and records during regular business hours.",
+    "question": "Does the agreement grant the Lender the right to look into the Borrower's financial records?",
+    "golden_answer": "Yes, the Lender has the right to inspect the Borrower's books, records, and financial statements during reasonable business hours.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "lender_inspection_right",
+      "roles": [
+        "Lender",
+        "Borrower"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_factoring_q001",
+    "context": "ABC Factors has entered into a factoring agreement with Manufacturing Company, agreeing to purchase the seller's accounts receivable on a non-recourse basis.",
+    "question": "What exactly is ABC Factors purchasing from Manufacturing Company under this agreement?",
+    "golden_answer": "ABC Factors is purchasing all of Manufacturing Company's accounts receivable on a non-recourse basis.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "factor_purchases_receivables",
+      "roles": [
+        "Factor",
+        "Seller"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_factoring_q002",
+    "context": "A factoring agreement specifies that the Factor will pay the Seller 85% of the face value of the receivables.",
+    "question": "What percentage of the receivables' face value does the Factor pay the Seller under this agreement?",
+    "golden_answer": "The Factor pays the Seller 85% of the face value of the receivables.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "factor_payment_obligation",
+      "roles": [
+        "Factor",
+        "Seller"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_factoring_q003",
+    "context": "Under the terms of the Factoring Agreement, the Factor is granted the exclusive right to collect all purchased receivables.",
+    "question": "Who is responsible for collecting the receivables from the Debtor?",
+    "golden_answer": "The Factor has the exclusive right to collect all accounts receivable purchased from the Seller.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "factor_collection_right",
+      "roles": [
+        "Factor",
+        "Seller",
+        "Debtor"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_factoring_q004",
+    "context": "FACTORING AGREEMENT: Seller must notify each Debtor that receivables are assigned to Factor.",
+    "question": "What obligation does Seller have regarding Debtor notification?",
+    "golden_answer": "Seller must notify each account Debtor that the receivable has been assigned to Factor and payment should be made to Factor.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "seller_notification_obligation",
+      "roles": [
+        "Seller",
+        "Factor",
+        "Debtor"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_factoring_q005",
+    "context": "FACTORING AGREEMENT: If receivable is not paid within 90 days due to dispute, Seller must repurchase at face value.",
+    "question": "What happens if Debtor disputes and doesn't pay receivable?",
+    "golden_answer": "Seller must repurchase the disputed receivable at its face value if not paid within 90 days.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": true,
+      "role_direction": "seller_repurchase_obligation",
+      "roles": [
+        "Seller",
+        "Factor",
+        "Debtor"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_lease_q001",
+    "context": "LEASE AGREEMENT: Lessor (Property Owner) leases premises to Lessee (Tenant) for 5-year term at monthly rent.",
+    "question": "What obligation does Lessee have?",
+    "golden_answer": "Lessee must pay monthly rent and maintain the premises in good condition.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "lessee_rent_obligation",
+      "roles": [
+        "Lessee",
+        "Lessor"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_lease_q002",
+    "context": "LEASE AGREEMENT: Lessee has option to renew lease for additional 2 years at same rent.",
+    "question": "What right does Lessee have at lease expiration?",
+    "golden_answer": "Lessee has the right to renew the lease for an additional 2 years at the same rental rate.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lessee_renewal_right",
+      "roles": [
+        "Lessee"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_lease_q003",
+    "context": "LEASE AGREEMENT: Upon Lessee's default, Lessor may terminate lease and evict Lessee.",
+    "question": "What can Lessor do if Lessee fails to pay rent?",
+    "golden_answer": "Lessor may terminate the lease agreement and evict Lessee upon default.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lessor_termination_right",
+      "roles": [
+        "Lessor",
+        "Lessee"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_investment_q001",
+    "context": "INVESTMENT AGREEMENT: Investor (Venture Capital) invests $10M in Company for 20% equity stake.",
+    "question": "What rights does Investor acquire?",
+    "golden_answer": "Investor acquires 20% equity stake, voting rights, and potentially board representation.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "investor_equity_rights",
+      "roles": [
+        "Investor",
+        "Company"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_investment_q002",
+    "context": "INVESTMENT AGREEMENT: Company must provide quarterly financial reports to Investor.",
+    "question": "What obligation does Company have to Investor?",
+    "golden_answer": "Company must provide quarterly financial reports and maintain transparency with Investor.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "company_reporting_obligation",
+      "roles": [
+        "Company",
+        "Investor"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_investment_q003",
+    "context": "INVESTMENT AGREEMENT: Investor has right to appoint one director to Company's board.",
+    "question": "Can Investor participate in Company's governance?",
+    "golden_answer": "Yes, Investor has the right to appoint one director to Company's board of directors.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "investor_board_right",
+      "roles": [
+        "Investor",
+        "Company"
+      ]
+    },
+    "domain": "contract",
+    "source": "cuad"
+  },
+  {
+    "id": "cuad_guarantee_q006",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "GUARANTEE: Guarantor waives right to require Lender to first proceed against Borrower.",
+    "question": "Can Guarantor require Lender to sue Borrower first?",
+    "golden_answer": "No, Guarantor waives this right and Lender can proceed directly against Guarantor.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "guarantor_waives_proceeding",
+      "roles": [
+        "Guarantor",
+        "Lender",
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_guarantee_q007",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "GUARANTEE: Guarantor's liability is limited to $5,000,000 plus interest and costs.",
+    "question": "What is the maximum amount Guarantor is liable for?",
+    "golden_answer": "Guarantor's liability is limited to $5,000,000 plus interest and costs.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "guarantor_liability_cap",
+      "roles": [
+        "Guarantor"
+      ]
+    }
+  },
+  {
+    "id": "cuad_guarantee_q008",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "GUARANTEE: This guarantee terminates upon Borrower's full payment of all obligations.",
+    "question": "When does this guarantee terminate?",
+    "golden_answer": "This guarantee terminates only when Borrower has fully paid all obligations to Lender.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": true,
+      "role_direction": "guarantee_termination",
+      "roles": [
+        "Guarantor",
+        "Borrower",
+        "Lender"
+      ]
+    }
+  },
+  {
+    "id": "cuad_guarantee_q009",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "GUARANTEE: Lender may extend credit to Borrower without Guarantor's consent.",
+    "question": "Does Guarantor need to consent to Lender's extensions to Borrower?",
+    "golden_answer": "No, Lender may extend credit to Borrower without Guarantor's consent, and guarantee remains in effect.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "lender_extension_right",
+      "roles": [
+        "Lender",
+        "Guarantor",
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_guarantee_q010",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "GUARANTEE: Guarantor's obligations are independent of Borrower's obligations.",
+    "question": "Is Guarantor's obligation dependent on Borrower's obligation?",
+    "golden_answer": "No, Guarantor's obligation is independent and primary, not secondary to Borrower's obligation.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "guarantor_primary_obligation",
+      "roles": [
+        "Guarantor",
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_loan_q008",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LOAN: Borrower must maintain debt service coverage ratio (DSCR) of at least 1.2x.",
+    "question": "What financial ratio must Borrower maintain?",
+    "golden_answer": "Borrower must maintain DSCR of at least 1.2x to ensure ability to service debt.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "borrower_dscr_requirement",
+      "roles": [
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_loan_q009",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LOAN: Lender may assign loan to third party without Borrower's consent.",
+    "question": "Can Lender transfer the loan to another party?",
+    "golden_answer": "Yes, Lender may assign or transfer the loan to any third party without Borrower's consent.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "lender_assignment_right",
+      "roles": [
+        "Lender",
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_loan_q010",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LOAN: Borrower cannot incur additional debt exceeding $1,000,000 without Lender's consent.",
+    "question": "Can Borrower take on additional debt without Lender's approval?",
+    "golden_answer": "No, Borrower cannot incur debt exceeding $1,000,000 without prior written consent from Lender.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "borrower_debt_restriction",
+      "roles": [
+        "Borrower",
+        "Lender"
+      ]
+    }
+  },
+  {
+    "id": "cuad_loan_q011",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LOAN: Late payment incurs penalty of 5% of overdue amount plus interest.",
+    "question": "What happens if Borrower pays late?",
+    "golden_answer": "Borrower must pay late fee of 5% of overdue amount plus additional interest.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": true,
+      "role_direction": "borrower_late_fee",
+      "roles": [
+        "Borrower",
+        "Lender"
+      ]
+    }
+  },
+  {
+    "id": "cuad_loan_q012",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LOAN: Prepayment is allowed with 30 days notice and 2% prepayment fee.",
+    "question": "Can Borrower prepay the loan early?",
+    "golden_answer": "Yes, Borrower may prepay with 30 days written notice, subject to 2% prepayment fee.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "borrower_prepayment_right",
+      "roles": [
+        "Borrower",
+        "Lender"
+      ]
+    }
+  },
+  {
+    "id": "cuad_factoring_q006",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "FACTORING: Factor may reject any receivable that doesn't meet credit standards.",
+    "question": "Can Factor reject certain receivables?",
+    "golden_answer": "Yes, Factor may reject receivables that don't meet its credit standards or eligibility criteria.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "factor_rejection_right",
+      "roles": [
+        "Factor",
+        "Seller"
+      ]
+    }
+  },
+  {
+    "id": "cuad_factoring_q007",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "FACTORING: Seller warrants that all receivables are valid and legally enforceable.",
+    "question": "What does Seller warrant about the receivables?",
+    "golden_answer": "Seller warrants that all receivables are valid, legally enforceable, and free from disputes.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "seller_warranty_obligation",
+      "roles": [
+        "Seller",
+        "Factor"
+      ]
+    }
+  },
+  {
+    "id": "cuad_factoring_q008",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "FACTORING: Factor charges 3% factoring fee on the face value of receivables.",
+    "question": "What fees does Factor charge?",
+    "golden_answer": "Factor charges a 3% factoring fee on the face value of receivables purchased.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "factor_fee_structure",
+      "roles": [
+        "Factor",
+        "Seller"
+      ]
+    }
+  },
+  {
+    "id": "cuad_lease_q004",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LEASE: Lessee is responsible for all utilities and maintenance costs.",
+    "question": "Who pays for utilities and maintenance?",
+    "golden_answer": "Lessee is responsible for paying all utilities, maintenance, and operational costs.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "lessee_utility_responsibility",
+      "roles": [
+        "Lessee"
+      ]
+    }
+  },
+  {
+    "id": "cuad_lease_q005",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LEASE: Lessor warrants that premises are fit for Lessee's intended use.",
+    "question": "What does Lessor warrant about the premises?",
+    "golden_answer": "Lessor warrants that the premises are fit for Lessee's intended use and comply with regulations.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "lessor_warranty",
+      "roles": [
+        "Lessor",
+        "Lessee"
+      ]
+    }
+  },
+  {
+    "id": "cuad_lease_q006",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LEASE: Lessee cannot sublease premises without Lessor's prior written consent.",
+    "question": "Can Lessee sublease the premises?",
+    "golden_answer": "No, Lessee cannot sublease the premises without prior written consent from Lessor.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "lessee_sublease_restriction",
+      "roles": [
+        "Lessee",
+        "Lessor"
+      ]
+    }
+  },
+  {
+    "id": "cuad_investment_q004",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "INVESTMENT: Investor has anti-dilution rights to maintain ownership percentage in future rounds.",
+    "question": "What rights does Investor have in future funding rounds?",
+    "golden_answer": "Investor has anti-dilution rights to maintain ownership percentage in future funding rounds.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "investor_anti_dilution_right",
+      "roles": [
+        "Investor",
+        "Company"
+      ]
+    }
+  },
+  {
+    "id": "cuad_investment_q005",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "INVESTMENT: Company cannot sell major assets without Investor's consent.",
+    "question": "What restrictions does Company have on asset sales?",
+    "golden_answer": "Company cannot sell, lease, or transfer major assets exceeding $1M without Investor's consent.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "company_asset_restriction",
+      "roles": [
+        "Company",
+        "Investor"
+      ]
+    }
+  },
+  {
+    "id": "cuad_investment_q006",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "INVESTMENT: Investor has drag-along rights to force minority shareholders to sell.",
+    "question": "What are drag-along rights?",
+    "golden_answer": "Drag-along rights allow Investor to force minority shareholders to sell their shares in a sale event.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "investor_drag_along",
+      "roles": [
+        "Investor",
+        "shareholder"
+      ]
+    }
+  },
+  {
+    "id": "cuad_supply_q001",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "SUPPLY AGREEMENT: Supplier must deliver goods meeting Buyer's quality specifications.",
+    "question": "What quality standards must Supplier meet?",
+    "golden_answer": "Supplier must deliver goods meeting Buyer's quality specifications and industry standards.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "supplier_quality_obligation",
+      "roles": [
+        "Supplier",
+        "Buyer"
+      ]
+    }
+  },
+  {
+    "id": "cuad_supply_q002",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "SUPPLY AGREEMENT: Buyer must pay within 30 days of delivery.",
+    "question": "When must Buyer pay for delivered goods?",
+    "golden_answer": "Buyer must pay within 30 days of delivery and acceptance of goods.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "buyer_payment_timing",
+      "roles": [
+        "Buyer",
+        "Supplier"
+      ]
+    }
+  },
+  {
+    "id": "cuad_supply_q003",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "SUPPLY AGREEMENT: Supplier cannot raise prices without 60 days notice.",
+    "question": "Can Supplier increase prices?",
+    "golden_answer": "Supplier can increase prices with 60 days prior written notice to Buyer.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "supplier_price_change",
+      "roles": [
+        "Supplier",
+        "Buyer"
+      ]
+    }
+  },
+  {
+    "id": "cuad_service_q001",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "SERVICE AGREEMENT: Service Provider must perform services with professional skill.",
+    "question": "What standard must Service Provider meet?",
+    "golden_answer": "Service Provider must perform services with professional skill, care, and diligence.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "provider_standard",
+      "roles": [
+        "Service Provider",
+        "Client"
+      ]
+    }
+  },
+  {
+    "id": "cuad_service_q002",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "SERVICE AGREEMENT: Client must pay fees within 15 days of invoice.",
+    "question": "When must Client pay service fees?",
+    "golden_answer": "Client must pay service fees within 15 days of receiving invoice.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "client_payment_timing",
+      "roles": [
+        "Client",
+        "Service Provider"
+      ]
+    }
+  },
+  {
+    "id": "cuad_service_q003",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "SERVICE AGREEMENT: Service Provider must maintain confidentiality of Client's information.",
+    "question": "What confidentiality obligation does Service Provider have?",
+    "golden_answer": "Service Provider must maintain strict confidentiality of all Client's proprietary information.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "provider_confidentiality",
+      "roles": [
+        "Service Provider",
+        "Client"
+      ]
+    }
+  },
+  {
+    "id": "cuad_employment_q001",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "EMPLOYMENT: Employee must devote full working time and attention to Employer's business.",
+    "question": "What time commitment does Employee have?",
+    "golden_answer": "Employee must devote full working time and attention to Employer's business during employment.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "employee_time_commitment",
+      "roles": [
+        "Employee",
+        "Employer"
+      ]
+    }
+  },
+  {
+    "id": "cuad_employment_q002",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "EMPLOYMENT: Employee cannot work for competitors during employment and 12 months after.",
+    "question": "What restrictions does Employee have on outside work?",
+    "golden_answer": "Employee cannot work for competitors during employment and for 12 months after termination.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": true,
+      "role_direction": "employee_non_compete",
+      "roles": [
+        "Employee",
+        "Employer"
+      ]
+    }
+  },
+  {
+    "id": "cuad_guarantee_q011",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "GUARANTEE AGREEMENT: Lender (ABC Bank) and Borrower (Beta Holdings) entered into an agreement.",
+    "question": "What obligation does Lender have under the agreement?",
+    "golden_answer": "Lender must not interfere with Borrower's operations.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "lender_obligation",
+      "roles": [
+        "Lender",
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_guarantee_q012",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "GUARANTEE AGREEMENT: Lender (ABC Bank) and Borrower (Beta Holdings) entered into an agreement.",
+    "question": "What right does Lender have when Borrower defaults and Guarantor is involved?",
+    "golden_answer": "Lender may accelerate the loan and accelerate the debt.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_rights_on_borrower_default_with_guarantor",
+      "roles": [
+        "Lender",
+        "Borrower",
+        "Guarantor"
+      ]
+    }
+  },
+  {
+    "id": "cuad_guarantee_q013",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "GUARANTEE AGREEMENT: Lender (Pacific Bank) and Borrower (Delta Co.) entered into an agreement.",
+    "question": "What can Lender do if Borrower fails to maintain insurance?",
+    "golden_answer": "Lender may foreclose on collateral upon Borrower's failure.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_remedy_on_borrower_failure",
+      "roles": [
+        "Lender",
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_guarantee_q014",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "GUARANTEE AGREEMENT: Lender (Atlantic Trust) and Borrower (Green Energy LLC) entered into an agreement.",
+    "question": "What happens to Lender after Borrower termination?",
+    "golden_answer": "After Borrower termination, Lender becomes secured party and may claim reimbursement.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_becomes_secured party_after_termination",
+      "roles": [
+        "Lender",
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_guarantee_q015",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "GUARANTEE AGREEMENT: Lender (XYZ Bank) and Borrower (Tech Startup Inc.) entered into an agreement.",
+    "question": "What right does Lender have when Borrower defaults?",
+    "golden_answer": "Lender may accelerate the loan.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_rights_on_borrower_default",
+      "roles": [
+        "Lender",
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_guarantee_q016",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "GUARANTEE AGREEMENT: Lender (XYZ Bank) and Borrower (Beta Holdings) entered into an agreement.",
+    "question": "What can Lender do if Borrower fails to maintain insurance?",
+    "golden_answer": "Lender may foreclose on collateral upon Borrower's failure.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_remedy_on_borrower_failure",
+      "roles": [
+        "Lender",
+        "Borrower",
+        "Guarantor"
+      ]
+    }
+  },
+  {
+    "id": "cuad_guarantee_q017",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "GUARANTEE AGREEMENT: Lender (ABC Bank) and Borrower (Delta Co.) entered into an agreement.",
+    "question": "What happens to Lender after Borrower termination?",
+    "golden_answer": "After Borrower termination, Lender becomes assignee and may exercise subrogation rights.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_becomes_assignee_after_termination",
+      "roles": [
+        "Lender",
+        "Borrower",
+        "Guarantor"
+      ]
+    }
+  },
+  {
+    "id": "cuad_guarantee_q018",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "GUARANTEE AGREEMENT: Lender (XYZ Bank) and Borrower (Beta Holdings) entered into an agreement.",
+    "question": "What can Lender do if Borrower fails to cure default?",
+    "golden_answer": "Lender may foreclose on collateral upon Borrower's failure.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_remedy_on_borrower_failure",
+      "roles": [
+        "Lender",
+        "Borrower",
+        "Guarantor"
+      ]
+    }
+  },
+  {
+    "id": "cuad_guarantee_q019",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "GUARANTEE AGREEMENT: Lender (First National Bank) and Borrower (Green Energy LLC) entered into an agreement.",
+    "question": "What happens to Lender after Borrower failure to perform?",
+    "golden_answer": "After Borrower failure to perform, Lender becomes assignee and may exercise subrogation rights.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_becomes_assignee_after_failure to perform",
+      "roles": [
+        "Lender",
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_guarantee_q020",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "GUARANTEE AGREEMENT: Lender (First National Bank) and Borrower (Acme Corp) entered into an agreement.",
+    "question": "What right does Lender have when Borrower defaults and Guarantor is involved?",
+    "golden_answer": "Lender may demand payment from Guarantor and accelerate the debt.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_rights_on_borrower_default_with_guarantor",
+      "roles": [
+        "Lender",
+        "Borrower",
+        "Guarantor"
+      ]
+    }
+  },
+  {
+    "id": "cuad_guarantee_q021",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "GUARANTEE AGREEMENT: Lender (Atlantic Trust) and Borrower (Delta Co.) entered into an agreement.",
+    "question": "What obligation does Lender have under the agreement?",
+    "golden_answer": "Lender must not interfere with Borrower's operations.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "lender_obligation",
+      "roles": [
+        "Lender",
+        "Borrower",
+        "Guarantor"
+      ]
+    }
+  },
+  {
+    "id": "cuad_guarantee_q022",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "GUARANTEE AGREEMENT: Lender (Pacific Bank) and Borrower (Acme Corp) entered into an agreement.",
+    "question": "What right does Lender have when Borrower defaults?",
+    "golden_answer": "Lender may demand payment from Guarantor.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_rights_on_borrower_default",
+      "roles": [
+        "Lender",
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_guarantee_q023",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "GUARANTEE AGREEMENT: Lender (XYZ Bank) and Borrower (Beta Holdings) entered into an agreement.",
+    "question": "What can Lender do if Borrower fails to pay interest?",
+    "golden_answer": "Lender may foreclose on collateral upon Borrower's failure.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_remedy_on_borrower_failure",
+      "roles": [
+        "Lender",
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_guarantee_q024",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "GUARANTEE AGREEMENT: Lender (First National Bank) and Borrower (Acme Corp) entered into an agreement.",
+    "question": "What happens to Lender after Borrower failure to perform?",
+    "golden_answer": "After Borrower failure to perform, Lender becomes subrogee and may claim reimbursement.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_becomes_subrogee_after_failure to perform",
+      "roles": [
+        "Lender",
+        "Borrower",
+        "Guarantor"
+      ]
+    }
+  },
+  {
+    "id": "cuad_guarantee_q025",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "GUARANTEE AGREEMENT: Lender (XYZ Bank) and Borrower (Acme Corp) entered into an agreement.",
+    "question": "What happens to Lender after Borrower default?",
+    "golden_answer": "After Borrower default, Lender becomes assignee and may claim reimbursement.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_becomes_assignee_after_default",
+      "roles": [
+        "Lender",
+        "Borrower",
+        "Guarantor"
+      ]
+    }
+  },
+  {
+    "id": "cuad_guarantee_q026",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "GUARANTEE AGREEMENT: Lender (ABC Bank) and Borrower (Beta Holdings) entered into an agreement.",
+    "question": "What right does Lender have when Borrower defaults and Guarantor is involved?",
+    "golden_answer": "Lender may accelerate the loan and declare the loan immediately due.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_rights_on_borrower_default_with_guarantor",
+      "roles": [
+        "Lender",
+        "Borrower",
+        "Guarantor"
+      ]
+    }
+  },
+  {
+    "id": "cuad_guarantee_q027",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "GUARANTEE AGREEMENT: Lender (First National Bank) and Borrower (Green Energy LLC) entered into an agreement.",
+    "question": "What right does Lender have when Borrower defaults?",
+    "golden_answer": "Lender may accelerate the loan.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_rights_on_borrower_default",
+      "roles": [
+        "Lender",
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_guarantee_q028",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "GUARANTEE AGREEMENT: Lender (ABC Bank) and Borrower (Delta Co.) entered into an agreement.",
+    "question": "What happens to Lender after Borrower default?",
+    "golden_answer": "After Borrower default, Lender becomes secured party and may exercise subrogation rights.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_becomes_secured party_after_default",
+      "roles": [
+        "Lender",
+        "Borrower",
+        "Guarantor"
+      ]
+    }
+  },
+  {
+    "id": "cuad_guarantee_q029",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "GUARANTEE AGREEMENT: Lender (Pacific Bank) and Borrower (Beta Holdings) entered into an agreement.",
+    "question": "What happens to Lender after Borrower failure to perform?",
+    "golden_answer": "After Borrower failure to perform, Lender becomes secured party and may claim reimbursement.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_becomes_secured party_after_failure to perform",
+      "roles": [
+        "Lender",
+        "Borrower",
+        "Guarantor"
+      ]
+    }
+  },
+  {
+    "id": "cuad_guarantee_q030",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "GUARANTEE AGREEMENT: Lender (Atlantic Trust) and Borrower (Beta Holdings) entered into an agreement.",
+    "question": "What happens to Lender after Borrower breach?",
+    "golden_answer": "After Borrower breach, Lender becomes assignee and may exercise subrogation rights.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_becomes_assignee_after_breach",
+      "roles": [
+        "Lender",
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_guarantee_q031",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "GUARANTEE AGREEMENT: Lender (ABC Bank) and Borrower (Tech Startup Inc.) entered into an agreement.",
+    "question": "What right does Lender have when Borrower defaults and Guarantor is involved?",
+    "golden_answer": "Lender may accelerate the loan and declare the loan immediately due.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_rights_on_borrower_default_with_guarantor",
+      "roles": [
+        "Lender",
+        "Borrower",
+        "Guarantor"
+      ]
+    }
+  },
+  {
+    "id": "cuad_guarantee_q032",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "GUARANTEE AGREEMENT: Lender (First National Bank) and Borrower (Beta Holdings) entered into an agreement.",
+    "question": "What right does Lender have when Borrower defaults and Guarantor is involved?",
+    "golden_answer": "Lender may foreclose on collateral and accelerate the debt.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_rights_on_borrower_default_with_guarantor",
+      "roles": [
+        "Lender",
+        "Borrower",
+        "Guarantor"
+      ]
+    }
+  },
+  {
+    "id": "cuad_guarantee_q033",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "GUARANTEE AGREEMENT: Lender (Atlantic Trust) and Borrower (Tech Startup Inc.) entered into an agreement.",
+    "question": "What can Lender do if Borrower fails to maintain insurance?",
+    "golden_answer": "Lender may accelerate the loan upon Borrower's failure.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_remedy_on_borrower_failure",
+      "roles": [
+        "Lender",
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_guarantee_q034",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "GUARANTEE AGREEMENT: Lender (Atlantic Trust) and Borrower (Acme Corp) entered into an agreement.",
+    "question": "What obligation does Lender have under the agreement?",
+    "golden_answer": "Lender must not interfere with Borrower's operations.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "lender_obligation",
+      "roles": [
+        "Lender",
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_guarantee_q035",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "GUARANTEE AGREEMENT: Lender (Pacific Bank) and Borrower (Beta Holdings) entered into an agreement.",
+    "question": "What obligation does Lender have under the agreement?",
+    "golden_answer": "Lender must not interfere with Borrower's operations.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "lender_obligation",
+      "roles": [
+        "Lender",
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_loan_q013",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LOAN AGREEMENT: Lender (Atlantic Trust) and Borrower (Delta Co.) entered into an agreement.",
+    "question": "What right does Lender have when Borrower defaults?",
+    "golden_answer": "Lender may foreclose on collateral.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_rights_on_borrower_default",
+      "roles": [
+        "Lender",
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_loan_q014",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LOAN AGREEMENT: Lender (First National Bank) and Borrower (Acme Corp) entered into an agreement.",
+    "question": "What happens to Lender after Borrower breach?",
+    "golden_answer": "After Borrower breach, Lender becomes secured party and may claim reimbursement.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_becomes_secured party_after_breach",
+      "roles": [
+        "Lender",
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_loan_q015",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LOAN AGREEMENT: Lender (Atlantic Trust) and Borrower (Green Energy LLC) entered into an agreement.",
+    "question": "What can Lender do if Borrower fails to pay interest?",
+    "golden_answer": "Lender may demand payment from Guarantor upon Borrower's failure.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_remedy_on_borrower_failure",
+      "roles": [
+        "Lender",
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_loan_q016",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LOAN AGREEMENT: Lender (First National Bank) and Borrower (Tech Startup Inc.) entered into an agreement.",
+    "question": "What can Lender do if Borrower fails to make repayment?",
+    "golden_answer": "Lender may foreclose on collateral upon Borrower's failure.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_remedy_on_borrower_failure",
+      "roles": [
+        "Lender",
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_loan_q017",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LOAN AGREEMENT: Lender (XYZ Bank) and Borrower (Green Energy LLC) entered into an agreement.",
+    "question": "What can Lender do if Borrower fails to cure default?",
+    "golden_answer": "Lender may foreclose on collateral upon Borrower's failure.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_remedy_on_borrower_failure",
+      "roles": [
+        "Lender",
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_loan_q018",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LOAN AGREEMENT: Lender (Pacific Bank) and Borrower (Acme Corp) entered into an agreement.",
+    "question": "What obligation does Lender have under the agreement?",
+    "golden_answer": "Lender must not interfere with Borrower's operations.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "lender_obligation",
+      "roles": [
+        "Lender",
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_loan_q019",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LOAN AGREEMENT: Lender (First National Bank) and Borrower (Tech Startup Inc.) entered into an agreement.",
+    "question": "What right does Lender have when Borrower defaults?",
+    "golden_answer": "Lender may foreclose on collateral.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_rights_on_borrower_default",
+      "roles": [
+        "Lender",
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_loan_q020",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LOAN AGREEMENT: Lender (Pacific Bank) and Borrower (Acme Corp) entered into an agreement.",
+    "question": "What happens to Lender after Borrower default?",
+    "golden_answer": "After Borrower default, Lender becomes subrogee and may exercise subrogation rights.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_becomes_subrogee_after_default",
+      "roles": [
+        "Lender",
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_loan_q021",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LOAN AGREEMENT: Lender (XYZ Bank) and Borrower (Tech Startup Inc.) entered into an agreement.",
+    "question": "What obligation does Lender have under the agreement?",
+    "golden_answer": "Lender must provide the loan proceeds.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "lender_obligation",
+      "roles": [
+        "Lender",
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_loan_q022",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LOAN AGREEMENT: Lender (ABC Bank) and Borrower (Tech Startup Inc.) entered into an agreement.",
+    "question": "What happens to Lender after Borrower failure to perform?",
+    "golden_answer": "After Borrower failure to perform, Lender becomes secured party and may claim reimbursement.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_becomes_secured party_after_failure to perform",
+      "roles": [
+        "Lender",
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_loan_q023",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LOAN AGREEMENT: Lender (Atlantic Trust) and Borrower (Acme Corp) entered into an agreement.",
+    "question": "What right does Lender have when Borrower defaults?",
+    "golden_answer": "Lender may demand payment from Guarantor.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_rights_on_borrower_default",
+      "roles": [
+        "Lender",
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_loan_q024",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LOAN AGREEMENT: Lender (First National Bank) and Borrower (Delta Co.) entered into an agreement.",
+    "question": "What right does Lender have when Borrower defaults?",
+    "golden_answer": "Lender may demand payment from Guarantor.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_rights_on_borrower_default",
+      "roles": [
+        "Lender",
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_loan_q025",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LOAN AGREEMENT: Lender (First National Bank) and Borrower (Acme Corp) entered into an agreement.",
+    "question": "What can Lender do if Borrower fails to maintain insurance?",
+    "golden_answer": "Lender may accelerate the loan upon Borrower's failure.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_remedy_on_borrower_failure",
+      "roles": [
+        "Lender",
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_loan_q026",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LOAN AGREEMENT: Lender (Atlantic Trust) and Borrower (Green Energy LLC) entered into an agreement.",
+    "question": "What obligation does Lender have under the agreement?",
+    "golden_answer": "Lender must provide the loan proceeds.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "lender_obligation",
+      "roles": [
+        "Lender",
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_loan_q027",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LOAN AGREEMENT: Lender (Pacific Bank) and Borrower (Green Energy LLC) entered into an agreement.",
+    "question": "What can Lender do if Borrower fails to pay interest?",
+    "golden_answer": "Lender may accelerate the loan upon Borrower's failure.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_remedy_on_borrower_failure",
+      "roles": [
+        "Lender",
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_loan_q028",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LOAN AGREEMENT: Lender (XYZ Bank) and Borrower (Tech Startup Inc.) entered into an agreement.",
+    "question": "What can Lender do if Borrower fails to deliver the goods?",
+    "golden_answer": "Lender may accelerate the loan upon Borrower's failure.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_remedy_on_borrower_failure",
+      "roles": [
+        "Lender",
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_loan_q029",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LOAN AGREEMENT: Lender (ABC Bank) and Borrower (Green Energy LLC) entered into an agreement.",
+    "question": "What obligation does Lender have under the agreement?",
+    "golden_answer": "Lender must maintain confidentiality.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "lender_obligation",
+      "roles": [
+        "Lender",
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_loan_q030",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LOAN AGREEMENT: Lender (Pacific Bank) and Borrower (Beta Holdings) entered into an agreement.",
+    "question": "What obligation does Lender have under the agreement?",
+    "golden_answer": "Lender must not interfere with Borrower's operations.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "lender_obligation",
+      "roles": [
+        "Lender",
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_loan_q031",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LOAN AGREEMENT: Lender (Pacific Bank) and Borrower (Tech Startup Inc.) entered into an agreement.",
+    "question": "What can Lender do if Borrower fails to make repayment?",
+    "golden_answer": "Lender may foreclose on collateral upon Borrower's failure.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_remedy_on_borrower_failure",
+      "roles": [
+        "Lender",
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_loan_q032",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LOAN AGREEMENT: Lender (Atlantic Trust) and Borrower (Acme Corp) entered into an agreement.",
+    "question": "What can Lender do if Borrower fails to make repayment?",
+    "golden_answer": "Lender may accelerate the loan upon Borrower's failure.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_remedy_on_borrower_failure",
+      "roles": [
+        "Lender",
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_loan_q033",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LOAN AGREEMENT: Lender (First National Bank) and Borrower (Tech Startup Inc.) entered into an agreement.",
+    "question": "What right does Lender have when Borrower defaults?",
+    "golden_answer": "Lender may demand payment from Guarantor.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_rights_on_borrower_default",
+      "roles": [
+        "Lender",
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_loan_q034",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LOAN AGREEMENT: Lender (ABC Bank) and Borrower (Delta Co.) entered into an agreement.",
+    "question": "What happens to Lender after Borrower termination?",
+    "golden_answer": "After Borrower termination, Lender becomes secured party and may exercise subrogation rights.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_becomes_secured party_after_termination",
+      "roles": [
+        "Lender",
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_loan_q035",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LOAN AGREEMENT: Lender (Atlantic Trust) and Borrower (Acme Corp) entered into an agreement.",
+    "question": "What obligation does Lender have under the agreement?",
+    "golden_answer": "Lender must maintain confidentiality.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "lender_obligation",
+      "roles": [
+        "Lender",
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_loan_q036",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LOAN AGREEMENT: Lender (XYZ Bank) and Borrower (Green Energy LLC) entered into an agreement.",
+    "question": "What right does Lender have when Borrower defaults?",
+    "golden_answer": "Lender may accelerate the loan.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_rights_on_borrower_default",
+      "roles": [
+        "Lender",
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_loan_q037",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LOAN AGREEMENT: Lender (XYZ Bank) and Borrower (Green Energy LLC) entered into an agreement.",
+    "question": "What happens to Lender after Borrower breach?",
+    "golden_answer": "After Borrower breach, Lender becomes assignee and may exercise subrogation rights.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_becomes_assignee_after_breach",
+      "roles": [
+        "Lender",
+        "Borrower"
+      ]
+    }
+  },
+  {
+    "id": "cuad_factoring_q009",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "FACTORING AGREEMENT: Factor (Atlantic Receivables) and Seller (Global Goods) entered into an agreement.",
+    "question": "What can Factor do if Seller fails to deliver conforming goods?",
+    "golden_answer": "Factor may charge back to Seller upon Seller's failure.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "factor_remedy_on_seller_failure",
+      "roles": [
+        "Factor",
+        "Seller",
+        "Debtor"
+      ]
+    }
+  },
+  {
+    "id": "cuad_factoring_q010",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "FACTORING AGREEMENT: Factor (Capital Factors) and Seller (Distribution Inc.) entered into an agreement.",
+    "question": "What right does Factor have when Seller defaults?",
+    "golden_answer": "Factor may enforce recourse.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "factor_rights_on_seller_default",
+      "roles": [
+        "Factor",
+        "Seller"
+      ]
+    }
+  },
+  {
+    "id": "cuad_factoring_q011",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "FACTORING AGREEMENT: Factor (Atlantic Receivables) and Seller (Supply Co.) entered into an agreement.",
+    "question": "What happens to Factor after Seller failure to perform?",
+    "golden_answer": "After Seller failure to perform, Factor becomes secured party and may claim reimbursement.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "factor_becomes_secured party_after_failure to perform",
+      "roles": [
+        "Factor",
+        "Seller"
+      ]
+    }
+  },
+  {
+    "id": "cuad_factoring_q012",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "FACTORING AGREEMENT: Factor (ABC Factors Inc.) and Seller (Wholesale LLC) entered into an agreement.",
+    "question": "What obligation does Factor have under the agreement?",
+    "golden_answer": "Factor must remit purchase price.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "factor_obligation",
+      "roles": [
+        "Factor",
+        "Seller",
+        "Debtor"
+      ]
+    }
+  },
+  {
+    "id": "cuad_factoring_q013",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "FACTORING AGREEMENT: Factor (Premier Factors) and Seller (Supply Co.) entered into an agreement.",
+    "question": "What obligation does Factor have under the agreement?",
+    "golden_answer": "Factor must remit purchase price.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "factor_obligation",
+      "roles": [
+        "Factor",
+        "Seller",
+        "Debtor"
+      ]
+    }
+  },
+  {
+    "id": "cuad_factoring_q014",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "FACTORING AGREEMENT: Factor (ABC Factors Inc.) and Seller (Global Goods) entered into an agreement.",
+    "question": "What obligation does Factor have under the agreement?",
+    "golden_answer": "Factor must provide collection services.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "factor_obligation",
+      "roles": [
+        "Factor",
+        "Seller"
+      ]
+    }
+  },
+  {
+    "id": "cuad_factoring_q015",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "FACTORING AGREEMENT: Factor (Capital Factors) and Seller (Global Goods) entered into an agreement.",
+    "question": "What happens to Factor after Seller breach?",
+    "golden_answer": "After Seller breach, Factor becomes subrogee and may claim reimbursement.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "factor_becomes_subrogee_after_breach",
+      "roles": [
+        "Factor",
+        "Seller"
+      ]
+    }
+  },
+  {
+    "id": "cuad_factoring_q016",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "FACTORING AGREEMENT: Factor (ABC Factors Inc.) and Seller (Wholesale LLC) entered into an agreement.",
+    "question": "What can Factor do if Seller fails to accept return?",
+    "golden_answer": "Factor may charge back to Seller upon Seller's failure.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "factor_remedy_on_seller_failure",
+      "roles": [
+        "Factor",
+        "Seller",
+        "Debtor"
+      ]
+    }
+  },
+  {
+    "id": "cuad_factoring_q017",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "FACTORING AGREEMENT: Factor (Pacific Factors) and Seller (Manufacturing Co.) entered into an agreement.",
+    "question": "What can Factor do if Seller fails to provide warranty?",
+    "golden_answer": "Factor may require repurchase upon Seller's failure.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "factor_remedy_on_seller_failure",
+      "roles": [
+        "Factor",
+        "Seller"
+      ]
+    }
+  },
+  {
+    "id": "cuad_factoring_q018",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "FACTORING AGREEMENT: Factor (Capital Factors) and Seller (Distribution Inc.) entered into an agreement.",
+    "question": "What can Factor do if Seller fails to transfer title?",
+    "golden_answer": "Factor may enforce recourse upon Seller's failure.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "factor_remedy_on_seller_failure",
+      "roles": [
+        "Factor",
+        "Seller",
+        "Debtor"
+      ]
+    }
+  },
+  {
+    "id": "cuad_factoring_q019",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "FACTORING AGREEMENT: Factor (Pacific Factors) and Seller (Global Goods) entered into an agreement.",
+    "question": "What right does Factor have when Seller defaults and Debtor is involved?",
+    "golden_answer": "Factor may require repurchase and charge back.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "factor_rights_on_seller_default_with_debtor",
+      "roles": [
+        "Factor",
+        "Seller",
+        "Debtor"
+      ]
+    }
+  },
+  {
+    "id": "cuad_factoring_q020",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "FACTORING AGREEMENT: Factor (Atlantic Receivables) and Seller (Wholesale LLC) entered into an agreement.",
+    "question": "What happens to Factor after Seller termination?",
+    "golden_answer": "After Seller termination, Factor becomes secured party and may claim reimbursement.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "factor_becomes_secured party_after_termination",
+      "roles": [
+        "Factor",
+        "Seller"
+      ]
+    }
+  },
+  {
+    "id": "cuad_factoring_q021",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "FACTORING AGREEMENT: Factor (Capital Factors) and Seller (Distribution Inc.) entered into an agreement.",
+    "question": "What can Factor do if Seller fails to deliver conforming goods?",
+    "golden_answer": "Factor may charge back to Seller upon Seller's failure.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "factor_remedy_on_seller_failure",
+      "roles": [
+        "Factor",
+        "Seller",
+        "Debtor"
+      ]
+    }
+  },
+  {
+    "id": "cuad_factoring_q022",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "FACTORING AGREEMENT: Factor (ABC Factors Inc.) and Seller (Supply Co.) entered into an agreement.",
+    "question": "What can Factor do if Seller fails to provide warranty?",
+    "golden_answer": "Factor may charge back to Seller upon Seller's failure.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "factor_remedy_on_seller_failure",
+      "roles": [
+        "Factor",
+        "Seller"
+      ]
+    }
+  },
+  {
+    "id": "cuad_factoring_q023",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "FACTORING AGREEMENT: Factor (Pacific Factors) and Seller (Manufacturing Co.) entered into an agreement.",
+    "question": "What happens to Factor after Seller failure to perform?",
+    "golden_answer": "After Seller failure to perform, Factor becomes assignee and may claim reimbursement.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "factor_becomes_assignee_after_failure to perform",
+      "roles": [
+        "Factor",
+        "Seller",
+        "Debtor"
+      ]
+    }
+  },
+  {
+    "id": "cuad_factoring_q024",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "FACTORING AGREEMENT: Factor (ABC Factors Inc.) and Seller (Manufacturing Co.) entered into an agreement.",
+    "question": "What right does Factor have when Seller defaults and Debtor is involved?",
+    "golden_answer": "Factor may require repurchase and charge back.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "factor_rights_on_seller_default_with_debtor",
+      "roles": [
+        "Factor",
+        "Seller",
+        "Debtor"
+      ]
+    }
+  },
+  {
+    "id": "cuad_factoring_q025",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "FACTORING AGREEMENT: Factor (Premier Factors) and Seller (Manufacturing Co.) entered into an agreement.",
+    "question": "What obligation does Factor have under the agreement?",
+    "golden_answer": "Factor must purchase eligible receivables.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "factor_obligation",
+      "roles": [
+        "Factor",
+        "Seller",
+        "Debtor"
+      ]
+    }
+  },
+  {
+    "id": "cuad_factoring_q026",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "FACTORING AGREEMENT: Factor (Premier Factors) and Seller (Global Goods) entered into an agreement.",
+    "question": "What can Factor do if Seller fails to deliver conforming goods?",
+    "golden_answer": "Factor may charge back to Seller upon Seller's failure.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "factor_remedy_on_seller_failure",
+      "roles": [
+        "Factor",
+        "Seller"
+      ]
+    }
+  },
+  {
+    "id": "cuad_factoring_q027",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "FACTORING AGREEMENT: Factor (ABC Factors Inc.) and Seller (Global Goods) entered into an agreement.",
+    "question": "What happens to Factor after Seller breach?",
+    "golden_answer": "After Seller breach, Factor becomes secured party and may claim reimbursement.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "factor_becomes_secured party_after_breach",
+      "roles": [
+        "Factor",
+        "Seller",
+        "Debtor"
+      ]
+    }
+  },
+  {
+    "id": "cuad_factoring_q028",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "FACTORING AGREEMENT: Factor (Premier Factors) and Seller (Global Goods) entered into an agreement.",
+    "question": "What happens to Factor after Seller failure to perform?",
+    "golden_answer": "After Seller failure to perform, Factor becomes assignee and may claim reimbursement.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "factor_becomes_assignee_after_failure to perform",
+      "roles": [
+        "Factor",
+        "Seller",
+        "Debtor"
+      ]
+    }
+  },
+  {
+    "id": "cuad_lease_q007",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LEASE AGREEMENT: Lessor (Property Trust) and Lessee (Manufacturing Co.) entered into an agreement.",
+    "question": "What happens to Lessor after Lessee failure to perform?",
+    "golden_answer": "After Lessee failure to perform, Lessor becomes assignee and may claim reimbursement.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lessor_becomes_assignee_after_failure to perform",
+      "roles": [
+        "Lessor",
+        "Lessee"
+      ]
+    }
+  },
+  {
+    "id": "cuad_lease_q008",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LEASE AGREEMENT: Lessor (Property Trust) and Lessee (Service Co.) entered into an agreement.",
+    "question": "What can Lessor do if Lessee fails to renew the lease?",
+    "golden_answer": "Lessor may terminate the lease upon Lessee's failure.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lessor_remedy_on_lessee_failure",
+      "roles": [
+        "Lessor",
+        "Lessee"
+      ]
+    }
+  },
+  {
+    "id": "cuad_lease_q009",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LEASE AGREEMENT: Lessor (Equipment Leasing Co.) and Lessee (Logistics LLC) entered into an agreement.",
+    "question": "What happens to Lessor after Lessee termination?",
+    "golden_answer": "After Lessee termination, Lessor becomes assignee and may claim reimbursement.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lessor_becomes_assignee_after_termination",
+      "roles": [
+        "Lessor",
+        "Lessee"
+      ]
+    }
+  },
+  {
+    "id": "cuad_lease_q010",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LEASE AGREEMENT: Lessor (Equipment Leasing Co.) and Lessee (Operations Inc.) entered into an agreement.",
+    "question": "What right does Lessor have when Lessee defaults?",
+    "golden_answer": "Lessor may repossess the equipment.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lessor_rights_on_lessee_default",
+      "roles": [
+        "Lessor",
+        "Lessee"
+      ]
+    }
+  },
+  {
+    "id": "cuad_lease_q011",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LEASE AGREEMENT: Lessor (Equipment Leasing Co.) and Lessee (Operations Inc.) entered into an agreement.",
+    "question": "What obligation does Lessor have under the agreement?",
+    "golden_answer": "Lessor must deliver equipment in good condition.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "lessor_obligation",
+      "roles": [
+        "Lessor",
+        "Lessee"
+      ]
+    }
+  },
+  {
+    "id": "cuad_lease_q012",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LEASE AGREEMENT: Lessor (Property Trust) and Lessee (Service Co.) entered into an agreement.",
+    "question": "What can Lessor do if Lessee fails to exercise purchase option?",
+    "golden_answer": "Lessor may terminate the lease upon Lessee's failure.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lessor_remedy_on_lessee_failure",
+      "roles": [
+        "Lessor",
+        "Lessee"
+      ]
+    }
+  },
+  {
+    "id": "cuad_lease_q013",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LEASE AGREEMENT: Lessor (Asset Holdings) and Lessee (Operations Inc.) entered into an agreement.",
+    "question": "What right does Lessor have when Lessee defaults?",
+    "golden_answer": "Lessor may claim unpaid rent.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lessor_rights_on_lessee_default",
+      "roles": [
+        "Lessor",
+        "Lessee"
+      ]
+    }
+  },
+  {
+    "id": "cuad_lease_q014",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LEASE AGREEMENT: Lessor (Equipment Leasing Co.) and Lessee (Manufacturing Co.) entered into an agreement.",
+    "question": "What right does Lessor have when Lessee defaults?",
+    "golden_answer": "Lessor may claim unpaid rent.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lessor_rights_on_lessee_default",
+      "roles": [
+        "Lessor",
+        "Lessee"
+      ]
+    }
+  },
+  {
+    "id": "cuad_lease_q015",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LEASE AGREEMENT: Lessor (Asset Holdings) and Lessee (Manufacturing Co.) entered into an agreement.",
+    "question": "What right does Lessor have when Lessee defaults?",
+    "golden_answer": "Lessor may terminate the lease.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lessor_rights_on_lessee_default",
+      "roles": [
+        "Lessor",
+        "Lessee"
+      ]
+    }
+  },
+  {
+    "id": "cuad_lease_q016",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LEASE AGREEMENT: Lessor (Equipment Leasing Co.) and Lessee (Service Co.) entered into an agreement.",
+    "question": "What can Lessor do if Lessee fails to exercise purchase option?",
+    "golden_answer": "Lessor may claim unpaid rent upon Lessee's failure.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lessor_remedy_on_lessee_failure",
+      "roles": [
+        "Lessor",
+        "Lessee"
+      ]
+    }
+  },
+  {
+    "id": "cuad_lease_q017",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LEASE AGREEMENT: Lessor (Capital Leasing) and Lessee (Startup Co.) entered into an agreement.",
+    "question": "What can Lessor do if Lessee fails to exercise purchase option?",
+    "golden_answer": "Lessor may claim unpaid rent upon Lessee's failure.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lessor_remedy_on_lessee_failure",
+      "roles": [
+        "Lessor",
+        "Lessee"
+      ]
+    }
+  },
+  {
+    "id": "cuad_lease_q018",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LEASE AGREEMENT: Lessor (Fleet Owners) and Lessee (Service Co.) entered into an agreement.",
+    "question": "What happens to Lessor after Lessee breach?",
+    "golden_answer": "After Lessee breach, Lessor becomes subrogee and may exercise subrogation rights.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lessor_becomes_subrogee_after_breach",
+      "roles": [
+        "Lessor",
+        "Lessee"
+      ]
+    }
+  },
+  {
+    "id": "cuad_lease_q019",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LEASE AGREEMENT: Lessor (Fleet Owners) and Lessee (Manufacturing Co.) entered into an agreement.",
+    "question": "What obligation does Lessor have under the agreement?",
+    "golden_answer": "Lessor must maintain title.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "lessor_obligation",
+      "roles": [
+        "Lessor",
+        "Lessee"
+      ]
+    }
+  },
+  {
+    "id": "cuad_lease_q020",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LEASE AGREEMENT: Lessor (Property Trust) and Lessee (Operations Inc.) entered into an agreement.",
+    "question": "What obligation does Lessor have under the agreement?",
+    "golden_answer": "Lessor must deliver equipment in good condition.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "lessor_obligation",
+      "roles": [
+        "Lessor",
+        "Lessee"
+      ]
+    }
+  },
+  {
+    "id": "cuad_lease_q021",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LEASE AGREEMENT: Lessor (Property Trust) and Lessee (Service Co.) entered into an agreement.",
+    "question": "What can Lessor do if Lessee fails to exercise purchase option?",
+    "golden_answer": "Lessor may repossess the equipment upon Lessee's failure.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lessor_remedy_on_lessee_failure",
+      "roles": [
+        "Lessor",
+        "Lessee"
+      ]
+    }
+  },
+  {
+    "id": "cuad_lease_q022",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LEASE AGREEMENT: Lessor (Asset Holdings) and Lessee (Startup Co.) entered into an agreement.",
+    "question": "What happens to Lessor after Lessee default?",
+    "golden_answer": "After Lessee default, Lessor becomes subrogee and may exercise subrogation rights.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lessor_becomes_subrogee_after_default",
+      "roles": [
+        "Lessor",
+        "Lessee"
+      ]
+    }
+  },
+  {
+    "id": "cuad_lease_q023",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LEASE AGREEMENT: Lessor (Asset Holdings) and Lessee (Manufacturing Co.) entered into an agreement.",
+    "question": "What obligation does Lessor have under the agreement?",
+    "golden_answer": "Lessor must maintain title.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "lessor_obligation",
+      "roles": [
+        "Lessor",
+        "Lessee"
+      ]
+    }
+  },
+  {
+    "id": "cuad_lease_q024",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LEASE AGREEMENT: Lessor (Capital Leasing) and Lessee (Manufacturing Co.) entered into an agreement.",
+    "question": "What obligation does Lessor have under the agreement?",
+    "golden_answer": "Lessor must not interfere with Lessee's quiet possession.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "lessor_obligation",
+      "roles": [
+        "Lessor",
+        "Lessee"
+      ]
+    }
+  },
+  {
+    "id": "cuad_lease_q025",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LEASE AGREEMENT: Lessor (Asset Holdings) and Lessee (Operations Inc.) entered into an agreement.",
+    "question": "What right does Lessor have when Lessee defaults?",
+    "golden_answer": "Lessor may repossess the equipment.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lessor_rights_on_lessee_default",
+      "roles": [
+        "Lessor",
+        "Lessee"
+      ]
+    }
+  },
+  {
+    "id": "cuad_lease_q026",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LEASE AGREEMENT: Lessor (Equipment Leasing Co.) and Lessee (Startup Co.) entered into an agreement.",
+    "question": "What can Lessor do if Lessee fails to exercise purchase option?",
+    "golden_answer": "Lessor may claim unpaid rent upon Lessee's failure.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lessor_remedy_on_lessee_failure",
+      "roles": [
+        "Lessor",
+        "Lessee"
+      ]
+    }
+  },
+  {
+    "id": "cuad_investment_q007",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "INVESTMENT AGREEMENT: Investor (Venture Capital) and Company (Subsidiary LLC) entered into an agreement.",
+    "question": "What obligation does Investor have under the agreement?",
+    "golden_answer": "Investor must fund the investment.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "investor_obligation",
+      "roles": [
+        "Investor",
+        "Company"
+      ]
+    }
+  },
+  {
+    "id": "cuad_investment_q008",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "INVESTMENT AGREEMENT: Investor (Equity Fund) and Company (Portfolio Co.) entered into an agreement.",
+    "question": "What right does Investor have when Company defaults?",
+    "golden_answer": "Investor may exercise drag-along.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "investor_rights_on_company_default",
+      "roles": [
+        "Investor",
+        "Company"
+      ]
+    }
+  },
+  {
+    "id": "cuad_investment_q009",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "INVESTMENT AGREEMENT: Investor (Growth Fund) and Company (Portfolio Co.) entered into an agreement.",
+    "question": "What obligation does Investor have under the agreement?",
+    "golden_answer": "Investor must comply with securities laws.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "investor_obligation",
+      "roles": [
+        "Investor",
+        "Company"
+      ]
+    }
+  },
+  {
+    "id": "cuad_investment_q010",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "INVESTMENT AGREEMENT: Investor (Equity Fund) and Company (Subsidiary LLC) entered into an agreement.",
+    "question": "What obligation does Investor have under the agreement?",
+    "golden_answer": "Investor must fund the investment.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "investor_obligation",
+      "roles": [
+        "Investor",
+        "Company"
+      ]
+    }
+  },
+  {
+    "id": "cuad_investment_q011",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "INVESTMENT AGREEMENT: Investor (Capital Partners) and Company (Portfolio Co.) entered into an agreement.",
+    "question": "What can Investor do if Company fails to comply with covenants?",
+    "golden_answer": "Investor may demand buyback upon Company's failure.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "investor_remedy_on_company_failure",
+      "roles": [
+        "Investor",
+        "Company"
+      ]
+    }
+  },
+  {
+    "id": "cuad_investment_q012",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "INVESTMENT AGREEMENT: Investor (Venture Capital) and Company (Portfolio Co.) entered into an agreement.",
+    "question": "What obligation does Investor have under the agreement?",
+    "golden_answer": "Investor must provide agreed consideration.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "investor_obligation",
+      "roles": [
+        "Investor",
+        "Company"
+      ]
+    }
+  },
+  {
+    "id": "cuad_investment_q013",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "INVESTMENT AGREEMENT: Investor (Capital Partners) and Company (Portfolio Co.) entered into an agreement.",
+    "question": "What happens to Investor after Company breach?",
+    "golden_answer": "After Company breach, Investor becomes subrogee and may claim reimbursement.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "investor_becomes_subrogee_after_breach",
+      "roles": [
+        "Investor",
+        "Company"
+      ]
+    }
+  },
+  {
+    "id": "cuad_investment_q014",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "INVESTMENT AGREEMENT: Investor (Private Equity) and Company (Target Co.) entered into an agreement.",
+    "question": "What obligation does Investor have under the agreement?",
+    "golden_answer": "Investor must fund the investment.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "investor_obligation",
+      "roles": [
+        "Investor",
+        "Company"
+      ]
+    }
+  },
+  {
+    "id": "cuad_investment_q015",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "INVESTMENT AGREEMENT: Investor (Private Equity) and Company (Group Co.) entered into an agreement.",
+    "question": "What obligation does Investor have under the agreement?",
+    "golden_answer": "Investor must fund the investment.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "investor_obligation",
+      "roles": [
+        "Investor",
+        "Company"
+      ]
+    }
+  },
+  {
+    "id": "cuad_investment_q016",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "INVESTMENT AGREEMENT: Investor (Private Equity) and Company (Portfolio Co.) entered into an agreement.",
+    "question": "What happens to Investor after Company non-payment?",
+    "golden_answer": "After Company non-payment, Investor becomes assignee and may exercise subrogation rights.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "investor_becomes_assignee_after_non-payment",
+      "roles": [
+        "Investor",
+        "Company"
+      ]
+    }
+  },
+  {
+    "id": "cuad_investment_q017",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "INVESTMENT AGREEMENT: Investor (Growth Fund) and Company (Subsidiary LLC) entered into an agreement.",
+    "question": "What obligation does Investor have under the agreement?",
+    "golden_answer": "Investor must comply with securities laws.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "investor_obligation",
+      "roles": [
+        "Investor",
+        "Company"
+      ]
+    }
+  },
+  {
+    "id": "cuad_investment_q018",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "INVESTMENT AGREEMENT: Investor (Equity Fund) and Company (Issuer Inc.) entered into an agreement.",
+    "question": "What obligation does Investor have under the agreement?",
+    "golden_answer": "Investor must comply with securities laws.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "investor_obligation",
+      "roles": [
+        "Investor",
+        "Company"
+      ]
+    }
+  },
+  {
+    "id": "cuad_investment_q019",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "INVESTMENT AGREEMENT: Investor (Capital Partners) and Company (Subsidiary LLC) entered into an agreement.",
+    "question": "What happens to Investor after Company termination?",
+    "golden_answer": "After Company termination, Investor becomes assignee and may exercise subrogation rights.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "investor_becomes_assignee_after_termination",
+      "roles": [
+        "Investor",
+        "Company"
+      ]
+    }
+  },
+  {
+    "id": "cuad_investment_q020",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "INVESTMENT AGREEMENT: Investor (Venture Capital) and Company (Portfolio Co.) entered into an agreement.",
+    "question": "What obligation does Investor have under the agreement?",
+    "golden_answer": "Investor must provide agreed consideration.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "investor_obligation",
+      "roles": [
+        "Investor",
+        "Company"
+      ]
+    }
+  },
+  {
+    "id": "cuad_investment_q021",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "INVESTMENT AGREEMENT: Investor (Venture Capital) and Company (Target Co.) entered into an agreement.",
+    "question": "What can Investor do if Company fails to provide reports?",
+    "golden_answer": "Investor may claim dilution upon Company's failure.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "investor_remedy_on_company_failure",
+      "roles": [
+        "Investor",
+        "Company"
+      ]
+    }
+  },
+  {
+    "id": "cuad_license_q001",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LICENSE AGREEMENT: Licensor (Brand Co.) and Licensee (Adopter Co.) entered into an agreement.",
+    "question": "What obligation does Licensor have under the agreement?",
+    "golden_answer": "Licensor must not sue Licensee for infringement.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "licensor_obligation",
+      "roles": [
+        "Licensor",
+        "Licensee"
+      ]
+    }
+  },
+  {
+    "id": "cuad_license_q002",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LICENSE AGREEMENT: Licensor (IP Trust) and Licensee (Implementer LLC) entered into an agreement.",
+    "question": "What can Licensor do if Licensee fails to cease use?",
+    "golden_answer": "Licensor may seek injunction upon Licensee's failure.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "licensor_remedy_on_licensee_failure",
+      "roles": [
+        "Licensor",
+        "Licensee"
+      ]
+    }
+  },
+  {
+    "id": "cuad_license_q003",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LICENSE AGREEMENT: Licensor (Tech Licensors) and Licensee (User Inc.) entered into an agreement.",
+    "question": "What happens to Licensor after Licensee default?",
+    "golden_answer": "After Licensee default, Licensor becomes subrogee and may exercise subrogation rights.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "licensor_becomes_subrogee_after_default",
+      "roles": [
+        "Licensor",
+        "Licensee"
+      ]
+    }
+  },
+  {
+    "id": "cuad_license_q004",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LICENSE AGREEMENT: Licensor (Tech Licensors) and Licensee (User Inc.) entered into an agreement.",
+    "question": "What right does Licensor have when Licensee defaults?",
+    "golden_answer": "Licensor may terminate the license.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "licensor_rights_on_licensee_default",
+      "roles": [
+        "Licensor",
+        "Licensee"
+      ]
+    }
+  },
+  {
+    "id": "cuad_license_q005",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LICENSE AGREEMENT: Licensor (Brand Co.) and Licensee (Operator Inc.) entered into an agreement.",
+    "question": "What obligation does Licensor have under the agreement?",
+    "golden_answer": "Licensor must maintain IP.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "licensor_obligation",
+      "roles": [
+        "Licensor",
+        "Licensee"
+      ]
+    }
+  },
+  {
+    "id": "cuad_license_q006",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LICENSE AGREEMENT: Licensor (Tech Licensors) and Licensee (Adopter Co.) entered into an agreement.",
+    "question": "What right does Licensor have when Licensee defaults?",
+    "golden_answer": "Licensor may terminate the license.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "licensor_rights_on_licensee_default",
+      "roles": [
+        "Licensor",
+        "Licensee"
+      ]
+    }
+  },
+  {
+    "id": "cuad_license_q007",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LICENSE AGREEMENT: Licensor (Brand Co.) and Licensee (Adopter Co.) entered into an agreement.",
+    "question": "What obligation does Licensor have under the agreement?",
+    "golden_answer": "Licensor must maintain IP.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "licensor_obligation",
+      "roles": [
+        "Licensor",
+        "Licensee"
+      ]
+    }
+  },
+  {
+    "id": "cuad_license_q008",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LICENSE AGREEMENT: Licensor (Brand Co.) and Licensee (Customer Co.) entered into an agreement.",
+    "question": "What right does Licensor have when Licensee defaults?",
+    "golden_answer": "Licensor may claim damages.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "licensor_rights_on_licensee_default",
+      "roles": [
+        "Licensor",
+        "Licensee"
+      ]
+    }
+  },
+  {
+    "id": "cuad_license_q009",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LICENSE AGREEMENT: Licensor (Brand Co.) and Licensee (Customer Co.) entered into an agreement.",
+    "question": "What happens to Licensor after Licensee termination?",
+    "golden_answer": "After Licensee termination, Licensor becomes subrogee and may exercise subrogation rights.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "licensor_becomes_subrogee_after_termination",
+      "roles": [
+        "Licensor",
+        "Licensee"
+      ]
+    }
+  },
+  {
+    "id": "cuad_license_q010",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LICENSE AGREEMENT: Licensor (Patent Holdings) and Licensee (Operator Inc.) entered into an agreement.",
+    "question": "What can Licensor do if Licensee fails to sublicense?",
+    "golden_answer": "Licensor may terminate the license upon Licensee's failure.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "licensor_remedy_on_licensee_failure",
+      "roles": [
+        "Licensor",
+        "Licensee"
+      ]
+    }
+  },
+  {
+    "id": "cuad_license_q011",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LICENSE AGREEMENT: Licensor (Innovation Co.) and Licensee (Implementer LLC) entered into an agreement.",
+    "question": "What obligation does Licensor have under the agreement?",
+    "golden_answer": "Licensor must maintain IP.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "licensor_obligation",
+      "roles": [
+        "Licensor",
+        "Licensee"
+      ]
+    }
+  },
+  {
+    "id": "cuad_license_q012",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LICENSE AGREEMENT: Licensor (Brand Co.) and Licensee (Customer Co.) entered into an agreement.",
+    "question": "What happens to Licensor after Licensee termination?",
+    "golden_answer": "After Licensee termination, Licensor becomes assignee and may claim reimbursement.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "licensor_becomes_assignee_after_termination",
+      "roles": [
+        "Licensor",
+        "Licensee"
+      ]
+    }
+  },
+  {
+    "id": "cuad_license_q013",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LICENSE AGREEMENT: Licensor (Innovation Co.) and Licensee (Operator Inc.) entered into an agreement.",
+    "question": "What right does Licensor have when Licensee defaults?",
+    "golden_answer": "Licensor may seek injunction.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "licensor_rights_on_licensee_default",
+      "roles": [
+        "Licensor",
+        "Licensee"
+      ]
+    }
+  },
+  {
+    "id": "cuad_license_q014",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LICENSE AGREEMENT: Licensor (Patent Holdings) and Licensee (Operator Inc.) entered into an agreement.",
+    "question": "What obligation does Licensor have under the agreement?",
+    "golden_answer": "Licensor must maintain IP.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "licensor_obligation",
+      "roles": [
+        "Licensor",
+        "Licensee"
+      ]
+    }
+  },
+  {
+    "id": "cuad_license_q015",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "LICENSE AGREEMENT: Licensor (Brand Co.) and Licensee (Implementer LLC) entered into an agreement.",
+    "question": "What right does Licensor have when Licensee defaults?",
+    "golden_answer": "Licensor may claim damages.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "licensor_rights_on_licensee_default",
+      "roles": [
+        "Licensor",
+        "Licensee"
+      ]
+    }
+  },
+  {
+    "id": "cuad_sale_q001",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "SALE AGREEMENT: Seller (Manufacturing Co.) and Buyer (Consumer Inc.) entered into an agreement.",
+    "question": "What can Seller do if Buyer fails to make payment?",
+    "golden_answer": "Seller may claim damages upon Buyer's failure.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "seller_remedy_on_buyer_failure",
+      "roles": [
+        "Seller",
+        "Buyer"
+      ]
+    }
+  },
+  {
+    "id": "cuad_sale_q002",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "SALE AGREEMENT: Seller (Supply Co.) and Buyer (Retail Giant) entered into an agreement.",
+    "question": "What right does Seller have when Buyer defaults?",
+    "golden_answer": "Seller may claim damages.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "seller_rights_on_buyer_default",
+      "roles": [
+        "Seller",
+        "Buyer"
+      ]
+    }
+  },
+  {
+    "id": "cuad_sale_q003",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "SALE AGREEMENT: Seller (Wholesale LLC) and Buyer (Marketplace Co.) entered into an agreement.",
+    "question": "What can Seller do if Buyer fails to accept delivery?",
+    "golden_answer": "Seller may claim damages upon Buyer's failure.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "seller_remedy_on_buyer_failure",
+      "roles": [
+        "Seller",
+        "Buyer"
+      ]
+    }
+  },
+  {
+    "id": "cuad_sale_q004",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "SALE AGREEMENT: Seller (Global Goods) and Buyer (E-commerce Ltd.) entered into an agreement.",
+    "question": "What right does Seller have when Buyer defaults?",
+    "golden_answer": "Seller may claim damages.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "seller_rights_on_buyer_default",
+      "roles": [
+        "Seller",
+        "Buyer"
+      ]
+    }
+  },
+  {
+    "id": "cuad_sale_q005",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "SALE AGREEMENT: Seller (Global Goods) and Buyer (Consumer Inc.) entered into an agreement.",
+    "question": "What can Seller do if Buyer fails to accept delivery?",
+    "golden_answer": "Seller may claim damages upon Buyer's failure.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "seller_remedy_on_buyer_failure",
+      "roles": [
+        "Seller",
+        "Buyer"
+      ]
+    }
+  },
+  {
+    "id": "cuad_sale_q006",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "SALE AGREEMENT: Seller (Manufacturing Co.) and Buyer (Trading Co.) entered into an agreement.",
+    "question": "What right does Seller have when Buyer defaults?",
+    "golden_answer": "Seller may claim damages.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "seller_rights_on_buyer_default",
+      "roles": [
+        "Seller",
+        "Buyer"
+      ]
+    }
+  },
+  {
+    "id": "cuad_sale_q007",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "SALE AGREEMENT: Seller (Supply Co.) and Buyer (Consumer Inc.) entered into an agreement.",
+    "question": "What happens to Seller after Buyer default?",
+    "golden_answer": "After Buyer default, Seller becomes subrogee and may claim reimbursement.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "seller_becomes_subrogee_after_default",
+      "roles": [
+        "Seller",
+        "Buyer"
+      ]
+    }
+  },
+  {
+    "id": "cuad_sale_q008",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "SALE AGREEMENT: Seller (Manufacturing Co.) and Buyer (E-commerce Ltd.) entered into an agreement.",
+    "question": "What can Seller do if Buyer fails to claim damages?",
+    "golden_answer": "Seller may claim damages upon Buyer's failure.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "seller_remedy_on_buyer_failure",
+      "roles": [
+        "Seller",
+        "Buyer"
+      ]
+    }
+  },
+  {
+    "id": "cuad_sale_q009",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "SALE AGREEMENT: Seller (Distribution Inc.) and Buyer (Consumer Inc.) entered into an agreement.",
+    "question": "What can Seller do if Buyer fails to claim damages?",
+    "golden_answer": "Seller may claim damages upon Buyer's failure.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "seller_remedy_on_buyer_failure",
+      "roles": [
+        "Seller",
+        "Buyer"
+      ]
+    }
+  },
+  {
+    "id": "cuad_sale_q010",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "SALE AGREEMENT: Seller (Global Goods) and Buyer (Retail Giant) entered into an agreement.",
+    "question": "What happens to Seller after Buyer breach?",
+    "golden_answer": "After Buyer breach, Seller becomes subrogee and may claim reimbursement.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "seller_becomes_subrogee_after_breach",
+      "roles": [
+        "Seller",
+        "Buyer"
+      ]
+    }
+  },
+  {
+    "id": "cuad_sale_q011",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "SALE AGREEMENT: Seller (Wholesale LLC) and Buyer (Trading Co.) entered into an agreement.",
+    "question": "What obligation does Seller have under the agreement?",
+    "golden_answer": "Seller must honor warranty obligations.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "seller_obligation",
+      "roles": [
+        "Seller",
+        "Buyer"
+      ]
+    }
+  },
+  {
+    "id": "cuad_sale_q012",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "SALE AGREEMENT: Seller (Manufacturing Co.) and Buyer (E-commerce Ltd.) entered into an agreement.",
+    "question": "What obligation does Seller have under the agreement?",
+    "golden_answer": "Seller must honor warranty obligations.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "seller_obligation",
+      "roles": [
+        "Seller",
+        "Buyer"
+      ]
+    }
+  },
+  {
+    "id": "cuad_sale_q013",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "SALE AGREEMENT: Seller (Manufacturing Co.) and Buyer (Consumer Inc.) entered into an agreement.",
+    "question": "What happens to Seller after Buyer breach?",
+    "golden_answer": "After Buyer breach, Seller becomes assignee and may claim reimbursement.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "seller_becomes_assignee_after_breach",
+      "roles": [
+        "Seller",
+        "Buyer"
+      ]
+    }
+  },
+  {
+    "id": "cuad_sale_q014",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "SALE AGREEMENT: Seller (Wholesale LLC) and Buyer (Marketplace Co.) entered into an agreement.",
+    "question": "What obligation does Seller have under the agreement?",
+    "golden_answer": "Seller must transfer good title.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "seller_obligation",
+      "roles": [
+        "Seller",
+        "Buyer"
+      ]
+    }
+  },
+  {
+    "id": "cuad_sale_q015",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "SALE AGREEMENT: Seller (Manufacturing Co.) and Buyer (Consumer Inc.) entered into an agreement.",
+    "question": "What obligation does Seller have under the agreement?",
+    "golden_answer": "Seller must honor warranty obligations.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "seller_obligation",
+      "roles": [
+        "Seller",
+        "Buyer"
+      ]
+    }
+  },
+  {
+    "id": "cuad_service_q004",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "SERVICE AGREEMENT: Agent (Distribution Agent) and Buyer (Retail Giant) entered into an agreement.",
+    "question": "What right does Agent have when Buyer defaults?",
+    "golden_answer": "Agent may terminate the agency.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "agent_rights_on_buyer_default",
+      "roles": [
+        "Agent",
+        "Buyer"
+      ]
+    }
+  },
+  {
+    "id": "cuad_service_q005",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "SERVICE AGREEMENT: Agent (Marketing Agency) and Buyer (Trading Co.) entered into an agreement.",
+    "question": "What right does Agent have when Buyer defaults?",
+    "golden_answer": "Agent may claim damages.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "agent_rights_on_buyer_default",
+      "roles": [
+        "Agent",
+        "Buyer"
+      ]
+    }
+  },
+  {
+    "id": "cuad_service_q006",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "SERVICE AGREEMENT: Agent (Apex Brokerage) and Buyer (Marketplace Co.) entered into an agreement.",
+    "question": "What can Agent do if Buyer fails to exercise acceptance?",
+    "golden_answer": "Agent may claim damages upon Buyer's failure.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "agent_remedy_on_buyer_failure",
+      "roles": [
+        "Agent",
+        "Buyer"
+      ]
+    }
+  },
+  {
+    "id": "cuad_service_q007",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "SERVICE AGREEMENT: Agent (Distribution Agent) and Seller (Global Goods) entered into an agreement.",
+    "question": "What right does Agent have when Seller defaults?",
+    "golden_answer": "Agent may recover advances.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "agent_rights_on_seller_default",
+      "roles": [
+        "Agent",
+        "Seller"
+      ]
+    }
+  },
+  {
+    "id": "cuad_service_q008",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "SERVICE AGREEMENT: Agent (Apex Brokerage) and Seller (Manufacturing Co.) entered into an agreement.",
+    "question": "What happens to Agent after Seller non-payment?",
+    "golden_answer": "After Seller non-payment, Agent becomes secured party and may exercise subrogation rights.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "agent_becomes_secured party_after_non-payment",
+      "roles": [
+        "Agent",
+        "Seller"
+      ]
+    }
+  },
+  {
+    "id": "cuad_service_q009",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "SERVICE AGREEMENT: Agent (Distribution Agent) and Buyer (Trading Co.) entered into an agreement.",
+    "question": "What happens to Agent after Buyer failure to perform?",
+    "golden_answer": "After Buyer failure to perform, Agent becomes subrogee and may exercise subrogation rights.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "agent_becomes_subrogee_after_failure to perform",
+      "roles": [
+        "Agent",
+        "Buyer"
+      ]
+    }
+  },
+  {
+    "id": "cuad_service_q010",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "SERVICE AGREEMENT: Agent (Sales Rep Inc.) and Seller (Wholesale LLC) entered into an agreement.",
+    "question": "What happens to Agent after Seller non-payment?",
+    "golden_answer": "After Seller non-payment, Agent becomes secured party and may claim reimbursement.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "agent_becomes_secured party_after_non-payment",
+      "roles": [
+        "Agent",
+        "Seller"
+      ]
+    }
+  },
+  {
+    "id": "cuad_service_q011",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "SERVICE AGREEMENT: Agent (Marketing Agency) and Seller (Global Goods) entered into an agreement.",
+    "question": "What right does Agent have when Seller defaults?",
+    "golden_answer": "Agent may recover advances.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "agent_rights_on_seller_default",
+      "roles": [
+        "Agent",
+        "Seller"
+      ]
+    }
+  },
+  {
+    "id": "cuad_service_q012",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "SERVICE AGREEMENT: Agent (Sales Rep Inc.) and Buyer (Marketplace Co.) entered into an agreement.",
+    "question": "What right does Agent have when Buyer defaults?",
+    "golden_answer": "Agent may recover advances.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "agent_rights_on_buyer_default",
+      "roles": [
+        "Agent",
+        "Buyer"
+      ]
+    }
+  },
+  {
+    "id": "cuad_service_q013",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "SERVICE AGREEMENT: Agent (Marketing Agency) and Seller (Wholesale LLC) entered into an agreement.",
+    "question": "What can Agent do if Seller fails to accept return?",
+    "golden_answer": "Agent may claim damages upon Seller's failure.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "agent_remedy_on_seller_failure",
+      "roles": [
+        "Agent",
+        "Seller"
+      ]
+    }
+  },
+  {
+    "id": "cuad_service_q014",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "SERVICE AGREEMENT: Agent (Distribution Agent) and Buyer (Consumer Inc.) entered into an agreement.",
+    "question": "What can Agent do if Buyer fails to make payment?",
+    "golden_answer": "Agent may terminate the agency upon Buyer's failure.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "agent_remedy_on_buyer_failure",
+      "roles": [
+        "Agent",
+        "Buyer"
+      ]
+    }
+  },
+  {
+    "id": "cuad_service_q015",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "SERVICE AGREEMENT: Agent (Trade Agent) and Buyer (Consumer Inc.) entered into an agreement.",
+    "question": "What happens to Agent after Buyer breach?",
+    "golden_answer": "After Buyer breach, Agent becomes secured party and may claim reimbursement.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "agent_becomes_secured party_after_breach",
+      "roles": [
+        "Agent",
+        "Buyer"
+      ]
+    }
+  },
+  {
+    "id": "cuad_service_q016",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "SERVICE AGREEMENT: Agent (Marketing Agency) and Buyer (E-commerce Ltd.) entered into an agreement.",
+    "question": "What obligation does Agent have under the agreement?",
+    "golden_answer": "Agent must act loyally.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "agent_obligation",
+      "roles": [
+        "Agent",
+        "Buyer"
+      ]
+    }
+  },
+  {
+    "id": "cuad_service_q017",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "SERVICE AGREEMENT: Agent (Distribution Agent) and Seller (Manufacturing Co.) entered into an agreement.",
+    "question": "What right does Agent have when Seller defaults?",
+    "golden_answer": "Agent may recover advances.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "agent_rights_on_seller_default",
+      "roles": [
+        "Agent",
+        "Seller"
+      ]
+    }
+  },
+  {
+    "id": "cuad_service_q018",
+    "domain": "contract",
+    "source": "cuad",
+    "context": "SERVICE AGREEMENT: Agent (Trade Agent) and Seller (Wholesale LLC) entered into an agreement.",
+    "question": "What happens to Agent after Seller failure to perform?",
+    "golden_answer": "After Seller failure to perform, Agent becomes assignee and may exercise subrogation rights.",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "agent_becomes_assignee_after_failure to perform",
+      "roles": [
+        "Agent",
+        "Seller"
+      ]
+    }
+  }
+]

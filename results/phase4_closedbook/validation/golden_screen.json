@@ -1,0 +1,3248 @@
+[
+ {
+  "id": "cuad_guarantee_q001",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了ABC Corp作为担保人在DEF Company违约时须向XYZ Bank支付未偿债务，与背景和问题一致。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_guarantee_q002",
+  "verdict": "ok",
+  "reason": "标准答案与背景中保证人的角色一致，且准确回答了保证人清偿债务后获得的权利。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_guarantee_q003",
+  "verdict": "ok",
+  "reason": "标准答案与背景中持续担保直至全部义务清偿的约定一致，且准确回答了担保人何时解除义务的问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_guarantee_q004",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，均确认贷款人可直接向担保人追索，无需先向借款人追索，且准确回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_guarantee_q005",
+  "verdict": "ok",
+  "reason": "标准答案与背景中担保人放弃所有抗辩并承担无条件担保的陈述一致，且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_loan_q001",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了借款方Tech Startup Inc.的付息义务，与背景中贷款方向、利率一致，且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_loan_q002",
+  "verdict": "ok",
+  "reason": "标准答案与背景中还款起始日期一致，且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_loan_q003",
+  "verdict": "suspicious",
+  "reason": "标准答案中增加了背景未提及的“accounts receivable”，与背景陈述的资产范围不一致。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_loan_q004",
+  "verdict": "suspicious",
+  "reason": "标准答案增加了背景未提及的'breaches any covenant'，超出背景范围，可能不准确。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_loan_q005",
+  "verdict": "ok",
+  "reason": "标准答案与背景中贷款人可宣布贷款立即到期的权利一致，并合理扩展了其他救济措施，回答了问题且不矛盾。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_loan_q006",
+  "verdict": "ok",
+  "reason": "标准答案准确反映了背景中借款人维持不低于1.5倍抵押覆盖率的义务，且角色方向正确。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_loan_q007",
+  "verdict": "ok",
+  "reason": "标准答案与背景中Lender有权检查Borrower账簿记录的规定一致，且正面回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_factoring_q001",
+  "verdict": "ok",
+  "reason": "标准答案与背景一致，准确回答了ABC Factors购买的是Manufacturing Company的所有应收账款，且为非追索权基础。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_factoring_q002",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，准确回答了问题中要求的百分比。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_factoring_q003",
+  "verdict": "ok",
+  "reason": "标准答案正确指出保理商拥有排他收款权，与背景陈述一致且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_factoring_q004",
+  "verdict": "ok",
+  "reason": "标准答案准确复述了背景中卖方通知债务人的义务，并补充了付款指示，与背景不矛盾且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_factoring_q005",
+  "verdict": "ok",
+  "reason": "标准答案准确反映了背景中卖方须在90天内按面值回购争议应收款的约定，且角色方向一致。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_lease_q001",
+  "verdict": "ok",
+  "reason": "标准答案中承租人支付月租的义务与背景一致，且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_lease_q002",
+  "verdict": "ok",
+  "reason": "标准答案准确反映了背景中承租人续租两年且租金不变的权利，与背景一致并直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_lease_q003",
+  "verdict": "ok",
+  "reason": "标准答案与背景一致，正确回答了问题，且角色方向无误。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_investment_q001",
+  "verdict": "ok",
+  "reason": "标准答案与背景一致，准确回答了投资者获得的权利，包括股权、投票权和潜在董事会席位。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_investment_q002",
+  "verdict": "ok",
+  "reason": "标准答案正确复述了背景中Company对Investor的季度财务报告义务，并补充了保持透明度的合理延伸，与背景不矛盾且回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_investment_q003",
+  "verdict": "ok",
+  "reason": "标准答案与背景一致，且直接回答了投资者能否参与公司治理的问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_guarantee_q006",
+  "verdict": "ok",
+  "reason": "标准答案与背景中保证人放弃先诉抗辩权的陈述一致，并准确回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_guarantee_q007",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，且直接回答了问题，明确了担保人的最高责任金额。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_guarantee_q008",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，且准确回答了问题，未出现角色方向错误或答非所问。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_guarantee_q009",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_guarantee_q010",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，均表明担保人义务独立于借款人义务，并准确回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_loan_q008",
+  "verdict": "ok",
+  "reason": "标准答案准确复述了背景中借款人需维持的财务比率（DSCR≥1.2x），与背景一致且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_loan_q009",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_loan_q010",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，准确回答了问题，且角色方向正确。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_loan_q011",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，准确回答了借款人逾期付款的后果。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_loan_q012",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，正确回答了借款人可以提前还款及其条件。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_factoring_q006",
+  "verdict": "ok",
+  "reason": "标准答案与背景一致，均表明Factor可拒绝不符合信用标准的应收账款，且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_factoring_q007",
+  "verdict": "suspicious",
+  "reason": "标准答案增加了背景未提及的'free from disputes'，超出原保证范围，可能改变法律义务。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_factoring_q008",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，准确回答了Factor收取的费用类型和计算方式。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_lease_q004",
+  "verdict": "suspicious",
+  "reason": "标准答案增加了背景未提及的'operational costs'，超出原合同范围。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_lease_q005",
+  "verdict": "suspicious",
+  "reason": "标准答案添加了背景未提及的'comply with regulations'内容，超出背景陈述范围。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_lease_q006",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，且准确回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_investment_q004",
+  "verdict": "ok",
+  "reason": "标准答案与背景一致，准确回答了投资者在未来融资轮次中拥有的反稀释权利。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_investment_q005",
+  "verdict": "suspicious",
+  "reason": "标准答案添加了背景未提及的金额限制和租赁、转让等额外限制，与背景陈述不一致。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_investment_q006",
+  "verdict": "ok",
+  "reason": "标准答案与背景中投资者拥有拖售权一致，且准确回答了拖售权的定义。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_supply_q001",
+  "verdict": "suspicious",
+  "reason": "标准答案添加了背景未提及的'industry standards'，可能超出合同约定范围。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_supply_q002",
+  "verdict": "suspicious",
+  "reason": "标准答案增加了'acceptance of goods'条件，与背景中仅以'delivery'为起算点的约定不一致。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_supply_q003",
+  "verdict": "ok",
+  "reason": "标准答案与背景不矛盾，且直接回答了问题，明确说明供应商可以涨价但需提前60天通知。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_service_q001",
+  "verdict": "suspicious",
+  "reason": "标准答案添加了背景中未提及的 'care, and diligence'，超出了合同原文规定的标准。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_service_q002",
+  "verdict": "ok",
+  "reason": "标准答案与背景一致，且准确回答了问题，补充了'收到发票后'这一合理细节，未改变15天期限的核心要求。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_service_q003",
+  "verdict": "ok",
+  "reason": "标准答案与背景中服务提供方对客户信息的保密义务一致，且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_employment_q001",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，且直接回答了关于时间投入的问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_employment_q002",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，准确回答了关于外部工作限制的问题，且角色方向正确。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_guarantee_q011",
+  "verdict": "suspicious",
+  "reason": "背景为担保协议，标准答案称贷方不得干涉借方运营，但担保协议下贷方通常无此义务，且未提供依据，可能答非所问或与协议性质矛盾。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_guarantee_q012",
+  "verdict": "suspicious",
+  "reason": "标准答案未提及担保人(Guarantor)相关的权利，答非所问。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_guarantee_q013",
+  "verdict": "suspicious",
+  "reason": "标准答案回答的是未能维持保险时贷款人可取消抵押品赎回权，但背景未提及抵押品或担保物，且问题针对的是未维持保险的救济措施，答案可能不准确或与背景无关。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_guarantee_q014",
+  "verdict": "suspicious",
+  "reason": "标准答案称Lender成为secured party，但背景未提及担保协议赋予Lender担保权，且问题问的是Lender的后果，答案可能混淆了角色方向或添加了背景未支持的信息。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_guarantee_q015",
+  "verdict": "ok",
+  "reason": "标准答案与背景中Lender的角色一致，且直接回答了Lender在Borrower违约时的权利。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_guarantee_q016",
+  "verdict": "suspicious",
+  "reason": "标准答案回答的是未维持保险时可取消抵押品赎回权，但问题问的是未维持保险时贷款人可采取的措施，答案未直接回应保险问题，可能答非所问。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_guarantee_q017",
+  "verdict": "suspicious",
+  "reason": "标准答案称Lender成为assignee并行使代位权，但背景未提及任何assignment或subrogation安排，且Borrower termination通常不会使Lender自动变为assignee，与背景陈述矛盾。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_guarantee_q018",
+  "verdict": "ok",
+  "reason": "标准答案与背景角色方向一致，且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_guarantee_q019",
+  "verdict": "suspicious",
+  "reason": "标准答案称Lender成为assignee，但背景中Lender是担保协议的一方，借款人违约后Lender通常行使担保权而非成为受让人，角色方向可能错误。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_guarantee_q020",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了借款人违约且涉及担保人时，贷款人可向担保人索偿并加速债务到期，与背景角色关系一致且回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_guarantee_q021",
+  "verdict": "suspicious",
+  "reason": "背景为担保协议，标准答案称贷方不得干涉借方运营，但担保协议下贷方通常无此义务，且未提供协议条款支持，可能答非所问或与典型担保关系矛盾。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_guarantee_q022",
+  "verdict": "suspicious",
+  "reason": "标准答案提及Guarantor，但背景中未出现Guarantor角色，且问题问的是Lender对Borrower的权利，答案可能答非所问或引入未定义角色。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_guarantee_q023",
+  "verdict": "suspicious",
+  "reason": "标准答案提及取消抵押品赎回权，但背景仅说明存在担保协议，未明确约定利息违约的救济措施，可能超出背景事实。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_guarantee_q024",
+  "verdict": "suspicious",
+  "reason": "标准答案称Lender成为subrogee（代位权人），但背景中Lender是贷款方，借款人违约时代位权通常产生于保证人履行后，而非贷款方直接成为代位权人，角色方向可能错误。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_guarantee_q025",
+  "verdict": "suspicious",
+  "reason": "标准答案称Lender成为assignee，但背景中Lender是担保协议中的债权人，违约后应是主张担保权利而非成为受让人，角色方向矛盾。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_guarantee_q026",
+  "verdict": "suspicious",
+  "reason": "标准答案未提及担保人(Guarantor)的角色，未回答担保人介入时贷款人的权利，属于答非所问。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_guarantee_q027",
+  "verdict": "ok",
+  "reason": "标准答案描述了贷款人加速贷款到期的权利，与背景中贷款人和借款人的角色一致，且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_guarantee_q028",
+  "verdict": "suspicious",
+  "reason": "标准答案称Lender成为secured party并可行使代位权，但背景仅提及担保协议，未说明存在担保物或第三方保证人，代位权在此语境下缺乏依据。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_guarantee_q029",
+  "verdict": "suspicious",
+  "reason": "标准答案称Lender成为secured party，但背景仅提及担保协议，未说明存在担保物或担保权益，该结论缺乏依据且可能与背景矛盾。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_guarantee_q030",
+  "verdict": "suspicious",
+  "reason": "标准答案称Lender成为受让人(assignee)并可行使代位求偿权，但背景未提及任何转让或代位权安排，且Lender作为出借人通常不会因借款人违约而变成受让人，角色方向存疑。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_guarantee_q031",
+  "verdict": "suspicious",
+  "reason": "标准答案未提及担保人(Guarantor)相关的权利，未完整回答问题中'when Guarantor is involved'的部分。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_guarantee_q032",
+  "verdict": "suspicious",
+  "reason": "标准答案未提及担保人(Guarantor)相关的权利，答非所问。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_guarantee_q033",
+  "verdict": "suspicious",
+  "reason": "标准答案回答的是加速贷款到期，而非问题所问的未维持保险时贷款人可采取的措施，属于答非所问。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_guarantee_q034",
+  "verdict": "suspicious",
+  "reason": "标准答案声称贷方有义务不干涉借方运营，但背景仅提及双方签订了担保协议，未提供任何条款内容，无法确认该义务是否存在，可能答非所问。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_guarantee_q035",
+  "verdict": "suspicious",
+  "reason": "背景为担保协议，标准答案称贷方不得干涉借方运营，但未提供协议依据，且担保协议通常不会规定贷方有此义务，可能答非所问或与协议性质矛盾。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_loan_q013",
+  "verdict": "ok",
+  "reason": "标准答案指出贷款人有权取消抵押品赎回权，与背景中贷款人身份一致，且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_loan_q014",
+  "verdict": "suspicious",
+  "reason": "标准答案称Lender成为secured party，但背景未提及担保安排，该结论与背景陈述可能矛盾且缺乏依据。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_loan_q015",
+  "verdict": "suspicious",
+  "reason": "标准答案提及向保证人追索，但背景未提及存在保证人，可能引入背景外信息。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_loan_q016",
+  "verdict": "ok",
+  "reason": "标准答案描述了贷款人可在借款人违约时止赎抵押品，与背景角色方向一致且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_loan_q017",
+  "verdict": "ok",
+  "reason": "标准答案与背景中贷款人可对借款人违约行使权利的角色一致，且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_loan_q018",
+  "verdict": "suspicious",
+  "reason": "标准答案声称贷方有义务不干涉借方运营，但背景未提供任何条款支持这一义务，且贷款协议中贷方通常无此默认义务，可能答非所问或与典型贷款协议背景矛盾。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_loan_q019",
+  "verdict": "ok",
+  "reason": "答案与背景角色一致（Lender行使权利），且直接回答了问题（违约时Lender可取消抵押品赎回权）。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_loan_q020",
+  "verdict": "suspicious",
+  "reason": "标准答案称Lender成为代位权人，但背景未提及任何代位求偿权设定，且贷款违约后Lender通常成为债权人而非代位权人，与基本金融合同逻辑矛盾。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_loan_q021",
+  "verdict": "ok",
+  "reason": "标准答案与背景中Lender的角色一致，且直接回答了Lender的义务问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_loan_q022",
+  "verdict": "suspicious",
+  "reason": "标准答案称Lender成为secured party，但背景未提及担保安排，可能无依据地赋予Lender担保权。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_loan_q023",
+  "verdict": "suspicious",
+  "reason": "标准答案提及向保证人求偿，但背景未提及存在保证人，可能超出合同约定范围。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_loan_q024",
+  "verdict": "suspicious",
+  "reason": "标准答案提及向保证人求偿，但背景未提及任何保证人存在，可能答非所问或与背景矛盾。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_loan_q025",
+  "verdict": "suspicious",
+  "reason": "标准答案称贷款人可因借款人未维持保险而加速贷款到期，但背景未提供合同条款支持该救济措施，且问题问的是贷款人可采取何种行动，答案可能不准确或与典型贷款协议中的保险违约救济不符。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_loan_q026",
+  "verdict": "ok",
+  "reason": "标准答案指出贷款人提供贷款资金的义务，与背景中贷款人角色一致，且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_loan_q027",
+  "verdict": "ok",
+  "reason": "标准答案描述了贷款人可在借款人未付利息时采取加速到期措施，与背景角色方向一致且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_loan_q028",
+  "verdict": "suspicious",
+  "reason": "标准答案回答的是借款人未还款时的加速到期措施，而问题问的是借款人未能交付货物时的救济，答非所问。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_loan_q029",
+  "verdict": "suspicious",
+  "reason": "标准答案声称贷方有保密义务，但背景未提供任何条款支持该义务，且贷款协议中贷方的主要义务通常是放款，而非保密，可能答非所问或与典型贷款协议背景矛盾。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_loan_q030",
+  "verdict": "ok",
+  "reason": "标准答案描述了贷款人的义务，与背景中贷款人角色一致，且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_loan_q031",
+  "verdict": "ok",
+  "reason": "标准答案描述了贷款人可在借款人违约时取消抵押品赎回权，与背景角色方向一致且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_loan_q032",
+  "verdict": "ok",
+  "reason": "标准答案与背景角色一致，且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_loan_q033",
+  "verdict": "suspicious",
+  "reason": "标准答案提及向保证人求偿，但背景未提及存在保证人，可能引入背景外信息。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_loan_q034",
+  "verdict": "suspicious",
+  "reason": "标准答案称Lender成为secured party并行使代位权，但背景未提供担保或代位权条款，且问题问的是Borrower终止后Lender的后果，答案可能引入背景未提及的法律关系。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_loan_q035",
+  "verdict": "suspicious",
+  "reason": "标准答案声称贷方有保密义务，但背景未提供任何条款支持该义务，且贷款协议中贷方的主要义务通常是提供资金，而非保密，存在答非所问的可能。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_loan_q036",
+  "verdict": "ok",
+  "reason": "标准答案与背景角色一致，且直接回答了贷款人违约时贷款人的权利问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_loan_q037",
+  "verdict": "suspicious",
+  "reason": "标准答案称贷款人成为受让人并行使代位权，这与背景中贷款人作为原始合同方的角色矛盾，且未直接回答贷款人可采取何种违约救济措施。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_factoring_q009",
+  "verdict": "ok",
+  "reason": "标准答案指出保理商可向卖方追索，与背景中保理商对卖方的角色关系一致，且直接回应了卖方未交付合格货物时保理商可采取的措施。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_factoring_q010",
+  "verdict": "ok",
+  "reason": "标准答案表明保理商在卖方违约时可行使追索权，与背景中保理协议的角色关系一致，且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_factoring_q011",
+  "verdict": "suspicious",
+  "reason": "标准答案称Factor成为secured party，但保理协议中Factor通常购买应收账款成为权利人而非担保方，角色方向可能错误。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_factoring_q012",
+  "verdict": "suspicious",
+  "reason": "标准答案声称保理商有义务汇付购买价款，但保理协议下通常是保理商向卖方支付购买价款，而非卖方或他人向保理商汇付，角色方向可能颠倒。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_factoring_q013",
+  "verdict": "suspicious",
+  "reason": "标准答案仅提及支付购买价款，但保理协议下保理商通常还承担收款、账户管理等义务，回答不完整且可能未准确反映协议约定。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_factoring_q014",
+  "verdict": "suspicious",
+  "reason": "标准答案声称Factor有提供催收服务的义务，但背景仅提及双方签订了保理协议，未提供任何条款内容，无法确认该义务是否存在，属于无依据的臆断。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_factoring_q015",
+  "verdict": "suspicious",
+  "reason": "保理协议下卖方违约后，保理商通常行使追索权而非成为代位权人，标准答案的角色方向与保理法律关系不符。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_factoring_q016",
+  "verdict": "suspicious",
+  "reason": "标准答案未直接回答'Factor可以做什么'，而是重复了问题中的条件，没有给出具体措施。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_factoring_q017",
+  "verdict": "ok",
+  "reason": "标准答案与背景中Factor对Seller的角色关系一致，且直接回答了问题所问的Factor可采取的措施。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_factoring_q018",
+  "verdict": "ok",
+  "reason": "标准答案与背景中Factor对Seller的角色关系一致，且直接回答了问题所问的Seller未转让所有权时Factor可采取的措施。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_factoring_q019",
+  "verdict": "ok",
+  "reason": "标准答案与背景中Factor和Seller的关系一致，且直接回答了问题中Factor在Seller违约时的权利。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_factoring_q020",
+  "verdict": "suspicious",
+  "reason": "标准答案称Factor成为secured party并可索赔，但背景未提及担保安排，且保理协议下Factor通常已是应收账款权利人，角色方向可能矛盾。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_factoring_q021",
+  "verdict": "suspicious",
+  "reason": "标准答案提及charge back，但背景为保理协议，问题问的是卖方未交付合格货物时Factor可采取的措施，答案未直接回应货物不符问题，可能答非所问。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_factoring_q022",
+  "verdict": "ok",
+  "reason": "标准答案与背景中Factor对Seller的角色关系一致，且直接回答了问题所问的Factor可采取的行动。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_factoring_q023",
+  "verdict": "suspicious",
+  "reason": "标准答案称Factor成为assignee，但保理协议下Factor本就是应收账款的受让人，卖方违约后Factor的角色并非变成受让人，表述可能不准确或与背景角色关系矛盾。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_factoring_q024",
+  "verdict": "ok",
+  "reason": "标准答案描述了卖方违约时保理商可要求回购和扣款，与背景中保理商和卖方的关系一致，且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_factoring_q025",
+  "verdict": "ok",
+  "reason": "标准答案陈述了Factor的义务，与背景中Factor的角色一致，且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_factoring_q026",
+  "verdict": "ok",
+  "reason": "标准答案指出保理商可向卖方追索，与背景中保理商与卖方的角色关系一致，且直接回应了卖方未交付合格货物时保理商可采取的措施。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_factoring_q027",
+  "verdict": "suspicious",
+  "reason": "标准答案称Factor成为secured party并可索赔，但保理协议中Factor本就是应收账款的受让人/权利人，卖方违约后Factor通常可直接追索或主张债权，而非“成为”secured party，角色方向可能混淆。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_factoring_q028",
+  "verdict": "suspicious",
+  "reason": "标准答案称Factor成为assignee，但保理协议中Factor本就是应收账款的受让人，卖方违约后Factor的权利应为追索或求偿，而非此时才成为assignee，角色方向与背景矛盾。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_lease_q007",
+  "verdict": "suspicious",
+  "reason": "标准答案称出租人成为受让人(assignee)，这与背景中出租人身份矛盾，且未正确回答出租人可采取的救济措施。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_lease_q008",
+  "verdict": "suspicious",
+  "reason": "问题问的是承租人未能续租时出租人可采取的措施，标准答案回答的是终止租约，但背景未说明租约中是否包含续租失败即终止的条款，且续租失败与违约终止在逻辑上可能不同，存在答非所问的可能。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_lease_q009",
+  "verdict": "suspicious",
+  "reason": "标准答案称Lessor成为assignee，但背景中Lessor本就是出租方，角色方向矛盾且未合理回答问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_lease_q010",
+  "verdict": "ok",
+  "reason": "标准答案与背景中出租人角色一致，且直接回答了出租人在承租人违约时的权利。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_lease_q011",
+  "verdict": "ok",
+  "reason": "标准答案陈述了出租方交付状态良好设备的义务，与背景中出租方角色一致，且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_lease_q012",
+  "verdict": "suspicious",
+  "reason": "标准答案未直接回答问题，问题问的是承租人未行使购买选择权时出租人可采取的措施，而答案仅提及终止租赁，未说明与购买选择权未行使的关联或是否有其他救济措施。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_lease_q013",
+  "verdict": "ok",
+  "reason": "标准答案指出出租人可主张未付租金，与背景中出租人身份一致，且直接回应了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_lease_q014",
+  "verdict": "ok",
+  "reason": "标准答案与背景中出租人角色一致，且直接回答了出租人在承租人违约时的权利。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_lease_q015",
+  "verdict": "ok",
+  "reason": "标准答案与背景中出租人角色一致，且直接回答了出租人在承租人违约时的权利。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_lease_q016",
+  "verdict": "suspicious",
+  "reason": "标准答案回答的是未付租金，而问题问的是未行使购买选择权时的救济，两者不是同一违约情形，答非所问。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_lease_q017",
+  "verdict": "suspicious",
+  "reason": "标准答案回答的是未付租金，而问题问的是未行使购买选择权时出租人的权利，属于答非所问。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_lease_q018",
+  "verdict": "suspicious",
+  "reason": "标准答案称出租人成为代位权人，但背景为租赁协议，代位求偿通常不适用于出租人因承租人违约而直接产生的权利，角色方向可能错误。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_lease_q019",
+  "verdict": "suspicious",
+  "reason": "标准答案称出租人有义务维持所有权，但背景未提及该义务，且租赁协议中出租人通常本就持有所有权，该回答可能答非所问或与典型租赁义务不符。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_lease_q020",
+  "verdict": "ok",
+  "reason": "标准答案陈述了出租方的义务，与背景中出租方角色一致，且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_lease_q021",
+  "verdict": "ok",
+  "reason": "标准答案与背景中出租人角色一致，且直接回答了承租人未行使购买选择权时出租人可采取的措施。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_lease_q022",
+  "verdict": "suspicious",
+  "reason": "标准答案称出租人成为代位权人，但租赁违约场景下出租人通常行使收回权或索赔权，而非代位权，角色方向与背景可能矛盾。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_lease_q023",
+  "verdict": "suspicious",
+  "reason": "标准答案声称出租人有义务维持所有权，但背景未提供任何条款支持该义务，且维持所有权通常是出租人的权利而非义务，可能答非所问或与典型租赁合同角色方向矛盾。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_lease_q024",
+  "verdict": "ok",
+  "reason": "标准答案陈述了出租方不干扰承租方平静占有的义务，与背景中出租方角色一致，且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_lease_q025",
+  "verdict": "ok",
+  "reason": "标准答案与背景中出租人角色一致，且直接回答了出租人在承租人违约时的权利。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_lease_q026",
+  "verdict": "suspicious",
+  "reason": "标准答案仅提及追索未付租金，未直接回答承租人未行使购买选择权时出租人可采取的措施，存在答非所问的嫌疑。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_investment_q007",
+  "verdict": "ok",
+  "reason": "标准答案指出投资者有出资义务，与背景中投资者角色一致，且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_investment_q008",
+  "verdict": "suspicious",
+  "reason": "标准答案给出的权利是拖售权，但问题问的是公司违约时投资者的权利，拖售权通常与退出相关而非违约救济，存在答非所问的嫌疑。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_investment_q009",
+  "verdict": "ok",
+  "reason": "标准答案指出投资者有遵守证券法的义务，与背景中投资者角色不矛盾，且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_investment_q010",
+  "verdict": "suspicious",
+  "reason": "标准答案声称投资者有出资义务，但背景未提供任何条款内容，无法确认该义务是否存在，可能答非所问或与背景矛盾。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_investment_q011",
+  "verdict": "ok",
+  "reason": "标准答案与背景角色方向一致（Investor对Company行使权利），且直接回答了问题中Investor可采取的行动。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_investment_q012",
+  "verdict": "ok",
+  "reason": "标准答案指出投资者有义务提供约定对价，与背景中投资者角色一致，且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_investment_q013",
+  "verdict": "suspicious",
+  "reason": "标准答案称投资者成为代位权人，但背景未提及代位权安排，且投资协议违约通常不会自动产生代位关系，可能答非所问或与背景矛盾。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_investment_q014",
+  "verdict": "ok",
+  "reason": "标准答案指出投资者有出资义务，与背景中投资者角色一致，且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_investment_q015",
+  "verdict": "ok",
+  "reason": "标准答案指出投资者有出资义务，与背景中投资者角色一致，且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_investment_q016",
+  "verdict": "suspicious",
+  "reason": "标准答案称投资者成为受让人并可行使代位权，但背景未提及任何债权转让或代位权安排，与投资协议下违约后的常规救济不符，可能答非所问。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_investment_q017",
+  "verdict": "ok",
+  "reason": "标准答案指出投资者有遵守证券法的义务，与背景中投资者角色不矛盾，且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_investment_q018",
+  "verdict": "ok",
+  "reason": "标准答案陈述了投资者的义务，与背景中投资者作为协议一方的角色一致，且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_investment_q019",
+  "verdict": "suspicious",
+  "reason": "标准答案称投资者成为受让人并可行使代位求偿权，但背景未提供任何关于转让或代位权的约定，且该法律后果与公司终止的通常逻辑不符，可能属于答非所问或虚构内容。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_investment_q020",
+  "verdict": "ok",
+  "reason": "标准答案指出投资者有义务提供约定对价，与背景中投资者角色一致，且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_investment_q021",
+  "verdict": "suspicious",
+  "reason": "标准答案说Investor可以主张稀释，但问题问的是公司未提供报告时Investor能做什么，答案未直接回应报告缺失的后果，可能答非所问。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_license_q001",
+  "verdict": "suspicious",
+  "reason": "标准答案描述的是许可方不起诉的义务，但背景仅说明双方签订了许可协议，未提供具体条款，无法确认该义务是否存在，可能答非所问。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_license_q002",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了许可方在对方未停止使用时可以寻求禁令，与背景角色一致且回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_license_q003",
+  "verdict": "suspicious",
+  "reason": "背景未提及任何关于 subrogation 的约定，标准答案引入了背景中不存在的信息。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_license_q004",
+  "verdict": "ok",
+  "reason": "标准答案指出许可方有权终止许可，与背景中许可方角色一致，且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_license_q005",
+  "verdict": "suspicious",
+  "reason": "标准答案声称许可方有义务维护知识产权，但背景未提供任何协议条款，无法验证该义务是否存在，属于无依据的臆测。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_license_q006",
+  "verdict": "ok",
+  "reason": "标准答案与背景角色方向一致（许可方有权终止），且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_license_q007",
+  "verdict": "suspicious",
+  "reason": "标准答案声称许可方有义务维护知识产权，但背景未提供任何条款信息，无法判断该义务是否真实存在或与背景矛盾，属于无依据的回答。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_license_q008",
+  "verdict": "ok",
+  "reason": "标准答案与背景中Licensor的角色一致，且直接回答了问题，即违约时Licensor有权索赔。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_license_q009",
+  "verdict": "suspicious",
+  "reason": "标准答案称Licensor成为代位权人并行使代位权，这与背景中许可协议终止后的常规法律后果不符，且未直接回答问题中Licensor的处境。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_license_q010",
+  "verdict": "ok",
+  "reason": "标准答案指出许可方可在被许可方未能分许可时终止许可，与背景中许可方对被许可方的角色一致，且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_license_q011",
+  "verdict": "suspicious",
+  "reason": "标准答案声称许可方有义务维护知识产权，但背景未提供任何合同条款，无法判断该义务是否真实存在或与背景矛盾，属于无依据的回答。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_license_q012",
+  "verdict": "suspicious",
+  "reason": "标准答案称Licensor成为assignee，但背景未提及任何assignment关系，且termination后Licensor成为assignee不合逻辑，可能答非所问或与背景矛盾。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_license_q013",
+  "verdict": "ok",
+  "reason": "标准答案指出许可方在对方违约时可寻求禁令，与背景中许可方角色一致，且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_license_q014",
+  "verdict": "suspicious",
+  "reason": "标准答案称许可方有义务维护知识产权，但背景未提供协议具体条款，无法确认该义务是否存在，可能答非所问或与背景矛盾。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_license_q015",
+  "verdict": "ok",
+  "reason": "标准答案指出许可方在对方违约时可主张损害赔偿，与背景中许可方角色一致，且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_sale_q001",
+  "verdict": "ok",
+  "reason": "标准答案指出卖方可在买方未付款时索赔，与背景中卖方对买方的关系一致，且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_sale_q002",
+  "verdict": "ok",
+  "reason": "标准答案与背景中卖方角色一致，且直接回答了买方违约时卖方的权利问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_sale_q003",
+  "verdict": "ok",
+  "reason": "标准答案与背景中卖方角色一致，且直接回答了买方拒收时卖方可采取的措施。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_sale_q004",
+  "verdict": "ok",
+  "reason": "标准答案指出卖方在买方违约时可主张损害赔偿，与背景中卖方角色一致且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_sale_q005",
+  "verdict": "ok",
+  "reason": "标准答案指出卖方可在买方未接受交付时索赔损失，与背景中卖方身份一致，且直接回应了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_sale_q006",
+  "verdict": "ok",
+  "reason": "标准答案指出卖方在买方违约时可索赔损失，与背景中卖方角色一致且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_sale_q007",
+  "verdict": "suspicious",
+  "reason": "标准答案称卖方成为代位权人，但背景中卖方是原始债权人，买方违约后卖方应直接主张违约责任而非代位追偿，角色方向有误。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_sale_q008",
+  "verdict": "suspicious",
+  "reason": "标准答案将索赔方说成是卖方，但问题问的是买方未索赔时卖方能做什么，答案未直接回答问题且角色方向可能矛盾。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_sale_q009",
+  "verdict": "suspicious",
+  "reason": "标准答案将索赔方说成是卖方，但问题问的是买方未索赔时卖方可做什么，答案未明确卖方是向买方索赔还是代买方索赔，且与问题中买方未索赔的前提存在逻辑矛盾。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_sale_q010",
+  "verdict": "suspicious",
+  "reason": "标准答案称卖方成为'代位权人'，但背景中卖方是合同直接当事方，买方违约后卖方应直接索赔，而非通过代位求偿，角色方向可能错误。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_sale_q011",
+  "verdict": "suspicious",
+  "reason": "标准答案声称卖方有保修义务，但背景仅提及销售协议，未提供任何关于保修条款的信息，无法确认该义务是否存在。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_sale_q012",
+  "verdict": "ok",
+  "reason": "标准答案指出卖方有保修义务，与背景中卖方角色一致，且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_sale_q013",
+  "verdict": "suspicious",
+  "reason": "标准答案称卖方成为受让人(assignee)并可索赔，这与背景中卖方是合同原始当事方、买方违约后卖方应作为权利人主张违约救济的角色矛盾。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_sale_q014",
+  "verdict": "ok",
+  "reason": "标准答案指出卖方有义务转让有效所有权，与背景中卖方角色一致，且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_sale_q015",
+  "verdict": "ok",
+  "reason": "标准答案指出卖方有保修义务，与背景中卖方角色一致，且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_service_q004",
+  "verdict": "suspicious",
+  "reason": "标准答案称Agent可终止代理关系，但问题问的是买方违约时Agent的权利，背景中Agent是分销代理而非被代理人，终止代理关系并非针对买方违约的直接救济，存在答非所问的嫌疑。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_service_q005",
+  "verdict": "ok",
+  "reason": "标准答案与背景中Agent的角色一致，且直接回答了Agent在买方违约时的权利。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_service_q006",
+  "verdict": "ok",
+  "reason": "标准答案与背景中Agent和Buyer的角色关系一致，且直接回答了问题所问的Agent可采取的行动。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_service_q007",
+  "verdict": "suspicious",
+  "reason": "标准答案未明确说明Agent在Seller违约时的权利是否来源于合同约定或法律，且背景未提及advances相关内容，无法确认答案是否与背景一致并准确回答问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_service_q008",
+  "verdict": "suspicious",
+  "reason": "背景未提及担保权益或代位权，标准答案引入的角色和权利与背景陈述无依据，可能答非所问。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_service_q009",
+  "verdict": "ok",
+  "reason": "标准答案描述了买方违约后代位权的产生，与背景中代理与买方的角色关系一致，且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_service_q010",
+  "verdict": "suspicious",
+  "reason": "背景未提及担保权益或 secured party 身份，标准答案引入该身份可能超出合同约定，且未说明依据。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_service_q011",
+  "verdict": "ok",
+  "reason": "标准答案与背景角色方向一致（Agent对Seller主张权利），且直接回答了问题所问的违约救济权利。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_service_q012",
+  "verdict": "ok",
+  "reason": "标准答案表明代理人有权收回预付款，与背景中代理人角色一致，且直接回答了买方违约时代理人的权利问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_service_q013",
+  "verdict": "ok",
+  "reason": "标准答案与背景角色关系一致，且直接回答了问题中Agent可采取的措施。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_service_q014",
+  "verdict": "suspicious",
+  "reason": "标准答案称Agent可终止代理关系，但背景中Agent是分销代理，问题问的是买方不付款时代理可采取的措施，答案未直接回应买方违约后果，且终止代理关系与买方付款义务的逻辑关联不明确，可能答非所问。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_service_q015",
+  "verdict": "suspicious",
+  "reason": "标准答案称Agent成为secured party并可索赔，但背景仅提及服务协议，未提供任何担保权益依据，角色方向可能错误。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_service_q016",
+  "verdict": "ok",
+  "reason": "标准答案陈述了代理方的忠实义务，与背景中代理方角色一致，且直接回答了问题。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_service_q017",
+  "verdict": "ok",
+  "reason": "标准答案与背景角色方向一致（Agent对Seller主张权利），且直接回答了问题（Seller违约时Agent可收回预付款）。",
+  "source": "cuad"
+ },
+ {
+  "id": "cuad_service_q018",
+  "verdict": "suspicious",
+  "reason": "标准答案称Agent成为受让人并可行使代位求偿权，但背景未提及任何转让或代位权安排，且代位求偿权通常适用于保险或担保关系，与代理合同背景不符。",
+  "source": "cuad"
+ },
+ {
+  "id": "fr2kg_guarantee_cn001",
+  "verdict": "ok",
+  "reason": "标准答案正确指出C银行可向债务人B公司和连带保证人A公司主张还款，与背景中的担保关系一致。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_guarantee_cn002",
+  "verdict": "suspicious",
+  "reason": "标准答案将追偿权错误表述为代位权，与背景中明确的追偿权概念不符。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_guarantee_cn003",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了抵押权人处置抵押物并优先受偿的权利，与背景中抵押权人有权处置抵押物的设定一致，且直接回答了问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_guarantee_cn004",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，准确回答了债权人可以向任一连带保证人或所有保证人主张权利。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_guarantee_cn005",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，准确回答了最高额保证担保范围的确定方式。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_factoring_cn001",
+  "verdict": "suspicious",
+  "reason": "标准答案中“债务人(债权人)”的表述混淆了角色，根据背景应是债务人向保理商付款，而非债权人。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_factoring_cn002",
+  "verdict": "ok",
+  "reason": "标准答案与背景中保理商可向供应商追索的权利一致，且直接回答了问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_factoring_cn003",
+  "verdict": "ok",
+  "reason": "标准答案与背景中保理商通知债务人付款的流程一致，且准确回答了债务人应向保理商付款的问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_factoring_cn004",
+  "verdict": "ok",
+  "reason": "标准答案准确描述了保理商先支付80%融资、债务人付款后结算剩余20%的流程，与背景一致且直接回答了问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_factoring_cn005",
+  "verdict": "ok",
+  "reason": "标准答案与背景定义一致，准确回答了问题且角色方向正确。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_leasing_cn001",
+  "verdict": "ok",
+  "reason": "标准答案准确描述了双方在融资租赁中的角色关系，与背景一致且直接回答了问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_leasing_cn002",
+  "verdict": "suspicious",
+  "reason": "标准答案增加了背景未提及的'解除合同'权利，与背景陈述不完全一致。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_leasing_cn003",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了售后回租中出租方取得所有权、承租方保留使用权的关系，与背景角色方向一致且回答了问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_leasing_cn004",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，准确回答了问题中关于租赁期满后的三种选择。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_leasing_cn005",
+  "verdict": "ok",
+  "reason": "标准答案准确回答了承租人的主要义务，且与背景中海南海航集团作为承租人的角色一致。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_control_cn001",
+  "verdict": "ok",
+  "reason": "标准答案与背景中持股60%并具有控制权的陈述一致，且直接回答了控制权的具体体现。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_control_cn002",
+  "verdict": "ok",
+  "reason": "标准答案与背景中受让方取得股东权利的陈述一致，且准确回答了问题所问的权利内容。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_control_cn003",
+  "verdict": "ok",
+  "reason": "标准答案准确回答了关联交易的特殊要求，且与背景中需遵循公允原则并披露的陈述一致，角色方向正确。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_guarantee_cn006",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，准确回答了债权人向一般保证人追偿的前提条件。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_guarantee_cn007",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，准确回答了债权人可向任一保证人主张全部债权的问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_guarantee_cn008",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，且准确回答了保证人免除保证责任的情形。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_guarantee_cn009",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述不矛盾，且直接回答了实现优先受偿权的具体方式。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_guarantee_cn010",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，均明确债权人只能按份额向各保证人主张债权，且直接回答了问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_factoring_cn006",
+  "verdict": "ok",
+  "reason": "标准答案与背景中明保理的定义一致，且直接回答了债务人收到通知后的处理方式。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_factoring_cn007",
+  "verdict": "ok",
+  "reason": "标准答案与背景一致，债务人仍向供应商付款，并补充了供应商转付保理商的环节，正确回答了问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_factoring_cn008",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，均明确保理商向核心企业(债务人)收款，且直接回答了问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_factoring_cn009",
+  "verdict": "ok",
+  "reason": "标准答案与背景一致，准确回答了保理商通过整体融资并按比例预付款项的方式提供融资。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_factoring_cn010",
+  "verdict": "ok",
+  "reason": "标准答案准确描述了原保理商转让应收账款给再保理商并转移风险，与背景定义一致且直接回答了问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_leasing_cn006",
+  "verdict": "ok",
+  "reason": "标准答案准确描述了出租人拥有所有权、承租人拥有使用权并支付租金的关系，与背景陈述一致且直接回答了问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_leasing_cn007",
+  "verdict": "ok",
+  "reason": "标准答案与背景中经营租赁期满归还的约定一致，且正确回答了问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_leasing_cn008",
+  "verdict": "ok",
+  "reason": "标准答案正确回答了承租方四川航空股份有限公司在期满后的选择，且与背景中'期满可留购'的陈述不矛盾，并补充了续租和退还的常见选项。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_leasing_cn009",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，明确维修责任和费用由北京中关村科技发展股份有限公司承担，且回答了问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_leasing_cn010",
+  "verdict": "ok",
+  "reason": "标准答案明确指出费用由海南海航集团承担，与背景陈述一致，且直接回答了问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_control_cn004",
+  "verdict": "ok",
+  "reason": "标准答案与背景中实际控制人的定义一致，且直接回答了问题，说明了影响决策的方式。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_control_cn005",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了目标公司股东在要约收购中的基本权利，与背景中收购人向目标公司股东发出要约的角色关系一致。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_control_cn006",
+  "verdict": "ok",
+  "reason": "标准答案与背景中杠杆融资的陈述一致，且直接回答了资金来源问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_control_cn007",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，且准确回答了被委托人应按委托人指示投票的问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_securities_cn001",
+  "verdict": "ok",
+  "reason": "标准答案与背景一致，明确债券持有人是债权人，享有还本付息权，准确回答了问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_securities_cn002",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，且准确回答了股东权利的问题，补充的剩余财产分配权不矛盾。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_securities_cn003",
+  "verdict": "ok",
+  "reason": "标准答案准确回答了持有人拥有的选择权，且与背景中可转换债券的定义一致，角色方向正确。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_securities_cn004",
+  "verdict": "ok",
+  "reason": "标准答案准确回答了问题，且与背景陈述一致，均指出优先股股东在分红和清算时优先于普通股股东。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_securities_cn005",
+  "verdict": "ok",
+  "reason": "标准答案准确描述了股票期权持有人的权利，与背景定义一致，且直接回答了问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_banking_cn001",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，准确回答了银行对存款人的义务。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_banking_cn002",
+  "verdict": "ok",
+  "reason": "标准答案与背景中借款人还本付息的义务一致，并补充了按约定用途使用贷款，正确回答了问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_banking_cn003",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了开证行对受益人的付款义务，与背景中信用证的定义一致，且直接回答了问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_banking_cn004",
+  "verdict": "ok",
+  "reason": "标准答案与背景中银行向受益人付款的角色方向一致，且准确回答了问题中的付款条件。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_banking_cn005",
+  "verdict": "ok",
+  "reason": "标准答案与背景中银行承兑汇票的定义一致，并准确回答了承兑银行对持票人的义务。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_insurance_cn001",
+  "verdict": "suspicious",
+  "reason": "标准答案将赔付对象表述为'被保险人'，而问题问的是对'投保人'的义务，角色方向不一致，且背景未说明投保人与被保险人为同一人。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_insurance_cn002",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，且准确回答了投保人对保险人的义务问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_insurance_cn003",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，且准确回答了受益人的核心权利。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_guarantee_cn011",
+  "verdict": "suspicious",
+  "reason": "标准答案中丁公司承担一般保证责任与背景中最高额保证的连带责任推定相矛盾，且未说明保证方式依据。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_guarantee_cn012",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了抵押权人浦发银行在债务人丁公司违约后，有权处置抵押物并优先受偿，与背景和问题均一致。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_guarantee_cn013",
+  "verdict": "ok",
+  "reason": "标准答案正确指出银行可向债务人丁公司及一般保证人壬公司主张债权，且明确壬公司承担一般保证责任，与背景一致并准确回答了问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_guarantee_cn014",
+  "verdict": "ok",
+  "reason": "标准答案与背景中戊公司为癸公司提供抵押担保的设定一致，且正确回答了招商银行实现抵押权的方式。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_guarantee_cn015",
+  "verdict": "suspicious",
+  "reason": "标准答案错误地认为一般保证的债权人可以向任一保证人主张全部债权，忽略了先诉抗辩权，且与背景中一般保证的性质矛盾。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_guarantee_cn016",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了保证人代偿后对债务人的追偿权，与背景角色关系一致且回答了问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_guarantee_cn017",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了保证人代偿后取得追偿权，与背景中戊公司为保证人的角色一致，且回答了问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_guarantee_cn018",
+  "verdict": "ok",
+  "reason": "标准答案与背景中乙公司作为保证人的角色一致，且准确回答了代偿后取得追偿权的问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_guarantee_cn019",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了抵押权人招商银行在债务人辛公司违约后，有权处置乙公司提供的抵押房产并优先受偿，与背景和问题一致。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_guarantee_cn020",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了抵押权人平安银行对抵押人辛公司房产的处置与优先受偿权，与背景和问题一致。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_guarantee_cn021",
+  "verdict": "suspicious",
+  "reason": "标准答案中'乙公司作为连带保证人承担一般保证责任'自相矛盾，连带保证与一般保证是不同保证方式，且与背景中'连带保证'的设定冲突。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_guarantee_cn022",
+  "verdict": "suspicious",
+  "reason": "普通保证人承担的是补充责任而非按份保证责任，标准答案对保证责任类型的描述错误。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_guarantee_cn023",
+  "verdict": "ok",
+  "reason": "标准答案正确指出辛公司代偿后取得追偿权，与背景中保证人代偿后的法律后果一致，且回答了问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_guarantee_cn024",
+  "verdict": "ok",
+  "reason": "标准答案正确指出中国银行可向债务人戊公司和保证人乙公司主张债权，且乙公司承担一般保证责任，与背景中的普通保证关系一致。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_guarantee_cn025",
+  "verdict": "suspicious",
+  "reason": "一般保证人享有先诉抗辩权，债权人不能直接向任一保证人主张全部债权，标准答案与一般保证的法律性质矛盾。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_guarantee_cn026",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了抵押权人工商银行对抵押人戊公司的房产行使抵押权的方式，与背景一致且回答了问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_guarantee_cn027",
+  "verdict": "suspicious",
+  "reason": "标准答案中“壬公司作为普通保证人承担按份保证责任”错误，普通保证人应承担连带保证责任而非按份保证责任。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_guarantee_cn028",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了连带共同保证下债权人可向任一或全部保证人主张全部债权，与背景中己、甲公司共同连带保证的角色一致。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_guarantee_cn029",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了保证人代偿后取得追偿权，与背景中庚公司为保证人的角色一致，且回答了问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_guarantee_cn030",
+  "verdict": "suspicious",
+  "reason": "标准答案中戊公司作为连带保证人却承担一般保证责任，前后矛盾，与背景中的连带保证角色方向不一致。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_guarantee_cn031",
+  "verdict": "suspicious",
+  "reason": "一般保证人享有先诉抗辩权，债权人须先向债务人主张，不能直接向任一保证人主张全部债权，标准答案与一般保证的法律性质矛盾。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_guarantee_cn032",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了普通共同保证下债权人可向任一保证人主张全部债权，与背景中丁、戊公司均为普通保证人的角色不矛盾。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_guarantee_cn033",
+  "verdict": "ok",
+  "reason": "抵押权人浦发银行有权处置抵押物并优先受偿，与背景角色关系一致且直接回答问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_guarantee_cn034",
+  "verdict": "ok",
+  "reason": "标准答案与背景中庚公司作为保证人的角色一致，且正确回答了代偿后取得追偿权的问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_guarantee_cn035",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了连带共同保证下债权人可向任一或全部保证人主张全部债权，与背景中己、戊共同提供最高额保证的角色关系一致。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_guarantee_cn036",
+  "verdict": "suspicious",
+  "reason": "标准答案称己公司承担一般保证责任，但背景仅说明己公司提供最高额保证，未明确保证方式，一般保证与连带责任保证的认定可能矛盾。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_guarantee_cn037",
+  "verdict": "ok",
+  "reason": "标准答案与背景中乙公司作为保证人的角色一致，且正确回答了代偿后取得追偿权的问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_guarantee_cn038",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了连带共同保证下债权人可向任一或全部保证人主张债权，与背景中丙、戊公司提供普通保证（未约定份额则推定为连带共同保证）不矛盾。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_guarantee_cn039",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了连带共同保证下债权人可向任一或全体保证人主张全部债权，与背景中癸公司、辛公司共同提供最高额保证的角色关系一致。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_guarantee_cn040",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了连带共同保证下债权人可向任一或全部保证人主张全部债权，与背景中辛、丁公司提供连带保证的设定一致。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_factoring_cn011",
+  "verdict": "suspicious",
+  "reason": "标准答案要求辛公司回购应收账款，但背景中辛公司是应收账款债务人，回购义务通常属于债权人乙公司，角色方向可能错误。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_factoring_cn012",
+  "verdict": "suspicious",
+  "reason": "背景中己公司是应收账款债权人，标准答案却称己公司承担回购责任，角色方向矛盾。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_factoring_cn013",
+  "verdict": "suspicious",
+  "reason": "标准答案要求回购的对象是癸公司，但回购义务通常由应收账款转让方（甲公司）承担，而非债务人（癸公司），角色方向错误。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_factoring_cn014",
+  "verdict": "ok",
+  "reason": "标准答案正确划分了保理商A的收款权利与癸公司的回购责任，与背景角色关系一致且回答了问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_factoring_cn015",
+  "verdict": "ok",
+  "reason": "标准答案正确划分了保理商A取得应收账款所有权并向癸公司主张付款、壬公司承担回购责任的角色关系，与背景不矛盾且回答了问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_factoring_cn016",
+  "verdict": "ok",
+  "reason": "标准答案正确划分了保理商取得应收账款所有权并向最终付款人主张付款、丁公司承担回购责任的权利关系，与背景角色方向一致且回答了问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_factoring_cn017",
+  "verdict": "suspicious",
+  "reason": "标准答案要求辛公司回购应收账款，但背景中辛公司是债务人，回购义务通常属于债权人癸公司，角色方向可能错误。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_factoring_cn018",
+  "verdict": "ok",
+  "reason": "标准答案正确划分了保理商取得应收账款所有权并向最终付款人主张付款、壬公司承担回购责任的权利关系，与背景不矛盾且回答了问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_factoring_cn019",
+  "verdict": "suspicious",
+  "reason": "标准答案要求壬公司回购应收账款，但背景中应收账款是乙公司对壬公司的，回购义务通常由转让方乙公司承担，而非债务人壬公司，角色方向错误。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_factoring_cn020",
+  "verdict": "suspicious",
+  "reason": "标准答案要求丙公司回购应收账款，但背景中丙公司是应收账款债务人，回购义务通常属于转让方己公司，角色方向错误。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_factoring_cn021",
+  "verdict": "ok",
+  "reason": "标准答案正确划分了保理商A取得应收账款所有权并向乙公司主张付款的权利，以及甲公司对瑕疵应收账款承担回购责任的义务，与背景角色关系一致且回答了问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_factoring_cn022",
+  "verdict": "suspicious",
+  "reason": "背景中应收账款债务人是辛公司，但标准答案要求辛公司回购应收账款，回购义务通常属于原债权人（己公司）而非债务人，角色方向可能错误。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_factoring_cn023",
+  "verdict": "ok",
+  "reason": "标准答案明确了保理商B取得应收账款所有权并向丙公司主张付款，戊公司承担回购责任，与背景角色关系一致且直接回答了权利划分问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_factoring_cn024",
+  "verdict": "ok",
+  "reason": "标准答案明确了保理商取得应收账款所有权并向最终付款人主张权利，丁公司承担回购责任，与背景角色关系一致且直接回答了权利划分问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_factoring_cn025",
+  "verdict": "ok",
+  "reason": "标准答案正确划分了保理商A的收款权利与乙公司的回购责任，与背景角色关系一致且回答了问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_factoring_cn026",
+  "verdict": "suspicious",
+  "reason": "标准答案要求壬公司回购应收账款，但背景中应收账款是己公司对壬公司的，且存在商业纠纷，保理商通常应向己公司追索而非直接要求债务人壬公司回购。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_leasing_cn011",
+  "verdict": "ok",
+  "reason": "标准答案与背景中庚公司作为经营租赁承租人的角色一致，且准确回答了维修责任承担问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_leasing_cn012",
+  "verdict": "ok",
+  "reason": "标准答案与背景中乙为出租人、丙公司为承租人且违约的角色关系一致，并准确回答了出租人可采取的法定措施。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_leasing_cn013",
+  "verdict": "ok",
+  "reason": "标准答案与背景角色一致，且准确回答了出租人乙在承租人戊公司违约时可采取的法律措施。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_leasing_cn014",
+  "verdict": "ok",
+  "reason": "标准答案正确列出了融资租赁期满后承租人的三种选择，与背景中戊公司作为承租人的角色一致。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_leasing_cn015",
+  "verdict": "ok",
+  "reason": "标准答案与背景角色方向一致，且准确回答了东方租赁可采取的合法措施。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_leasing_cn016",
+  "verdict": "ok",
+  "reason": "标准答案正确列出了承租人在融资租赁期满后的三种选择，且角色方向与背景一致（己公司为承租人，乙为出租人）。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_leasing_cn017",
+  "verdict": "ok",
+  "reason": "标准答案明确由承租人戊公司承担日常维护责任，与背景中戊公司作为经营租赁承租方的角色一致，且直接回答了维修责任归属问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_leasing_cn018",
+  "verdict": "ok",
+  "reason": "标准答案与背景角色关系一致，且准确回答了出租人甲在承租人丁公司违约时可采取的法律措施。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_leasing_cn019",
+  "verdict": "ok",
+  "reason": "标准答案明确由承租人戊公司承担日常维护责任，与背景中戊公司作为经营租赁承租人的角色一致，且直接回答了维修责任归属问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_leasing_cn020",
+  "verdict": "ok",
+  "reason": "标准答案明确了丙公司承担日常维护责任，与背景中丙公司作为承租人用于生产经营的角色一致，且回答了维修责任归属问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_leasing_cn021",
+  "verdict": "ok",
+  "reason": "标准答案与背景中戊公司为承租人的角色一致，且准确回答了租赁期满后承租人的选择问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_leasing_cn022",
+  "verdict": "ok",
+  "reason": "标准答案明确维修责任由承租人癸公司承担，与背景中癸公司作为经营租赁承租人的角色一致，且直接回答了问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_leasing_cn023",
+  "verdict": "ok",
+  "reason": "标准答案与背景角色一致，且准确回答了出租人乙在承租人壬公司违约时可采取的法律措施。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_leasing_cn024",
+  "verdict": "ok",
+  "reason": "标准答案明确了经营租赁中维修责任由承租人壬公司承担，与背景角色关系一致，且直接回答了问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_leasing_cn025",
+  "verdict": "ok",
+  "reason": "标准答案明确由承租人己公司承担日常维修责任，与背景中己公司作为承租人的角色一致，且回答了维修责任归属问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_leasing_cn026",
+  "verdict": "ok",
+  "reason": "标准答案与背景角色一致，且直接回答了出租人乙可采取的措施。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_leasing_cn027",
+  "verdict": "ok",
+  "reason": "标准答案明确了丙公司承担日常维护责任，与背景中丙公司作为承租人角色一致，且回答了维修责任归属问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_leasing_cn028",
+  "verdict": "ok",
+  "reason": "标准答案明确了壬公司承担日常维护责任，与背景中壬公司作为承租人角色一致，且回答了维修责任归属问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_leasing_cn029",
+  "verdict": "ok",
+  "reason": "标准答案正确列出了融资租赁期满后承租人的三种选择，与背景中壬公司作为承租人的角色一致。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_leasing_cn030",
+  "verdict": "ok",
+  "reason": "标准答案与背景中己公司为承租人的角色一致，且准确回答了租赁期满后承租人的选择问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_leasing_cn031",
+  "verdict": "ok",
+  "reason": "标准答案明确了辛公司承担日常维修责任，与背景中辛公司作为承租人角色一致，且回答了问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_leasing_cn032",
+  "verdict": "ok",
+  "reason": "标准答案与背景中己公司作为承租人承担经营租赁设备日常维护责任一致，且回答了维修责任归属问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_leasing_cn033",
+  "verdict": "ok",
+  "reason": "标准答案明确由承租人乙公司承担日常维护责任，与背景中乙公司作为承租人角色一致，且回答了维修责任归属问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_leasing_cn034",
+  "verdict": "ok",
+  "reason": "标准答案正确列出了融资租赁期满后承租人的三种选择，与背景中癸公司作为承租人的角色一致。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_leasing_cn035",
+  "verdict": "ok",
+  "reason": "标准答案与背景角色关系一致，且直接回答了出租人乙可采取的措施。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_control_cn008",
+  "verdict": "ok",
+  "reason": "标准答案与背景中丙公司受辛公司委托代为行使表决权一致，且直接回答了投票方式问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_control_cn009",
+  "verdict": "ok",
+  "reason": "标准答案与背景中乙公司受辛公司委托代为行使表决权一致，且直接回答了投票方式问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_control_cn010",
+  "verdict": "ok",
+  "reason": "标准答案与背景中癸公司受壬公司委托代为行使表决权一致，且直接回答了投票方式问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_control_cn011",
+  "verdict": "ok",
+  "reason": "标准答案与背景中庚公司受丙公司委托代为行使表决权一致，且直接回答了投票方式问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_control_cn012",
+  "verdict": "suspicious",
+  "reason": "标准答案称己公司应通知其他股东，但背景中己公司是丙公司的实际控制人而非股东，转让控制权应通知丙公司股东而非己公司股东，角色方向有误。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_control_cn013",
+  "verdict": "ok",
+  "reason": "标准答案与背景中乙公司作为控股股东的角色一致，且准确回答了如何影响重大决策的问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_control_cn014",
+  "verdict": "ok",
+  "reason": "标准答案与背景中戊公司作为控股股东的角色一致，且准确回答了其通过表决权影响重大决策的方式。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_control_cn015",
+  "verdict": "ok",
+  "reason": "标准答案与背景中庚公司受癸公司委托代为行使表决权一致，且直接回答了被委托人应如何投票的问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_control_cn016",
+  "verdict": "ok",
+  "reason": "标准答案与背景中癸公司受甲公司委托代为行使表决权一致，且直接回答了投票方式问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_control_cn017",
+  "verdict": "ok",
+  "reason": "标准答案指出转让应遵守公司法及证券法规定并通知其他股东，与背景中己公司作为实际控制人对外转让控制权的情形不矛盾，且直接回应了转让行为所受限制的问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_control_cn018",
+  "verdict": "ok",
+  "reason": "标准答案指出转让应遵守公司法及证券法并通知其他股东，与背景中己公司作为实际控制人转让控制权不矛盾，且直接回应了转让行为所受限制的问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_control_cn019",
+  "verdict": "ok",
+  "reason": "标准答案指出转让应遵守公司法及证券法规定并通知其他股东，与背景中辛公司作为实际控制人欲对外转让控制权不矛盾，且直接回答了转让行为所受限制。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_control_cn020",
+  "verdict": "ok",
+  "reason": "标准答案与背景中辛公司作为控股股东的角色一致，且准确回答了如何影响重大决策的问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_control_cn021",
+  "verdict": "ok",
+  "reason": "标准答案与背景中辛公司受壬公司委托代为行使表决权一致，且直接回答了投票方式问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_control_cn022",
+  "verdict": "suspicious",
+  "reason": "标准答案称丙公司应通知其他股东，但丙公司是实际控制人而非股东，通知义务主体错误。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_control_cn023",
+  "verdict": "ok",
+  "reason": "标准答案指出转让应遵守公司法及证券法规定并通知其他股东，与背景中辛公司作为实际控制人欲转让控制权不矛盾，且直接回答了转让行为所受限制。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_control_cn024",
+  "verdict": "ok",
+  "reason": "标准答案指出转让应遵守公司法及证券法并通知其他股东，与背景中癸公司作为实际控制人欲转让控制权不矛盾，且直接回答了转让行为所受限制。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_control_cn025",
+  "verdict": "ok",
+  "reason": "标准答案与背景中丁公司受甲公司委托代为行使表决权一致，且直接回答了投票方式。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_control_cn026",
+  "verdict": "ok",
+  "reason": "标准答案与背景中癸公司受戊公司委托代为行使表决权一致，且直接回答了投票方式问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_control_cn027",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了控股股东通过表决权影响子公司重大决策的方式，与背景中壬公司持股60%的控股地位一致。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_banking_cn006",
+  "verdict": "ok",
+  "reason": "标准答案正确指出信用证独立性原则，中国银行作为开证行仍需向受益人丙公司付款，与背景角色关系一致且直接回答问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_banking_cn007",
+  "verdict": "ok",
+  "reason": "标准答案与背景中浦发银行仅为名义贷款人的角色一致，且明确回答了问题，指出信用风险由癸公司承担。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_banking_cn008",
+  "verdict": "ok",
+  "reason": "标准答案与背景中光大银行仅为名义贷款人的角色一致，且直接回答了问题，明确其不承担信用风险。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_banking_cn009",
+  "verdict": "ok",
+  "reason": "标准答案与背景中招商银行仅为名义贷款人的角色一致，且直接回答了问题，说明其不承担信用风险。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_banking_cn010",
+  "verdict": "ok",
+  "reason": "标准答案与背景中建设银行仅为名义贷款人的角色一致，且直接回答了问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_banking_cn011",
+  "verdict": "ok",
+  "reason": "标准答案与背景中招商银行仅为名义贷款人的角色一致，且明确回答了问题，指出信用风险由癸公司承担。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_banking_cn012",
+  "verdict": "ok",
+  "reason": "标准答案正确指出信用证独立性原则，中国银行作为开证行仍需向受益人己公司付款，与背景角色关系一致且回答了问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_banking_cn013",
+  "verdict": "ok",
+  "reason": "标准答案与背景中银团贷款的角色关系一致，并直接回答了损失分担方式的问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_banking_cn014",
+  "verdict": "ok",
+  "reason": "标准答案与背景中浦发银行仅为名义贷款人的角色一致，且直接回答了问题，明确其不承担信用风险。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_banking_cn015",
+  "verdict": "ok",
+  "reason": "标准答案正确指出信用证独立性原则，平安银行作为开证行仍需向受益人戊公司付款，与背景角色关系一致且直接回答问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_banking_cn016",
+  "verdict": "ok",
+  "reason": "标准答案与背景中平安银行仅为名义贷款人的角色一致，且明确回答了问题，指出信用风险由丙公司承担。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_banking_cn017",
+  "verdict": "ok",
+  "reason": "标准答案正确指出信用证独立性原则，中信银行作为开证行须对受益人己公司承担第一性付款责任，与背景角色关系一致且直接回答问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_banking_cn018",
+  "verdict": "ok",
+  "reason": "标准答案符合银团贷款按比例分担风险的原则，与背景中光大银行为牵头行、多家银行参与的角色关系不矛盾，且直接回答了问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_banking_cn019",
+  "verdict": "ok",
+  "reason": "标准答案与背景中工商银行仅为名义贷款人的角色一致，且明确回答了问题，指出信用风险由己公司承担。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_banking_cn020",
+  "verdict": "ok",
+  "reason": "标准答案与背景中建设银行仅为名义贷款人的角色一致，且明确回答了问题，指出信用风险由乙公司承担。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_banking_cn021",
+  "verdict": "ok",
+  "reason": "标准答案与背景中中信银行仅为名义贷款人的角色一致，且直接回答了问题，明确其不承担信用风险。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_banking_cn022",
+  "verdict": "ok",
+  "reason": "标准答案与背景中银团贷款的多参与行角色一致，且直接回答了损失分担方式，未出现矛盾或答非所问。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_banking_cn023",
+  "verdict": "ok",
+  "reason": "标准答案与背景中平安银行仅为名义贷款人的角色一致，且直接回答了问题，明确不承担信用风险。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_banking_cn024",
+  "verdict": "ok",
+  "reason": "标准答案与背景中中国银行仅为名义贷款人的角色一致，且明确回答了问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_banking_cn025",
+  "verdict": "ok",
+  "reason": "标准答案与背景中平安银行仅为名义贷款人的角色一致，且明确回答了问题，指出银行不承担信用风险。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_securities_cn006",
+  "verdict": "ok",
+  "reason": "标准答案与背景中甲公司作为控股股东大宗交易减持的情境一致，准确回答了受让方在受让后6个月内不得转让的限制。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_securities_cn007",
+  "verdict": "ok",
+  "reason": "标准答案与背景中丙公司虚假陈述导致甲公司损失的事实一致，且准确回答了甲公司可向丙公司及相关责任主体主张连带赔偿的问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_securities_cn008",
+  "verdict": "ok",
+  "reason": "标准答案正确回答了受让方在受让后6个月内不得转让的限制，与背景中丁公司作为控股股东通过大宗交易减持的情形一致。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_securities_cn009",
+  "verdict": "ok",
+  "reason": "标准答案与背景中辛公司虚假陈述导致乙公司损失的事实一致，且准确回答了乙公司可向辛公司及相关责任主体主张连带赔偿的问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_securities_cn010",
+  "verdict": "ok",
+  "reason": "标准答案正确回答了受让方在受让后6个月内不得转让的限制，与背景中己公司作为控股股东通过大宗交易减持的情形一致。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_securities_cn011",
+  "verdict": "ok",
+  "reason": "标准答案与背景中甲公司虚假陈述导致丁公司损失的事实一致，且准确回答了丁公司可向甲公司及相关责任主体主张连带赔偿的问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_securities_cn012",
+  "verdict": "ok",
+  "reason": "标准答案正确回答了受让方在受让后6个月内不得转让的限制，与背景中己公司作为控股股东通过大宗交易减持的情形一致。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_securities_cn013",
+  "verdict": "ok",
+  "reason": "标准答案与背景中辛公司虚假陈述导致壬公司损失的事实一致，且准确回答了投资者可向辛公司及相关责任主体主张连带赔偿的问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_securities_cn014",
+  "verdict": "ok",
+  "reason": "标准答案准确回答了受让方在受让后6个月内不得转让的限制，与背景中辛公司作为控股股东通过大宗交易减持的情形一致。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_securities_cn015",
+  "verdict": "ok",
+  "reason": "标准答案与背景中庚公司虚假陈述导致乙公司损失的事实一致，且准确回答了乙公司可向庚公司及相关责任主体主张连带赔偿的问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_securities_cn016",
+  "verdict": "ok",
+  "reason": "标准答案正确回答了受让方在受让后的限制，且与背景中丙公司减持股份的事实不矛盾。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_securities_cn017",
+  "verdict": "ok",
+  "reason": "标准答案正确回答了受让方在受让后的限制，且与背景中癸公司作为控股股东通过大宗交易减持的情形一致。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_securities_cn018",
+  "verdict": "ok",
+  "reason": "标准答案正确回答了受让方在受让后6个月内不得转让的限制，与背景中丙公司减持股份的情境不矛盾。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_securities_cn019",
+  "verdict": "ok",
+  "reason": "标准答案与背景中己公司为责任方一致，且准确回答了甲公司可主张赔偿的对象范围。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_securities_cn020",
+  "verdict": "ok",
+  "reason": "标准答案正确回答了受让方在受让后6个月内不得转让的限制，与背景中甲公司作为控股股东减持的情形不矛盾。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_securities_cn021",
+  "verdict": "ok",
+  "reason": "标准答案正确回答了受让方在受让后的限制，且与背景中戊公司作为控股股东通过大宗交易减持的情形一致。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_securities_cn022",
+  "verdict": "ok",
+  "reason": "标准答案与背景中己公司虚假陈述导致辛公司损失的事实一致，且准确回答了辛公司可向己公司及相关责任主体主张连带赔偿的问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_securities_cn023",
+  "verdict": "ok",
+  "reason": "标准答案准确回答了受让方在受让后6个月内不得转让的限制，与背景中庚公司作为控股股东通过大宗交易减持的情形一致。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_securities_cn024",
+  "verdict": "ok",
+  "reason": "标准答案与背景中辛公司虚假陈述导致乙公司损失的事实一致，且准确回答了乙公司可向辛公司及相关责任主体主张连带赔偿的问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_securities_cn025",
+  "verdict": "ok",
+  "reason": "标准答案与背景中乙公司虚假陈述导致甲公司损失的事实一致，且准确回答了甲公司可向乙公司及相关责任主体主张连带赔偿的问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_insurance_cn004",
+  "verdict": "ok",
+  "reason": "标准答案与背景角色关系一致，且准确回答了保险人赔付后能否向有过错第三方追偿的问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_insurance_cn005",
+  "verdict": "ok",
+  "reason": "标准答案正确说明了保险人代位求偿权，与背景中辛公司是责任方不矛盾，且直接回答了问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_insurance_cn006",
+  "verdict": "ok",
+  "reason": "标准答案正确回答了保险人赔付后取得代位求偿权，与背景中丁公司是责任方不矛盾。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_insurance_cn007",
+  "verdict": "ok",
+  "reason": "标准答案正确说明保险人赔付后取得代位求偿权，可向责任方庚公司追偿，与背景和问题一致。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_insurance_cn008",
+  "verdict": "ok",
+  "reason": "标准答案正确说明了重复保险的比例分担原则，与背景中壬公司向两家保险公司投保的情况一致，且直接回答了问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_insurance_cn009",
+  "verdict": "ok",
+  "reason": "标准答案正确回答了重复保险的分摊方式，且与背景中己公司向两家保险公司投保的情形不矛盾。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_insurance_cn010",
+  "verdict": "ok",
+  "reason": "标准答案与背景不矛盾，且准确回答了追偿问题，符合代位求偿权规定。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_insurance_cn011",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了保险人代位求偿权，与背景中平安产险承保、戊公司过错致损的关系一致，且直接回答了追偿问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_insurance_cn012",
+  "verdict": "ok",
+  "reason": "标准答案正确说明了重复保险下按比例分担责任的方式，与背景中丙公司向两家保险人投保的情形一致，且直接回答了问题。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "fr2kg_insurance_cn013",
+  "verdict": "ok",
+  "reason": "标准答案正确回答了重复保险的分摊方式，且与背景中甲公司向两家保险公司投保的情形不矛盾。",
+  "source": "fr2kg"
+ },
+ {
+  "id": "selfbuilt_guarantee_001",
+  "verdict": "suspicious",
+  "reason": "标准答案将追偿权错误表述为代位权，担保人代偿后享有的是追偿权而非代位权。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_guarantee_002",
+  "verdict": "suspicious",
+  "reason": "标准答案将主张权利表述为'主张赔偿'，与反担保关系中担保人承担保证责任后向反担保人追偿的法律性质不符，应为追偿而非赔偿。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_guarantee_003",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，均明确债权人可直接要求连带保证人承担责任，且准确回答了问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_guarantee_004",
+  "verdict": "ok",
+  "reason": "标准答案准确复述了背景中一般保证人拒绝承担保证责任的条件，且角色方向与背景一致。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_guarantee_005",
+  "verdict": "ok",
+  "reason": "标准答案符合背景中共同担保的实现顺序，角色方向正确，且完整回答了问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_factoring_001",
+  "verdict": "ok",
+  "reason": "标准答案明确了付款对象是进口保理商花旗银行，与背景中花旗银行负责收款的角色一致，且直接回答了问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_factoring_002",
+  "verdict": "ok",
+  "reason": "标准答案与背景一致，海南海航集团仍向广州恒大集团付款，并说明了后续转付关系，正确回答了问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_factoring_003",
+  "verdict": "ok",
+  "reason": "标准答案与背景一致，均表明华融信托有权向深圳前海科创有限公司追偿，且准确回答了救济方式。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_factoring_004",
+  "verdict": "ok",
+  "reason": "标准答案与背景一致，明确回答供应商无需承担责任，且角色方向正确。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_factoring_005",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，明确回答了问题且角色方向正确。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_leasing_001",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，且准确回答了租金分配顺序的问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_leasing_002",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，且准确回答了问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_leasing_003",
+  "verdict": "ok",
+  "reason": "标准答案与背景中出租人保留所有权的设定一致，且直接回答了承租人违约时出租人的权利行使方式。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_leasing_004",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，准确回答了问题，并包含了例外情形。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_leasing_005",
+  "verdict": "suspicious",
+  "reason": "标准答案最后一句'租赁期满承租人返还租赁物'描述的是承租人的义务，而非回答出租人需要承担的义务，答非所问。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_control_001",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了签署一致行动协议对深圳前海科创有限公司治理的影响，且与背景中协议签署方及目的不矛盾。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_control_002",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了质权人华融资产管理公司在出质人江苏沙钢集团有限公司违约后处置质押股权优先受偿的权利，与背景一致且回答了问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_control_003",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，明确回答了问题且角色方向正确。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_control_004",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，准确回答了股东的权利，且角色方向正确。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_control_005",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，均明确投票结果有效，且准确回答了问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_securities_001",
+  "verdict": "ok",
+  "reason": "标准答案与背景中保荐机构承担连带责任的规定一致，并补充了勤勉尽责的免责条件，准确回答了问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_securities_002",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述不矛盾，且直接回答了内幕信息知情人利用内幕信息交易应承担的法律后果。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_securities_003",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，准确回答了受让方6个月内不得转让的限制。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_securities_004",
+  "verdict": "ok",
+  "reason": "标准答案与背景一致，准确回答了索赔对象，并补充了承销商等连带责任主体，未矛盾。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_banking_001",
+  "verdict": "ok",
+  "reason": "标准答案与背景中参与行按份额承担风险的陈述一致，且直接回答了问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_banking_002",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，准确回答了问题，且角色方向正确（开证行对受益人付款义务不受申请人违约影响）。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_banking_003",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，明确回答了银行不承担损失，且角色方向正确。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_insurance_001",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，准确回答了保险人可向第三者追偿的问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_insurance_002",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，且准确回答了各保险人按比例分担赔偿责任的问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_insurance_003",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，均表明保险人赔付后对债务人享有追偿权，且准确回答了问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_guarantee_006",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了抵押权人光大银行对抵押人甲公司的设备行使抵押权的方式，与背景和问题一致。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_guarantee_007",
+  "verdict": "ok",
+  "reason": "标准答案与背景中丙公司代偿的角色一致，且准确回答了代偿后对癸公司的追偿权利问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_guarantee_008",
+  "verdict": "ok",
+  "reason": "标准答案与背景中壬公司代偿的角色一致，且准确回答了代偿后对己公司的追偿权利问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_guarantee_009",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了连带保证下债权人可向任一保证人或同时向全部保证人主张全部债权，与背景角色关系一致。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_guarantee_010",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了连带保证下债权人可向任一保证人或同时向全部保证人主张全部债权，与背景不矛盾且回答了问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_guarantee_011",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了连带保证下债权人可向任一保证人或同时向全部保证人主张全部债权的权利，与背景不矛盾且回答了问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_guarantee_012",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了担保人代偿后对债务人的追偿权，与背景中壬公司为庚公司担保并代偿的事实一致。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_guarantee_013",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了抵押权人建行银行对抵押人癸公司设备的实现方式，与背景角色关系一致且回答了问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_guarantee_014",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了连带保证下债权人可向任一保证人主张全部债权或同时主张，与背景角色关系一致且回答了问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_guarantee_015",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了担保人代偿后对债务人的追偿权，与背景中辛公司为担保人、己公司为债务人的角色一致，且回答了问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_guarantee_016",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了连带保证中债权人可向任一保证人或同时向所有保证人主张全部债权的权利，与背景一致且回答了问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_guarantee_017",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了担保人代偿后对债务人的追偿权，与背景角色关系一致且回答了问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_guarantee_018",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了抵押权人农行银行对抵押人庚公司设备的实现方式，与背景和问题一致。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_guarantee_019",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了抵押权人浦发银行对抵押人庚公司设备的实现方式，与背景角色关系一致且回答了问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_guarantee_020",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了担保人代偿后对债务人的追偿权，与背景事实一致且回答了问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_factoring_006",
+  "verdict": "suspicious",
+  "reason": "标准答案称戊公司取得应收账款所有权，但保理业务中保理商通常取得的是债权而非所有权，且背景中浦发为最终付款人，答案未明确收款权对象是否为浦发，存在表述不准确。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_factoring_007",
+  "verdict": "suspicious",
+  "reason": "标准答案中'一般保理'的表述不准确，保理业务中追索权取决于有追索权保理或无追索权保理，而非'明保理'与'一般保理'的划分，且未明确区分有追索权时向己公司追索、无追索权时向庚公司追索，回答存在概念混淆和答非所问。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_factoring_008",
+  "verdict": "suspicious",
+  "reason": "标准答案称戊公司取得应收账款所有权，但保理业务中保理商通常取得的是债权而非所有权，且背景未说明是买断型保理，表述可能不准确。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_factoring_009",
+  "verdict": "suspicious",
+  "reason": "标准答案称庚公司取得应收账款所有权，但保理业务中保理商通常取得的是债权而非所有权，且背景未说明应收账款已转让，该表述可能不准确。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_factoring_010",
+  "verdict": "suspicious",
+  "reason": "标准答案称丙公司取得应收账款的所有权，但保理业务中保理商通常取得的是债权而非所有权，且背景未说明应收账款已完全转让，表述可能不准确。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_factoring_011",
+  "verdict": "ok",
+  "reason": "标准答案区分了明保理和连带保理两种情形下的追索对象，与背景中丁公司转让应收账款给建行的角色关系一致，且直接回答了问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_factoring_012",
+  "verdict": "ok",
+  "reason": "标准答案区分明保理和连带保理分别说明追索对象，与背景中甲公司转让应收账款给中信的角色关系一致，且直接回答了问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_factoring_013",
+  "verdict": "suspicious",
+  "reason": "标准答案中'无追索权保理下中信可以向丙公司追索'与无追索权保理的定义矛盾，无追索权保理下保理商不能向债权人追索。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_factoring_014",
+  "verdict": "suspicious",
+  "reason": "标准答案将'明保理'与'一般保理'对立，但背景未提供保理类型，且一般保理通常包含明保理和暗保理，分类逻辑有误，可能误导追索对象。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_factoring_015",
+  "verdict": "suspicious",
+  "reason": "保理商通常取得的是应收账款债权而非所有权，标准答案中'取得应收账款的所有权'表述不准确，与保理业务的法律性质矛盾。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_leasing_006",
+  "verdict": "ok",
+  "reason": "标准答案与背景中丙公司作为承租方的角色一致，且准确回答了租赁期满后丙公司的选择权问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_leasing_007",
+  "verdict": "ok",
+  "reason": "标准答案准确回答了出租人甲公司的救济方式，且与背景中辛公司损坏租赁物的事实一致，角色方向正确。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_leasing_008",
+  "verdict": "ok",
+  "reason": "标准答案与背景中出租人己公司向承租人庚公司主张救济的角色方向一致，且准确回答了出租人的救济方式。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_leasing_009",
+  "verdict": "ok",
+  "reason": "标准答案与背景中出租人乙公司对承租人丁公司的救济方向一致，且准确回答了问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_leasing_010",
+  "verdict": "ok",
+  "reason": "标准答案与背景中戊公司违约损坏租赁物的事实一致，且准确回答了出租人甲公司的救济方式。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_leasing_011",
+  "verdict": "ok",
+  "reason": "标准答案正确回答了壬公司在租赁期满后的选择，且与背景中壬公司作为承租方的角色一致。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_leasing_012",
+  "verdict": "suspicious",
+  "reason": "标准答案中维修责任主体为癸公司，但背景未明确约定维修责任归属，且经营租赁通常由出租人承担维修义务，答案可能错误。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_leasing_013",
+  "verdict": "ok",
+  "reason": "标准答案明确了经营租赁中承租人壬公司承担日常维护责任，与背景角色关系一致，且直接回答了维修责任问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_leasing_014",
+  "verdict": "ok",
+  "reason": "标准答案与背景中己公司作为承租方的角色一致，且准确回答了租赁期满后承租人的选择权问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_leasing_015",
+  "verdict": "ok",
+  "reason": "标准答案正确回答了甲公司作为承租人在租赁期满后的选择，且与背景中戊公司为出租人、甲公司为承租人的角色关系一致。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_control_006",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了控股股东通过股东会表决权影响决策的机制，与背景中壬公司持股60%的控股地位一致，且直接回答了问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_control_007",
+  "verdict": "ok",
+  "reason": "标准答案正确指出壬公司作为受托人应按委托人丁公司的指示投票，与背景中委托代理关系一致且直接回答问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_control_008",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了控股股东通过股东会表决权影响重大决策，与背景中癸公司持股60%的控股地位一致，且直接回答了问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_control_009",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了控股股东通过股东会表决权影响重大决策的方式，与背景中壬公司持有60%股份的控股地位一致。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_control_010",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了控股股东通过表决权影响重大决策的方式，与背景中戊公司持有60%股份的控股地位一致。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_control_011",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了控股股东通过股东会表决权影响重大决策的方式，与背景中癸公司持有60%股份的控股地位一致。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_control_012",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了控股股东通过股东会表决权影响重大决策的方式，与背景中丁公司持有60%股份的控股地位一致。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_control_013",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了控股股东通过股东会表决权影响重大决策，与背景中辛公司持有60%股份的控股地位一致，且直接回答了问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_control_014",
+  "verdict": "ok",
+  "reason": "标准答案与背景中壬公司受庚公司委托代为行使表决权一致，且直接回答了投票方式问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_control_015",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了控股股东通过股东会表决权影响重大决策，与背景中戊公司持有60%股份的控股地位一致，且直接回答了问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_banking_004",
+  "verdict": "ok",
+  "reason": "标准答案正确说明了连带责任保证下债权人可向保证人直接主张全部债权或向债务人与保证人共同主张，与背景角色关系一致且回答了问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_banking_005",
+  "verdict": "ok",
+  "reason": "标准答案正确说明了连带责任保证下债权人可直接向保证人主张全部债权或共同主张，与背景角色关系一致且回答了问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_banking_006",
+  "verdict": "ok",
+  "reason": "标准答案与背景中委托贷款的角色关系一致，且直接回答了问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_banking_007",
+  "verdict": "ok",
+  "reason": "标准答案与背景中农行作为受托人的角色一致，且明确回答了问题，指出信用风险由委托方癸公司承担。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_banking_008",
+  "verdict": "ok",
+  "reason": "标准答案与背景中中行银行作为受托人的角色一致，且明确回答了不承担信用风险的问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_banking_009",
+  "verdict": "ok",
+  "reason": "标准答案与背景中浦发银行作为受托人的角色一致，且明确回答了问题，指出信用风险由委托方丙公司承担。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_banking_010",
+  "verdict": "ok",
+  "reason": "答案与背景中招行作为受托人的角色一致，且明确回答了信用风险承担问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_banking_011",
+  "verdict": "ok",
+  "reason": "标准答案正确指出信用证独立性原则，浦发银行作为开证行仍需向受益人丁公司付款，与背景角色关系一致且直接回答问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_banking_012",
+  "verdict": "ok",
+  "reason": "标准答案正确说明了连带保证下债权人可向债务人或保证人主张债权，与背景角色关系一致且回答了问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_banking_013",
+  "verdict": "ok",
+  "reason": "标准答案与背景中工行作为受托人的角色一致，且明确回答了问题，指出信用风险由委托方壬公司承担。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_securities_005",
+  "verdict": "ok",
+  "reason": "标准答案准确回答了受让方在受让后的限制，且与背景中庚公司作为控股股东通过大宗交易减持股份的情形一致，未出现矛盾。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_securities_006",
+  "verdict": "ok",
+  "reason": "标准答案准确回答了受让方在受让后的限制，且与背景中庚公司作为控股股东通过大宗交易减持股份的情形一致，符合相关法规要求。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_securities_007",
+  "verdict": "ok",
+  "reason": "标准答案与背景中丙公司虚假陈述误导庚公司的角色关系一致，且直接回答了庚公司可向丙公司及相关责任主体主张赔偿的问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_securities_008",
+  "verdict": "ok",
+  "reason": "标准答案指明戊公司可向庚公司及相关责任主体主张赔偿，与背景中庚公司虚假陈述误导戊公司的角色关系一致，且直接回答了问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_securities_009",
+  "verdict": "ok",
+  "reason": "标准答案与背景中戊公司侵权、己公司受害的角色关系一致，并准确回答了赔偿主张对象。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_securities_010",
+  "verdict": "ok",
+  "reason": "标准答案与背景中庚公司作为控股股东通过大宗交易减持的事实一致，且准确回答了受让方在受让后6个月内不得转让的限制要求。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_securities_011",
+  "verdict": "ok",
+  "reason": "标准答案与背景中甲公司侵权、癸公司受损的角色一致，且直接回答了赔偿主张对象的问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_securities_012",
+  "verdict": "ok",
+  "reason": "标准答案准确回答了受让方在受让后6个月内不得转让的限制，与背景中戊公司作为控股股东通过大宗交易减持的情形一致。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_insurance_004",
+  "verdict": "ok",
+  "reason": "标准答案与背景不矛盾，且准确回答了保险人代位求偿权问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_insurance_005",
+  "verdict": "ok",
+  "reason": "标准答案正确描述了保险人赔付后取得对债务人的代位求偿权，与背景角色关系一致且回答了问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_insurance_006",
+  "verdict": "ok",
+  "reason": "标准答案正确回答了重复保险的分摊方式，且与背景中壬公司向两家保险人投保的情形不矛盾。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_insurance_007",
+  "verdict": "ok",
+  "reason": "标准答案正确说明了重复保险的比例分担原则，与背景中辛公司向两家投保的事实一致，且直接回答了问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_insurance_008",
+  "verdict": "ok",
+  "reason": "标准答案与背景角色关系一致，且准确回答了保险人代位求偿权问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_insurance_009",
+  "verdict": "ok",
+  "reason": "标准答案正确说明了重复保险下按比例分担责任，与背景中庚公司向太保和众安重复投保的情形一致，且直接回答了问题。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "selfbuilt_insurance_010",
+  "verdict": "ok",
+  "reason": "标准答案正确回答了保险人赔付后取得代位求偿权，与背景中辛公司是责任方不矛盾。",
+  "source": "selfbuilt"
+ },
+ {
+  "id": "omnieval_multihop_001",
+  "verdict": "ok",
+  "reason": "标准答案与背景数据一致，并直接回答了经营状况问题。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_002",
+  "verdict": "ok",
+  "reason": "标准答案与背景一致，准确回答了降准对银行的影响。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_003",
+  "verdict": "ok",
+  "reason": "标准答案准确复述了背景数据，并补充了'交易活跃'的定性判断，与背景一致且直接回答了问题。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_004",
+  "verdict": "ok",
+  "reason": "标准答案与背景一致，准确回答了问题，且角色方向正确。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_005",
+  "verdict": "ok",
+  "reason": "标准答案与背景一致，且直接回答了美联储最新利率区间的问题。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_006",
+  "verdict": "ok",
+  "reason": "标准答案与背景数据一致，准确回答了通胀形势特征，并补充了需求偏弱的解读，未出现矛盾或答非所问。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_007",
+  "verdict": "ok",
+  "reason": "标准答案的规模和利率与背景一致，且直接回答了问题。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_008",
+  "verdict": "ok",
+  "reason": "标准答案内容与背景一致，且直接回答了问题中关于资本充足率的核心要求。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_009",
+  "verdict": "ok",
+  "reason": "标准答案与背景数据一致，且直接回答了指数表现的问题。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_010",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，均明确时限为两个交易日内，且直接回答了问题。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_011",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，且直接回答了问题中关于偿付能力最低标准的要求。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_012",
+  "verdict": "ok",
+  "reason": "标准答案与背景数据一致，并明确回答了消费是主要驱动力。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_013",
+  "verdict": "suspicious",
+  "reason": "标准答案仅复述背景，未具体回答监管职责范围包含哪些内容，属于答非所问。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_014",
+  "verdict": "ok",
+  "reason": "标准答案准确列出了背景中提及的三个关键利率及其调整后的数值，与背景一致且直接回答了问题。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_015",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，且准确回答了问题。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_016",
+  "verdict": "ok",
+  "reason": "标准答案准确复述了背景中科创板上市对市值和净利润的要求，与背景一致且直接回答了问题。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_017",
+  "verdict": "ok",
+  "reason": "标准答案准确复述了背景中SEC Rule 10b-5禁止欺诈行为的规定，并具体说明了适用于高盛集团的行为，与背景一致且直接回答了问题。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_018",
+  "verdict": "ok",
+  "reason": "标准答案准确回答了交强险责任限额提高至20万元和保费整体下降约20%，与背景陈述一致，未出现角色方向矛盾或答非所问。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_019",
+  "verdict": "ok",
+  "reason": "标准答案直接给出了问题所问的比例336%，且与背景陈述一致。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_020",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述完全一致，且直接回答了问题中的成员数量和投资规模。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_021",
+  "verdict": "ok",
+  "reason": "标准答案与背景一致，且明确回答了问题中关于结束负利率和加息后利率的询问。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_022",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，准确回答了FSOC的主要职能。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_023",
+  "verdict": "ok",
+  "reason": "标准答案准确复述了背景中的服务定位和市场规模数据，与背景一致且直接回答了问题。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_024",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，均指出由上海证券交易所负责审核，且直接回答了问题。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_025",
+  "verdict": "ok",
+  "reason": "标准答案准确列出了偿付能力II的三大支柱，与背景陈述一致，且直接回答了问题。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_026",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述完全一致，且直接回答了问题。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_027",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，且准确回答了覆盖范围问题。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_028",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，准确回答了利率和支持领域。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_029",
+  "verdict": "ok",
+  "reason": "标准答案与背景一致，准确回答了问题，且角色方向无矛盾。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_030",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述完全一致，且直接回答了问题中关于流向和配置偏好的询问。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_031",
+  "verdict": "ok",
+  "reason": "标准答案与背景中的基本标准一致，且直接回答了监管要求的具体指标和数值。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_032",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，且准确回答了问题。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_033",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，且准确回答了问题。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_034",
+  "verdict": "ok",
+  "reason": "标准答案列举的工具与背景陈述不矛盾，且补充了利率政策、汇率政策等，确实回答了问题。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_035",
+  "verdict": "ok",
+  "reason": "标准答案列举的工具与背景陈述不矛盾，且补充了利率政策、汇率政策等，确实回答了问题。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_036",
+  "verdict": "ok",
+  "reason": "标准答案与背景数据一致，且直接回答了问题。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_037",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，准确回答了问题，并补充了禁止性规定，未出现矛盾或答非所问。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_038",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，准确回答了问题中对市值和净利润的要求。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_039",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，且准确回答了问题。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_040",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，且准确回答了问题中的偿付上限。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_041",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，且准确回答了问题中的偿付上限。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_042",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，且完整回答了问题，补充了保护相关方合法权益的职责内容。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_043",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，且准确回答了问题中关于服务定位和市场规模的内容。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_044",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，且准确回答了问题中关于服务定位和市场规模的内容。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_045",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，且直接回答了问题。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_046",
+  "verdict": "ok",
+  "reason": "标准答案与背景数据一致，准确回答了通胀形势特征，并补充了需求偏弱的解读，未出现矛盾或答非所问。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_047",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述完全一致，且直接回答了问题。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_048",
+  "verdict": "ok",
+  "reason": "标准答案与背景数据一致，并明确回答了消费是主要驱动力。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_049",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，且直接回答了问题中关于成员数量和投资规模的询问。",
+  "source": "omnieval"
+ },
+ {
+  "id": "omnieval_multihop_050",
+  "verdict": "ok",
+  "reason": "标准答案与背景陈述一致，且直接回答了问题中关于成员数量和投资规模的询问。",
+  "source": "omnieval"
+ }
+]

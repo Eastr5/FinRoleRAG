@@ -1,0 +1,1882 @@
+[
+  {
+    "id": "selfbuilt_guarantee_001",
+    "domain": "guarantee",
+    "source": "selfbuilt",
+    "context": "担保合同: 深圳前海科创有限公司为海南海航集团向中国工商银行深圳分行的贷款提供担保，海南海航集团违约后深圳前海科创有限公司代偿。",
+    "question": "深圳前海科创有限公司代偿后对海南海航集团有什么权利？",
+    "golden_answer": "深圳前海科创有限公司代偿后取得代位权，可以向海南海航集团追偿代偿金额。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "guarantor_subrogation_after_payment",
+      "roles": [
+        "guarantor",
+        "borrower",
+        "lender"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_guarantee_002",
+    "domain": "guarantee",
+    "source": "selfbuilt",
+    "context": "反担保: 债务人深圳前海科创有限公司为担保人海南海航集团提供反担保，海南海航集团在承担保证责任后可向反担保人主张权利。",
+    "question": "海南海航集团承担责任后如何向反担保人主张权利？",
+    "golden_answer": "海南海航集团承担保证责任后，可凭反担保合同向反担保人主张赔偿。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "guarantor_claims_counter_guarantee",
+      "roles": [
+        "guarantor",
+        "borrower",
+        "counter_guarantor"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_guarantee_003",
+    "domain": "guarantee",
+    "source": "selfbuilt",
+    "context": "连带保证: 债权人深圳前海科创有限公司可以要求债务人海南海航集团履行债务，也可以要求连带保证人苏州苏大维格光电科技股份有限公司承担保证责任，无需先向债务人追偿。",
+    "question": "连带保证中债权人深圳前海科创有限公司能否直接要求保证人苏州苏大维格光电科技股份有限公司承担保证责任？",
+    "golden_answer": "可以。连带保证中债权人深圳前海科创有限公司无需先向债务人海南海航集团追偿，可直接要求连带保证人苏州苏大维格光电科技股份有限公司承担保证责任。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "creditor_direct_claim_joint_guarantor",
+      "roles": [
+        "creditor",
+        "joint_guarantor",
+        "borrower"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_guarantee_004",
+    "domain": "guarantee",
+    "source": "selfbuilt",
+    "context": "一般保证: 主合同纠纷未经审判或仲裁，并就债务人财产依法强制执行仍不能履行债务前，保证人可以拒绝承担保证责任。例如，深圳前海科创有限公司作为主债务人，若其债务纠纷未经审判或仲裁，且对其财产依法强制执行仍不能履行债务前，海南海航集团作为保证人可以拒绝承担保证责任。",
+    "question": "海南海航集团作为一般保证人在什么条件下可以拒绝承担保证责任？",
+    "golden_answer": "海南海航集团作为一般保证人在主合同纠纷未经审判或仲裁，且就债务人财产依法强制执行仍不能履行债务前，可以拒绝承担保证责任（先诉抗辩权）。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "guarantor_refuse_before_enforcement",
+      "roles": [
+        "guarantor",
+        "borrower",
+        "creditor"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_guarantee_005",
+    "domain": "guarantee",
+    "source": "selfbuilt",
+    "context": "共同担保: 同一债权既有物的担保又有人的担保，债务人自己提供物的担保的，债权人应当先就该物的担保实现债权。",
+    "question": "深圳前海科创有限公司向江苏苏宁银行借款5000万元，以其名下评估值为6000万元的厂房作为抵押，同时由海南海航集团提供连带责任保证。借款到期后，深圳前海科创有限公司无力偿还，江苏苏宁银行应如何实现债权？",
+    "golden_answer": "本案中债务人深圳前海科创有限公司自己提供了物保，债权人江苏苏宁银行应当先就深圳前海科创有限公司提供的厂房抵押物实现债权；在抵押物变现价款不足以清偿债务的部分，江苏苏宁银行再向保证人海南海航集团主张。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": true,
+      "role_direction": "creditor_mortgage_priority_over_guarantee",
+      "roles": [
+        "creditor",
+        "mortgagor",
+        "guarantor"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_factoring_001",
+    "domain": "factoring",
+    "source": "selfbuilt",
+    "context": "国际保理业务实例：苏州恒力进出口有限公司将一笔金额为50万美元的应收账款转让给中国银行苏州分行（出口保理商），花旗银行（进口保理商）负责向美国沃尔玛超市收款。",
+    "question": "在该国际保理业务中，美国沃尔玛超市应向谁履行付款义务？",
+    "golden_answer": "美国沃尔玛超市应向进口保理商花旗银行付款，花旗银行收到款项后再向出口保理商中国银行苏州分行进行结算。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "importer_pays_import_factor",
+      "roles": [
+        "export_factor",
+        "import_factor",
+        "exporter",
+        "importer"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_factoring_002",
+    "domain": "factoring",
+    "source": "selfbuilt",
+    "context": "隐蔽型保理: 深圳前海科创有限公司作为保理商不通知债务人海南海航集团应收账款转让，海南海航集团仍向供应商广州恒大集团付款。",
+    "question": "隐蔽型保理中海南海航集团应向谁付款？",
+    "golden_answer": "隐蔽型保理中海南海航集团不知情，仍向广州恒大集团付款，广州恒大集团再转付深圳前海科创有限公司。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "debtor_pays_supplier_undisclosed",
+      "roles": [
+        "factor",
+        "supplier",
+        "debtor"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_factoring_003",
+    "domain": "factoring",
+    "source": "selfbuilt",
+    "context": "有追索权保理: 深圳前海科创有限公司的应收账款到期无法收回时，保理商华融信托有权向深圳前海科创有限公司追偿已支付的500万元融资款。",
+    "question": "有追索权保理中深圳前海科创有限公司的应收账款无法收回时保理商华融信托如何救济？",
+    "golden_answer": "有追索权保理中，深圳前海科创有限公司的应收账款到期无法收回时，保理商华融信托有权要求深圳前海科创有限公司回购应收账款或返还已支付的500万元融资款。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "factor_recourse_against_supplier",
+      "roles": [
+        "factor",
+        "supplier",
+        "debtor"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_factoring_004",
+    "domain": "factoring",
+    "source": "selfbuilt",
+    "context": "无追索权保理: 保理商承担债务人信用风险，债务人破产时保理商自行承担损失，不能向供应商追偿。例如，苏州苏大维格科技集团作为供应商，与招商银行苏州分行开展无追索权保理业务，若债务人南京熊猫电子股份破产，招商银行苏州分行需自行承担损失。",
+    "question": "无追索权保理中南京熊猫电子股份破产时苏州苏大维格科技集团是否需要承担责任？",
+    "golden_answer": "不需要。无追索权保理中保理商承担债务人信用风险，南京熊猫电子股份破产时招商银行苏州分行自行承担损失，不能向苏州苏大维格科技集团追偿。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": true,
+      "role_direction": "factor_bears_credit_risk_no_recourse",
+      "roles": [
+        "factor",
+        "supplier",
+        "debtor"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_factoring_005",
+    "domain": "factoring",
+    "source": "selfbuilt",
+    "context": "明保理: 保理商上海浦东发展银行通知债务人海南航空集团应收账款已转让，海南航空集团应直接向上海浦东发展银行付款，若海南航空集团仍向供应商北京蓝天科技供应商付款则不免除其对上海浦东发展银行的付款义务。",
+    "question": "明保理中海南航空集团向北京蓝天科技供应商付款后是否仍需向上海浦东发展银行付款？",
+    "golden_answer": "是的。明保理中已通知海南航空集团应收账款转让，海南航空集团应向上海浦东发展银行付款，若错误向北京蓝天科技供应商付款不免除其对上海浦东发展银行的付款义务。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "debtor_must_pay_factor_disclosed",
+      "roles": [
+        "factor",
+        "supplier",
+        "debtor"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_leasing_001",
+    "domain": "leasing",
+    "source": "selfbuilt",
+    "context": "杠杆租赁: 出租人只出资20%，其余80%由银行贷款，承租人租金优先偿还银行贷款。",
+    "question": "杠杆租赁中承租人的租金如何分配？",
+    "golden_answer": "承租人租金优先偿还银行贷款(80%)，剩余部分归属出租人。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "lessee_rent_distribution",
+      "roles": [
+        "lessor",
+        "lessee",
+        "lender"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_leasing_002",
+    "domain": "leasing",
+    "source": "selfbuilt",
+    "context": "转租赁: 原出租人将租赁物转租给新承租人，原承租人仍对原出租人负责。",
+    "question": "转租赁中原承租人对谁负责？",
+    "golden_answer": "原承租人仍对原出租人负责，需履行原租赁合同义务。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "original_lessee_responsibility",
+      "roles": [
+        "original_lessor",
+        "original_lessee",
+        "new_lessee"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_leasing_003",
+    "domain": "leasing",
+    "source": "selfbuilt",
+    "context": "售后回租: 承租人将自有设备出售给出租人再租回使用，承租人既是出卖人又是承租人，出租人保留租赁物所有权。",
+    "question": "售后回租中承租人违约时出租人如何行使权利？",
+    "golden_answer": "承租人违约时出租人作为租赁物所有权人，有权收回租赁物或要求承租人支付全部未付租金。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lessor_reclaims_asset_on_default",
+      "roles": [
+        "lessor",
+        "lessee_seller"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_leasing_004",
+    "domain": "leasing",
+    "source": "selfbuilt",
+    "context": "融资租赁: 租赁期内承租人负有维修保养义务，出租人不承担租赁物的瑕疵担保责任，但承租人依赖出租人技能确定租赁物的除外。",
+    "question": "融资租赁中租赁物出现质量问题，承租人能否向出租人主张瑕疵担保？",
+    "golden_answer": "一般不能。融资租赁中出租人不承担瑕疵担保责任，但承租人依赖出租人技能确定租赁物的除外。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lessee_defect_claim_exception",
+      "roles": [
+        "lessor",
+        "lessee",
+        "supplier"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_leasing_005",
+    "domain": "leasing",
+    "source": "selfbuilt",
+    "context": "经营租赁: 出租人承担租赁物维修保养义务和残值风险，租赁期满租赁物返还出租人。",
+    "question": "经营租赁中出租人需要承担哪些义务？",
+    "golden_answer": "经营租赁中出租人需承担租赁物的维修保养义务和残值风险，租赁期满承租人返还租赁物。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "lessor_maintenance_residual_risk",
+      "roles": [
+        "lessor",
+        "lessee"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_control_001",
+    "domain": "control",
+    "source": "selfbuilt",
+    "context": "一致行动协议: 深圳前海科创有限公司与海南海航集团的多个股东签署一致行动协议，在股东大会上采取相同表决立场。",
+    "question": "一致行动人对深圳前海科创有限公司的公司治理有什么影响？",
+    "golden_answer": "一致行动人通过统一表决增强控制力，可能形成深圳前海科创有限公司的实际控制人地位。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "concert_parties_voting_power",
+      "roles": [
+        "shareholder",
+        "company"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_control_002",
+    "domain": "control",
+    "source": "selfbuilt",
+    "context": "股权质押: 江苏沙钢集团有限公司将其持有的股份向华融资产管理公司质押融资，违约时华融资产管理公司有权处置质押股权。",
+    "question": "江苏沙钢集团有限公司违约后华融资产管理公司如何实现质权？",
+    "golden_answer": "华融资产管理公司可依法处置质押股权，优先受偿债务本息。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "pledgee_realizes_pledge",
+      "roles": [
+        "pledgor",
+        "pledgee"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_control_003",
+    "domain": "control",
+    "source": "selfbuilt",
+    "context": "实际控制人认定: 通过投资关系、协议或其他安排能够实际支配公司行为的人为实际控制人，即使不是名义股东。以深圳前海科创有限公司为例，若某人通过代持协议实际掌控该公司决策，即可适用此条款。",
+    "question": "非深圳前海科创有限公司股东能否被认定为该公司实际控制人？",
+    "golden_answer": "可以。通过投资关系、协议或其他安排能够实际支配深圳前海科创有限公司行为的人，即使不是名义股东，也可被认定为实际控制人。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "actual_controller_non_shareholder",
+      "roles": [
+        "actual_controller",
+        "nominal_shareholder",
+        "company"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_control_004",
+    "domain": "control",
+    "source": "selfbuilt",
+    "context": "要约收购: 收购人深圳市前海科创投资有限公司持有江苏华昌化工股份有限公司股份达到30%时，继续增持的应当向全体股东发出要约，股东有权按要约条件出售股份。",
+    "question": "要约收购触发后江苏华昌化工股份有限公司股东有什么权利？",
+    "golden_answer": "要约收购触发后，江苏华昌化工股份有限公司全体股东有权按要约条件出售其所持股份。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "shareholder_tender_right_on_trigger",
+      "roles": [
+        "acquirer",
+        "target_shareholder",
+        "target_company"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_control_005",
+    "domain": "control",
+    "source": "selfbuilt",
+    "context": "一致行动人违约: 深圳前海科创有限公司与海南海航集团签署的一致行动协议中，深圳前海科创有限公司违反协议单独投票，海南海航集团可要求其承担违约责任，但投票结果不因此无效。",
+    "question": "深圳前海科创有限公司违反协议单独投票，投票是否有效？",
+    "golden_answer": "投票有效。深圳前海科创有限公司违反协议单独投票，海南海航集团可追究其违约责任，但投票结果不因此无效。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": true,
+      "role_direction": "concert_party_breach_voting_valid",
+      "roles": [
+        "breaching_shareholder",
+        "other_concert_parties",
+        "company"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_securities_001",
+    "domain": "securities",
+    "source": "selfbuilt",
+    "context": "保荐制度: 保荐机构对发行人的申请文件和信息披露资料进行审慎核查，督导发行人规范运作，发行人虚假陈述时保荐机构承担连带责任。",
+    "question": "发行人虚假陈述时保荐机构应承担什么责任？",
+    "golden_answer": "发行人虚假陈述时保荐机构承担连带赔偿责任，除非能证明已尽勤勉尽责义务。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": true,
+      "role_direction": "sponsor_joint_liability_misrepresentation",
+      "roles": [
+        "issuer",
+        "sponsor",
+        "investor"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_securities_002",
+    "domain": "securities",
+    "source": "selfbuilt",
+    "context": "内幕交易: 证券交易内幕信息的知情人和非法获取内幕信息的人，在内幕信息公开前不得买卖该证券或建议他人买卖。",
+    "question": "内幕信息知情人利用内幕信息交易应承担什么后果？",
+    "golden_answer": "内幕信息知情人利用内幕信息交易的，应没收违法所得并处以违法所得1-5倍罚款，构成犯罪的追究刑事责任。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": true,
+      "role_direction": "insider_trading_liability",
+      "roles": [
+        "insider",
+        "counterparty",
+        "regulator"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_securities_003",
+    "domain": "securities",
+    "source": "selfbuilt",
+    "context": "大宗交易: 大股东通过大宗交易减持股份，受让方在6个月内不得转让所受让股份。",
+    "question": "大宗交易受让方减持股份有什么限制？",
+    "golden_answer": "大宗交易受让方在受让后6个月内不得转让所受让股份。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": true,
+      "role_direction": "block_trade_transferee_lockup",
+      "roles": [
+        "major_shareholder",
+        "transferee"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_securities_004",
+    "domain": "securities",
+    "source": "selfbuilt",
+    "context": "虚假陈述赔偿: 发行人虚假陈述导致投资者损失的，投资者有权向发行人及负有责任的高管、保荐机构等主张赔偿。",
+    "question": "因发行人虚假陈述遭受损失的投资者可以向谁索赔？",
+    "golden_answer": "投资者可向发行人及负有责任的高管、保荐机构、承销商等主张连带赔偿。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "investor_claims_misrepresentation",
+      "roles": [
+        "investor",
+        "issuer",
+        "sponsor",
+        "senior_management"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_banking_001",
+    "domain": "banking",
+    "source": "selfbuilt",
+    "context": "银团贷款: 多家银行组成银团向借款人发放贷款，牵头行负责组织银团，代理行负责贷后管理，各参与行按份额承担风险。",
+    "question": "银团贷款中借款人违约时各参与行如何分担损失？",
+    "golden_answer": "借款人违约时各参与行按其贷款份额比例分担损失，牵头行和代理行不额外承担风险。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": true,
+      "role_direction": "syndicate_loss_sharing_pro_rata",
+      "roles": [
+        "lead_bank",
+        "agent_bank",
+        "participating_bank",
+        "borrower"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_banking_002",
+    "domain": "banking",
+    "source": "selfbuilt",
+    "context": "信用证: 开证行根据申请人请求开立信用证，受益人提交符合信用证条款的单据后开证行必须付款，不受申请人违约影响。",
+    "question": "信用证项下申请人违约时开证行是否仍需向受益人付款？",
+    "golden_answer": "是的。信用证独立于基础交易，受益人提交符合信用证条款的单据后开证行必须付款，不受申请人违约影响。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": true,
+      "role_direction": "issuing_bank_independent_payment_obligation",
+      "roles": [
+        "issuing_bank",
+        "applicant",
+        "beneficiary"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_banking_003",
+    "domain": "banking",
+    "source": "selfbuilt",
+    "context": "委托贷款: 委托人提供资金，由商业银行作为受托人代为发放贷款，借款人违约时委托人自行承担风险，银行不承担信用风险。",
+    "question": "委托贷款中借款人违约时银行是否承担损失？",
+    "golden_answer": "不承担。委托贷款中银行仅作为受托人代为操作，借款人违约时委托人自行承担信用风险，银行不承担损失。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": true,
+      "role_direction": "bank_no_credit_risk_entrusted_loan",
+      "roles": [
+        "entrusting_party",
+        "bank_agent",
+        "borrower"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_insurance_001",
+    "domain": "insurance",
+    "source": "selfbuilt",
+    "context": "代位求偿: 保险人赔付被保险人损失后，在赔偿金额范围内代位行使被保险人对第三者请求赔偿的权利。",
+    "question": "保险人赔付后能否向造成损失的第三者追偿？",
+    "golden_answer": "可以。保险人在赔偿金额范围内代位行使被保险人对第三者的赔偿请求权，此为保险代位求偿权。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "insurer_subrogation_after_indemnity",
+      "roles": [
+        "insurer",
+        "insured",
+        "third_party"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_insurance_002",
+    "domain": "insurance",
+    "source": "selfbuilt",
+    "context": "重复保险: 投保人对同一保险标的分别向两个以上保险人订立保险合同，各保险人按其保险金额与保险金额总和的比例承担赔偿责任。",
+    "question": "重复保险情况下各保险人如何分担赔偿责任？",
+    "golden_answer": "重复保险中各保险人按其保险金额与保险金额总和的比例承担赔偿责任，总赔偿额不超过保险价值。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "multiple_insurers_pro_rata_liability",
+      "roles": [
+        "insured",
+        "insurer_a",
+        "insurer_b"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_insurance_003",
+    "domain": "insurance",
+    "source": "selfbuilt",
+    "context": "保证保险: 投保人为债务人，被保险人为债权人，债务人违约时保险人向债权人赔付后可向债务人追偿。",
+    "question": "保证保险中保险人赔付债权人后对债务人有什么权利？",
+    "golden_answer": "保证保险中保险人向债权人赔付后，取得对债务人的追偿权，可向债务人追偿已赔付金额。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "insurer_subrogation_guaranty_insurance",
+      "roles": [
+        "insurer",
+        "debtor_policyholder",
+        "creditor_beneficiary"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_guarantee_006",
+    "domain": "guarantee",
+    "source": "selfbuilt",
+    "context": "甲公司公司以其机器设备为丁公司向光大银行的借款设定抵押。",
+    "question": "丁公司到期不能清偿时，光大银行如何实现债权？",
+    "golden_answer": "光大银行可以与甲公司协议折价或拍卖、变卖抵押设备，就所得价款优先受偿。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "pledgee_realizes_mortgage",
+      "roles": [
+        "pledgee",
+        "pledgor",
+        "lender"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_guarantee_007",
+    "domain": "guarantee",
+    "source": "selfbuilt",
+    "context": "担保合同：丙公司为癸公司向中信银行的贷款提供担保，癸公司违约后丙公司代偿。",
+    "question": "丙公司代偿后对癸公司有什么权利？",
+    "golden_answer": "丙公司代偿后取得代位权，可以向癸公司追偿代偿金额。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "guarantor_subrogation_after_payment",
+      "roles": [
+        "guarantor",
+        "borrower",
+        "lender"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_guarantee_008",
+    "domain": "guarantee",
+    "source": "selfbuilt",
+    "context": "担保合同：壬公司为己公司向建行银行的贷款提供担保，己公司违约后壬公司代偿。",
+    "question": "壬公司代偿后对己公司有什么权利？",
+    "golden_answer": "壬公司代偿后取得代位权，可以向己公司追偿代偿金额。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "guarantor_subrogation_after_payment",
+      "roles": [
+        "guarantor",
+        "borrower",
+        "lender"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_guarantee_009",
+    "domain": "guarantee",
+    "source": "selfbuilt",
+    "context": "壬公司、庚公司共同为辛公司向建行银行的5000万元借款提供连带保证。",
+    "question": "辛公司违约时，建行银行应如何向各保证人主张？",
+    "golden_answer": "建行银行可以向壬公司或庚公司主张全部债权，也可以同时向两人主张。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_claims_any_guarantor",
+      "roles": [
+        "lender",
+        "guarantor_a",
+        "guarantor_b"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_guarantee_010",
+    "domain": "guarantee",
+    "source": "selfbuilt",
+    "context": "庚公司、戊公司共同为壬公司向招行银行的5000万元借款提供连带保证。",
+    "question": "壬公司违约时，招行银行应如何向各保证人主张？",
+    "golden_answer": "招行银行可以向庚公司或戊公司主张全部债权，也可以同时向两人主张。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_claims_any_guarantor",
+      "roles": [
+        "lender",
+        "guarantor_a",
+        "guarantor_b"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_guarantee_011",
+    "domain": "guarantee",
+    "source": "selfbuilt",
+    "context": "己公司、甲公司共同为戊公司向农行银行的5000万元借款提供连带保证。",
+    "question": "戊公司违约时，农行银行应如何向各保证人主张？",
+    "golden_answer": "农行银行可以向己公司或甲公司主张全部债权，也可以同时向两人主张。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_claims_any_guarantor",
+      "roles": [
+        "lender",
+        "guarantor_a",
+        "guarantor_b"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_guarantee_012",
+    "domain": "guarantee",
+    "source": "selfbuilt",
+    "context": "担保合同：壬公司为庚公司向农行银行的贷款提供担保，庚公司违约后壬公司代偿。",
+    "question": "壬公司代偿后对庚公司有什么权利？",
+    "golden_answer": "壬公司代偿后取得代位权，可以向庚公司追偿代偿金额。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "guarantor_subrogation_after_payment",
+      "roles": [
+        "guarantor",
+        "borrower",
+        "lender"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_guarantee_013",
+    "domain": "guarantee",
+    "source": "selfbuilt",
+    "context": "癸公司公司以其机器设备为丙公司向建行银行的借款设定抵押。",
+    "question": "丙公司到期不能清偿时，建行银行如何实现债权？",
+    "golden_answer": "建行银行可以与癸公司协议折价或拍卖、变卖抵押设备，就所得价款优先受偿。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "pledgee_realizes_mortgage",
+      "roles": [
+        "pledgee",
+        "pledgor",
+        "lender"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_guarantee_014",
+    "domain": "guarantee",
+    "source": "selfbuilt",
+    "context": "甲公司、戊公司共同为己公司向中信银行的5000万元借款提供连带保证。",
+    "question": "己公司违约时，中信银行应如何向各保证人主张？",
+    "golden_answer": "中信银行可以向甲公司或戊公司主张全部债权，也可以同时向两人主张。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_claims_any_guarantor",
+      "roles": [
+        "lender",
+        "guarantor_a",
+        "guarantor_b"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_guarantee_015",
+    "domain": "guarantee",
+    "source": "selfbuilt",
+    "context": "担保合同：辛公司为己公司向光大银行的贷款提供担保，己公司违约后辛公司代偿。",
+    "question": "辛公司代偿后对己公司有什么权利？",
+    "golden_answer": "辛公司代偿后取得代位权，可以向己公司追偿代偿金额。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "guarantor_subrogation_after_payment",
+      "roles": [
+        "guarantor",
+        "borrower",
+        "lender"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_guarantee_016",
+    "domain": "guarantee",
+    "source": "selfbuilt",
+    "context": "己公司、甲公司共同为丁公司向光大银行的5000万元借款提供连带保证。",
+    "question": "丁公司违约时，光大银行应如何向各保证人主张？",
+    "golden_answer": "光大银行可以向己公司或甲公司主张全部债权，也可以同时向两人主张。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_claims_any_guarantor",
+      "roles": [
+        "lender",
+        "guarantor_a",
+        "guarantor_b"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_guarantee_017",
+    "domain": "guarantee",
+    "source": "selfbuilt",
+    "context": "担保合同：丁公司为甲公司向农行银行的贷款提供担保，甲公司违约后丁公司代偿。",
+    "question": "丁公司代偿后对甲公司有什么权利？",
+    "golden_answer": "丁公司代偿后取得代位权，可以向甲公司追偿代偿金额。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "guarantor_subrogation_after_payment",
+      "roles": [
+        "guarantor",
+        "borrower",
+        "lender"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_guarantee_018",
+    "domain": "guarantee",
+    "source": "selfbuilt",
+    "context": "庚公司公司以其机器设备为丙公司向农行银行的借款设定抵押。",
+    "question": "丙公司到期不能清偿时，农行银行如何实现债权？",
+    "golden_answer": "农行银行可以与庚公司协议折价或拍卖、变卖抵押设备，就所得价款优先受偿。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "pledgee_realizes_mortgage",
+      "roles": [
+        "pledgee",
+        "pledgor",
+        "lender"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_guarantee_019",
+    "domain": "guarantee",
+    "source": "selfbuilt",
+    "context": "庚公司公司以其机器设备为丁公司向浦发银行的借款设定抵押。",
+    "question": "丁公司到期不能清偿时，浦发银行如何实现债权？",
+    "golden_answer": "浦发银行可以与庚公司协议折价或拍卖、变卖抵押设备，就所得价款优先受偿。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "pledgee_realizes_mortgage",
+      "roles": [
+        "pledgee",
+        "pledgor",
+        "lender"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_guarantee_020",
+    "domain": "guarantee",
+    "source": "selfbuilt",
+    "context": "担保合同：戊公司为壬公司向中信银行的贷款提供担保，壬公司违约后戊公司代偿。",
+    "question": "戊公司代偿后对壬公司有什么权利？",
+    "golden_answer": "戊公司代偿后取得代位权，可以向壬公司追偿代偿金额。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "guarantor_subrogation_after_payment",
+      "roles": [
+        "guarantor",
+        "borrower",
+        "lender"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_factoring_006",
+    "domain": "factoring",
+    "source": "selfbuilt",
+    "context": "保理商戊公司以壬公司公司的应收账款开展明保理业务，浦发为最终付款人。",
+    "question": "保理商戊公司取得哪些权利？",
+    "golden_answer": "戊公司取得应收账款的所有权和向浦发的收款权，壬公司对已转让应收账款的权利消灭。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "factor_takes_ownership_rights",
+      "roles": [
+        "factor",
+        "seller",
+        "debtor"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_factoring_007",
+    "domain": "factoring",
+    "source": "selfbuilt",
+    "context": "保理合同：己公司将其对庚公司的1000万元应收账款转让给保理商浦发。",
+    "question": "庚公司到期不付款时，浦发可以向谁追索？",
+    "golden_answer": "明保理下浦发可以向庚公司直接主张；一般保理下浦发可以向己公司追索。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "factor_claims_recourse",
+      "roles": [
+        "factor",
+        "seller",
+        "debtor"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_factoring_008",
+    "domain": "factoring",
+    "source": "selfbuilt",
+    "context": "保理商戊公司以己公司公司的应收账款开展明保理业务，中信为最终付款人。",
+    "question": "保理商戊公司取得哪些权利？",
+    "golden_answer": "戊公司取得应收账款的所有权和向中信的收款权，己公司对已转让应收账款的权利消灭。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "factor_takes_ownership_rights",
+      "roles": [
+        "factor",
+        "seller",
+        "debtor"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_factoring_009",
+    "domain": "factoring",
+    "source": "selfbuilt",
+    "context": "保理商庚公司以戊公司公司的应收账款开展明保理业务，浦发为最终付款人。",
+    "question": "保理商庚公司取得哪些权利？",
+    "golden_answer": "庚公司取得应收账款的所有权和向浦发的收款权，戊公司对已转让应收账款的权利消灭。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "factor_takes_ownership_rights",
+      "roles": [
+        "factor",
+        "seller",
+        "debtor"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_factoring_010",
+    "domain": "factoring",
+    "source": "selfbuilt",
+    "context": "保理商丙公司以癸公司公司的应收账款开展明保理业务，建行为最终付款人。",
+    "question": "保理商丙公司取得哪些权利？",
+    "golden_answer": "丙公司取得应收账款的所有权和向建行的收款权，癸公司对已转让应收账款的权利消灭。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "factor_takes_ownership_rights",
+      "roles": [
+        "factor",
+        "seller",
+        "debtor"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_factoring_011",
+    "domain": "factoring",
+    "source": "selfbuilt",
+    "context": "保理合同：丁公司将其对庚公司的1000万元应收账款转让给保理商建行。",
+    "question": "庚公司到期不付款时，建行可以向谁追索？",
+    "golden_answer": "明保理下建行可以向庚公司直接主张；连带保理下建行可以向丁公司追索。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "factor_claims_recourse",
+      "roles": [
+        "factor",
+        "seller",
+        "debtor"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_factoring_012",
+    "domain": "factoring",
+    "source": "selfbuilt",
+    "context": "保理合同：甲公司将其对戊公司的1000万元应收账款转让给保理商中信。",
+    "question": "戊公司到期不付款时，中信可以向谁追索？",
+    "golden_answer": "明保理下中信可以向戊公司直接主张；连带保理下中信可以向甲公司追索。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "factor_claims_recourse",
+      "roles": [
+        "factor",
+        "seller",
+        "debtor"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_factoring_013",
+    "domain": "factoring",
+    "source": "selfbuilt",
+    "context": "保理合同：丙公司将其对壬公司的1000万元应收账款转让给保理商中信。",
+    "question": "壬公司到期不付款时，中信可以向谁追索？",
+    "golden_answer": "明保理下中信可以向壬公司直接主张；无追索权保理下中信可以向丙公司追索。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "factor_claims_recourse",
+      "roles": [
+        "factor",
+        "seller",
+        "debtor"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_factoring_014",
+    "domain": "factoring",
+    "source": "selfbuilt",
+    "context": "保理合同：丙公司将其对戊公司的1000万元应收账款转让给保理商光大。",
+    "question": "戊公司到期不付款时，光大可以向谁追索？",
+    "golden_answer": "明保理下光大可以向戊公司直接主张；一般保理下光大可以向丙公司追索。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "factor_claims_recourse",
+      "roles": [
+        "factor",
+        "seller",
+        "debtor"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_factoring_015",
+    "domain": "factoring",
+    "source": "selfbuilt",
+    "context": "保理商癸公司以丙公司公司的应收账款开展明保理业务，招行为最终付款人。",
+    "question": "保理商癸公司取得哪些权利？",
+    "golden_answer": "癸公司取得应收账款的所有权和向招行的收款权，丙公司对已转让应收账款的权利消灭。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "factor_takes_ownership_rights",
+      "roles": [
+        "factor",
+        "seller",
+        "debtor"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_leasing_006",
+    "domain": "leasing",
+    "source": "selfbuilt",
+    "context": "融资租赁：甲公司根据丙公司的选择购入设备，租给丙公司使用3年。",
+    "question": "租赁期满后，丙公司有什么选择？",
+    "golden_answer": "丙公司可以选择留购、续租或退还租赁物给甲公司。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "lessee_options_at_end",
+      "roles": [
+        "lessor",
+        "lessee"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_leasing_007",
+    "domain": "leasing",
+    "source": "selfbuilt",
+    "context": "辛公司在融资租赁期间未按约定使用租赁物，造成严重损坏。",
+    "question": "出租人甲公司可以如何救济？",
+    "golden_answer": "甲公司可以要求辛公司恢复原状、赔偿损失，或解除合同收回租赁物。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lessor_self_help",
+      "roles": [
+        "lessor",
+        "lessee"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_leasing_008",
+    "domain": "leasing",
+    "source": "selfbuilt",
+    "context": "庚公司在融资租赁期间未按约定使用租赁物，造成严重损坏。",
+    "question": "出租人己公司可以如何救济？",
+    "golden_answer": "己公司可以要求庚公司恢复原状、赔偿损失，或解除合同收回租赁物。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lessor_self_help",
+      "roles": [
+        "lessor",
+        "lessee"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_leasing_009",
+    "domain": "leasing",
+    "source": "selfbuilt",
+    "context": "丁公司在融资租赁期间未按约定使用租赁物，造成严重损坏。",
+    "question": "出租人乙公司可以如何救济？",
+    "golden_answer": "乙公司可以要求丁公司恢复原状、赔偿损失，或解除合同收回租赁物。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lessor_self_help",
+      "roles": [
+        "lessor",
+        "lessee"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_leasing_010",
+    "domain": "leasing",
+    "source": "selfbuilt",
+    "context": "戊公司在融资租赁期间未按约定使用租赁物，造成严重损坏。",
+    "question": "出租人甲公司可以如何救济？",
+    "golden_answer": "甲公司可以要求戊公司恢复原状、赔偿损失，或解除合同收回租赁物。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lessor_self_help",
+      "roles": [
+        "lessor",
+        "lessee"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_leasing_011",
+    "domain": "leasing",
+    "source": "selfbuilt",
+    "context": "融资租赁：戊公司根据壬公司的选择购入设备，租给壬公司使用3年。",
+    "question": "租赁期满后，壬公司有什么选择？",
+    "golden_answer": "壬公司可以选择留购、续租或退还租赁物给戊公司。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "lessee_options_at_end",
+      "roles": [
+        "lessor",
+        "lessee"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_leasing_012",
+    "domain": "leasing",
+    "source": "selfbuilt",
+    "context": "经营租赁：癸公司从丁公司处租入设备用于生产经营。",
+    "question": "租赁期间设备维修责任由谁承担？",
+    "golden_answer": "经营租赁期间，设备的日常维护由癸公司承担，大修除外。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "lessee_maintenance_responsibility",
+      "roles": [
+        "lessor",
+        "lessee"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_leasing_013",
+    "domain": "leasing",
+    "source": "selfbuilt",
+    "context": "经营租赁：壬公司从己公司处租入设备用于生产经营。",
+    "question": "租赁期间设备维修责任由谁承担？",
+    "golden_answer": "经营租赁期间，设备的日常维护由壬公司承担，大修除外。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "lessee_maintenance_responsibility",
+      "roles": [
+        "lessor",
+        "lessee"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_leasing_014",
+    "domain": "leasing",
+    "source": "selfbuilt",
+    "context": "融资租赁：癸公司根据己公司的选择购入设备，租给己公司使用3年。",
+    "question": "租赁期满后，己公司有什么选择？",
+    "golden_answer": "己公司可以选择留购、续租或退还租赁物给癸公司。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "lessee_options_at_end",
+      "roles": [
+        "lessor",
+        "lessee"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_leasing_015",
+    "domain": "leasing",
+    "source": "selfbuilt",
+    "context": "融资租赁：戊公司根据甲公司的选择购入设备，租给甲公司使用3年。",
+    "question": "租赁期满后，甲公司有什么选择？",
+    "golden_answer": "甲公司可以选择留购、续租或退还租赁物给戊公司。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "lessee_options_at_end",
+      "roles": [
+        "lessor",
+        "lessee"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_control_006",
+    "domain": "control",
+    "source": "selfbuilt",
+    "context": "壬公司为甲公司的控股股东，持有60%股份。",
+    "question": "壬公司如何影响甲公司的重大决策？",
+    "golden_answer": "壬公司通过股东（大）会行使表决权，影响甲公司的重大经营决策和人事任免。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "controlling_shareholder_voting",
+      "roles": [
+        "controlling_shareholder",
+        "company"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_control_007",
+    "domain": "control",
+    "source": "selfbuilt",
+    "context": "丁公司实际控制甲公司公司，壬公司受丁公司委托代为行使表决权。",
+    "question": "被委托人壬公司应如何投票？",
+    "golden_answer": "壬公司应按照丁公司的指示在股东大会上行使表决权。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": true,
+      "role_direction": "proxy_votes_per_instruction",
+      "roles": [
+        "principal",
+        "proxy",
+        "company"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_control_008",
+    "domain": "control",
+    "source": "selfbuilt",
+    "context": "癸公司为壬公司的控股股东，持有60%股份。",
+    "question": "癸公司如何影响壬公司的重大决策？",
+    "golden_answer": "癸公司通过股东（大）会行使表决权，影响壬公司的重大经营决策和人事任免。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "controlling_shareholder_voting",
+      "roles": [
+        "controlling_shareholder",
+        "company"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_control_009",
+    "domain": "control",
+    "source": "selfbuilt",
+    "context": "壬公司为庚公司的控股股东，持有60%股份。",
+    "question": "壬公司如何影响庚公司的重大决策？",
+    "golden_answer": "壬公司通过股东（大）会行使表决权，影响庚公司的重大经营决策和人事任免。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "controlling_shareholder_voting",
+      "roles": [
+        "controlling_shareholder",
+        "company"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_control_010",
+    "domain": "control",
+    "source": "selfbuilt",
+    "context": "戊公司为辛公司的控股股东，持有60%股份。",
+    "question": "戊公司如何影响辛公司的重大决策？",
+    "golden_answer": "戊公司通过股东（大）会行使表决权，影响辛公司的重大经营决策和人事任免。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "controlling_shareholder_voting",
+      "roles": [
+        "controlling_shareholder",
+        "company"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_control_011",
+    "domain": "control",
+    "source": "selfbuilt",
+    "context": "癸公司为乙公司的控股股东，持有60%股份。",
+    "question": "癸公司如何影响乙公司的重大决策？",
+    "golden_answer": "癸公司通过股东（大）会行使表决权，影响乙公司的重大经营决策和人事任免。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "controlling_shareholder_voting",
+      "roles": [
+        "controlling_shareholder",
+        "company"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_control_012",
+    "domain": "control",
+    "source": "selfbuilt",
+    "context": "丁公司为己公司的控股股东，持有60%股份。",
+    "question": "丁公司如何影响己公司的重大决策？",
+    "golden_answer": "丁公司通过股东（大）会行使表决权，影响己公司的重大经营决策和人事任免。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "controlling_shareholder_voting",
+      "roles": [
+        "controlling_shareholder",
+        "company"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_control_013",
+    "domain": "control",
+    "source": "selfbuilt",
+    "context": "辛公司为癸公司的控股股东，持有60%股份。",
+    "question": "辛公司如何影响癸公司的重大决策？",
+    "golden_answer": "辛公司通过股东（大）会行使表决权，影响癸公司的重大经营决策和人事任免。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "controlling_shareholder_voting",
+      "roles": [
+        "controlling_shareholder",
+        "company"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_control_014",
+    "domain": "control",
+    "source": "selfbuilt",
+    "context": "庚公司实际控制丙公司公司，壬公司受庚公司委托代为行使表决权。",
+    "question": "被委托人壬公司应如何投票？",
+    "golden_answer": "壬公司应按照庚公司的指示在股东大会上行使表决权。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": true,
+      "role_direction": "proxy_votes_per_instruction",
+      "roles": [
+        "principal",
+        "proxy",
+        "company"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_control_015",
+    "domain": "control",
+    "source": "selfbuilt",
+    "context": "戊公司为乙公司的控股股东，持有60%股份。",
+    "question": "戊公司如何影响乙公司的重大决策？",
+    "golden_answer": "戊公司通过股东（大）会行使表决权，影响乙公司的重大经营决策和人事任免。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "controlling_shareholder_voting",
+      "roles": [
+        "controlling_shareholder",
+        "company"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_banking_004",
+    "domain": "banking",
+    "source": "selfbuilt",
+    "context": "招行银行向癸公司提供5000万元贷款，丁公司为连带责任保证人。",
+    "question": "癸公司不能清偿时，招行银行应如何主张债权？",
+    "golden_answer": "招行银行可以直接向丁公司主张全部债权（连带保证），也可以向癸公司和丁公司共同主张。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_claims_principal_and_guarantor",
+      "roles": [
+        "lender",
+        "borrower",
+        "guarantor"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_banking_005",
+    "domain": "banking",
+    "source": "selfbuilt",
+    "context": "招行银行向乙公司提供5000万元贷款，己公司为连带责任保证人。",
+    "question": "乙公司不能清偿时，招行银行应如何主张债权？",
+    "golden_answer": "招行银行可以直接向己公司主张全部债权（连带保证），也可以向乙公司和己公司共同主张。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_claims_principal_and_guarantor",
+      "roles": [
+        "lender",
+        "borrower",
+        "guarantor"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_banking_006",
+    "domain": "banking",
+    "source": "selfbuilt",
+    "context": "中行银行受丁公司委托向庚公司发放委托贷款。",
+    "question": "庚公司违约时中行银行是否承担信用风险？",
+    "golden_answer": "不承担。中行银行仅作为受托人，信用风险由丁公司自行承担。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "bank_no_credit_risk_entrusted_loan",
+      "roles": [
+        "entrusting_party",
+        "bank_agent",
+        "borrower"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_banking_007",
+    "domain": "banking",
+    "source": "selfbuilt",
+    "context": "农行银行受癸公司委托向辛公司发放委托贷款。",
+    "question": "辛公司违约时农行银行是否承担信用风险？",
+    "golden_answer": "不承担。农行银行仅作为受托人，信用风险由癸公司自行承担。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "bank_no_credit_risk_entrusted_loan",
+      "roles": [
+        "entrusting_party",
+        "bank_agent",
+        "borrower"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_banking_008",
+    "domain": "banking",
+    "source": "selfbuilt",
+    "context": "中行银行受癸公司委托向甲公司发放委托贷款。",
+    "question": "甲公司违约时中行银行是否承担信用风险？",
+    "golden_answer": "不承担。中行银行仅作为受托人，信用风险由癸公司自行承担。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "bank_no_credit_risk_entrusted_loan",
+      "roles": [
+        "entrusting_party",
+        "bank_agent",
+        "borrower"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_banking_009",
+    "domain": "banking",
+    "source": "selfbuilt",
+    "context": "浦发银行受丙公司委托向己公司发放委托贷款。",
+    "question": "己公司违约时浦发银行是否承担信用风险？",
+    "golden_answer": "不承担。浦发银行仅作为受托人，信用风险由丙公司自行承担。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "bank_no_credit_risk_entrusted_loan",
+      "roles": [
+        "entrusting_party",
+        "bank_agent",
+        "borrower"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_banking_010",
+    "domain": "banking",
+    "source": "selfbuilt",
+    "context": "招行银行受乙公司委托向丙公司发放委托贷款。",
+    "question": "丙公司违约时招行银行是否承担信用风险？",
+    "golden_answer": "不承担。招行银行仅作为受托人，信用风险由乙公司自行承担。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "bank_no_credit_risk_entrusted_loan",
+      "roles": [
+        "entrusting_party",
+        "bank_agent",
+        "borrower"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_banking_011",
+    "domain": "banking",
+    "source": "selfbuilt",
+    "context": "浦发银行根据戊公司的申请开具信用证，受益人为丁公司。",
+    "question": "信用证项下戊公司违约时浦发银行是否仍需向丁公司付款？",
+    "golden_answer": "是。信用证独立于基础交易，浦发银行须凭相符单据向丁公司付款。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": true,
+      "role_direction": "issuing_bank_independent_payment_obligation",
+      "roles": [
+        "issuing_bank",
+        "applicant",
+        "beneficiary"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_banking_012",
+    "domain": "banking",
+    "source": "selfbuilt",
+    "context": "农行银行向乙公司提供5000万元贷款，庚公司为连带责任保证人。",
+    "question": "乙公司不能清偿时，农行银行应如何主张债权？",
+    "golden_answer": "农行银行可以直接向庚公司主张全部债权（连带保证），也可以向乙公司和庚公司共同主张。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_claims_principal_and_guarantor",
+      "roles": [
+        "lender",
+        "borrower",
+        "guarantor"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_banking_013",
+    "domain": "banking",
+    "source": "selfbuilt",
+    "context": "工行银行受壬公司委托向庚公司发放委托贷款。",
+    "question": "庚公司违约时工行银行是否承担信用风险？",
+    "golden_answer": "不承担。工行银行仅作为受托人，信用风险由壬公司自行承担。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "bank_no_credit_risk_entrusted_loan",
+      "roles": [
+        "entrusting_party",
+        "bank_agent",
+        "borrower"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_securities_005",
+    "domain": "securities",
+    "source": "selfbuilt",
+    "context": "庚公司作为己公司公司的控股股东，通过大宗交易减持股份。",
+    "question": "受让方在受让后有什么限制？",
+    "golden_answer": "受让方在受让后6个月内不得转让其受让的股份。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": true,
+      "role_direction": "block_trade_transferee_lockup",
+      "roles": [
+        "major_shareholder",
+        "transferee"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_securities_006",
+    "domain": "securities",
+    "source": "selfbuilt",
+    "context": "庚公司作为辛公司公司的控股股东，通过大宗交易减持股份。",
+    "question": "受让方在受让后有什么限制？",
+    "golden_answer": "受让方在受让后6个月内不得转让其受让的股份。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": true,
+      "role_direction": "block_trade_transferee_lockup",
+      "roles": [
+        "major_shareholder",
+        "transferee"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_securities_007",
+    "domain": "securities",
+    "source": "selfbuilt",
+    "context": "丙公司因虚假陈述误导投资者庚公司，导致庚公司遭受损失。",
+    "question": "投资者庚公司可以向谁主张赔偿？",
+    "golden_answer": "庚公司可以向丙公司及负有责任的董事、监事、高管、保荐机构等主张连带赔偿。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "investor_claims_misrepresentation",
+      "roles": [
+        "investor",
+        "issuer",
+        "sponsor",
+        "senior_management"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_securities_008",
+    "domain": "securities",
+    "source": "selfbuilt",
+    "context": "庚公司因虚假陈述误导投资者戊公司，导致戊公司遭受损失。",
+    "question": "投资者戊公司可以向谁主张赔偿？",
+    "golden_answer": "戊公司可以向庚公司及负有责任的董事、监事、高管、保荐机构等主张连带赔偿。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "investor_claims_misrepresentation",
+      "roles": [
+        "investor",
+        "issuer",
+        "sponsor",
+        "senior_management"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_securities_009",
+    "domain": "securities",
+    "source": "selfbuilt",
+    "context": "戊公司因虚假陈述误导投资者己公司，导致己公司遭受损失。",
+    "question": "投资者己公司可以向谁主张赔偿？",
+    "golden_answer": "己公司可以向戊公司及负有责任的董事、监事、高管、保荐机构等主张连带赔偿。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "investor_claims_misrepresentation",
+      "roles": [
+        "investor",
+        "issuer",
+        "sponsor",
+        "senior_management"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_securities_010",
+    "domain": "securities",
+    "source": "selfbuilt",
+    "context": "庚公司作为壬公司公司的控股股东，通过大宗交易减持股份。",
+    "question": "受让方在受让后有什么限制？",
+    "golden_answer": "受让方在受让后6个月内不得转让其受让的股份。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": true,
+      "role_direction": "block_trade_transferee_lockup",
+      "roles": [
+        "major_shareholder",
+        "transferee"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_securities_011",
+    "domain": "securities",
+    "source": "selfbuilt",
+    "context": "甲公司因虚假陈述误导投资者癸公司，导致癸公司遭受损失。",
+    "question": "投资者癸公司可以向谁主张赔偿？",
+    "golden_answer": "癸公司可以向甲公司及负有责任的董事、监事、高管、保荐机构等主张连带赔偿。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "investor_claims_misrepresentation",
+      "roles": [
+        "investor",
+        "issuer",
+        "sponsor",
+        "senior_management"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_securities_012",
+    "domain": "securities",
+    "source": "selfbuilt",
+    "context": "戊公司作为己公司公司的控股股东，通过大宗交易减持股份。",
+    "question": "受让方在受让后有什么限制？",
+    "golden_answer": "受让方在受让后6个月内不得转让其受让的股份。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": true,
+      "role_direction": "block_trade_transferee_lockup",
+      "roles": [
+        "major_shareholder",
+        "transferee"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_insurance_004",
+    "domain": "insurance",
+    "source": "selfbuilt",
+    "context": "人为丁公司承保财产险，丁公司的财产因壬公司的过错受损。",
+    "question": "人向丁公司赔付后能否向壬公司追偿？",
+    "golden_answer": "可以。人在赔偿金额范围内代位行使丁公司对壬公司的赔偿请求权。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "insurer_subrogation_after_indemnity",
+      "roles": [
+        "insurer",
+        "insured",
+        "third_party"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_insurance_005",
+    "domain": "insurance",
+    "source": "selfbuilt",
+    "context": "庚公司为债务人，丙公司为债权人，合为丙公司承保保证保险。",
+    "question": "合向丙公司赔付后对庚公司有什么权利？",
+    "golden_answer": "合在赔偿金额范围内取得对庚公司的代位求偿权。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "insurer_subrogation_guaranty_insurance",
+      "roles": [
+        "insurer",
+        "debtor_policyholder",
+        "creditor_beneficiary"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_insurance_006",
+    "domain": "insurance",
+    "source": "selfbuilt",
+    "context": "壬公司就同一保险标的分别向太保和天安投保财产险。",
+    "question": "重复保险情况下各保险人如何分担责任？",
+    "golden_answer": "各保险人按其保险金额与保险金额总和的比例承担赔偿损失责任。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "multiple_insurers_pro_rata_liability",
+      "roles": [
+        "insured",
+        "insurer_a",
+        "insurer_b"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_insurance_007",
+    "domain": "insurance",
+    "source": "selfbuilt",
+    "context": "辛公司就同一保险标的分别向大地和天安投保财产险。",
+    "question": "重复保险情况下各保险人如何分担责任？",
+    "golden_answer": "各保险人按其保险金额与保险金额总和的比例承担赔偿损失责任。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "multiple_insurers_pro_rata_liability",
+      "roles": [
+        "insured",
+        "insurer_a",
+        "insurer_b"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_insurance_008",
+    "domain": "insurance",
+    "source": "selfbuilt",
+    "context": "平为己公司承保财产险，己公司的财产因乙公司的过错受损。",
+    "question": "平向己公司赔付后能否向乙公司追偿？",
+    "golden_answer": "可以。平在赔偿金额范围内代位行使己公司对乙公司的赔偿请求权。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "insurer_subrogation_after_indemnity",
+      "roles": [
+        "insurer",
+        "insured",
+        "third_party"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_insurance_009",
+    "domain": "insurance",
+    "source": "selfbuilt",
+    "context": "庚公司就同一保险标的分别向太保和众安投保财产险。",
+    "question": "重复保险情况下各保险人如何分担责任？",
+    "golden_answer": "各保险人按其保险金额与保险金额总和的比例承担赔偿损失责任。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "multiple_insurers_pro_rata_liability",
+      "roles": [
+        "insured",
+        "insurer_a",
+        "insurer_b"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_insurance_010",
+    "domain": "insurance",
+    "source": "selfbuilt",
+    "context": "大为乙公司承保财产险，乙公司的财产因辛公司的过错受损。",
+    "question": "大向乙公司赔付后能否向辛公司追偿？",
+    "golden_answer": "可以。大在赔偿金额范围内代位行使乙公司对辛公司的赔偿请求权。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "insurer_subrogation_after_indemnity",
+      "roles": [
+        "insurer",
+        "insured",
+        "third_party"
+      ]
+    }
+  }
+]

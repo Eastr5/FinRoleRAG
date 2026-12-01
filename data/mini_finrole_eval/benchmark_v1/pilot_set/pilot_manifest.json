@@ -1,0 +1,38 @@
+{
+  "dataset_name": "Mini-FinRoleEval-Benchmark-v1-pilot",
+  "source": "legacy_mini_finrole_eval",
+  "generation_mode": "auto_migrated_pilot",
+  "total_samples": 160,
+  "split_counts": {
+    "dev": 112,
+    "test": 48
+  },
+  "question_type_counts": {
+    "role_sensitive": 130,
+    "non_role_control": 30
+  },
+  "subtype_counts": {
+    "role_assignment": 78,
+    "direction": 26,
+    "condition_trigger": 13,
+    "role_transition": 13,
+    "numeric_fact": 20,
+    "plain_fact": 6,
+    "general_financial_description": 4
+  },
+  "source_counts": {
+    "cuad": 50,
+    "fr2kg": 50,
+    "omnieval": 30,
+    "selfbuilt": 30
+  },
+  "language_counts": {
+    "en": 50,
+    "zh": 110
+  },
+  "notes": [
+    "This pilot set is automatically migrated from the legacy Mini-FinRoleEval files.",
+    "Supports and subtype labels should be spot-checked before benchmark freeze.",
+    "The set is intended for protocol shakeout rather than final benchmark release."
+  ]
+}

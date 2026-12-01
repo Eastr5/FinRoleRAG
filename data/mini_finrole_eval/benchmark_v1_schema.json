@@ -1,0 +1,173 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Mini-FinRoleEval Benchmark v1 Schema",
+  "description": "Frozen schema for Mini-FinRoleEval-Benchmark v1 samples.",
+  "type": "object",
+  "required": [
+    "id",
+    "split",
+    "language",
+    "domain",
+    "source_dataset",
+    "source_doc_id",
+    "context",
+    "question",
+    "gold_answer",
+    "acceptable_answers",
+    "question_type",
+    "subtype",
+    "supports",
+    "metadata"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$",
+      "description": "Stable sample identifier, e.g. fr_role_v1_0001."
+    },
+    "split": {
+      "type": "string",
+      "enum": ["train", "dev", "test"],
+      "description": "Dataset split."
+    },
+    "language": {
+      "type": "string",
+      "enum": ["zh", "en", "mixed"],
+      "description": "Primary language of the sample."
+    },
+    "domain": {
+      "type": "string",
+      "enum": [
+        "guarantee",
+        "factoring",
+        "leasing",
+        "loan",
+        "contract",
+        "general"
+      ],
+      "description": "Financial domain category."
+    },
+    "source_dataset": {
+      "type": "string",
+      "enum": ["cuad", "fr2kg", "omnieval", "selfbuilt", "other"],
+      "description": "Original dataset or source bucket."
+    },
+    "source_doc_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Original document identifier."
+    },
+    "context": {
+      "type": "string",
+      "minLength": 50,
+      "description": "Evidence-bearing context passage."
+    },
+    "question": {
+      "type": "string",
+      "minLength": 5,
+      "description": "Natural language question."
+    },
+    "gold_answer": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Primary short reference answer."
+    },
+    "acceptable_answers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Semantically acceptable short answer variants."
+    },
+    "question_type": {
+      "type": "string",
+      "enum": ["role_sensitive", "non_role_control"],
+      "description": "Top-level benchmark task type."
+    },
+    "subtype": {
+      "type": "string",
+      "enum": [
+        "role_assignment",
+        "direction",
+        "condition_trigger",
+        "role_transition",
+        "plain_fact",
+        "numeric_fact",
+        "general_financial_description"
+      ],
+      "description": "Subtype used for grouped reporting."
+    },
+    "supports": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["span_text", "span_start", "span_end"],
+        "properties": {
+          "span_text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "span_start": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "span_end": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      },
+      "description": "Evidence spans that directly support the answer."
+    },
+    "metadata": {
+      "type": "object",
+      "required": [
+        "role_sensitive",
+        "roles",
+        "condition_trigger",
+        "directionality",
+        "transition"
+      ],
+      "properties": {
+        "role_sensitive": {
+          "type": "boolean"
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "condition_trigger": {
+          "type": "boolean"
+        },
+        "directionality": {
+          "type": "string",
+          "description": "Canonical relation direction label."
+        },
+        "transition": {
+          "type": "string",
+          "description": "Canonical role transition label, or none."
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["easy", "medium", "hard"]
+        },
+        "hop_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

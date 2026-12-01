@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "finrolerag"
+version = "0.2.0"
+description = "Financial multi-party RAG evaluation, role-confusion diagnosis, and modular retrieval workbench"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "openai>=1.0",
+    "httpx>=0.24",
+    "requests>=2.31",
+    "numpy>=1.24",
+    "pydantic>=2.0",
+    "tqdm>=4.60",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+# flat-layout: 包在仓库根 finrolerag/, 安装后即可 `import finrolerag`
+# 无需脚本里的 sys.path.insert 黑魔法.
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["finrolerag*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,909 @@
+[
+  {
+    "id": "fr2kg_guarantee_cn001",
+    "domain": "guarantee",
+    "source": "fr2kg",
+    "context": "担保协议: A公司为B公司向C银行的5000万元贷款提供连带责任保证，担保期限为1年。",
+    "question": "如果B公司违约，C银行可以向谁主张还款？",
+    "golden_answer": "C银行可以向B公司和A公司主张还款，A公司作为保证人承担连带保证责任。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lender_claims_against_borrower_and_guarantor",
+      "roles": [
+        "lender",
+        "borrower",
+        "guarantor"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_guarantee_cn002",
+    "domain": "guarantee",
+    "source": "fr2kg",
+    "context": "保证合同: 保证人在债务人违约时需要代偿债务，代偿后取得对债务人的追偿权。",
+    "question": "保证人代偿债务后，取得什么权利？",
+    "golden_answer": "保证人代偿后取得代位权，可以向债务人追偿已代偿的金额。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "guarantor_becomes_subrogee",
+      "roles": [
+        "guarantor",
+        "borrower"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_guarantee_cn003",
+    "domain": "guarantee",
+    "source": "fr2kg",
+    "context": "抵押担保: 借款人以房产作为抵押物向贷款人借款，抵押权人有权在借款人违约时处置抵押物。",
+    "question": "借款人违约后，抵押权人如何实现抵押权？",
+    "golden_answer": "抵押权人可以依法处置抵押物，优先受偿借款本息。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "pledgee_realizes_collateral",
+      "roles": [
+        "pledgee",
+        "pledgor"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_guarantee_cn004",
+    "domain": "guarantee",
+    "source": "fr2kg",
+    "context": "连带保证: 多个保证人对同一债务承担连带责任，债权人可以向任一保证人主张全部债权。",
+    "question": "多个连带保证人情况下，债权人可以向谁主张权利？",
+    "golden_answer": "债权人可以向任一连带保证人主张全部债权，也可以向所有保证人主张。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "lender_claims_any_guarantor",
+      "roles": [
+        "lender",
+        "guarantor"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_guarantee_cn005",
+    "domain": "guarantee",
+    "source": "fr2kg",
+    "context": "最高额保证: 保证人对一定期间内连续发生的债务提供担保，最高担保额为5000万元。",
+    "question": "最高额保证的担保范围如何确定？",
+    "golden_answer": "最高额保证的担保范围是在约定期间内连续发生的债务总额，不超过最高担保额5000万元。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "guarantor_maximum_limit",
+      "roles": [
+        "guarantor"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_factoring_cn001",
+    "domain": "factoring",
+    "source": "fr2kg",
+    "context": "保理合同: 保理商从供应商购买应收账款，债权人(债务人)向保理商付款。",
+    "question": "保理商购买应收账款后，谁向保理商付款？",
+    "golden_answer": "债务人(债权人)直接向保理商付款，保理商取得收款权。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "debtor_pays_factor",
+      "roles": [
+        "factor",
+        "supplier",
+        "debtor"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_factoring_cn002",
+    "domain": "factoring",
+    "source": "fr2kg",
+    "context": "有追索权保理: 保理商有权在债务人拒付时向供应商追索已支付的保理款。",
+    "question": "债务人拒绝付款时，保理商可以向谁主张权利？",
+    "golden_answer": "保理商可以向供应商追索已支付的保理款，供应商承担回购责任。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "factor_recourse_supplier",
+      "roles": [
+        "factor",
+        "supplier",
+        "debtor"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_factoring_cn003",
+    "domain": "factoring",
+    "source": "fr2kg",
+    "context": "应收账款转让: 供应商将应收账款转让给保理商后，保理商通知债务人付款。",
+    "question": "应收账款转让后，债务人收到通知应向谁付款？",
+    "golden_answer": "债务人收到通知后应直接向保理商付款，而非供应商。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "debtor_pays_after_notification",
+      "roles": [
+        "factor",
+        "supplier",
+        "debtor"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_factoring_cn004",
+    "domain": "factoring",
+    "source": "fr2kg",
+    "context": "保理融资: 保理商向供应商提供80%的应收账款融资，剩余20%在债务人付款后结算。",
+    "question": "保理商如何向供应商提供融资？",
+    "golden_answer": "保理商预先支付应收账款80%的金额，债务人付款后结算剩余20%并扣除费用。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "factor_funding_supplier",
+      "roles": [
+        "factor",
+        "supplier"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_factoring_cn005",
+    "domain": "factoring",
+    "source": "fr2kg",
+    "context": "无追索权保理: 保理商承担债务人信用风险，债务人违约时保理商不得向供应商追索。",
+    "question": "无追索权保理中，债务人违约后保理商能否向供应商追索？",
+    "golden_answer": "不能。无追索权保理中，保理商承担债务人信用风险，不得向供应商追索。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": true,
+      "role_direction": "factor_no_recourse",
+      "roles": [
+        "factor",
+        "supplier",
+        "debtor"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_leasing_cn001",
+    "domain": "leasing",
+    "source": "fr2kg",
+    "context": "融资租赁: 出租人购买设备出租给承租人，承租人分期支付租金。",
+    "question": "融资租赁中，出租人和承租人的关系如何？",
+    "golden_answer": "出租人是设备的所有权人，承租人是设备的使用人，承租人分期支付租金。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "both",
+      "condition_trigger": false,
+      "role_direction": "lessor_lessee_relationship",
+      "roles": [
+        "lessor",
+        "lessee"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_leasing_cn002",
+    "domain": "leasing",
+    "source": "fr2kg",
+    "context": "租赁合同: 承租人违约时出租人可以收回租赁物并要求承租人赔偿损失。",
+    "question": "承租人违约后，出租人有什么权利？",
+    "golden_answer": "出租人可以收回租赁物，解除合同，并要求承租人赔偿损失。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lessor_reclaims_asset",
+      "roles": [
+        "lessor",
+        "lessee"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_leasing_cn003",
+    "domain": "leasing",
+    "source": "fr2kg",
+    "context": "售后回租: 企业将自有设备出售给租赁公司后再租回使用。",
+    "question": "售后回租中，设备的所有权和使用权如何分配？",
+    "golden_answer": "租赁公司取得设备所有权，企业(承租人)保留使用权并支付租金。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "both",
+      "condition_trigger": false,
+      "role_direction": "sale_leaseback_roles",
+      "roles": [
+        "lessor",
+        "lessee"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_leasing_cn004",
+    "domain": "leasing",
+    "source": "fr2kg",
+    "context": "租赁期满: 承租人可选择留购、续租或退还租赁物。",
+    "question": "租赁期满后，承租人有什么选择？",
+    "golden_answer": "承租人可以选择留购设备(支付残值)、续租或退还设备给出租人。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lessee_end_options",
+      "roles": [
+        "lessee"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_leasing_cn005",
+    "domain": "leasing",
+    "source": "fr2kg",
+    "context": "经营性租赁: 出租人提供设备使用权，承租人支付租金，租赁期满归还设备。",
+    "question": "经营性租赁中承租人的主要义务是什么？",
+    "golden_answer": "承租人需按期支付租金，妥善使用设备，租赁期满归还设备。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "lessee_operating_obligations",
+      "roles": [
+        "lessee"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_control_cn001",
+    "domain": "control",
+    "source": "fr2kg",
+    "context": "母子公司: 母公司持有子公司60%股权，对子公司具有控制权。",
+    "question": "母公司对子公司有什么控制权？",
+    "golden_answer": "母公司可通过董事会控制子公司的经营决策、财务政策和重大事项。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "parent_controls_subsidiary",
+      "roles": [
+        "parent_company",
+        "subsidiary"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_control_cn002",
+    "domain": "control",
+    "source": "fr2kg",
+    "context": "股权转让: 股东转让股权后受让人取得股东权利，出让人丧失股东身份。",
+    "question": "股权转让后受让人取得什么权利？",
+    "golden_answer": "受让人取得股权、分红权、表决权等股东权利。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "buyer_acquires_shareholder_rights",
+      "roles": [
+        "seller",
+        "buyer"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_control_cn003",
+    "domain": "control",
+    "source": "fr2kg",
+    "context": "关联交易: 控股公司与子公司进行交易，需遵循公允原则并披露。",
+    "question": "控股公司与子公司交易有什么特殊要求？",
+    "golden_answer": "关联交易需遵循公允原则，价格合理，并需披露和履行审批程序。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "parent_subsidiary_transaction_rules",
+      "roles": [
+        "parent_company",
+        "subsidiary"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_guarantee_cn006",
+    "domain": "guarantee",
+    "source": "fr2kg",
+    "context": "一般保证: 债务人违约后，债权人需先向债务人主张权利，强制执行未果才能向保证人追偿。",
+    "question": "一般保证中，债权人何时可以向保证人追偿？",
+    "golden_answer": "债权人需先向债务人主张权利并强制执行，未果后才能向一般保证人追偿。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "creditor_secondary_recourse",
+      "roles": [
+        "creditor",
+        "debtor",
+        "guarantor"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_guarantee_cn007",
+    "domain": "guarantee",
+    "source": "fr2kg",
+    "context": "连带保证: 多个保证人对同一债务承担连带责任，债权人可以要求任一保证人承担全部责任。",
+    "question": "连带保证中，债权人可以向任一保证人主张多少债权？",
+    "golden_answer": "债权人可以向任一连带保证人主张全部债权，保证人不得拒绝。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "creditor_full_claim_any_guarantor",
+      "roles": [
+        "creditor",
+        "guarantor"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_guarantee_cn008",
+    "domain": "guarantee",
+    "source": "fr2kg",
+    "context": "保证期间: 保证期间为主债务履行期届满之日起6个月，期间内债权人未主张权利则保证责任消灭。",
+    "question": "保证人在何种情况下免除保证责任？",
+    "golden_answer": "保证期间届满且债权人未主张权利的，保证人免除保证责任。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": true,
+      "role_direction": "guarantor_obligation_expiry",
+      "roles": [
+        "guarantor",
+        "creditor"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_guarantee_cn009",
+    "domain": "guarantee",
+    "source": "fr2kg",
+    "context": "担保物权: 担保物权人在债务人不履行到期债务时，有权就担保财产优先受偿。",
+    "question": "担保物权人如何实现优先受偿权？",
+    "golden_answer": "担保物权人可依法拍卖、变卖担保财产，并就所得价款优先受偿。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "secured_creditor_priority",
+      "roles": [
+        "secured_creditor",
+        "debtor"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_guarantee_cn010",
+    "domain": "guarantee",
+    "source": "fr2kg",
+    "context": "共同保证: 多个保证人按份承担保证责任，债权人只能向每个保证人主张其份额。",
+    "question": "共同保证中，债权人如何向各保证人主张债权？",
+    "golden_answer": "债权人只能向每个共同保证人主张其保证份额内的债权。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "creditor_proportional_claim",
+      "roles": [
+        "creditor",
+        "guarantor"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_factoring_cn006",
+    "domain": "factoring",
+    "source": "fr2kg",
+    "context": "明保理: 供应商将应收账款转让给保理商，并通知债务人，债务人应向保理商付款。",
+    "question": "明保理中，债务人收到通知后应如何处理？",
+    "golden_answer": "债务人收到转让通知后，应直接向保理商付款，不再向供应商付款。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "debtor_direct_payment",
+      "roles": [
+        "factor",
+        "supplier",
+        "debtor"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_factoring_cn007",
+    "domain": "factoring",
+    "source": "fr2kg",
+    "context": "暗保理: 供应商不通知债务人应收账款转让，债务人继续向供应商付款。",
+    "question": "暗保理中，债务人应向谁付款？",
+    "golden_answer": "暗保理中，债务人不知情，仍向供应商付款，供应商再转付保理商。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "debtor_undisclosed_payment",
+      "roles": [
+        "factor",
+        "supplier",
+        "debtor"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_factoring_cn008",
+    "domain": "factoring",
+    "source": "fr2kg",
+    "context": "反向保理: 核心企业(债务人)推荐供应商向保理商融资，保理商向核心企业收款。",
+    "question": "反向保理中，保理商应向谁收款？",
+    "golden_answer": "反向保理中，保理商直接向核心企业(债务人)收款。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "factor_collects_from_anchor",
+      "roles": [
+        "factor",
+        "supplier",
+        "anchor_enterprise"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_factoring_cn009",
+    "domain": "factoring",
+    "source": "fr2kg",
+    "context": "保理池融资: 供应商将多笔应收账款打包转让给保理商，保理商提供整体融资。",
+    "question": "保理池融资中，保理商如何提供融资？",
+    "golden_answer": "保理商对供应商打包的多笔应收账款提供整体融资，按比例预付款项。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "factor_pool_financing",
+      "roles": [
+        "factor",
+        "supplier"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_factoring_cn010",
+    "domain": "factoring",
+    "source": "fr2kg",
+    "context": "再保理: 保理商将其受让的应收账款转让给另一保理商，转移融资风险。",
+    "question": "再保理中，原保理商如何处理已受让的应收账款？",
+    "golden_answer": "原保理商将已受让的应收账款转让给再保理商，转移融资风险。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "factor_secondary_factoring",
+      "roles": [
+        "original_factor",
+        "secondary_factor"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_leasing_cn006",
+    "domain": "leasing",
+    "source": "fr2kg",
+    "context": "直接租赁: 出租人根据承租人要求购买设备并出租，承租人支付租金。",
+    "question": "直接租赁中，出租人和承租人的关系如何？",
+    "golden_answer": "出租人拥有设备所有权，承租人拥有使用权并支付租金。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "both",
+      "condition_trigger": false,
+      "role_direction": "lessor_lessee_direct",
+      "roles": [
+        "lessor",
+        "lessee"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_leasing_cn007",
+    "domain": "leasing",
+    "source": "fr2kg",
+    "context": "经营租赁: 出租人保留设备所有权，承租人短期租赁使用，租赁期满归还。",
+    "question": "经营租赁期满后，承租人应如何处理？",
+    "golden_answer": "经营租赁期满后，承租人应将设备归还给出租人。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": true,
+      "role_direction": "lessee_return_asset",
+      "roles": [
+        "lessee",
+        "lessor"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_leasing_cn008",
+    "domain": "leasing",
+    "source": "fr2kg",
+    "context": "融资租赁: 出租人购买设备出租给承租人，承租人分期支付租金，期满可留购。",
+    "question": "融资租赁期满后，承租人有什么选择？",
+    "golden_answer": "融资租赁期满后，承租人可选择留购、续租或退还设备。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lessee_lease_end_options",
+      "roles": [
+        "lessee"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_leasing_cn009",
+    "domain": "leasing",
+    "source": "fr2kg",
+    "context": "租赁物维修: 租赁期间承租人应妥善使用和维护租赁物，维修费用由承租人承担。",
+    "question": "租赁期间租赁物的维修责任由谁承担？",
+    "golden_answer": "租赁期间的维修责任和费用由承租人承担，承租人应妥善使用租赁物。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "lessee_maintenance_responsibility",
+      "roles": [
+        "lessee"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_leasing_cn010",
+    "domain": "leasing",
+    "source": "fr2kg",
+    "context": "租赁物保险: 出租人应为租赁物投保，费用由承租人承担，保险受益人为出租人。",
+    "question": "租赁物的保险费用由谁承担？",
+    "golden_answer": "租赁物的保险费用由承租人承担，但保险受益人为出租人。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "lessee_insurance_cost",
+      "roles": [
+        "lessee",
+        "lessor"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_control_cn004",
+    "domain": "control",
+    "source": "fr2kg",
+    "context": "实际控制人: 虽不直接持股但通过协议或安排实际支配公司行为的自然人或法人。",
+    "question": "实际控制人如何影响公司决策？",
+    "golden_answer": "实际控制人通过协议安排支配公司行为，影响重大决策和人事任免。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "actual_controller_influence",
+      "roles": [
+        "actual_controller",
+        "company"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_control_cn005",
+    "domain": "control",
+    "source": "fr2kg",
+    "context": "要约收购: 收购人向目标公司所有股东发出收购要约，收购其全部或部分股份。",
+    "question": "要约收购中，目标公司股东有什么权利？",
+    "golden_answer": "目标公司股东有权接受或拒绝收购要约，享有平等收购机会。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "shareholder_tender_right",
+      "roles": [
+        "acquirer",
+        "shareholder"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_control_cn006",
+    "domain": "control",
+    "source": "fr2kg",
+    "context": "管理层收购(MBO): 目标公司管理层收购本公司，通常通过杠杆融资实现。",
+    "question": "管理层收购中，管理层如何获得收购资金？",
+    "golden_answer": "管理层通过自有资金和杠杆融资(银行借款)获得收购资金。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "management_buyout_financing",
+      "roles": [
+        "management",
+        "lender"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_control_cn007",
+    "domain": "control",
+    "source": "fr2kg",
+    "context": "股东表决权委托: 股东将其表决权委托给他人行使，被委托人按指示投票。",
+    "question": "股东委托表决权后，被委托人应如何投票？",
+    "golden_answer": "被委托人应按委托人的指示在股东大会上行使表决权。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "proxy_voting_obligation",
+      "roles": [
+        "shareholder",
+        "proxy"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_securities_cn001",
+    "domain": "securities",
+    "source": "fr2kg",
+    "context": "债券发行: 公司发行债券筹集资金，债券持有人成为公司债权人，享有还本付息权。",
+    "question": "债券持有人对公司有什么权利？",
+    "golden_answer": "债券持有人享有按期收回本金和利息的权利，是公司债权人。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "bondholder_creditor_rights",
+      "roles": [
+        "bondholder",
+        "issuer"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_securities_cn002",
+    "domain": "securities",
+    "source": "fr2kg",
+    "context": "股票发行: 公司发行股票，股东成为公司所有者，享有分红权和表决权。",
+    "question": "股东对公司有什么权利？",
+    "golden_answer": "股东享有分红权、表决权、剩余财产分配权等股东权利。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "shareholder_ownership_rights",
+      "roles": [
+        "shareholder",
+        "company"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_securities_cn003",
+    "domain": "securities",
+    "source": "fr2kg",
+    "context": "可转换债券: 持有人在一定条件下可将债券转换为公司股票。",
+    "question": "可转换债券持有人有什么选择权？",
+    "golden_answer": "持有人可选择持有债券收取利息，或在转换期内转换为公司股票。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "convertible_bond_holder_choice",
+      "roles": [
+        "bondholder",
+        "company"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_securities_cn004",
+    "domain": "securities",
+    "source": "fr2kg",
+    "context": "优先股: 优先股股东在分红和清算时优先于普通股股东。",
+    "question": "优先股股东相对普通股股东有什么优先权？",
+    "golden_answer": "优先股股东在股息分配和剩余财产分配上优先于普通股股东。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "preferred_shareholder_priority",
+      "roles": [
+        "preferred_shareholder",
+        "common_shareholder"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_securities_cn005",
+    "domain": "securities",
+    "source": "fr2kg",
+    "context": "股票期权: 授予员工在未来按约定价格购买公司股票的权利。",
+    "question": "股票期权持有人有什么权利？",
+    "golden_answer": "期权持有人有权在行权期内按约定价格购买公司股票，成为股东。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "option_holder_exercise_right",
+      "roles": [
+        "option_holder",
+        "company"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_banking_cn001",
+    "domain": "banking",
+    "source": "fr2kg",
+    "context": "存款合同: 存款人将货币存入银行，银行有义务按约定支付利息和归还本金。",
+    "question": "银行对存款人有什么义务？",
+    "golden_answer": "银行有义务按约定利率支付利息，并在存款人要求时归还本金。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "bank_depositor_obligation",
+      "roles": [
+        "bank",
+        "depositor"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_banking_cn002",
+    "domain": "banking",
+    "source": "fr2kg",
+    "context": "贷款合同: 借款人从银行获得贷款，按约定还本付息。",
+    "question": "借款人向银行有什么义务？",
+    "golden_answer": "借款人应按约定用途使用贷款，并按期还本付息。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "borrower_bank_obligation",
+      "roles": [
+        "borrower",
+        "bank"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_banking_cn003",
+    "domain": "banking",
+    "source": "fr2kg",
+    "context": "信用证: 银行应开证申请人请求，向受益人开立信用证，保证付款责任。",
+    "question": "开证行对受益人有什么义务？",
+    "golden_answer": "开证行应在受益人提交合格单据后，按信用证条款履行付款义务。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": true,
+      "role_direction": "issuing_bank_payment_obligation",
+      "roles": [
+        "issuing_bank",
+        "beneficiary",
+        "applicant"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_banking_cn004",
+    "domain": "banking",
+    "source": "fr2kg",
+    "context": "保函: 银行应申请人请求，向受益人开立保函，保证申请人履行义务。",
+    "question": "担保银行在什么情况下需向受益人付款？",
+    "golden_answer": "申请人未履行基础合同义务时，担保银行需向受益人履行付款责任。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": true,
+      "role_direction": "guarantee_bank_payment",
+      "roles": [
+        "guarantee_bank",
+        "beneficiary",
+        "applicant"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_banking_cn005",
+    "domain": "banking",
+    "source": "fr2kg",
+    "context": "银行承兑汇票: 银行承诺在汇票到期日向持票人支付票面金额。",
+    "question": "承兑银行对持票人有什么义务？",
+    "golden_answer": "承兑银行应在汇票到期日无条件向持票人支付票面金额。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": true,
+      "role_direction": "acceptance_bank_payment",
+      "roles": [
+        "acceptance_bank",
+        "holder"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_insurance_cn001",
+    "domain": "insurance",
+    "source": "fr2kg",
+    "context": "保险合同: 投保人支付保费，保险人在保险事故发生时承担赔付责任。",
+    "question": "保险人对投保人有什么义务？",
+    "golden_answer": "保险人在保险事故发生时，应按合同约定向被保险人承担赔付责任。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": true,
+      "role_direction": "insurer_pay_obligation",
+      "roles": [
+        "insurer",
+        "policyholder",
+        "insured"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_insurance_cn002",
+    "domain": "insurance",
+    "source": "fr2kg",
+    "context": "如实告知: 投保人在投保时应如实告知保险标的的重要情况。",
+    "question": "投保人对保险人有什么义务？",
+    "golden_answer": "投保人应履行如实告知义务，并按期支付保险费。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "policyholder_disclosure_obligation",
+      "roles": [
+        "policyholder",
+        "insurer"
+      ]
+    }
+  },
+  {
+    "id": "fr2kg_insurance_cn003",
+    "domain": "insurance",
+    "source": "fr2kg",
+    "context": "受益人: 保险合同中享有保险金请求权的人，可以是投保人或被保险人指定的人。",
+    "question": "保险受益人有什么权利？",
+    "golden_answer": "保险受益人在保险事故发生时享有保险金请求权。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "beneficiary_claim_right",
+      "roles": [
+        "beneficiary",
+        "insurer"
+      ]
+    }
+  }
+]

@@ -1,0 +1,452 @@
+[
+  {
+    "id": "omnieval_multihop_001",
+    "domain": "general",
+    "source": "omnieval",
+    "context": "工商银行2023年年报显示净利润增长5%，资产规模达到40万亿元。",
+    "question": "工商银行2023年的经营状况如何？",
+    "golden_answer": "工商银行2023年净利润增长5%，资产规模达到40万亿元，经营状况良好。",
+    "hidden_labels": {
+      "role_sensitive": false,
+      "right_obligation": "none",
+      "condition_trigger": false,
+      "role_direction": "",
+      "roles": []
+    }
+  },
+  {
+    "id": "omnieval_multihop_002",
+    "domain": "general",
+    "source": "omnieval",
+    "context": "央行下调存款准备金率0.5个百分点，释放约1万亿元长期资金。",
+    "question": "央行降准对银行有什么影响？",
+    "golden_answer": "央行降准释放约1万亿元长期资金，增加银行可贷资金，降低资金成本。",
+    "hidden_labels": {
+      "role_sensitive": false,
+      "right_obligation": "none",
+      "condition_trigger": false,
+      "role_direction": "",
+      "roles": []
+    }
+  },
+  {
+    "id": "omnieval_multihop_003",
+    "domain": "general",
+    "source": "omnieval",
+    "context": "A股市场2024年一季度成交额达到50万亿元，较去年同期增长20%。",
+    "question": "A股市场2024年一季度交易情况如何？",
+    "golden_answer": "A股市场2024年一季度成交额达50万亿元，同比增长20%，交易活跃。",
+    "hidden_labels": {
+      "role_sensitive": false,
+      "right_obligation": "none",
+      "condition_trigger": false,
+      "role_direction": "",
+      "roles": []
+    }
+  },
+  {
+    "id": "omnieval_multihop_004",
+    "domain": "general",
+    "source": "omnieval",
+    "context": "银保监会发布新规要求银行资本充足率不低于11.5%。",
+    "question": "银保监会对银行资本充足率有什么要求？",
+    "golden_answer": "银保监会要求银行资本充足率不低于11.5%，以保障银行稳健运营。",
+    "hidden_labels": {
+      "role_sensitive": false,
+      "right_obligation": "none",
+      "condition_trigger": false,
+      "role_direction": "",
+      "roles": []
+    }
+  },
+  {
+    "id": "omnieval_multihop_005",
+    "domain": "general",
+    "source": "omnieval",
+    "context": "美联储加息25个基点，联邦基金利率达到5.25%-5.5%区间。",
+    "question": "美联储最新利率是多少？",
+    "golden_answer": "美联储加息后联邦基金利率达到5.25%-5.5%区间。",
+    "hidden_labels": {
+      "role_sensitive": false,
+      "right_obligation": "none",
+      "condition_trigger": false,
+      "role_direction": "",
+      "roles": []
+    }
+  },
+  {
+    "id": "omnieval_multihop_006",
+    "domain": "macroeconomics",
+    "source": "omnieval",
+    "context": "2024年中国CPI同比上涨0.2%，PPI同比下降2.7%，呈现低通胀格局。",
+    "question": "2024年中国通胀形势有何特征？",
+    "golden_answer": "2024年中国CPI同比上涨0.2%，PPI同比下降2.7%，呈现低通胀格局，反映需求偏弱。",
+    "hidden_labels": {
+      "role_sensitive": false,
+      "right_obligation": "none",
+      "condition_trigger": false,
+      "role_direction": "",
+      "roles": []
+    }
+  },
+  {
+    "id": "omnieval_multihop_007",
+    "domain": "monetary_policy",
+    "source": "omnieval",
+    "context": "中国人民银行开展中期借贷便利(MLF)操作，向市场投放5000亿元，利率为2.5%。",
+    "question": "央行MLF操作的规模和利率分别是多少？",
+    "golden_answer": "央行开展MLF操作投放5000亿元，利率为2.5%。",
+    "hidden_labels": {
+      "role_sensitive": false,
+      "right_obligation": "none",
+      "condition_trigger": false,
+      "role_direction": "",
+      "roles": []
+    }
+  },
+  {
+    "id": "omnieval_multihop_008",
+    "domain": "banking_regulation",
+    "source": "omnieval",
+    "context": "巴塞尔协议III要求银行核心一级资本充足率不低于4.5%，资本充足率不低于8%，并设立2.5%的资本留存缓冲。",
+    "question": "Basel III对银行资本充足率有哪些核心要求？",
+    "golden_answer": "Basel III要求核心一级资本充足率不低于4.5%，资本充足率不低于8%，另设2.5%资本留存缓冲。",
+    "hidden_labels": {
+      "role_sensitive": false,
+      "right_obligation": "none",
+      "condition_trigger": false,
+      "role_direction": "",
+      "roles": []
+    }
+  },
+  {
+    "id": "omnieval_multihop_009",
+    "domain": "stock_market",
+    "source": "omnieval",
+    "context": "沪深300指数2024年全年涨幅为12.8%，其中第四季度贡献了大部分涨幅。",
+    "question": "沪深300指数2024年表现如何？",
+    "golden_answer": "沪深300指数2024年全年涨幅12.8%，第四季度贡献主要涨幅。",
+    "hidden_labels": {
+      "role_sensitive": false,
+      "right_obligation": "none",
+      "condition_trigger": false,
+      "role_direction": "",
+      "roles": []
+    }
+  },
+  {
+    "id": "omnieval_multihop_010",
+    "domain": "securities_law",
+    "source": "omnieval",
+    "context": "中国证监会修订《上市公司信息披露管理办法》，要求上市公司在重大事件发生后两个交易日内披露临时报告。",
+    "question": "上市公司重大事件的信息披露时限是多久？",
+    "golden_answer": "上市公司应在重大事件发生后两个交易日内披露临时报告。",
+    "hidden_labels": {
+      "role_sensitive": false,
+      "right_obligation": "none",
+      "condition_trigger": false,
+      "role_direction": "",
+      "roles": []
+    }
+  },
+  {
+    "id": "omnieval_multihop_011",
+    "domain": "insurance_regulation",
+    "source": "omnieval",
+    "context": "银保监会发布《保险公司偿付能力管理规定》，要求核心偿付能力充足率不低于50%，综合偿付能力充足率不低于100%。",
+    "question": "保险公司偿付能力的最低标准是什么？",
+    "golden_answer": "保险公司核心偿付能力充足率不低于50%，综合偿付能力充足率不低于100%。",
+    "hidden_labels": {
+      "role_sensitive": false,
+      "right_obligation": "none",
+      "condition_trigger": false,
+      "role_direction": "",
+      "roles": []
+    }
+  },
+  {
+    "id": "omnieval_multihop_012",
+    "domain": "macroeconomics",
+    "source": "omnieval",
+    "context": "2024年第三季度中国GDP同比增长4.6%，环比增长0.9%，消费对GDP增长的贡献率达到65%。",
+    "question": "2024年三季度中国经济增长的主要驱动力是什么？",
+    "golden_answer": "2024年三季度中国GDP同比增长4.6%，消费对GDP增长贡献率达65%，是主要驱动力。",
+    "hidden_labels": {
+      "role_sensitive": false,
+      "right_obligation": "none",
+      "condition_trigger": false,
+      "role_direction": "",
+      "roles": []
+    }
+  },
+  {
+    "id": "omnieval_multihop_013",
+    "domain": "financial_institutions",
+    "source": "omnieval",
+    "context": "中国设立金融监管总局，统一负责除证券业之外的金融业监管工作，取代原银保监会。",
+    "question": "金融监管总局的职责范围是什么？",
+    "golden_answer": "金融监管总局统一负责除证券业之外的金融业监管工作，取代原银保监会。",
+    "hidden_labels": {
+      "role_sensitive": false,
+      "right_obligation": "none",
+      "condition_trigger": false,
+      "role_direction": "",
+      "roles": []
+    }
+  },
+  {
+    "id": "omnieval_multihop_014",
+    "domain": "monetary_policy",
+    "source": "omnieval",
+    "context": "欧洲央行将主要再融资利率下调至4.25%，存款机制利率下调至3.75%，边际贷款利率下调至4.50%。",
+    "question": "What are the three key interest rates set by the ECB after the latest cut?",
+    "golden_answer": "After the latest cut, the ECB's main refinancing rate is 4.25%, deposit facility rate is 3.75%, and marginal lending rate is 4.50%.",
+    "hidden_labels": {
+      "role_sensitive": false,
+      "right_obligation": "none",
+      "condition_trigger": false,
+      "role_direction": "",
+      "roles": []
+    }
+  },
+  {
+    "id": "omnieval_multihop_015",
+    "domain": "banking_regulation",
+    "source": "omnieval",
+    "context": "中国实施存款保险制度，最高偿付限额为50万元人民币，覆盖99.6%的存款人。",
+    "question": "中国存款保险制度的偿付上限是多少？",
+    "golden_answer": "中国存款保险制度最高偿付限额为50万元人民币，覆盖99.6%的存款人。",
+    "hidden_labels": {
+      "role_sensitive": false,
+      "right_obligation": "none",
+      "condition_trigger": false,
+      "role_direction": "",
+      "roles": []
+    }
+  },
+  {
+    "id": "omnieval_multihop_016",
+    "domain": "stock_market",
+    "source": "omnieval",
+    "context": "科创板实行注册制，上市条件包括预计市值不低于人民币10亿元，最近两年净利润均为正且累计不低于5000万元。",
+    "question": "科创板上市对市值和净利润有什么要求？",
+    "golden_answer": "科创板要求预计市值不低于10亿元，最近两年净利润均为正且累计不低于5000万元。",
+    "hidden_labels": {
+      "role_sensitive": false,
+      "right_obligation": "none",
+      "condition_trigger": false,
+      "role_direction": "",
+      "roles": []
+    }
+  },
+  {
+    "id": "omnieval_multihop_017",
+    "domain": "securities_law",
+    "source": "omnieval",
+    "context": "The SEC adopted Rule 10b-5 under the Securities Exchange Act, prohibiting any act of fraud in connection with the purchase or sale of securities.",
+    "question": "What does SEC Rule 10b-5 prohibit?",
+    "golden_answer": "SEC Rule 10b-5 prohibits any act of fraud in connection with the purchase or sale of securities, including misstatements and omissions of material facts.",
+    "hidden_labels": {
+      "role_sensitive": false,
+      "right_obligation": "none",
+      "condition_trigger": false,
+      "role_direction": "",
+      "roles": []
+    }
+  },
+  {
+    "id": "omnieval_multihop_018",
+    "domain": "insurance_regulation",
+    "source": "omnieval",
+    "context": "中国车险综合改革后，交强险责任限额提高至20万元，商业车险保障范围扩大，保费整体下降约20%。",
+    "question": "车险综合改革后交强险责任限额和保费有何变化？",
+    "golden_answer": "车险综改后交强险责任限额提高至20万元，商业车险保障范围扩大，保费整体下降约20%。",
+    "hidden_labels": {
+      "role_sensitive": false,
+      "right_obligation": "none",
+      "condition_trigger": false,
+      "role_direction": "",
+      "roles": []
+    }
+  },
+  {
+    "id": "omnieval_multihop_019",
+    "domain": "macroeconomics",
+    "source": "omnieval",
+    "context": "2024年全球债务规模达到307万亿美元，占全球GDP的336%，其中发达经济体债务占比最高。",
+    "question": "2024年全球债务占GDP的比例是多少？",
+    "golden_answer": "2024年全球债务规模达307万亿美元，占全球GDP的336%。",
+    "hidden_labels": {
+      "role_sensitive": false,
+      "right_obligation": "none",
+      "condition_trigger": false,
+      "role_direction": "",
+      "roles": []
+    }
+  },
+  {
+    "id": "omnieval_multihop_020",
+    "domain": "financial_institutions",
+    "source": "omnieval",
+    "context": "亚洲基础设施投资银行(AIIB)成员数达到109个，累计批准项目投资超过400亿美元。",
+    "question": "亚投行目前的成员数量和投资规模如何？",
+    "golden_answer": "亚投行成员数达109个，累计批准项目投资超过400亿美元。",
+    "hidden_labels": {
+      "role_sensitive": false,
+      "right_obligation": "none",
+      "condition_trigger": false,
+      "role_direction": "",
+      "roles": []
+    }
+  },
+  {
+    "id": "omnieval_multihop_021",
+    "domain": "monetary_policy",
+    "source": "omnieval",
+    "context": "日本央行结束负利率政策，将基准利率上调至0.1%，这是日本自2016年以来首次加息。",
+    "question": "日本央行何时结束负利率政策？加息后的利率是多少？",
+    "golden_answer": "日本央行结束负利率政策，将基准利率上调至0.1%，为2016年以来首次加息。",
+    "hidden_labels": {
+      "role_sensitive": false,
+      "right_obligation": "none",
+      "condition_trigger": false,
+      "role_direction": "",
+      "roles": []
+    }
+  },
+  {
+    "id": "omnieval_multihop_022",
+    "domain": "banking_regulation",
+    "source": "omnieval",
+    "context": "The Dodd-Frank Act established the Financial Stability Oversight Council (FSOC) to identify and respond to threats to U.S. financial stability.",
+    "question": "What is the primary function of FSOC established under the Dodd-Frank Act?",
+    "golden_answer": "FSOC's primary function is to identify and respond to threats to U.S. financial stability, providing comprehensive monitoring of the financial system.",
+    "hidden_labels": {
+      "role_sensitive": false,
+      "right_obligation": "none",
+      "condition_trigger": false,
+      "role_direction": "",
+      "roles": []
+    }
+  },
+  {
+    "id": "omnieval_multihop_023",
+    "domain": "stock_market",
+    "source": "omnieval",
+    "context": "北交所上市公司数量突破200家，总市值超过3000亿元，主要服务于创新型中小企业。",
+    "question": "北交所的服务定位和市场规模如何？",
+    "golden_answer": "北交所主要服务创新型中小企业，上市公司超200家，总市值超3000亿元。",
+    "hidden_labels": {
+      "role_sensitive": false,
+      "right_obligation": "none",
+      "condition_trigger": false,
+      "role_direction": "",
+      "roles": []
+    }
+  },
+  {
+    "id": "omnieval_multihop_024",
+    "domain": "securities_law",
+    "source": "omnieval",
+    "context": "新《证券法》实施全面注册制，取消发审委制度，由证券交易所负责审核发行申请。",
+    "question": "全面注册制下谁负责审核发行申请？",
+    "golden_answer": "全面注册制下取消发审委制度，由证券交易所负责审核发行申请。",
+    "hidden_labels": {
+      "role_sensitive": false,
+      "right_obligation": "none",
+      "condition_trigger": false,
+      "role_direction": "",
+      "roles": []
+    }
+  },
+  {
+    "id": "omnieval_multihop_025",
+    "domain": "insurance_regulation",
+    "source": "omnieval",
+    "context": "Solvency II is the EU's regulatory framework for insurance, requiring insurers to hold capital against three pillars: quantitative requirements, qualitative supervision, and disclosure.",
+    "question": "What are the three pillars of Solvency II?",
+    "golden_answer": "Solvency II consists of three pillars: Pillar 1 (quantitative capital requirements), Pillar 2 (qualitative supervisory review), and Pillar 3 (market disclosure and transparency).",
+    "hidden_labels": {
+      "role_sensitive": false,
+      "right_obligation": "none",
+      "condition_trigger": false,
+      "role_direction": "",
+      "roles": []
+    }
+  },
+  {
+    "id": "omnieval_multihop_026",
+    "domain": "macroeconomics",
+    "source": "omnieval",
+    "context": "2024年中国外汇储备规模稳定在3.1万亿美元左右，人民币汇率在7.0-7.3区间波动。",
+    "question": "2024年中国外汇储备和人民币汇率的基本情况？",
+    "golden_answer": "2024年中国外汇储备稳定在3.1万亿美元左右，人民币汇率在7.0-7.3区间波动。",
+    "hidden_labels": {
+      "role_sensitive": false,
+      "right_obligation": "none",
+      "condition_trigger": false,
+      "role_direction": "",
+      "roles": []
+    }
+  },
+  {
+    "id": "omnieval_multihop_027",
+    "domain": "financial_institutions",
+    "source": "omnieval",
+    "context": "SWIFT系统日均处理金融报文超过4500万条，覆盖200多个国家和地区的11000多家金融机构。",
+    "question": "SWIFT系统的全球覆盖范围如何？",
+    "golden_answer": "SWIFT系统覆盖200多个国家和地区的11000多家金融机构，日均处理报文超4500万条。",
+    "hidden_labels": {
+      "role_sensitive": false,
+      "right_obligation": "none",
+      "condition_trigger": false,
+      "role_direction": "",
+      "roles": []
+    }
+  },
+  {
+    "id": "omnieval_multihop_028",
+    "domain": "monetary_policy",
+    "source": "omnieval",
+    "context": "中国央行创设碳减排支持工具，向金融机构提供低成本资金，利率为1.75%，支持清洁能源等领域。",
+    "question": "央行碳减排支持工具的利率和支持领域是什么？",
+    "golden_answer": "央行碳减排支持工具利率为1.75%，支持清洁能源等碳减排重点领域。",
+    "hidden_labels": {
+      "role_sensitive": false,
+      "right_obligation": "none",
+      "condition_trigger": false,
+      "role_direction": "",
+      "roles": []
+    }
+  },
+  {
+    "id": "omnieval_multihop_029",
+    "domain": "banking_regulation",
+    "source": "omnieval",
+    "context": "The Basel Committee introduced the Net Stable Funding Ratio (NSFR) requiring banks to maintain stable funding profiles, with a minimum ratio of 100%.",
+    "question": "What is the minimum NSFR requirement under Basel III?",
+    "golden_answer": "The minimum Net Stable Funding Ratio (NSFR) requirement under Basel III is 100%, ensuring banks maintain stable funding profiles relative to their liquidity needs.",
+    "hidden_labels": {
+      "role_sensitive": false,
+      "right_obligation": "none",
+      "condition_trigger": false,
+      "role_direction": "",
+      "roles": []
+    }
+  },
+  {
+    "id": "omnieval_multihop_030",
+    "domain": "stock_market",
+    "source": "omnieval",
+    "context": "港股通南向资金2024年净流入超过3000亿港元，主要配置银行、能源和科技板块。",
+    "question": "2024年港股通南向资金的流向和配置偏好如何？",
+    "golden_answer": "2024年港股通南向资金净流入超3000亿港元，主要配置银行、能源和科技板块。",
+    "hidden_labels": {
+      "role_sensitive": false,
+      "right_obligation": "none",
+      "condition_trigger": false,
+      "role_direction": "",
+      "roles": []
+    }
+  }
+]

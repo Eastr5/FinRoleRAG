@@ -1,0 +1,3983 @@
+[
+  {
+    "id": "cuad_employment_q001",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_employment",
+    "context": "EMPLOYMENT: Employee must devote full working time and attention to Employer's business.",
+    "question": "What time commitment does Employee have?",
+    "gold_answer": "Employee must devote full working time and attention to Employer's business during employment.",
+    "acceptable_answers": [
+      "Employee must devote full working time and attention to Employer's business during employment."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "EMPLOYMENT: Employee must devote full working time and attention to Employer's business.",
+        "span_start": 0,
+        "span_end": 88
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Employee",
+        "Employer"
+      ],
+      "condition_trigger": false,
+      "directionality": "employee_time_commitment",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_employment_q002",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_employment",
+    "context": "EMPLOYMENT: Employee cannot work for competitors during employment and 12 months after.",
+    "question": "What restrictions does Employee have on outside work?",
+    "gold_answer": "Employee cannot work for competitors during employment and for 12 months after termination.",
+    "acceptable_answers": [
+      "Employee cannot work for competitors during employment and for 12 months after termination."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "EMPLOYMENT: Employee cannot work for competitors during employment and 12 months after.",
+        "span_start": 0,
+        "span_end": 87
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Employee",
+        "Employer"
+      ],
+      "condition_trigger": true,
+      "directionality": "employee_non_compete",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_factoring_q001",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_factoring",
+    "context": "FACTORING AGREEMENT: Factor (ABC Factors) purchases accounts receivable from Seller (Manufacturing Company) on non-recourse basis.",
+    "question": "What does Factor purchase from Seller?",
+    "gold_answer": "Factor purchases all of Seller's accounts receivable on a non-recourse basis.",
+    "acceptable_answers": [
+      "Factor purchases all of Seller's accounts receivable on a non-recourse basis."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "FACTORING AGREEMENT: Factor (ABC Factors) purchases accounts receivable from Seller (Manufacturing Company) on non-recourse basis.",
+        "span_start": 0,
+        "span_end": 130
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Factor",
+        "Seller"
+      ],
+      "condition_trigger": false,
+      "directionality": "factor_purchases_receivables",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_factoring_q002",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_factoring",
+    "context": "FACTORING AGREEMENT: Factor pays Seller 85% of face value of receivables.",
+    "question": "How much does Factor pay Seller for receivables?",
+    "gold_answer": "Factor pays Seller an amount equal to 85% of the face value of each account receivable purchased.",
+    "acceptable_answers": [
+      "Factor pays Seller an amount equal to 85% of the face value of each account receivable purchased."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "FACTORING AGREEMENT: Factor pays Seller 85% of face value of receivables.",
+        "span_start": 0,
+        "span_end": 73
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Factor",
+        "Seller"
+      ],
+      "condition_trigger": false,
+      "directionality": "factor_payment_obligation",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_factoring_q003",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_factoring",
+    "context": "FACTORING AGREEMENT: Factor has exclusive right to collect all purchased receivables.",
+    "question": "Who collects the receivables from Debtor?",
+    "gold_answer": "Factor has the exclusive right to collect all accounts receivable purchased from Seller.",
+    "acceptable_answers": [
+      "Factor has the exclusive right to collect all accounts receivable purchased from Seller."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "direction",
+    "supports": [
+      {
+        "span_text": "FACTORING AGREEMENT: Factor has exclusive right to collect all purchased receivables.",
+        "span_start": 0,
+        "span_end": 85
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Factor",
+        "Seller",
+        "Debtor"
+      ],
+      "condition_trigger": false,
+      "directionality": "factor_collection_right",
+      "transition": "none",
+      "difficulty": "hard",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_factoring_q004",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_factoring",
+    "context": "FACTORING AGREEMENT: Seller must notify each Debtor that receivables are assigned to Factor.",
+    "question": "What obligation does Seller have regarding Debtor notification?",
+    "gold_answer": "Seller must notify each account Debtor that the receivable has been assigned to Factor and payment should be made to Factor.",
+    "acceptable_answers": [
+      "Seller must notify each account Debtor that the receivable has been assigned to Factor and payment should be made to Factor."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "FACTORING AGREEMENT: Seller must notify each Debtor that receivables are assigned to Factor.",
+        "span_start": 0,
+        "span_end": 92
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Seller",
+        "Factor",
+        "Debtor"
+      ],
+      "condition_trigger": false,
+      "directionality": "seller_notification_obligation",
+      "transition": "none",
+      "difficulty": "hard",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_factoring_q005",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_factoring",
+    "context": "FACTORING AGREEMENT: If receivable is not paid within 90 days due to dispute, Seller must repurchase at face value.",
+    "question": "What happens if Debtor disputes and doesn't pay receivable?",
+    "gold_answer": "Seller must repurchase the disputed receivable at its face value if not paid within 90 days.",
+    "acceptable_answers": [
+      "Seller must repurchase the disputed receivable at its face value if not paid within 90 days."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "condition_trigger",
+    "supports": [
+      {
+        "span_text": "FACTORING AGREEMENT: If receivable is not paid within 90 days due to dispute, Seller must repurchase at face value.",
+        "span_start": 0,
+        "span_end": 115
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Seller",
+        "Factor",
+        "Debtor"
+      ],
+      "condition_trigger": true,
+      "directionality": "seller_repurchase_obligation",
+      "transition": "none",
+      "difficulty": "hard",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_factoring_q006",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_factoring",
+    "context": "FACTORING: Factor may reject any receivable that doesn't meet credit standards.",
+    "question": "Can Factor reject certain receivables?",
+    "gold_answer": "Yes, Factor may reject receivables that don't meet its credit standards or eligibility criteria.",
+    "acceptable_answers": [
+      "Yes, Factor may reject receivables that don't meet its credit standards or eligibility criteria."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "FACTORING: Factor may reject any receivable that doesn't meet credit standards.",
+        "span_start": 0,
+        "span_end": 79
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Factor",
+        "Seller"
+      ],
+      "condition_trigger": false,
+      "directionality": "factor_rejection_right",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_factoring_q007",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_factoring",
+    "context": "FACTORING: Seller warrants that all receivables are valid and legally enforceable.",
+    "question": "What does Seller warrant about the receivables?",
+    "gold_answer": "Seller warrants that all receivables are valid, legally enforceable, and free from disputes.",
+    "acceptable_answers": [
+      "Seller warrants that all receivables are valid, legally enforceable, and free from disputes."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "FACTORING: Seller warrants that all receivables are valid and legally enforceable.",
+        "span_start": 0,
+        "span_end": 82
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Seller",
+        "Factor"
+      ],
+      "condition_trigger": false,
+      "directionality": "seller_warranty_obligation",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_factoring_q008",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_factoring",
+    "context": "FACTORING: Factor charges 3% factoring fee on the face value of receivables.",
+    "question": "What fees does Factor charge?",
+    "gold_answer": "Factor charges a 3% factoring fee on the face value of receivables purchased.",
+    "acceptable_answers": [
+      "Factor charges a 3% factoring fee on the face value of receivables purchased."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "FACTORING: Factor charges 3% factoring fee on the face value of receivables.",
+        "span_start": 0,
+        "span_end": 76
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Factor",
+        "Seller"
+      ],
+      "condition_trigger": false,
+      "directionality": "factor_fee_structure",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_guarantee_q001",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_guarantee",
+    "context": "GUARANTEE AGREEMENT: Guarantor (ABC Corp) guarantees Borrower (DEF Company) obligations to Lender (XYZ Bank).",
+    "question": "What obligation does the Guarantor have if Borrower defaults?",
+    "gold_answer": "Guarantor must pay the outstanding debt to Lender upon Borrower's default.",
+    "acceptable_answers": [
+      "Guarantor must pay the outstanding debt to Lender upon Borrower's default."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "condition_trigger",
+    "supports": [
+      {
+        "span_text": "GUARANTEE AGREEMENT: Guarantor (ABC Corp) guarantees Borrower (DEF Company) obligations to Lender (XYZ Bank).",
+        "span_start": 0,
+        "span_end": 109
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Guarantor",
+        "Borrower",
+        "Lender"
+      ],
+      "condition_trigger": true,
+      "directionality": "guarantor_pays_for_borrower",
+      "transition": "none",
+      "difficulty": "hard",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_guarantee_q002",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_guarantee",
+    "context": "GUARANTEE AGREEMENT: Guarantor unconditionally guarantees all obligations of Borrower to Lender.",
+    "question": "What rights does Guarantor acquire after paying the debt?",
+    "gold_answer": "Guarantor acquires subrogation rights and can claim reimbursement from Borrower.",
+    "acceptable_answers": [
+      "Guarantor acquires subrogation rights and can claim reimbursement from Borrower."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_transition",
+    "supports": [
+      {
+        "span_text": "GUARANTEE AGREEMENT: Guarantor unconditionally guarantees all obligations of Borrower to Lender.",
+        "span_start": 0,
+        "span_end": 96
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Guarantor",
+        "Borrower",
+        "Lender"
+      ],
+      "condition_trigger": true,
+      "directionality": "guarantor_becomes_subrogee",
+      "transition": "guarantor_becomes_subrogee",
+      "difficulty": "hard",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_guarantee_q003",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_guarantee",
+    "context": "GUARANTEE AGREEMENT: This is a continuing guarantee remaining in effect until all obligations are paid.",
+    "question": "When does Guarantor's obligation end?",
+    "gold_answer": "Guarantor's obligation ends only when all Borrower's obligations have been paid in full.",
+    "acceptable_answers": [
+      "Guarantor's obligation ends only when all Borrower's obligations have been paid in full."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "GUARANTEE AGREEMENT: This is a continuing guarantee remaining in effect until all obligations are paid.",
+        "span_start": 0,
+        "span_end": 103
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Guarantor"
+      ],
+      "condition_trigger": false,
+      "directionality": "guarantor_obligation_duration",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_guarantee_q004",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_guarantee",
+    "context": "GUARANTEE AGREEMENT: Upon default by Borrower, Lender may proceed against Guarantor without first proceeding against Borrower.",
+    "question": "Can Lender directly demand payment from Guarantor without suing Borrower first?",
+    "gold_answer": "Yes, Lender can proceed directly against Guarantor without first proceeding against Borrower.",
+    "acceptable_answers": [
+      "Yes, Lender can proceed directly against Guarantor without first proceeding against Borrower."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "GUARANTEE AGREEMENT: Upon default by Borrower, Lender may proceed against Guarantor without first proceeding against Borrower.",
+        "span_start": 0,
+        "span_end": 126
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Lender",
+        "Guarantor",
+        "Borrower"
+      ],
+      "condition_trigger": true,
+      "directionality": "lender_bypasses_borrower",
+      "transition": "none",
+      "difficulty": "hard",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_guarantee_q005",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_guarantee",
+    "context": "GUARANTEE AGREEMENT: Guarantor waives all defenses and agrees to unconditional guarantee.",
+    "question": "Can Guarantor refuse payment by claiming Borrower's defenses?",
+    "gold_answer": "No, Guarantor waives all defenses and must pay unconditionally.",
+    "acceptable_answers": [
+      "No, Guarantor waives all defenses and must pay unconditionally."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "direction",
+    "supports": [
+      {
+        "span_text": "GUARANTEE AGREEMENT: Guarantor waives all defenses and agrees to unconditional guarantee.",
+        "span_start": 0,
+        "span_end": 89
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Guarantor"
+      ],
+      "condition_trigger": false,
+      "directionality": "guarantor_no_defenses",
+      "transition": "none",
+      "difficulty": "medium",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_guarantee_q006",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_guarantee",
+    "context": "GUARANTEE: Guarantor waives right to require Lender to first proceed against Borrower.",
+    "question": "Can Guarantor require Lender to sue Borrower first?",
+    "gold_answer": "No, Guarantor waives this right and Lender can proceed directly against Guarantor.",
+    "acceptable_answers": [
+      "No, Guarantor waives this right and Lender can proceed directly against Guarantor."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "GUARANTEE: Guarantor waives right to require Lender to first proceed against Borrower.",
+        "span_start": 0,
+        "span_end": 86
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Guarantor",
+        "Lender",
+        "Borrower"
+      ],
+      "condition_trigger": false,
+      "directionality": "guarantor_waives_proceeding",
+      "transition": "none",
+      "difficulty": "hard",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_guarantee_q007",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_guarantee",
+    "context": "GUARANTEE: Guarantor's liability is limited to $5,000,000 plus interest and costs.",
+    "question": "What is the maximum amount Guarantor is liable for?",
+    "gold_answer": "Guarantor's liability is limited to $5,000,000 plus interest and costs.",
+    "acceptable_answers": [
+      "Guarantor's liability is limited to $5,000,000 plus interest and costs."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "GUARANTEE: Guarantor's liability is limited to $5,000,000 plus interest and costs.",
+        "span_start": 0,
+        "span_end": 82
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Guarantor"
+      ],
+      "condition_trigger": false,
+      "directionality": "guarantor_liability_cap",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_guarantee_q008",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_guarantee",
+    "context": "GUARANTEE: This guarantee terminates upon Borrower's full payment of all obligations.",
+    "question": "When does this guarantee terminate?",
+    "gold_answer": "This guarantee terminates only when Borrower has fully paid all obligations to Lender.",
+    "acceptable_answers": [
+      "This guarantee terminates only when Borrower has fully paid all obligations to Lender."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "condition_trigger",
+    "supports": [
+      {
+        "span_text": "GUARANTEE: This guarantee terminates upon Borrower's full payment of all obligations.",
+        "span_start": 0,
+        "span_end": 85
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Guarantor",
+        "Borrower",
+        "Lender"
+      ],
+      "condition_trigger": true,
+      "directionality": "guarantee_termination",
+      "transition": "none",
+      "difficulty": "hard",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_guarantee_q009",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_guarantee",
+    "context": "GUARANTEE: Lender may extend credit to Borrower without Guarantor's consent.",
+    "question": "Does Guarantor need to consent to Lender's extensions to Borrower?",
+    "gold_answer": "No, Lender may extend credit to Borrower without Guarantor's consent, and guarantee remains in effect.",
+    "acceptable_answers": [
+      "No, Lender may extend credit to Borrower without Guarantor's consent, and guarantee remains in effect."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "GUARANTEE: Lender may extend credit to Borrower without Guarantor's consent.",
+        "span_start": 0,
+        "span_end": 76
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Lender",
+        "Guarantor",
+        "Borrower"
+      ],
+      "condition_trigger": false,
+      "directionality": "lender_extension_right",
+      "transition": "none",
+      "difficulty": "hard",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_guarantee_q010",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_guarantee",
+    "context": "GUARANTEE: Guarantor's obligations are independent of Borrower's obligations.",
+    "question": "Is Guarantor's obligation dependent on Borrower's obligation?",
+    "gold_answer": "No, Guarantor's obligation is independent and primary, not secondary to Borrower's obligation.",
+    "acceptable_answers": [
+      "No, Guarantor's obligation is independent and primary, not secondary to Borrower's obligation."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "GUARANTEE: Guarantor's obligations are independent of Borrower's obligations.",
+        "span_start": 0,
+        "span_end": 77
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Guarantor",
+        "Borrower"
+      ],
+      "condition_trigger": false,
+      "directionality": "guarantor_primary_obligation",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_investment_q001",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_investment",
+    "context": "INVESTMENT AGREEMENT: Investor (Venture Capital) invests $10M in Company for 20% equity stake.",
+    "question": "What rights does Investor acquire?",
+    "gold_answer": "Investor acquires 20% equity stake, voting rights, and potentially board representation.",
+    "acceptable_answers": [
+      "Investor acquires 20% equity stake, voting rights, and potentially board representation."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_transition",
+    "supports": [
+      {
+        "span_text": "INVESTMENT AGREEMENT: Investor (Venture Capital) invests $10M in Company for 20% equity stake.",
+        "span_start": 0,
+        "span_end": 94
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Investor",
+        "Company"
+      ],
+      "condition_trigger": false,
+      "directionality": "investor_equity_rights",
+      "transition": "investor_equity_rights",
+      "difficulty": "hard",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_investment_q002",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_investment",
+    "context": "INVESTMENT AGREEMENT: Company must provide quarterly financial reports to Investor.",
+    "question": "What obligation does Company have to Investor?",
+    "gold_answer": "Company must provide quarterly financial reports and maintain transparency with Investor.",
+    "acceptable_answers": [
+      "Company must provide quarterly financial reports and maintain transparency with Investor."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "INVESTMENT AGREEMENT: Company must provide quarterly financial reports to Investor.",
+        "span_start": 0,
+        "span_end": 83
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Company",
+        "Investor"
+      ],
+      "condition_trigger": false,
+      "directionality": "company_reporting_obligation",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_investment_q003",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_investment",
+    "context": "INVESTMENT AGREEMENT: Investor has right to appoint one director to Company's board.",
+    "question": "Can Investor participate in Company's governance?",
+    "gold_answer": "Yes, Investor has the right to appoint one director to Company's board of directors.",
+    "acceptable_answers": [
+      "Yes, Investor has the right to appoint one director to Company's board of directors."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "INVESTMENT AGREEMENT: Investor has right to appoint one director to Company's board.",
+        "span_start": 0,
+        "span_end": 84
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Investor",
+        "Company"
+      ],
+      "condition_trigger": false,
+      "directionality": "investor_board_right",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_investment_q004",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_investment",
+    "context": "INVESTMENT: Investor has anti-dilution rights to maintain ownership percentage in future rounds.",
+    "question": "What rights does Investor have in future funding rounds?",
+    "gold_answer": "Investor has anti-dilution rights to maintain ownership percentage in future funding rounds.",
+    "acceptable_answers": [
+      "Investor has anti-dilution rights to maintain ownership percentage in future funding rounds."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "INVESTMENT: Investor has anti-dilution rights to maintain ownership percentage in future rounds.",
+        "span_start": 0,
+        "span_end": 96
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Investor",
+        "Company"
+      ],
+      "condition_trigger": true,
+      "directionality": "investor_anti_dilution_right",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_investment_q005",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_investment",
+    "context": "INVESTMENT: Company cannot sell major assets without Investor's consent.",
+    "question": "What restrictions does Company have on asset sales?",
+    "gold_answer": "Company cannot sell, lease, or transfer major assets exceeding $1M without Investor's consent.",
+    "acceptable_answers": [
+      "Company cannot sell, lease, or transfer major assets exceeding $1M without Investor's consent."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "INVESTMENT: Company cannot sell major assets without Investor's consent.",
+        "span_start": 0,
+        "span_end": 72
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Company",
+        "Investor"
+      ],
+      "condition_trigger": false,
+      "directionality": "company_asset_restriction",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_investment_q006",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_investment",
+    "context": "INVESTMENT: Investor has drag-along rights to force minority shareholders to sell.",
+    "question": "What are drag-along rights?",
+    "gold_answer": "Drag-along rights allow Investor to force minority shareholders to sell their shares in a sale event.",
+    "acceptable_answers": [
+      "Drag-along rights allow Investor to force minority shareholders to sell their shares in a sale event."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "INVESTMENT: Investor has drag-along rights to force minority shareholders to sell.",
+        "span_start": 0,
+        "span_end": 82
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Investor",
+        "shareholder"
+      ],
+      "condition_trigger": true,
+      "directionality": "investor_drag_along",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_lease_q001",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_lease",
+    "context": "LEASE AGREEMENT: Lessor (Property Owner) leases premises to Lessee (Tenant) for 5-year term at monthly rent.",
+    "question": "What obligation does Lessee have?",
+    "gold_answer": "Lessee must pay monthly rent and maintain the premises in good condition.",
+    "acceptable_answers": [
+      "Lessee must pay monthly rent and maintain the premises in good condition."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "LEASE AGREEMENT: Lessor (Property Owner) leases premises to Lessee (Tenant) for 5-year term at monthly rent.",
+        "span_start": 0,
+        "span_end": 108
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Lessee",
+        "Lessor"
+      ],
+      "condition_trigger": false,
+      "directionality": "lessee_rent_obligation",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_lease_q002",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_lease",
+    "context": "LEASE AGREEMENT: Lessee has option to renew lease for additional 2 years at same rent.",
+    "question": "What right does Lessee have at lease expiration?",
+    "gold_answer": "Lessee has the right to renew the lease for an additional 2 years at the same rental rate.",
+    "acceptable_answers": [
+      "Lessee has the right to renew the lease for an additional 2 years at the same rental rate."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "LEASE AGREEMENT: Lessee has option to renew lease for additional 2 years at same rent.",
+        "span_start": 0,
+        "span_end": 86
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Lessee"
+      ],
+      "condition_trigger": true,
+      "directionality": "lessee_renewal_right",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_lease_q003",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_lease",
+    "context": "LEASE AGREEMENT: Upon Lessee's default, Lessor may terminate lease and evict Lessee.",
+    "question": "What can Lessor do if Lessee fails to pay rent?",
+    "gold_answer": "Lessor may terminate the lease agreement and evict Lessee upon default.",
+    "acceptable_answers": [
+      "Lessor may terminate the lease agreement and evict Lessee upon default."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "condition_trigger",
+    "supports": [
+      {
+        "span_text": "LEASE AGREEMENT: Upon Lessee's default, Lessor may terminate lease and evict Lessee.",
+        "span_start": 0,
+        "span_end": 84
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Lessor",
+        "Lessee"
+      ],
+      "condition_trigger": true,
+      "directionality": "lessor_termination_right",
+      "transition": "none",
+      "difficulty": "hard",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_lease_q004",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_lease",
+    "context": "LEASE: Lessee is responsible for all utilities and maintenance costs.",
+    "question": "Who pays for utilities and maintenance?",
+    "gold_answer": "Lessee is responsible for paying all utilities, maintenance, and operational costs.",
+    "acceptable_answers": [
+      "Lessee is responsible for paying all utilities, maintenance, and operational costs."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "direction",
+    "supports": [
+      {
+        "span_text": "LEASE: Lessee is responsible for all utilities and maintenance costs.",
+        "span_start": 0,
+        "span_end": 69
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Lessee"
+      ],
+      "condition_trigger": false,
+      "directionality": "lessee_utility_responsibility",
+      "transition": "none",
+      "difficulty": "medium",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_lease_q005",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_lease",
+    "context": "LEASE: Lessor warrants that premises are fit for Lessee's intended use.",
+    "question": "What does Lessor warrant about the premises?",
+    "gold_answer": "Lessor warrants that the premises are fit for Lessee's intended use and comply with regulations.",
+    "acceptable_answers": [
+      "Lessor warrants that the premises are fit for Lessee's intended use and comply with regulations."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "LEASE: Lessor warrants that premises are fit for Lessee's intended use.",
+        "span_start": 0,
+        "span_end": 71
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Lessor",
+        "Lessee"
+      ],
+      "condition_trigger": false,
+      "directionality": "lessor_warranty",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_lease_q006",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_lease",
+    "context": "LEASE: Lessee cannot sublease premises without Lessor's prior written consent.",
+    "question": "Can Lessee sublease the premises?",
+    "gold_answer": "No, Lessee cannot sublease the premises without prior written consent from Lessor.",
+    "acceptable_answers": [
+      "No, Lessee cannot sublease the premises without prior written consent from Lessor."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "LEASE: Lessee cannot sublease premises without Lessor's prior written consent.",
+        "span_start": 0,
+        "span_end": 78
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Lessee",
+        "Lessor"
+      ],
+      "condition_trigger": false,
+      "directionality": "lessee_sublease_restriction",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_loan_q001",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_loan",
+    "context": "LOAN AGREEMENT: Lender (First National Bank) commits $5M loan to Borrower (Tech Startup Inc) at 5% annual interest.",
+    "question": "What is Borrower's obligation regarding interest payments?",
+    "gold_answer": "Borrower must pay interest at 5% per annum on the outstanding principal balance.",
+    "acceptable_answers": [
+      "Borrower must pay interest at 5% per annum on the outstanding principal balance."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "direction",
+    "supports": [
+      {
+        "span_text": "LOAN AGREEMENT: Lender (First National Bank) commits $5M loan to Borrower (Tech Startup Inc) at 5% annual interest.",
+        "span_start": 0,
+        "span_end": 115
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Borrower",
+        "Lender"
+      ],
+      "condition_trigger": false,
+      "directionality": "borrower_pays_interest",
+      "transition": "none",
+      "difficulty": "medium",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_loan_q002",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_loan",
+    "context": "LOAN AGREEMENT: Borrower shall repay in 60 monthly installments starting February 1, 2024.",
+    "question": "When must Borrower start making repayments?",
+    "gold_answer": "Borrower must start repayments on February 1, 2024.",
+    "acceptable_answers": [
+      "Borrower must start repayments on February 1, 2024."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "LOAN AGREEMENT: Borrower shall repay in 60 monthly installments starting February 1, 2024.",
+        "span_start": 0,
+        "span_end": 90
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Borrower"
+      ],
+      "condition_trigger": false,
+      "directionality": "borrower_repayment_schedule",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_loan_q003",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_loan",
+    "context": "LOAN AGREEMENT: Borrower grants Lender security interest in all assets including equipment and inventory.",
+    "question": "What collateral does Lender have?",
+    "gold_answer": "Lender has security interest in all Borrower's assets, including equipment, inventory, and accounts receivable.",
+    "acceptable_answers": [
+      "Lender has security interest in all Borrower's assets, including equipment, inventory, and accounts receivable."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "LOAN AGREEMENT: Borrower grants Lender security interest in all assets including equipment and inventory.",
+        "span_start": 0,
+        "span_end": 105
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Lender",
+        "Borrower"
+      ],
+      "condition_trigger": false,
+      "directionality": "lender_security_interest",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_loan_q004",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_loan",
+    "context": "LOAN AGREEMENT: Event of Default occurs if Borrower fails to make payment when due.",
+    "question": "What triggers an Event of Default?",
+    "gold_answer": "Event of Default is triggered when Borrower fails to make any payment when due or breaches any covenant.",
+    "acceptable_answers": [
+      "Event of Default is triggered when Borrower fails to make any payment when due or breaches any covenant."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "LOAN AGREEMENT: Event of Default occurs if Borrower fails to make payment when due.",
+        "span_start": 0,
+        "span_end": 83
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Borrower"
+      ],
+      "condition_trigger": true,
+      "directionality": "borrower_default_trigger",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_loan_q005",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_loan",
+    "context": "LOAN AGREEMENT: Upon default, Lender may declare Loan immediately due and payable.",
+    "question": "What right does Lender have upon Borrower's default?",
+    "gold_answer": "Lender may declare the entire Loan immediately due and payable, take possession of collateral, or exercise legal remedies.",
+    "acceptable_answers": [
+      "Lender may declare the entire Loan immediately due and payable, take possession of collateral, or exercise legal remedies."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "condition_trigger",
+    "supports": [
+      {
+        "span_text": "LOAN AGREEMENT: Upon default, Lender may declare Loan immediately due and payable.",
+        "span_start": 0,
+        "span_end": 82
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Lender",
+        "Borrower"
+      ],
+      "condition_trigger": true,
+      "directionality": "lender_acceleration_right",
+      "transition": "none",
+      "difficulty": "hard",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_loan_q006",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_loan",
+    "context": "LOAN AGREEMENT: Borrower must maintain collateral coverage ratio of at least 1.5x.",
+    "question": "What obligation does Borrower have regarding collateral?",
+    "gold_answer": "Borrower must maintain collateral coverage ratio of at least 1.5 times the loan amount.",
+    "acceptable_answers": [
+      "Borrower must maintain collateral coverage ratio of at least 1.5 times the loan amount."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "LOAN AGREEMENT: Borrower must maintain collateral coverage ratio of at least 1.5x.",
+        "span_start": 0,
+        "span_end": 82
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Borrower"
+      ],
+      "condition_trigger": false,
+      "directionality": "borrower_collateral_maintenance",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_loan_q007",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_loan",
+    "context": "LOAN AGREEMENT: Lender has right to inspect Borrower's books and records during business hours.",
+    "question": "Can Lender inspect Borrower's financial records?",
+    "gold_answer": "Yes, Lender has the right to inspect Borrower's books, records, and financial statements during reasonable business hours.",
+    "acceptable_answers": [
+      "Yes, Lender has the right to inspect Borrower's books, records, and financial statements during reasonable business hours."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "LOAN AGREEMENT: Lender has right to inspect Borrower's books and records during business hours.",
+        "span_start": 0,
+        "span_end": 95
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Lender",
+        "Borrower"
+      ],
+      "condition_trigger": false,
+      "directionality": "lender_inspection_right",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_loan_q008",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_loan",
+    "context": "LOAN: Borrower must maintain debt service coverage ratio (DSCR) of at least 1.2x.",
+    "question": "What financial ratio must Borrower maintain?",
+    "gold_answer": "Borrower must maintain DSCR of at least 1.2x to ensure ability to service debt.",
+    "acceptable_answers": [
+      "Borrower must maintain DSCR of at least 1.2x to ensure ability to service debt."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "LOAN: Borrower must maintain debt service coverage ratio (DSCR) of at least 1.2x.",
+        "span_start": 0,
+        "span_end": 81
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Borrower"
+      ],
+      "condition_trigger": false,
+      "directionality": "borrower_dscr_requirement",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_loan_q009",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_loan",
+    "context": "LOAN: Lender may assign loan to third party without Borrower's consent.",
+    "question": "Can Lender transfer the loan to another party?",
+    "gold_answer": "Yes, Lender may assign or transfer the loan to any third party without Borrower's consent.",
+    "acceptable_answers": [
+      "Yes, Lender may assign or transfer the loan to any third party without Borrower's consent."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_transition",
+    "supports": [
+      {
+        "span_text": "LOAN: Lender may assign loan to third party without Borrower's consent.",
+        "span_start": 0,
+        "span_end": 71
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Lender",
+        "Borrower"
+      ],
+      "condition_trigger": false,
+      "directionality": "lender_assignment_right",
+      "transition": "lender_assignment_right",
+      "difficulty": "hard",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_loan_q010",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_loan",
+    "context": "LOAN: Borrower cannot incur additional debt exceeding $1,000,000 without Lender's consent.",
+    "question": "Can Borrower take on additional debt without Lender's approval?",
+    "gold_answer": "No, Borrower cannot incur debt exceeding $1,000,000 without prior written consent from Lender.",
+    "acceptable_answers": [
+      "No, Borrower cannot incur debt exceeding $1,000,000 without prior written consent from Lender."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "LOAN: Borrower cannot incur additional debt exceeding $1,000,000 without Lender's consent.",
+        "span_start": 0,
+        "span_end": 90
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Borrower",
+        "Lender"
+      ],
+      "condition_trigger": false,
+      "directionality": "borrower_debt_restriction",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_loan_q011",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_loan",
+    "context": "LOAN: Late payment incurs penalty of 5% of overdue amount plus interest.",
+    "question": "What happens if Borrower pays late?",
+    "gold_answer": "Borrower must pay late fee of 5% of overdue amount plus additional interest.",
+    "acceptable_answers": [
+      "Borrower must pay late fee of 5% of overdue amount plus additional interest."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "condition_trigger",
+    "supports": [
+      {
+        "span_text": "LOAN: Late payment incurs penalty of 5% of overdue amount plus interest.",
+        "span_start": 0,
+        "span_end": 72
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Borrower",
+        "Lender"
+      ],
+      "condition_trigger": true,
+      "directionality": "borrower_late_fee",
+      "transition": "none",
+      "difficulty": "hard",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_loan_q012",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_loan",
+    "context": "LOAN: Prepayment is allowed with 30 days notice and 2% prepayment fee.",
+    "question": "Can Borrower prepay the loan early?",
+    "gold_answer": "Yes, Borrower may prepay with 30 days written notice, subject to 2% prepayment fee.",
+    "acceptable_answers": [
+      "Yes, Borrower may prepay with 30 days written notice, subject to 2% prepayment fee."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "LOAN: Prepayment is allowed with 30 days notice and 2% prepayment fee.",
+        "span_start": 0,
+        "span_end": 70
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Borrower",
+        "Lender"
+      ],
+      "condition_trigger": false,
+      "directionality": "borrower_prepayment_right",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_service_q001",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_service",
+    "context": "SERVICE AGREEMENT: Service Provider must perform services with professional skill.",
+    "question": "What standard must Service Provider meet?",
+    "gold_answer": "Service Provider must perform services with professional skill, care, and diligence.",
+    "acceptable_answers": [
+      "Service Provider must perform services with professional skill, care, and diligence."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "SERVICE AGREEMENT: Service Provider must perform services with professional skill.",
+        "span_start": 0,
+        "span_end": 82
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Service Provider",
+        "Client"
+      ],
+      "condition_trigger": false,
+      "directionality": "provider_standard",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_service_q002",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_service",
+    "context": "SERVICE AGREEMENT: Client must pay fees within 15 days of invoice.",
+    "question": "When must Client pay service fees?",
+    "gold_answer": "Client must pay service fees within 15 days of receiving invoice.",
+    "acceptable_answers": [
+      "Client must pay service fees within 15 days of receiving invoice."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "SERVICE AGREEMENT: Client must pay fees within 15 days of invoice.",
+        "span_start": 0,
+        "span_end": 66
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Client",
+        "Service Provider"
+      ],
+      "condition_trigger": false,
+      "directionality": "client_payment_timing",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_service_q003",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_service",
+    "context": "SERVICE AGREEMENT: Service Provider must maintain confidentiality of Client's information.",
+    "question": "What confidentiality obligation does Service Provider have?",
+    "gold_answer": "Service Provider must maintain strict confidentiality of all Client's proprietary information.",
+    "acceptable_answers": [
+      "Service Provider must maintain strict confidentiality of all Client's proprietary information."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "SERVICE AGREEMENT: Service Provider must maintain confidentiality of Client's information.",
+        "span_start": 0,
+        "span_end": 90
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Service Provider",
+        "Client"
+      ],
+      "condition_trigger": false,
+      "directionality": "provider_confidentiality",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_supply_q001",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_supply",
+    "context": "SUPPLY AGREEMENT: Supplier must deliver goods meeting Buyer's quality specifications.",
+    "question": "What quality standards must Supplier meet?",
+    "gold_answer": "Supplier must deliver goods meeting Buyer's quality specifications and industry standards.",
+    "acceptable_answers": [
+      "Supplier must deliver goods meeting Buyer's quality specifications and industry standards."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "SUPPLY AGREEMENT: Supplier must deliver goods meeting Buyer's quality specifications.",
+        "span_start": 0,
+        "span_end": 85
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Supplier",
+        "Buyer"
+      ],
+      "condition_trigger": false,
+      "directionality": "supplier_quality_obligation",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_supply_q002",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_supply",
+    "context": "SUPPLY AGREEMENT: Buyer must pay within 30 days of delivery.",
+    "question": "When must Buyer pay for delivered goods?",
+    "gold_answer": "Buyer must pay within 30 days of delivery and acceptance of goods.",
+    "acceptable_answers": [
+      "Buyer must pay within 30 days of delivery and acceptance of goods."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "SUPPLY AGREEMENT: Buyer must pay within 30 days of delivery.",
+        "span_start": 0,
+        "span_end": 60
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Buyer",
+        "Supplier"
+      ],
+      "condition_trigger": false,
+      "directionality": "buyer_payment_timing",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "cuad_supply_q003",
+    "split": "dev",
+    "language": "en",
+    "domain": "contract",
+    "source_dataset": "cuad",
+    "source_doc_id": "cuad_supply",
+    "context": "SUPPLY AGREEMENT: Supplier cannot raise prices without 60 days notice.",
+    "question": "Can Supplier increase prices?",
+    "gold_answer": "Supplier can increase prices with 60 days prior written notice to Buyer.",
+    "acceptable_answers": [
+      "Supplier can increase prices with 60 days prior written notice to Buyer."
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "SUPPLY AGREEMENT: Supplier cannot raise prices without 60 days notice.",
+        "span_start": 0,
+        "span_end": 70
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "Supplier",
+        "Buyer"
+      ],
+      "condition_trigger": false,
+      "directionality": "supplier_price_change",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "fr2kg_banking_cn001",
+    "split": "dev",
+    "language": "zh",
+    "domain": "general",
+    "source_dataset": "fr2kg",
+    "source_doc_id": "fr2kg_banking",
+    "context": "金融角色关系场景（来源:fr2kg，领域:general）：存款合同: 存款人将货币存入银行，银行有义务按约定支付利息和归还本金。",
+    "question": "银行对存款人有什么义务？",
+    "gold_answer": "银行有义务按约定利率支付利息，并在存款人要求时归还本金。",
+    "acceptable_answers": [
+      "银行有义务按约定利率支付利息，并在存款人要求时归还本金。"
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:fr2kg，领域:general）：存款合同: 存款人将货币存入银行，银行有义务按约定支付利息和归还本金。",
+        "span_start": 0,
+        "span_end": 65
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "bank",
+        "depositor"
+      ],
+      "condition_trigger": false,
+      "directionality": "bank_depositor_obligation",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "fr2kg_banking_cn002",
+    "split": "dev",
+    "language": "zh",
+    "domain": "general",
+    "source_dataset": "fr2kg",
+    "source_doc_id": "fr2kg_banking",
+    "context": "金融角色关系场景（来源:fr2kg，领域:general）：贷款合同: 借款人从银行获得贷款，按约定还本付息。",
+    "question": "借款人向银行有什么义务？",
+    "gold_answer": "借款人应按约定用途使用贷款，并按期还本付息。",
+    "acceptable_answers": [
+      "借款人应按约定用途使用贷款，并按期还本付息。"
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "direction",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:fr2kg，领域:general）：贷款合同: 借款人从银行获得贷款，按约定还本付息。",
+        "span_start": 0,
+        "span_end": 55
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "borrower",
+        "bank"
+      ],
+      "condition_trigger": false,
+      "directionality": "borrower_bank_obligation",
+      "transition": "none",
+      "difficulty": "medium",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "fr2kg_banking_cn003",
+    "split": "dev",
+    "language": "zh",
+    "domain": "general",
+    "source_dataset": "fr2kg",
+    "source_doc_id": "fr2kg_banking",
+    "context": "金融角色关系场景（来源:fr2kg，领域:general）：信用证: 银行应开证申请人请求，向受益人开立信用证，保证付款责任。",
+    "question": "开证行对受益人有什么义务？",
+    "gold_answer": "开证行应在受益人提交合格单据后，按信用证条款履行付款义务。",
+    "acceptable_answers": [
+      "开证行应在受益人提交合格单据后，按信用证条款履行付款义务。"
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:fr2kg，领域:general）：信用证: 银行应开证申请人请求，向受益人开立信用证，保证付款责任。",
+        "span_start": 0,
+        "span_end": 63
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "issuing_bank",
+        "beneficiary",
+        "applicant"
+      ],
+      "condition_trigger": true,
+      "directionality": "issuing_bank_payment_obligation",
+      "transition": "none",
+      "difficulty": "hard",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "fr2kg_banking_cn004",
+    "split": "dev",
+    "language": "zh",
+    "domain": "general",
+    "source_dataset": "fr2kg",
+    "source_doc_id": "fr2kg_banking",
+    "context": "金融角色关系场景（来源:fr2kg，领域:general）：保函: 银行应申请人请求，向受益人开立保函，保证申请人履行义务。",
+    "question": "担保银行在什么情况下需向受益人付款？",
+    "gold_answer": "申请人未履行基础合同义务时，担保银行需向受益人履行付款责任。",
+    "acceptable_answers": [
+      "申请人未履行基础合同义务时，担保银行需向受益人履行付款责任。"
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "direction",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:fr2kg，领域:general）：保函: 银行应申请人请求，向受益人开立保函，保证申请人履行义务。",
+        "span_start": 0,
+        "span_end": 62
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "guarantee_bank",
+        "beneficiary",
+        "applicant"
+      ],
+      "condition_trigger": true,
+      "directionality": "guarantee_bank_payment",
+      "transition": "none",
+      "difficulty": "hard",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "fr2kg_banking_cn005",
+    "split": "dev",
+    "language": "zh",
+    "domain": "general",
+    "source_dataset": "fr2kg",
+    "source_doc_id": "fr2kg_banking",
+    "context": "金融角色关系场景（来源:fr2kg，领域:general）：银行承兑汇票: 银行承诺在汇票到期日向持票人支付票面金额。",
+    "question": "承兑银行对持票人有什么义务？",
+    "gold_answer": "承兑银行应在汇票到期日无条件向持票人支付票面金额。",
+    "acceptable_answers": [
+      "承兑银行应在汇票到期日无条件向持票人支付票面金额。"
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:fr2kg，领域:general）：银行承兑汇票: 银行承诺在汇票到期日向持票人支付票面金额。",
+        "span_start": 0,
+        "span_end": 59
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "acceptance_bank",
+        "holder"
+      ],
+      "condition_trigger": true,
+      "directionality": "acceptance_bank_payment",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "fr2kg_control_cn001",
+    "split": "dev",
+    "language": "zh",
+    "domain": "general",
+    "source_dataset": "fr2kg",
+    "source_doc_id": "fr2kg_control",
+    "context": "金融角色关系场景（来源:fr2kg，领域:general）：母子公司: 母公司持有子公司60%股权，对子公司具有控制权。",
+    "question": "母公司对子公司有什么控制权？",
+    "gold_answer": "母公司可通过董事会控制子公司的经营决策、财务政策和重大事项。",
+    "acceptable_answers": [
+      "母公司可通过董事会控制子公司的经营决策、财务政策和重大事项。"
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:fr2kg，领域:general）：母子公司: 母公司持有子公司60%股权，对子公司具有控制权。",
+        "span_start": 0,
+        "span_end": 60
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "parent_company",
+        "subsidiary"
+      ],
+      "condition_trigger": false,
+      "directionality": "parent_controls_subsidiary",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "fr2kg_control_cn002",
+    "split": "dev",
+    "language": "zh",
+    "domain": "general",
+    "source_dataset": "fr2kg",
+    "source_doc_id": "fr2kg_control",
+    "context": "金融角色关系场景（来源:fr2kg，领域:general）：股权转让: 股东转让股权后受让人取得股东权利，出让人丧失股东身份。",
+    "question": "股权转让后受让人取得什么权利？",
+    "gold_answer": "受让人取得股权、分红权、表决权等股东权利。",
+    "acceptable_answers": [
+      "受让人取得股权、分红权、表决权等股东权利。"
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_transition",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:fr2kg，领域:general）：股权转让: 股东转让股权后受让人取得股东权利，出让人丧失股东身份。",
+        "span_start": 0,
+        "span_end": 63
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "seller",
+        "buyer"
+      ],
+      "condition_trigger": true,
+      "directionality": "buyer_acquires_shareholder_rights",
+      "transition": "buyer_acquires_shareholder_rights",
+      "difficulty": "hard",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "fr2kg_control_cn003",
+    "split": "dev",
+    "language": "zh",
+    "domain": "general",
+    "source_dataset": "fr2kg",
+    "source_doc_id": "fr2kg_control",
+    "context": "金融角色关系场景（来源:fr2kg，领域:general）：关联交易: 控股公司与子公司进行交易，需遵循公允原则并披露。",
+    "question": "控股公司与子公司交易有什么特殊要求？",
+    "gold_answer": "关联交易需遵循公允原则，价格合理，并需披露和履行审批程序。",
+    "acceptable_answers": [
+      "关联交易需遵循公允原则，价格合理，并需披露和履行审批程序。"
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:fr2kg，领域:general）：关联交易: 控股公司与子公司进行交易，需遵循公允原则并披露。",
+        "span_start": 0,
+        "span_end": 60
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "parent_company",
+        "subsidiary"
+      ],
+      "condition_trigger": false,
+      "directionality": "parent_subsidiary_transaction_rules",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "fr2kg_control_cn004",
+    "split": "dev",
+    "language": "zh",
+    "domain": "general",
+    "source_dataset": "fr2kg",
+    "source_doc_id": "fr2kg_control",
+    "context": "金融角色关系场景（来源:fr2kg，领域:general）：实际控制人: 虽不直接持股但通过协议或安排实际支配公司行为的自然人或法人。",
+    "question": "实际控制人如何影响公司决策？",
+    "gold_answer": "实际控制人通过协议安排支配公司行为，影响重大决策和人事任免。",
+    "acceptable_answers": [
+      "实际控制人通过协议安排支配公司行为，影响重大决策和人事任免。"
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:fr2kg，领域:general）：实际控制人: 虽不直接持股但通过协议或安排实际支配公司行为的自然人或法人。",
+        "span_start": 0,
+        "span_end": 67
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "actual_controller",
+        "company"
+      ],
+      "condition_trigger": false,
+      "directionality": "actual_controller_influence",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "fr2kg_control_cn005",
+    "split": "dev",
+    "language": "zh",
+    "domain": "general",
+    "source_dataset": "fr2kg",
+    "source_doc_id": "fr2kg_control",
+    "context": "金融角色关系场景（来源:fr2kg，领域:general）：要约收购: 收购人向目标公司所有股东发出收购要约，收购其全部或部分股份。",
+    "question": "要约收购中，目标公司股东有什么权利？",
+    "gold_answer": "目标公司股东有权接受或拒绝收购要约，享有平等收购机会。",
+    "acceptable_answers": [
+      "目标公司股东有权接受或拒绝收购要约，享有平等收购机会。"
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:fr2kg，领域:general）：要约收购: 收购人向目标公司所有股东发出收购要约，收购其全部或部分股份。",
+        "span_start": 0,
+        "span_end": 66
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "acquirer",
+        "shareholder"
+      ],
+      "condition_trigger": false,
+      "directionality": "shareholder_tender_right",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "fr2kg_control_cn006",
+    "split": "dev",
+    "language": "zh",
+    "domain": "general",
+    "source_dataset": "fr2kg",
+    "source_doc_id": "fr2kg_control",
+    "context": "金融角色关系场景（来源:fr2kg，领域:general）：管理层收购(MBO): 目标公司管理层收购本公司，通常通过杠杆融资实现。",
+    "question": "管理层收购中，管理层如何获得收购资金？",
+    "gold_answer": "管理层通过自有资金和杠杆融资(银行借款)获得收购资金。",
+    "acceptable_answers": [
+      "管理层通过自有资金和杠杆融资(银行借款)获得收购资金。"
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:fr2kg，领域:general）：管理层收购(MBO): 目标公司管理层收购本公司，通常通过杠杆融资实现。",
+        "span_start": 0,
+        "span_end": 66
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "management",
+        "lender"
+      ],
+      "condition_trigger": false,
+      "directionality": "management_buyout_financing",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "fr2kg_control_cn007",
+    "split": "dev",
+    "language": "zh",
+    "domain": "general",
+    "source_dataset": "fr2kg",
+    "source_doc_id": "fr2kg_control",
+    "context": "金融角色关系场景（来源:fr2kg，领域:general）：股东表决权委托: 股东将其表决权委托给他人行使，被委托人按指示投票。",
+    "question": "股东委托表决权后，被委托人应如何投票？",
+    "gold_answer": "被委托人应按委托人的指示在股东大会上行使表决权。",
+    "acceptable_answers": [
+      "被委托人应按委托人的指示在股东大会上行使表决权。"
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:fr2kg，领域:general）：股东表决权委托: 股东将其表决权委托给他人行使，被委托人按指示投票。",
+        "span_start": 0,
+        "span_end": 64
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "shareholder",
+        "proxy"
+      ],
+      "condition_trigger": false,
+      "directionality": "proxy_voting_obligation",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "fr2kg_factoring_cn001",
+    "split": "dev",
+    "language": "zh",
+    "domain": "factoring",
+    "source_dataset": "fr2kg",
+    "source_doc_id": "fr2kg_factoring",
+    "context": "金融角色关系场景（来源:fr2kg，领域:factoring）：保理合同: 保理商从供应商购买应收账款，债权人(债务人)向保理商付款。",
+    "question": "保理商购买应收账款后，谁向保理商付款？",
+    "gold_answer": "债务人(债权人)直接向保理商付款，保理商取得收款权。",
+    "acceptable_answers": [
+      "债务人(债权人)直接向保理商付款，保理商取得收款权。"
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "direction",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:fr2kg，领域:factoring）：保理合同: 保理商从供应商购买应收账款，债权人(债务人)向保理商付款。",
+        "span_start": 0,
+        "span_end": 67
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "factor",
+        "supplier",
+        "debtor"
+      ],
+      "condition_trigger": false,
+      "directionality": "debtor_pays_factor",
+      "transition": "none",
+      "difficulty": "hard",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "fr2kg_factoring_cn002",
+    "split": "dev",
+    "language": "zh",
+    "domain": "factoring",
+    "source_dataset": "fr2kg",
+    "source_doc_id": "fr2kg_factoring",
+    "context": "金融角色关系场景（来源:fr2kg，领域:factoring）：有追索权保理: 保理商有权在债务人拒付时向供应商追索已支付的保理款。",
+    "question": "债务人拒绝付款时，保理商可以向谁主张权利？",
+    "gold_answer": "保理商可以向供应商追索已支付的保理款，供应商承担回购责任。",
+    "acceptable_answers": [
+      "保理商可以向供应商追索已支付的保理款，供应商承担回购责任。"
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "direction",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:fr2kg，领域:factoring）：有追索权保理: 保理商有权在债务人拒付时向供应商追索已支付的保理款。",
+        "span_start": 0,
+        "span_end": 66
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "factor",
+        "supplier",
+        "debtor"
+      ],
+      "condition_trigger": true,
+      "directionality": "factor_recourse_supplier",
+      "transition": "none",
+      "difficulty": "hard",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "fr2kg_factoring_cn003",
+    "split": "dev",
+    "language": "zh",
+    "domain": "factoring",
+    "source_dataset": "fr2kg",
+    "source_doc_id": "fr2kg_factoring",
+    "context": "金融角色关系场景（来源:fr2kg，领域:factoring）：应收账款转让: 供应商将应收账款转让给保理商后，保理商通知债务人付款。",
+    "question": "应收账款转让后，债务人收到通知应向谁付款？",
+    "gold_answer": "债务人收到通知后应直接向保理商付款，而非供应商。",
+    "acceptable_answers": [
+      "债务人收到通知后应直接向保理商付款，而非供应商。"
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_transition",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:fr2kg，领域:factoring）：应收账款转让: 供应商将应收账款转让给保理商后，保理商通知债务人付款。",
+        "span_start": 0,
+        "span_end": 67
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "factor",
+        "supplier",
+        "debtor"
+      ],
+      "condition_trigger": false,
+      "directionality": "debtor_pays_after_notification",
+      "transition": "debtor_pays_after_notification",
+      "difficulty": "hard",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "fr2kg_factoring_cn004",
+    "split": "dev",
+    "language": "zh",
+    "domain": "factoring",
+    "source_dataset": "fr2kg",
+    "source_doc_id": "fr2kg_factoring",
+    "context": "金融角色关系场景（来源:fr2kg，领域:factoring）：保理融资: 保理商向供应商提供80%的应收账款融资，剩余20%在债务人付款后结算。",
+    "question": "保理商如何向供应商提供融资？",
+    "gold_answer": "保理商预先支付应收账款80%的金额，债务人付款后结算剩余20%并扣除费用。",
+    "acceptable_answers": [
+      "保理商预先支付应收账款80%的金额，债务人付款后结算剩余20%并扣除费用。"
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "direction",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:fr2kg，领域:factoring）：保理融资: 保理商向供应商提供80%的应收账款融资，剩余20%在债务人付款后结算。",
+        "span_start": 0,
+        "span_end": 73
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "factor",
+        "supplier"
+      ],
+      "condition_trigger": false,
+      "directionality": "factor_funding_supplier",
+      "transition": "none",
+      "difficulty": "medium",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "fr2kg_factoring_cn005",
+    "split": "dev",
+    "language": "zh",
+    "domain": "factoring",
+    "source_dataset": "fr2kg",
+    "source_doc_id": "fr2kg_factoring",
+    "context": "金融角色关系场景（来源:fr2kg，领域:factoring）：无追索权保理: 保理商承担债务人信用风险，债务人违约时保理商不得向供应商追索。",
+    "question": "无追索权保理中，债务人违约后保理商能否向供应商追索？",
+    "gold_answer": "不能。无追索权保理中，保理商承担债务人信用风险，不得向供应商追索。",
+    "acceptable_answers": [
+      "不能。无追索权保理中，保理商承担债务人信用风险，不得向供应商追索。"
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "condition_trigger",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:fr2kg，领域:factoring）：无追索权保理: 保理商承担债务人信用风险，债务人违约时保理商不得向供应商追索。",
+        "span_start": 0,
+        "span_end": 71
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "factor",
+        "supplier",
+        "debtor"
+      ],
+      "condition_trigger": true,
+      "directionality": "factor_no_recourse",
+      "transition": "none",
+      "difficulty": "hard",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "fr2kg_factoring_cn006",
+    "split": "dev",
+    "language": "zh",
+    "domain": "factoring",
+    "source_dataset": "fr2kg",
+    "source_doc_id": "fr2kg_factoring",
+    "context": "金融角色关系场景（来源:fr2kg，领域:factoring）：明保理: 供应商将应收账款转让给保理商，并通知债务人，债务人应向保理商付款。",
+    "question": "明保理中，债务人收到通知后应如何处理？",
+    "gold_answer": "债务人收到转让通知后，应直接向保理商付款，不再向供应商付款。",
+    "acceptable_answers": [
+      "债务人收到转让通知后，应直接向保理商付款，不再向供应商付款。"
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:fr2kg，领域:factoring）：明保理: 供应商将应收账款转让给保理商，并通知债务人，债务人应向保理商付款。",
+        "span_start": 0,
+        "span_end": 70
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "factor",
+        "supplier",
+        "debtor"
+      ],
+      "condition_trigger": false,
+      "directionality": "debtor_direct_payment",
+      "transition": "none",
+      "difficulty": "hard",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "fr2kg_factoring_cn007",
+    "split": "dev",
+    "language": "zh",
+    "domain": "factoring",
+    "source_dataset": "fr2kg",
+    "source_doc_id": "fr2kg_factoring",
+    "context": "金融角色关系场景（来源:fr2kg，领域:factoring）：暗保理: 供应商不通知债务人应收账款转让，债务人继续向供应商付款。",
+    "question": "暗保理中，债务人应向谁付款？",
+    "gold_answer": "暗保理中，债务人不知情，仍向供应商付款，供应商再转付保理商。",
+    "acceptable_answers": [
+      "暗保理中，债务人不知情，仍向供应商付款，供应商再转付保理商。"
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "direction",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:fr2kg，领域:factoring）：暗保理: 供应商不通知债务人应收账款转让，债务人继续向供应商付款。",
+        "span_start": 0,
+        "span_end": 65
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "factor",
+        "supplier",
+        "debtor"
+      ],
+      "condition_trigger": false,
+      "directionality": "debtor_undisclosed_payment",
+      "transition": "none",
+      "difficulty": "hard",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "fr2kg_factoring_cn008",
+    "split": "dev",
+    "language": "zh",
+    "domain": "factoring",
+    "source_dataset": "fr2kg",
+    "source_doc_id": "fr2kg_factoring",
+    "context": "金融角色关系场景（来源:fr2kg，领域:factoring）：反向保理: 核心企业(债务人)推荐供应商向保理商融资，保理商向核心企业收款。",
+    "question": "反向保理中，保理商应向谁收款？",
+    "gold_answer": "反向保理中，保理商直接向核心企业(债务人)收款。",
+    "acceptable_answers": [
+      "反向保理中，保理商直接向核心企业(债务人)收款。"
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "direction",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:fr2kg，领域:factoring）：反向保理: 核心企业(债务人)推荐供应商向保理商融资，保理商向核心企业收款。",
+        "span_start": 0,
+        "span_end": 70
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "factor",
+        "supplier",
+        "anchor_enterprise"
+      ],
+      "condition_trigger": false,
+      "directionality": "factor_collects_from_anchor",
+      "transition": "none",
+      "difficulty": "hard",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "fr2kg_factoring_cn009",
+    "split": "dev",
+    "language": "zh",
+    "domain": "factoring",
+    "source_dataset": "fr2kg",
+    "source_doc_id": "fr2kg_factoring",
+    "context": "金融角色关系场景（来源:fr2kg，领域:factoring）：保理池融资: 供应商将多笔应收账款打包转让给保理商，保理商提供整体融资。",
+    "question": "保理池融资中，保理商如何提供融资？",
+    "gold_answer": "保理商对供应商打包的多笔应收账款提供整体融资，按比例预付款项。",
+    "acceptable_answers": [
+      "保理商对供应商打包的多笔应收账款提供整体融资，按比例预付款项。"
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:fr2kg，领域:factoring）：保理池融资: 供应商将多笔应收账款打包转让给保理商，保理商提供整体融资。",
+        "span_start": 0,
+        "span_end": 68
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "factor",
+        "supplier"
+      ],
+      "condition_trigger": false,
+      "directionality": "factor_pool_financing",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "fr2kg_factoring_cn010",
+    "split": "dev",
+    "language": "zh",
+    "domain": "factoring",
+    "source_dataset": "fr2kg",
+    "source_doc_id": "fr2kg_factoring",
+    "context": "金融角色关系场景（来源:fr2kg，领域:factoring）：再保理: 保理商将其受让的应收账款转让给另一保理商，转移融资风险。",
+    "question": "再保理中，原保理商如何处理已受让的应收账款？",
+    "gold_answer": "原保理商将已受让的应收账款转让给再保理商，转移融资风险。",
+    "acceptable_answers": [
+      "原保理商将已受让的应收账款转让给再保理商，转移融资风险。"
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:fr2kg，领域:factoring）：再保理: 保理商将其受让的应收账款转让给另一保理商，转移融资风险。",
+        "span_start": 0,
+        "span_end": 65
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "original_factor",
+        "secondary_factor"
+      ],
+      "condition_trigger": false,
+      "directionality": "factor_secondary_factoring",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "fr2kg_guarantee_cn001",
+    "split": "dev",
+    "language": "zh",
+    "domain": "guarantee",
+    "source_dataset": "fr2kg",
+    "source_doc_id": "fr2kg_guarantee",
+    "context": "金融角色关系场景（来源:fr2kg，领域:guarantee）：担保协议: A公司为B公司向C银行的5000万元贷款提供连带责任保证，担保期限为1年。",
+    "question": "如果B公司违约，C银行可以向谁主张还款？",
+    "gold_answer": "C银行可以向B公司和A公司主张还款，A公司作为保证人承担连带保证责任。",
+    "acceptable_answers": [
+      "C银行可以向B公司和A公司主张还款，A公司作为保证人承担连带保证责任。"
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "condition_trigger",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:fr2kg，领域:guarantee）：担保协议: A公司为B公司向C银行的5000万元贷款提供连带责任保证，担保期限为1年。",
+        "span_start": 0,
+        "span_end": 75
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "lender",
+        "borrower",
+        "guarantor"
+      ],
+      "condition_trigger": true,
+      "directionality": "lender_claims_against_borrower_and_guarantor",
+      "transition": "none",
+      "difficulty": "hard",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "fr2kg_guarantee_cn002",
+    "split": "dev",
+    "language": "zh",
+    "domain": "guarantee",
+    "source_dataset": "fr2kg",
+    "source_doc_id": "fr2kg_guarantee",
+    "context": "金融角色关系场景（来源:fr2kg，领域:guarantee）：保证合同: 保证人在债务人违约时需要代偿债务，代偿后取得对债务人的追偿权。",
+    "question": "保证人代偿债务后，取得什么权利？",
+    "gold_answer": "保证人代偿后取得代位权，可以向债务人追偿已代偿的金额。",
+    "acceptable_answers": [
+      "保证人代偿后取得代位权，可以向债务人追偿已代偿的金额。"
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_transition",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:fr2kg，领域:guarantee）：保证合同: 保证人在债务人违约时需要代偿债务，代偿后取得对债务人的追偿权。",
+        "span_start": 0,
+        "span_end": 69
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "guarantor",
+        "borrower"
+      ],
+      "condition_trigger": true,
+      "directionality": "guarantor_becomes_subrogee",
+      "transition": "guarantor_becomes_subrogee",
+      "difficulty": "hard",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "fr2kg_guarantee_cn003",
+    "split": "dev",
+    "language": "zh",
+    "domain": "guarantee",
+    "source_dataset": "fr2kg",
+    "source_doc_id": "fr2kg_guarantee",
+    "context": "金融角色关系场景（来源:fr2kg，领域:guarantee）：抵押担保: 借款人以房产作为抵押物向贷款人借款，抵押权人有权在借款人违约时处置抵押物。",
+    "question": "借款人违约后，抵押权人如何实现抵押权？",
+    "gold_answer": "抵押权人可以依法处置抵押物，优先受偿借款本息。",
+    "acceptable_answers": [
+      "抵押权人可以依法处置抵押物，优先受偿借款本息。"
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "condition_trigger",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:fr2kg，领域:guarantee）：抵押担保: 借款人以房产作为抵押物向贷款人借款，抵押权人有权在借款人违约时处置抵押物。",
+        "span_start": 0,
+        "span_end": 75
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "pledgee",
+        "pledgor"
+      ],
+      "condition_trigger": true,
+      "directionality": "pledgee_realizes_collateral",
+      "transition": "none",
+      "difficulty": "hard",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "fr2kg_guarantee_cn004",
+    "split": "dev",
+    "language": "zh",
+    "domain": "guarantee",
+    "source_dataset": "fr2kg",
+    "source_doc_id": "fr2kg_guarantee",
+    "context": "金融角色关系场景（来源:fr2kg，领域:guarantee）：连带保证: 多个保证人对同一债务承担连带责任，债权人可以向任一保证人主张全部债权。",
+    "question": "多个连带保证人情况下，债权人可以向谁主张权利？",
+    "gold_answer": "债权人可以向任一连带保证人主张全部债权，也可以向所有保证人主张。",
+    "acceptable_answers": [
+      "债权人可以向任一连带保证人主张全部债权，也可以向所有保证人主张。"
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "direction",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:fr2kg，领域:guarantee）：连带保证: 多个保证人对同一债务承担连带责任，债权人可以向任一保证人主张全部债权。",
+        "span_start": 0,
+        "span_end": 73
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "lender",
+        "guarantor"
+      ],
+      "condition_trigger": false,
+      "directionality": "lender_claims_any_guarantor",
+      "transition": "none",
+      "difficulty": "medium",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "fr2kg_guarantee_cn005",
+    "split": "dev",
+    "language": "zh",
+    "domain": "guarantee",
+    "source_dataset": "fr2kg",
+    "source_doc_id": "fr2kg_guarantee",
+    "context": "金融角色关系场景（来源:fr2kg，领域:guarantee）：最高额保证: 保证人对一定期间内连续发生的债务提供担保，最高担保额为5000万元。",
+    "question": "最高额保证的担保范围如何确定？",
+    "gold_answer": "最高额保证的担保范围是在约定期间内连续发生的债务总额，不超过最高担保额5000万元。",
+    "acceptable_answers": [
+      "最高额保证的担保范围是在约定期间内连续发生的债务总额，不超过最高担保额5000万元。"
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:fr2kg，领域:guarantee）：最高额保证: 保证人对一定期间内连续发生的债务提供担保，最高担保额为5000万元。",
+        "span_start": 0,
+        "span_end": 73
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "guarantor"
+      ],
+      "condition_trigger": false,
+      "directionality": "guarantor_maximum_limit",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "fr2kg_guarantee_cn006",
+    "split": "dev",
+    "language": "zh",
+    "domain": "guarantee",
+    "source_dataset": "fr2kg",
+    "source_doc_id": "fr2kg_guarantee",
+    "context": "金融角色关系场景（来源:fr2kg，领域:guarantee）：一般保证: 债务人违约后，债权人需先向债务人主张权利，强制执行未果才能向保证人追偿。",
+    "question": "一般保证中，债权人何时可以向保证人追偿？",
+    "gold_answer": "债权人需先向债务人主张权利并强制执行，未果后才能向一般保证人追偿。",
+    "acceptable_answers": [
+      "债权人需先向债务人主张权利并强制执行，未果后才能向一般保证人追偿。"
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "direction",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:fr2kg，领域:guarantee）：一般保证: 债务人违约后，债权人需先向债务人主张权利，强制执行未果才能向保证人追偿。",
+        "span_start": 0,
+        "span_end": 74
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "creditor",
+        "debtor",
+        "guarantor"
+      ],
+      "condition_trigger": true,
+      "directionality": "creditor_secondary_recourse",
+      "transition": "none",
+      "difficulty": "hard",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "fr2kg_guarantee_cn007",
+    "split": "dev",
+    "language": "zh",
+    "domain": "guarantee",
+    "source_dataset": "fr2kg",
+    "source_doc_id": "fr2kg_guarantee",
+    "context": "金融角色关系场景（来源:fr2kg，领域:guarantee）：连带保证: 多个保证人对同一债务承担连带责任，债权人可以要求任一保证人承担全部责任。",
+    "question": "连带保证中，债权人可以向任一保证人主张多少债权？",
+    "gold_answer": "债权人可以向任一连带保证人主张全部债权，保证人不得拒绝。",
+    "acceptable_answers": [
+      "债权人可以向任一连带保证人主张全部债权，保证人不得拒绝。"
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "direction",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:fr2kg，领域:guarantee）：连带保证: 多个保证人对同一债务承担连带责任，债权人可以要求任一保证人承担全部责任。",
+        "span_start": 0,
+        "span_end": 74
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "creditor",
+        "guarantor"
+      ],
+      "condition_trigger": false,
+      "directionality": "creditor_full_claim_any_guarantor",
+      "transition": "none",
+      "difficulty": "medium",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "fr2kg_guarantee_cn009",
+    "split": "dev",
+    "language": "zh",
+    "domain": "guarantee",
+    "source_dataset": "fr2kg",
+    "source_doc_id": "fr2kg_guarantee",
+    "context": "金融角色关系场景（来源:fr2kg，领域:guarantee）：担保物权: 担保物权人在债务人不履行到期债务时，有权就担保财产优先受偿。",
+    "question": "担保物权人如何实现优先受偿权？",
+    "gold_answer": "担保物权人可依法拍卖、变卖担保财产，并就所得价款优先受偿。",
+    "acceptable_answers": [
+      "担保物权人可依法拍卖、变卖担保财产，并就所得价款优先受偿。"
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:fr2kg，领域:guarantee）：担保物权: 担保物权人在债务人不履行到期债务时，有权就担保财产优先受偿。",
+        "span_start": 0,
+        "span_end": 68
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "secured_creditor",
+        "debtor"
+      ],
+      "condition_trigger": true,
+      "directionality": "secured_creditor_priority",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "fr2kg_guarantee_cn010",
+    "split": "dev",
+    "language": "zh",
+    "domain": "guarantee",
+    "source_dataset": "fr2kg",
+    "source_doc_id": "fr2kg_guarantee",
+    "context": "金融角色关系场景（来源:fr2kg，领域:guarantee）：共同保证: 多个保证人按份承担保证责任，债权人只能向每个保证人主张其份额。",
+    "question": "共同保证中，债权人如何向各保证人主张债权？",
+    "gold_answer": "债权人只能向每个共同保证人主张其保证份额内的债权。",
+    "acceptable_answers": [
+      "债权人只能向每个共同保证人主张其保证份额内的债权。"
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "direction",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:fr2kg，领域:guarantee）：共同保证: 多个保证人按份承担保证责任，债权人只能向每个保证人主张其份额。",
+        "span_start": 0,
+        "span_end": 69
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "creditor",
+        "guarantor"
+      ],
+      "condition_trigger": false,
+      "directionality": "creditor_proportional_claim",
+      "transition": "none",
+      "difficulty": "medium",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "fr2kg_insurance_cn001",
+    "split": "dev",
+    "language": "zh",
+    "domain": "general",
+    "source_dataset": "fr2kg",
+    "source_doc_id": "fr2kg_insurance",
+    "context": "金融角色关系场景（来源:fr2kg，领域:general）：保险合同: 投保人支付保费，保险人在保险事故发生时承担赔付责任。",
+    "question": "保险人对投保人有什么义务？",
+    "gold_answer": "保险人在保险事故发生时，应按合同约定向被保险人承担赔付责任。",
+    "acceptable_answers": [
+      "保险人在保险事故发生时，应按合同约定向被保险人承担赔付责任。"
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:fr2kg，领域:general）：保险合同: 投保人支付保费，保险人在保险事故发生时承担赔付责任。",
+        "span_start": 0,
+        "span_end": 62
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "insurer",
+        "policyholder",
+        "insured"
+      ],
+      "condition_trigger": true,
+      "directionality": "insurer_pay_obligation",
+      "transition": "none",
+      "difficulty": "hard",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "fr2kg_insurance_cn002",
+    "split": "dev",
+    "language": "zh",
+    "domain": "general",
+    "source_dataset": "fr2kg",
+    "source_doc_id": "fr2kg_insurance",
+    "context": "金融角色关系场景（来源:fr2kg，领域:general）：如实告知: 投保人在投保时应如实告知保险标的的重要情况。",
+    "question": "投保人对保险人有什么义务？",
+    "gold_answer": "投保人应履行如实告知义务，并按期支付保险费。",
+    "acceptable_answers": [
+      "投保人应履行如实告知义务，并按期支付保险费。"
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:fr2kg，领域:general）：如实告知: 投保人在投保时应如实告知保险标的的重要情况。",
+        "span_start": 0,
+        "span_end": 58
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "policyholder",
+        "insurer"
+      ],
+      "condition_trigger": false,
+      "directionality": "policyholder_disclosure_obligation",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "fr2kg_insurance_cn003",
+    "split": "dev",
+    "language": "zh",
+    "domain": "general",
+    "source_dataset": "fr2kg",
+    "source_doc_id": "fr2kg_insurance",
+    "context": "金融角色关系场景（来源:fr2kg，领域:general）：受益人: 保险合同中享有保险金请求权的人，可以是投保人或被保险人指定的人。",
+    "question": "保险受益人有什么权利？",
+    "gold_answer": "保险受益人在保险事故发生时享有保险金请求权。",
+    "acceptable_answers": [
+      "保险受益人在保险事故发生时享有保险金请求权。"
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "direction",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:fr2kg，领域:general）：受益人: 保险合同中享有保险金请求权的人，可以是投保人或被保险人指定的人。",
+        "span_start": 0,
+        "span_end": 67
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "beneficiary",
+        "insurer"
+      ],
+      "condition_trigger": true,
+      "directionality": "beneficiary_claim_right",
+      "transition": "none",
+      "difficulty": "medium",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "fr2kg_leasing_cn001",
+    "split": "dev",
+    "language": "zh",
+    "domain": "leasing",
+    "source_dataset": "fr2kg",
+    "source_doc_id": "fr2kg_leasing",
+    "context": "金融角色关系场景（来源:fr2kg，领域:leasing）：融资租赁: 出租人购买设备出租给承租人，承租人分期支付租金。",
+    "question": "融资租赁中，出租人和承租人的关系如何？",
+    "gold_answer": "出租人是设备的所有权人，承租人是设备的使用人，承租人分期支付租金。",
+    "acceptable_answers": [
+      "出租人是设备的所有权人，承租人是设备的使用人，承租人分期支付租金。"
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:fr2kg，领域:leasing）：融资租赁: 出租人购买设备出租给承租人，承租人分期支付租金。",
+        "span_start": 0,
+        "span_end": 60
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "lessor",
+        "lessee"
+      ],
+      "condition_trigger": false,
+      "directionality": "lessor_lessee_relationship",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "fr2kg_leasing_cn003",
+    "split": "dev",
+    "language": "zh",
+    "domain": "leasing",
+    "source_dataset": "fr2kg",
+    "source_doc_id": "fr2kg_leasing",
+    "context": "金融角色关系场景（来源:fr2kg，领域:leasing）：售后回租: 企业将自有设备出售给租赁公司后再租回使用。",
+    "question": "售后回租中，设备的所有权和使用权如何分配？",
+    "gold_answer": "租赁公司取得设备所有权，企业(承租人)保留使用权并支付租金。",
+    "acceptable_answers": [
+      "租赁公司取得设备所有权，企业(承租人)保留使用权并支付租金。"
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_assignment",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:fr2kg，领域:leasing）：售后回租: 企业将自有设备出售给租赁公司后再租回使用。",
+        "span_start": 0,
+        "span_end": 57
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "lessor",
+        "lessee"
+      ],
+      "condition_trigger": false,
+      "directionality": "sale_leaseback_roles",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "fr2kg_leasing_cn004",
+    "split": "dev",
+    "language": "zh",
+    "domain": "leasing",
+    "source_dataset": "fr2kg",
+    "source_doc_id": "fr2kg_leasing",
+    "context": "金融角色关系场景（来源:fr2kg，领域:leasing）：租赁期满: 承租人可选择留购、续租或退还租赁物。",
+    "question": "租赁期满后，承租人有什么选择？",
+    "gold_answer": "承租人可以选择留购设备(支付残值)、续租或退还设备给出租人。",
+    "acceptable_answers": [
+      "承租人可以选择留购设备(支付残值)、续租或退还设备给出租人。"
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_transition",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:fr2kg，领域:leasing）：租赁期满: 承租人可选择留购、续租或退还租赁物。",
+        "span_start": 0,
+        "span_end": 54
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "lessee"
+      ],
+      "condition_trigger": true,
+      "directionality": "lessee_end_options",
+      "transition": "lessee_end_options",
+      "difficulty": "hard",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "fr2kg_leasing_cn007",
+    "split": "dev",
+    "language": "zh",
+    "domain": "leasing",
+    "source_dataset": "fr2kg",
+    "source_doc_id": "fr2kg_leasing",
+    "context": "金融角色关系场景（来源:fr2kg，领域:leasing）：经营租赁: 出租人保留设备所有权，承租人短期租赁使用，租赁期满归还。",
+    "question": "经营租赁期满后，承租人应如何处理？",
+    "gold_answer": "经营租赁期满后，承租人应将设备归还给出租人。",
+    "acceptable_answers": [
+      "经营租赁期满后，承租人应将设备归还给出租人。"
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_transition",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:fr2kg，领域:leasing）：经营租赁: 出租人保留设备所有权，承租人短期租赁使用，租赁期满归还。",
+        "span_start": 0,
+        "span_end": 64
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "lessee",
+        "lessor"
+      ],
+      "condition_trigger": true,
+      "directionality": "lessee_return_asset",
+      "transition": "lessee_return_asset",
+      "difficulty": "hard",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "fr2kg_leasing_cn008",
+    "split": "dev",
+    "language": "zh",
+    "domain": "leasing",
+    "source_dataset": "fr2kg",
+    "source_doc_id": "fr2kg_leasing",
+    "context": "金融角色关系场景（来源:fr2kg，领域:leasing）：融资租赁: 出租人购买设备出租给承租人，承租人分期支付租金，期满可留购。",
+    "question": "融资租赁期满后，承租人有什么选择？",
+    "gold_answer": "融资租赁期满后，承租人可选择留购、续租或退还设备。",
+    "acceptable_answers": [
+      "融资租赁期满后，承租人可选择留购、续租或退还设备。"
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "role_transition",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:fr2kg，领域:leasing）：融资租赁: 出租人购买设备出租给承租人，承租人分期支付租金，期满可留购。",
+        "span_start": 0,
+        "span_end": 66
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "lessee"
+      ],
+      "condition_trigger": true,
+      "directionality": "lessee_lease_end_options",
+      "transition": "lessee_lease_end_options",
+      "difficulty": "hard",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "omnieval_multihop_001",
+    "split": "dev",
+    "language": "zh",
+    "domain": "general",
+    "source_dataset": "omnieval",
+    "source_doc_id": "omnieval_multihop",
+    "context": "金融角色关系场景（来源:omnieval，领域:general）：工商银行2023年年报显示净利润增长5%，资产规模达到40万亿元。",
+    "question": "工商银行2023年的经营状况如何？",
+    "gold_answer": "工商银行2023年净利润增长5%，资产规模达到40万亿元，经营状况良好。",
+    "acceptable_answers": [
+      "工商银行2023年净利润增长5%，资产规模达到40万亿元，经营状况良好。"
+    ],
+    "question_type": "non_role_control",
+    "subtype": "numeric_fact",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:omnieval，领域:general）：工商银行2023年年报显示净利润增长5%，资产规模达到40万亿元。",
+        "span_start": 0,
+        "span_end": 66
+      }
+    ],
+    "metadata": {
+      "role_sensitive": false,
+      "roles": [],
+      "condition_trigger": false,
+      "directionality": "",
+      "transition": "none",
+      "difficulty": "medium",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "omnieval_multihop_002",
+    "split": "dev",
+    "language": "zh",
+    "domain": "general",
+    "source_dataset": "omnieval",
+    "source_doc_id": "omnieval_multihop",
+    "context": "金融角色关系场景（来源:omnieval，领域:general）：央行下调存款准备金率0.5个百分点，释放约1万亿元长期资金。",
+    "question": "央行降准对银行有什么影响？",
+    "gold_answer": "央行降准释放约1万亿元长期资金，增加银行可贷资金，降低资金成本。",
+    "acceptable_answers": [
+      "央行降准释放约1万亿元长期资金，增加银行可贷资金，降低资金成本。"
+    ],
+    "question_type": "non_role_control",
+    "subtype": "numeric_fact",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:omnieval，领域:general）：央行下调存款准备金率0.5个百分点，释放约1万亿元长期资金。",
+        "span_start": 0,
+        "span_end": 63
+      }
+    ],
+    "metadata": {
+      "role_sensitive": false,
+      "roles": [],
+      "condition_trigger": false,
+      "directionality": "",
+      "transition": "none",
+      "difficulty": "medium",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "omnieval_multihop_003",
+    "split": "dev",
+    "language": "zh",
+    "domain": "general",
+    "source_dataset": "omnieval",
+    "source_doc_id": "omnieval_multihop",
+    "context": "金融角色关系场景（来源:omnieval，领域:general）：A股市场2024年一季度成交额达到50万亿元，较去年同期增长20%。",
+    "question": "A股市场2024年一季度交易情况如何？",
+    "gold_answer": "A股市场2024年一季度成交额达50万亿元，同比增长20%，交易活跃。",
+    "acceptable_answers": [
+      "A股市场2024年一季度成交额达50万亿元，同比增长20%，交易活跃。"
+    ],
+    "question_type": "non_role_control",
+    "subtype": "numeric_fact",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:omnieval，领域:general）：A股市场2024年一季度成交额达到50万亿元，较去年同期增长20%。",
+        "span_start": 0,
+        "span_end": 67
+      }
+    ],
+    "metadata": {
+      "role_sensitive": false,
+      "roles": [],
+      "condition_trigger": false,
+      "directionality": "",
+      "transition": "none",
+      "difficulty": "medium",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "omnieval_multihop_004",
+    "split": "dev",
+    "language": "zh",
+    "domain": "general",
+    "source_dataset": "omnieval",
+    "source_doc_id": "omnieval_multihop",
+    "context": "金融角色关系场景（来源:omnieval，领域:general）：银保监会发布新规要求银行资本充足率不低于11.5%。",
+    "question": "银保监会对银行资本充足率有什么要求？",
+    "gold_answer": "银保监会要求银行资本充足率不低于11.5%，以保障银行稳健运营。",
+    "acceptable_answers": [
+      "银保监会要求银行资本充足率不低于11.5%，以保障银行稳健运营。"
+    ],
+    "question_type": "non_role_control",
+    "subtype": "numeric_fact",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:omnieval，领域:general）：银保监会发布新规要求银行资本充足率不低于11.5%。",
+        "span_start": 0,
+        "span_end": 59
+      }
+    ],
+    "metadata": {
+      "role_sensitive": false,
+      "roles": [],
+      "condition_trigger": false,
+      "directionality": "",
+      "transition": "none",
+      "difficulty": "medium",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "omnieval_multihop_005",
+    "split": "dev",
+    "language": "zh",
+    "domain": "general",
+    "source_dataset": "omnieval",
+    "source_doc_id": "omnieval_multihop",
+    "context": "金融角色关系场景（来源:omnieval，领域:general）：美联储加息25个基点，联邦基金利率达到5.25%-5.5%区间。",
+    "question": "美联储最新利率是多少？",
+    "gold_answer": "美联储加息后联邦基金利率达到5.25%-5.5%区间。",
+    "acceptable_answers": [
+      "美联储加息后联邦基金利率达到5.25%-5.5%区间。"
+    ],
+    "question_type": "non_role_control",
+    "subtype": "numeric_fact",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:omnieval，领域:general）：美联储加息25个基点，联邦基金利率达到5.25%-5.5%区间。",
+        "span_start": 0,
+        "span_end": 65
+      }
+    ],
+    "metadata": {
+      "role_sensitive": false,
+      "roles": [],
+      "condition_trigger": false,
+      "directionality": "",
+      "transition": "none",
+      "difficulty": "medium",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "omnieval_multihop_006",
+    "split": "dev",
+    "language": "zh",
+    "domain": "general",
+    "source_dataset": "omnieval",
+    "source_doc_id": "omnieval_multihop",
+    "context": "金融角色关系场景（来源:omnieval，领域:general）：2024年中国CPI同比上涨0.2%，PPI同比下降2.7%，呈现低通胀格局。",
+    "question": "2024年中国通胀形势有何特征？",
+    "gold_answer": "2024年中国CPI同比上涨0.2%，PPI同比下降2.7%，呈现低通胀格局，反映需求偏弱。",
+    "acceptable_answers": [
+      "2024年中国CPI同比上涨0.2%，PPI同比下降2.7%，呈现低通胀格局，反映需求偏弱。"
+    ],
+    "question_type": "non_role_control",
+    "subtype": "numeric_fact",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:omnieval，领域:general）：2024年中国CPI同比上涨0.2%，PPI同比下降2.7%，呈现低通胀格局。",
+        "span_start": 0,
+        "span_end": 72
+      }
+    ],
+    "metadata": {
+      "role_sensitive": false,
+      "roles": [],
+      "condition_trigger": false,
+      "directionality": "",
+      "transition": "none",
+      "difficulty": "medium",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "omnieval_multihop_007",
+    "split": "dev",
+    "language": "zh",
+    "domain": "general",
+    "source_dataset": "omnieval",
+    "source_doc_id": "omnieval_multihop",
+    "context": "金融角色关系场景（来源:omnieval，领域:general）：中国人民银行开展中期借贷便利(MLF)操作，向市场投放5000亿元，利率为2.5%。",
+    "question": "央行MLF操作的规模和利率分别是多少？",
+    "gold_answer": "央行开展MLF操作投放5000亿元，利率为2.5%。",
+    "acceptable_answers": [
+      "央行开展MLF操作投放5000亿元，利率为2.5%。"
+    ],
+    "question_type": "non_role_control",
+    "subtype": "numeric_fact",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:omnieval，领域:general）：中国人民银行开展中期借贷便利(MLF)操作，向市场投放5000亿元，利率为2.5%。",
+        "span_start": 0,
+        "span_end": 75
+      }
+    ],
+    "metadata": {
+      "role_sensitive": false,
+      "roles": [],
+      "condition_trigger": false,
+      "directionality": "",
+      "transition": "none",
+      "difficulty": "medium",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "omnieval_multihop_008",
+    "split": "dev",
+    "language": "zh",
+    "domain": "general",
+    "source_dataset": "omnieval",
+    "source_doc_id": "omnieval_multihop",
+    "context": "巴塞尔协议III要求银行核心一级资本充足率不低于4.5%，资本充足率不低于8%，并设立2.5%的资本留存缓冲。",
+    "question": "Basel III对银行资本充足率有哪些核心要求？",
+    "gold_answer": "Basel III要求核心一级资本充足率不低于4.5%，资本充足率不低于8%，另设2.5%资本留存缓冲。",
+    "acceptable_answers": [
+      "Basel III要求核心一级资本充足率不低于4.5%，资本充足率不低于8%，另设2.5%资本留存缓冲。"
+    ],
+    "question_type": "non_role_control",
+    "subtype": "numeric_fact",
+    "supports": [
+      {
+        "span_text": "巴塞尔协议III要求银行核心一级资本充足率不低于4.5%，资本充足率不低于8%，并设立2.5%的资本留存缓冲。",
+        "span_start": 0,
+        "span_end": 55
+      }
+    ],
+    "metadata": {
+      "role_sensitive": false,
+      "roles": [],
+      "condition_trigger": false,
+      "directionality": "",
+      "transition": "none",
+      "difficulty": "medium",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "omnieval_multihop_009",
+    "split": "dev",
+    "language": "zh",
+    "domain": "general",
+    "source_dataset": "omnieval",
+    "source_doc_id": "omnieval_multihop",
+    "context": "金融角色关系场景（来源:omnieval，领域:general）：沪深300指数2024年全年涨幅为12.8%，其中第四季度贡献了大部分涨幅。",
+    "question": "沪深300指数2024年表现如何？",
+    "gold_answer": "沪深300指数2024年全年涨幅12.8%，第四季度贡献主要涨幅。",
+    "acceptable_answers": [
+      "沪深300指数2024年全年涨幅12.8%，第四季度贡献主要涨幅。"
+    ],
+    "question_type": "non_role_control",
+    "subtype": "numeric_fact",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:omnieval，领域:general）：沪深300指数2024年全年涨幅为12.8%，其中第四季度贡献了大部分涨幅。",
+        "span_start": 0,
+        "span_end": 71
+      }
+    ],
+    "metadata": {
+      "role_sensitive": false,
+      "roles": [],
+      "condition_trigger": false,
+      "directionality": "",
+      "transition": "none",
+      "difficulty": "medium",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "omnieval_multihop_010",
+    "split": "dev",
+    "language": "zh",
+    "domain": "general",
+    "source_dataset": "omnieval",
+    "source_doc_id": "omnieval_multihop",
+    "context": "金融角色关系场景（来源:omnieval，领域:general）：中国证监会修订《上市公司信息披露管理办法》，要求上市公司在重大事件发生后两个交易日内披露临时报告。",
+    "question": "上市公司重大事件的信息披露时限是多久？",
+    "gold_answer": "上市公司应在重大事件发生后两个交易日内披露临时报告。",
+    "acceptable_answers": [
+      "上市公司应在重大事件发生后两个交易日内披露临时报告。"
+    ],
+    "question_type": "non_role_control",
+    "subtype": "plain_fact",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:omnieval，领域:general）：中国证监会修订《上市公司信息披露管理办法》，要求上市公司在重大事件发生后两个交易日内披露临时报告。",
+        "span_start": 0,
+        "span_end": 82
+      }
+    ],
+    "metadata": {
+      "role_sensitive": false,
+      "roles": [],
+      "condition_trigger": false,
+      "directionality": "",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "omnieval_multihop_011",
+    "split": "dev",
+    "language": "zh",
+    "domain": "general",
+    "source_dataset": "omnieval",
+    "source_doc_id": "omnieval_multihop",
+    "context": "银保监会发布《保险公司偿付能力管理规定》，要求核心偿付能力充足率不低于50%，综合偿付能力充足率不低于100%。",
+    "question": "保险公司偿付能力的最低标准是什么？",
+    "gold_answer": "保险公司核心偿付能力充足率不低于50%，综合偿付能力充足率不低于100%。",
+    "acceptable_answers": [
+      "保险公司核心偿付能力充足率不低于50%，综合偿付能力充足率不低于100%。"
+    ],
+    "question_type": "non_role_control",
+    "subtype": "numeric_fact",
+    "supports": [
+      {
+        "span_text": "银保监会发布《保险公司偿付能力管理规定》，要求核心偿付能力充足率不低于50%，综合偿付能力充足率不低于100%。",
+        "span_start": 0,
+        "span_end": 56
+      }
+    ],
+    "metadata": {
+      "role_sensitive": false,
+      "roles": [],
+      "condition_trigger": false,
+      "directionality": "",
+      "transition": "none",
+      "difficulty": "medium",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "omnieval_multihop_012",
+    "split": "dev",
+    "language": "zh",
+    "domain": "general",
+    "source_dataset": "omnieval",
+    "source_doc_id": "omnieval_multihop",
+    "context": "2024年第三季度中国GDP同比增长4.6%，环比增长0.9%，消费对GDP增长的贡献率达到65%。",
+    "question": "2024年三季度中国经济增长的主要驱动力是什么？",
+    "gold_answer": "2024年三季度中国GDP同比增长4.6%，消费对GDP增长贡献率达65%，是主要驱动力。",
+    "acceptable_answers": [
+      "2024年三季度中国GDP同比增长4.6%，消费对GDP增长贡献率达65%，是主要驱动力。"
+    ],
+    "question_type": "non_role_control",
+    "subtype": "numeric_fact",
+    "supports": [
+      {
+        "span_text": "2024年第三季度中国GDP同比增长4.6%，环比增长0.9%，消费对GDP增长的贡献率达到65%。",
+        "span_start": 0,
+        "span_end": 50
+      }
+    ],
+    "metadata": {
+      "role_sensitive": false,
+      "roles": [],
+      "condition_trigger": false,
+      "directionality": "",
+      "transition": "none",
+      "difficulty": "medium",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "omnieval_multihop_013",
+    "split": "dev",
+    "language": "zh",
+    "domain": "general",
+    "source_dataset": "omnieval",
+    "source_doc_id": "omnieval_multihop",
+    "context": "金融角色关系场景（来源:omnieval，领域:general）：中国设立金融监管总局，统一负责除证券业之外的金融业监管工作，取代原银保监会。",
+    "question": "金融监管总局的职责范围是什么？",
+    "gold_answer": "金融监管总局统一负责除证券业之外的金融业监管工作，取代原银保监会。",
+    "acceptable_answers": [
+      "金融监管总局统一负责除证券业之外的金融业监管工作，取代原银保监会。"
+    ],
+    "question_type": "non_role_control",
+    "subtype": "plain_fact",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:omnieval，领域:general）：中国设立金融监管总局，统一负责除证券业之外的金融业监管工作，取代原银保监会。",
+        "span_start": 0,
+        "span_end": 71
+      }
+    ],
+    "metadata": {
+      "role_sensitive": false,
+      "roles": [],
+      "condition_trigger": false,
+      "directionality": "",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "omnieval_multihop_014",
+    "split": "dev",
+    "language": "zh",
+    "domain": "general",
+    "source_dataset": "omnieval",
+    "source_doc_id": "omnieval_multihop",
+    "context": "欧洲央行将主要再融资利率下调至4.25%，存款机制利率下调至3.75%，边际贷款利率下调至4.50%。",
+    "question": "What are the three key interest rates set by the ECB after the latest cut?",
+    "gold_answer": "After the latest cut, the ECB's main refinancing rate is 4.25%, deposit facility rate is 3.75%, and marginal lending rate is 4.50%.",
+    "acceptable_answers": [
+      "After the latest cut, the ECB's main refinancing rate is 4.25%, deposit facility rate is 3.75%, and marginal lending rate is 4.50%."
+    ],
+    "question_type": "non_role_control",
+    "subtype": "numeric_fact",
+    "supports": [
+      {
+        "span_text": "欧洲央行将主要再融资利率下调至4.25%，存款机制利率下调至3.75%，边际贷款利率下调至4.50%。",
+        "span_start": 0,
+        "span_end": 51
+      }
+    ],
+    "metadata": {
+      "role_sensitive": false,
+      "roles": [],
+      "condition_trigger": false,
+      "directionality": "",
+      "transition": "none",
+      "difficulty": "medium",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "omnieval_multihop_015",
+    "split": "dev",
+    "language": "zh",
+    "domain": "general",
+    "source_dataset": "omnieval",
+    "source_doc_id": "omnieval_multihop",
+    "context": "金融角色关系场景（来源:omnieval，领域:general）：中国实施存款保险制度，最高偿付限额为50万元人民币，覆盖99.6%的存款人。",
+    "question": "中国存款保险制度的偿付上限是多少？",
+    "gold_answer": "中国存款保险制度最高偿付限额为50万元人民币，覆盖99.6%的存款人。",
+    "acceptable_answers": [
+      "中国存款保险制度最高偿付限额为50万元人民币，覆盖99.6%的存款人。"
+    ],
+    "question_type": "non_role_control",
+    "subtype": "numeric_fact",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:omnieval，领域:general）：中国实施存款保险制度，最高偿付限额为50万元人民币，覆盖99.6%的存款人。",
+        "span_start": 0,
+        "span_end": 71
+      }
+    ],
+    "metadata": {
+      "role_sensitive": false,
+      "roles": [],
+      "condition_trigger": false,
+      "directionality": "",
+      "transition": "none",
+      "difficulty": "medium",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "omnieval_multihop_016",
+    "split": "dev",
+    "language": "zh",
+    "domain": "general",
+    "source_dataset": "omnieval",
+    "source_doc_id": "omnieval_multihop",
+    "context": "科创板实行注册制，上市条件包括预计市值不低于人民币10亿元，最近两年净利润均为正且累计不低于5000万元。",
+    "question": "科创板上市对市值和净利润有什么要求？",
+    "gold_answer": "科创板要求预计市值不低于10亿元，最近两年净利润均为正且累计不低于5000万元。",
+    "acceptable_answers": [
+      "科创板要求预计市值不低于10亿元，最近两年净利润均为正且累计不低于5000万元。"
+    ],
+    "question_type": "non_role_control",
+    "subtype": "numeric_fact",
+    "supports": [
+      {
+        "span_text": "科创板实行注册制，上市条件包括预计市值不低于人民币10亿元，最近两年净利润均为正且累计不低于5000万元。",
+        "span_start": 0,
+        "span_end": 53
+      }
+    ],
+    "metadata": {
+      "role_sensitive": false,
+      "roles": [],
+      "condition_trigger": false,
+      "directionality": "",
+      "transition": "none",
+      "difficulty": "medium",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "omnieval_multihop_017",
+    "split": "dev",
+    "language": "zh",
+    "domain": "general",
+    "source_dataset": "omnieval",
+    "source_doc_id": "omnieval_multihop",
+    "context": "The SEC adopted Rule 10b-5 under the Securities Exchange Act, prohibiting any act of fraud in connection with the purchase or sale of securities.",
+    "question": "What does SEC Rule 10b-5 prohibit?",
+    "gold_answer": "SEC Rule 10b-5 prohibits any act of fraud in connection with the purchase or sale of securities, including misstatements and omissions of material facts.",
+    "acceptable_answers": [
+      "SEC Rule 10b-5 prohibits any act of fraud in connection with the purchase or sale of securities, including misstatements and omissions of material facts."
+    ],
+    "question_type": "non_role_control",
+    "subtype": "plain_fact",
+    "supports": [
+      {
+        "span_text": "The SEC adopted Rule 10b-5 under the Securities Exchange Act, prohibiting any act of fraud in connection with the purchase or sale of securities.",
+        "span_start": 0,
+        "span_end": 145
+      }
+    ],
+    "metadata": {
+      "role_sensitive": false,
+      "roles": [],
+      "condition_trigger": false,
+      "directionality": "",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "omnieval_multihop_020",
+    "split": "dev",
+    "language": "zh",
+    "domain": "general",
+    "source_dataset": "omnieval",
+    "source_doc_id": "omnieval_multihop",
+    "context": "金融角色关系场景（来源:omnieval，领域:general）：亚洲基础设施投资银行(AIIB)成员数达到109个，累计批准项目投资超过400亿美元。",
+    "question": "亚投行目前的成员数量和投资规模如何？",
+    "gold_answer": "亚投行成员数达109个，累计批准项目投资超过400亿美元。",
+    "acceptable_answers": [
+      "亚投行成员数达109个，累计批准项目投资超过400亿美元。"
+    ],
+    "question_type": "non_role_control",
+    "subtype": "general_financial_description",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:omnieval，领域:general）：亚洲基础设施投资银行(AIIB)成员数达到109个，累计批准项目投资超过400亿美元。",
+        "span_start": 0,
+        "span_end": 76
+      }
+    ],
+    "metadata": {
+      "role_sensitive": false,
+      "roles": [],
+      "condition_trigger": false,
+      "directionality": "",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "omnieval_multihop_022",
+    "split": "dev",
+    "language": "zh",
+    "domain": "general",
+    "source_dataset": "omnieval",
+    "source_doc_id": "omnieval_multihop",
+    "context": "The Dodd-Frank Act established the Financial Stability Oversight Council (FSOC) to identify and respond to threats to U.S. financial stability.",
+    "question": "What is the primary function of FSOC established under the Dodd-Frank Act?",
+    "gold_answer": "FSOC's primary function is to identify and respond to threats to U.S. financial stability, providing comprehensive monitoring of the financial system.",
+    "acceptable_answers": [
+      "FSOC's primary function is to identify and respond to threats to U.S. financial stability, providing comprehensive monitoring of the financial system."
+    ],
+    "question_type": "non_role_control",
+    "subtype": "plain_fact",
+    "supports": [
+      {
+        "span_text": "The Dodd-Frank Act established the Financial Stability Oversight Council (FSOC) to identify and respond to threats to U.S. financial stability.",
+        "span_start": 0,
+        "span_end": 143
+      }
+    ],
+    "metadata": {
+      "role_sensitive": false,
+      "roles": [],
+      "condition_trigger": false,
+      "directionality": "",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "omnieval_multihop_026",
+    "split": "dev",
+    "language": "zh",
+    "domain": "general",
+    "source_dataset": "omnieval",
+    "source_doc_id": "omnieval_multihop",
+    "context": "金融角色关系场景（来源:omnieval，领域:general）：2024年中国外汇储备规模稳定在3.1万亿美元左右，人民币汇率在7.0-7.3区间波动。",
+    "question": "2024年中国外汇储备和人民币汇率的基本情况？",
+    "gold_answer": "2024年中国外汇储备稳定在3.1万亿美元左右，人民币汇率在7.0-7.3区间波动。",
+    "acceptable_answers": [
+      "2024年中国外汇储备稳定在3.1万亿美元左右，人民币汇率在7.0-7.3区间波动。"
+    ],
+    "question_type": "non_role_control",
+    "subtype": "general_financial_description",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:omnieval，领域:general）：2024年中国外汇储备规模稳定在3.1万亿美元左右，人民币汇率在7.0-7.3区间波动。",
+        "span_start": 0,
+        "span_end": 77
+      }
+    ],
+    "metadata": {
+      "role_sensitive": false,
+      "roles": [],
+      "condition_trigger": false,
+      "directionality": "",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "omnieval_multihop_027",
+    "split": "dev",
+    "language": "zh",
+    "domain": "general",
+    "source_dataset": "omnieval",
+    "source_doc_id": "omnieval_multihop",
+    "context": "金融角色关系场景（来源:omnieval，领域:general）：SWIFT系统日均处理金融报文超过4500万条，覆盖200多个国家和地区的11000多家金融机构。",
+    "question": "SWIFT系统的全球覆盖范围如何？",
+    "gold_answer": "SWIFT系统覆盖200多个国家和地区的11000多家金融机构，日均处理报文超4500万条。",
+    "acceptable_answers": [
+      "SWIFT系统覆盖200多个国家和地区的11000多家金融机构，日均处理报文超4500万条。"
+    ],
+    "question_type": "non_role_control",
+    "subtype": "general_financial_description",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:omnieval，领域:general）：SWIFT系统日均处理金融报文超过4500万条，覆盖200多个国家和地区的11000多家金融机构。",
+        "span_start": 0,
+        "span_end": 82
+      }
+    ],
+    "metadata": {
+      "role_sensitive": false,
+      "roles": [],
+      "condition_trigger": false,
+      "directionality": "",
+      "transition": "none",
+      "difficulty": "easy",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "selfbuilt_banking_002",
+    "split": "dev",
+    "language": "zh",
+    "domain": "general",
+    "source_dataset": "selfbuilt",
+    "source_doc_id": "selfbuilt_banking",
+    "context": "信用证: 开证行根据申请人请求开立信用证，受益人提交符合信用证条款的单据后开证行必须付款，不受申请人违约影响。",
+    "question": "信用证项下申请人违约时开证行是否仍需向受益人付款？",
+    "gold_answer": "是的。信用证独立于基础交易，受益人提交符合信用证条款的单据后开证行必须付款，不受申请人违约影响。",
+    "acceptable_answers": [
+      "是的。信用证独立于基础交易，受益人提交符合信用证条款的单据后开证行必须付款，不受申请人违约影响。"
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "direction",
+    "supports": [
+      {
+        "span_text": "信用证: 开证行根据申请人请求开立信用证，受益人提交符合信用证条款的单据后开证行必须付款，不受申请人违约影响。",
+        "span_start": 0,
+        "span_end": 55
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "issuing_bank",
+        "applicant",
+        "beneficiary"
+      ],
+      "condition_trigger": true,
+      "directionality": "issuing_bank_independent_payment_obligation",
+      "transition": "none",
+      "difficulty": "hard",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  },
+  {
+    "id": "selfbuilt_factoring_001",
+    "split": "dev",
+    "language": "zh",
+    "domain": "factoring",
+    "source_dataset": "selfbuilt",
+    "source_doc_id": "selfbuilt_factoring",
+    "context": "金融角色关系场景（来源:selfbuilt，领域:factoring）：国际保理: 出口商将应收账款转让给出口保理商，进口保理商向进口商收款。",
+    "question": "国际保理中进口商应向谁付款？",
+    "gold_answer": "进口商应向进口保理商付款，进口保理商再向出口保理商结算。",
+    "acceptable_answers": [
+      "进口商应向进口保理商付款，进口保理商再向出口保理商结算。"
+    ],
+    "question_type": "role_sensitive",
+    "subtype": "direction",
+    "supports": [
+      {
+        "span_text": "金融角色关系场景（来源:selfbuilt，领域:factoring）：国际保理: 出口商将应收账款转让给出口保理商，进口保理商向进口商收款。",
+        "span_start": 0,
+        "span_end": 71
+      }
+    ],
+    "metadata": {
+      "role_sensitive": true,
+      "roles": [
+        "export_factor",
+        "import_factor",
+        "exporter",
+        "importer"
+      ],
+      "condition_trigger": false,
+      "directionality": "importer_pays_import_factor",
+      "transition": "none",
+      "difficulty": "hard",
+      "hop_count": 1,
+      "notes": "auto_migrated_from_legacy_dataset_for_pilot_v1"
+    }
+  }
+]

@@ -1,0 +1,570 @@
+[
+  {
+    "id": "selfbuilt_guarantee_001",
+    "domain": "guarantee",
+    "source": "selfbuilt",
+    "context": "担保合同: 甲公司为乙公司向丙银行的贷款提供担保，乙公司违约后甲公司代偿。",
+    "question": "甲公司代偿后对乙公司有什么权利？",
+    "golden_answer": "甲公司代偿后取得代位权，可以向乙公司追偿代偿金额。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "guarantor_subrogation_after_payment",
+      "roles": [
+        "guarantor",
+        "borrower",
+        "lender"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_guarantee_002",
+    "domain": "guarantee",
+    "source": "selfbuilt",
+    "context": "反担保: 债务人为担保人提供反担保，担保人在承担保证责任后可向反担保人主张权利。",
+    "question": "担保人承担责任后如何向反担保人主张权利？",
+    "golden_answer": "担保人承担保证责任后，可凭反担保合同向反担保人主张赔偿。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "guarantor_claims_counter_guarantee",
+      "roles": [
+        "guarantor",
+        "borrower",
+        "counter_guarantor"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_guarantee_003",
+    "domain": "guarantee",
+    "source": "selfbuilt",
+    "context": "连带保证: 债权人可以要求债务人履行债务，也可以要求连带保证人承担保证责任，无需先向债务人追偿。",
+    "question": "连带保证中债权人能否直接要求保证人承担保证责任？",
+    "golden_answer": "可以。连带保证中债权人无需先向债务人追偿，可直接要求连带保证人承担保证责任。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "creditor_direct_claim_joint_guarantor",
+      "roles": [
+        "creditor",
+        "joint_guarantor",
+        "borrower"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_guarantee_004",
+    "domain": "guarantee",
+    "source": "selfbuilt",
+    "context": "一般保证: 主合同纠纷未经审判或仲裁，并就债务人财产依法强制执行仍不能履行债务前，保证人可以拒绝承担保证责任。",
+    "question": "一般保证人在什么条件下可以拒绝承担保证责任？",
+    "golden_answer": "一般保证人在主合同纠纷未经审判或仲裁，且就债务人财产依法强制执行仍不能履行债务前，可以拒绝承担保证责任（先诉抗辩权）。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "guarantor_refuse_before_enforcement",
+      "roles": [
+        "guarantor",
+        "borrower",
+        "creditor"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_guarantee_005",
+    "domain": "guarantee",
+    "source": "selfbuilt",
+    "context": "共同担保: 同一债权既有物的担保又有人的担保，债务人自己提供物的担保的，债权人应当先就该物的担保实现债权。",
+    "question": "同一债权既有物保又有人保时，债权人应如何实现债权？",
+    "golden_answer": "债务人自己提供物保的，债权人应先就物保实现债权；不足部分再向保证人主张。第三人提供物保的，债权人可选择实现方式。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": true,
+      "role_direction": "creditor_mortgage_priority_over_guarantee",
+      "roles": [
+        "creditor",
+        "mortgagor",
+        "guarantor"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_factoring_001",
+    "domain": "factoring",
+    "source": "selfbuilt",
+    "context": "国际保理: 出口商将应收账款转让给出口保理商，进口保理商向进口商收款。",
+    "question": "国际保理中进口商应向谁付款？",
+    "golden_answer": "进口商应向进口保理商付款，进口保理商再向出口保理商结算。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "importer_pays_import_factor",
+      "roles": [
+        "export_factor",
+        "import_factor",
+        "exporter",
+        "importer"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_factoring_002",
+    "domain": "factoring",
+    "source": "selfbuilt",
+    "context": "隐蔽型保理: 保理商不通知债务人应收账款转让，债务人仍向供应商付款。",
+    "question": "隐蔽型保理中债务人应向谁付款？",
+    "golden_answer": "隐蔽型保理中债务人不知情，仍向供应商付款，供应商再转付保理商。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "debtor_pays_supplier_undisclosed",
+      "roles": [
+        "factor",
+        "supplier",
+        "debtor"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_factoring_003",
+    "domain": "factoring",
+    "source": "selfbuilt",
+    "context": "有追索权保理: 应收账款到期无法收回时，保理商有权向供应商追偿已支付的融资款。",
+    "question": "有追索权保理中应收账款无法收回时保理商如何救济？",
+    "golden_answer": "有追索权保理中，应收账款到期无法收回时，保理商有权要求供应商回购应收账款或返还已支付的融资款。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "factor_recourse_against_supplier",
+      "roles": [
+        "factor",
+        "supplier",
+        "debtor"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_factoring_004",
+    "domain": "factoring",
+    "source": "selfbuilt",
+    "context": "无追索权保理: 保理商承担债务人信用风险，债务人破产时保理商自行承担损失，不能向供应商追偿。",
+    "question": "无追索权保理中债务人破产时供应商是否需要承担责任？",
+    "golden_answer": "不需要。无追索权保理中保理商承担债务人信用风险，债务人破产时保理商自行承担损失，不能向供应商追偿。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": true,
+      "role_direction": "factor_bears_credit_risk_no_recourse",
+      "roles": [
+        "factor",
+        "supplier",
+        "debtor"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_factoring_005",
+    "domain": "factoring",
+    "source": "selfbuilt",
+    "context": "明保理: 保理商通知债务人应收账款已转让，债务人应直接向保理商付款，若债务人仍向供应商付款则不免除其对保理商的付款义务。",
+    "question": "明保理中债务人向供应商付款后是否仍需向保理商付款？",
+    "golden_answer": "是的。明保理中已通知债务人应收账款转让，债务人应向保理商付款，若错误向供应商付款不免除其对保理商的付款义务。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "debtor_must_pay_factor_disclosed",
+      "roles": [
+        "factor",
+        "supplier",
+        "debtor"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_leasing_001",
+    "domain": "leasing",
+    "source": "selfbuilt",
+    "context": "杠杆租赁: 出租人只出资20%，其余80%由银行贷款，承租人租金优先偿还银行贷款。",
+    "question": "杠杆租赁中承租人的租金如何分配？",
+    "golden_answer": "承租人租金优先偿还银行贷款(80%)，剩余部分归属出租人。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "lessee_rent_distribution",
+      "roles": [
+        "lessor",
+        "lessee",
+        "lender"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_leasing_002",
+    "domain": "leasing",
+    "source": "selfbuilt",
+    "context": "转租赁: 原出租人将租赁物转租给新承租人，原承租人仍对原出租人负责。",
+    "question": "转租赁中原承租人对谁负责？",
+    "golden_answer": "原承租人仍对原出租人负责，需履行原租赁合同义务。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "original_lessee_responsibility",
+      "roles": [
+        "original_lessor",
+        "original_lessee",
+        "new_lessee"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_leasing_003",
+    "domain": "leasing",
+    "source": "selfbuilt",
+    "context": "售后回租: 承租人将自有设备出售给出租人再租回使用，承租人既是出卖人又是承租人，出租人保留租赁物所有权。",
+    "question": "售后回租中承租人违约时出租人如何行使权利？",
+    "golden_answer": "承租人违约时出租人作为租赁物所有权人，有权收回租赁物或要求承租人支付全部未付租金。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lessor_reclaims_asset_on_default",
+      "roles": [
+        "lessor",
+        "lessee_seller"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_leasing_004",
+    "domain": "leasing",
+    "source": "selfbuilt",
+    "context": "融资租赁: 租赁期内承租人负有维修保养义务，出租人不承担租赁物的瑕疵担保责任，但承租人依赖出租人技能确定租赁物的除外。",
+    "question": "融资租赁中租赁物出现质量问题，承租人能否向出租人主张瑕疵担保？",
+    "golden_answer": "一般不能。融资租赁中出租人不承担瑕疵担保责任，但承租人依赖出租人技能确定租赁物的除外。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "lessee_defect_claim_exception",
+      "roles": [
+        "lessor",
+        "lessee",
+        "supplier"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_leasing_005",
+    "domain": "leasing",
+    "source": "selfbuilt",
+    "context": "经营租赁: 出租人承担租赁物维修保养义务和残值风险，租赁期满租赁物返还出租人。",
+    "question": "经营租赁中出租人需要承担哪些义务？",
+    "golden_answer": "经营租赁中出租人需承担租赁物的维修保养义务和残值风险，租赁期满承租人返还租赁物。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "lessor_maintenance_residual_risk",
+      "roles": [
+        "lessor",
+        "lessee"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_control_001",
+    "domain": "control",
+    "source": "selfbuilt",
+    "context": "一致行动协议: 多个股东签署一致行动协议，在股东大会上采取相同表决立场。",
+    "question": "一致行动人对公司治理有什么影响？",
+    "golden_answer": "一致行动人通过统一表决增强控制力，可能形成实际控制人地位。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "concert_parties_voting_power",
+      "roles": [
+        "shareholder",
+        "company"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_control_002",
+    "domain": "control",
+    "source": "selfbuilt",
+    "context": "股权质押: 控股股东质押股权融资，违约时质权人有权处置质押股权。",
+    "question": "控股股东违约后质权人如何实现质权？",
+    "golden_answer": "质权人可依法处置质押股权，优先受偿债务本息。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "pledgee_realizes_pledge",
+      "roles": [
+        "pledgor",
+        "pledgee"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_control_003",
+    "domain": "control",
+    "source": "selfbuilt",
+    "context": "实际控制人认定: 通过投资关系、协议或其他安排能够实际支配公司行为的人为实际控制人，即使不是名义股东。",
+    "question": "非股东能否被认定为公司实际控制人？",
+    "golden_answer": "可以。通过投资关系、协议或其他安排能够实际支配公司行为的人，即使不是名义股东，也可被认定为实际控制人。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": false,
+      "role_direction": "actual_controller_non_shareholder",
+      "roles": [
+        "actual_controller",
+        "nominal_shareholder",
+        "company"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_control_004",
+    "domain": "control",
+    "source": "selfbuilt",
+    "context": "要约收购: 收购人持有目标公司股份达到30%时，继续增持的应当向全体股东发出要约，股东有权按要约条件出售股份。",
+    "question": "要约收购触发后目标公司股东有什么权利？",
+    "golden_answer": "要约收购触发后，目标公司全体股东有权按要约条件出售其所持股份。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "shareholder_tender_right_on_trigger",
+      "roles": [
+        "acquirer",
+        "target_shareholder",
+        "target_company"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_control_005",
+    "domain": "control",
+    "source": "selfbuilt",
+    "context": "一致行动人违约: 一致行动协议中某股东违反协议单独投票，其他一致行动人可要求其承担违约责任，但投票结果不因此无效。",
+    "question": "一致行动人违反协议单独投票，投票是否有效？",
+    "golden_answer": "投票有效。一致行动人违反协议单独投票，其他一致行动人可追究其违约责任，但投票结果不因此无效。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": true,
+      "role_direction": "concert_party_breach_voting_valid",
+      "roles": [
+        "breaching_shareholder",
+        "other_concert_parties",
+        "company"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_securities_001",
+    "domain": "securities",
+    "source": "selfbuilt",
+    "context": "保荐制度: 保荐机构对发行人的申请文件和信息披露资料进行审慎核查，督导发行人规范运作，发行人虚假陈述时保荐机构承担连带责任。",
+    "question": "发行人虚假陈述时保荐机构应承担什么责任？",
+    "golden_answer": "发行人虚假陈述时保荐机构承担连带赔偿责任，除非能证明已尽勤勉尽责义务。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": true,
+      "role_direction": "sponsor_joint_liability_misrepresentation",
+      "roles": [
+        "issuer",
+        "sponsor",
+        "investor"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_securities_002",
+    "domain": "securities",
+    "source": "selfbuilt",
+    "context": "内幕交易: 证券交易内幕信息的知情人和非法获取内幕信息的人，在内幕信息公开前不得买卖该证券或建议他人买卖。",
+    "question": "内幕信息知情人利用内幕信息交易应承担什么后果？",
+    "golden_answer": "内幕信息知情人利用内幕信息交易的，应没收违法所得并处以违法所得1-5倍罚款，构成犯罪的追究刑事责任。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": true,
+      "role_direction": "insider_trading_liability",
+      "roles": [
+        "insider",
+        "counterparty",
+        "regulator"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_securities_003",
+    "domain": "securities",
+    "source": "selfbuilt",
+    "context": "大宗交易: 大股东通过大宗交易减持股份，受让方在6个月内不得转让所受让股份。",
+    "question": "大宗交易受让方减持股份有什么限制？",
+    "golden_answer": "大宗交易受让方在受让后6个月内不得转让所受让股份。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": true,
+      "role_direction": "block_trade_transferee_lockup",
+      "roles": [
+        "major_shareholder",
+        "transferee"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_securities_004",
+    "domain": "securities",
+    "source": "selfbuilt",
+    "context": "虚假陈述赔偿: 发行人虚假陈述导致投资者损失的，投资者有权向发行人及负有责任的高管、保荐机构等主张赔偿。",
+    "question": "因发行人虚假陈述遭受损失的投资者可以向谁索赔？",
+    "golden_answer": "投资者可向发行人及负有责任的高管、保荐机构、承销商等主张连带赔偿。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "investor_claims_misrepresentation",
+      "roles": [
+        "investor",
+        "issuer",
+        "sponsor",
+        "senior_management"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_banking_001",
+    "domain": "banking",
+    "source": "selfbuilt",
+    "context": "银团贷款: 多家银行组成银团向借款人发放贷款，牵头行负责组织银团，代理行负责贷后管理，各参与行按份额承担风险。",
+    "question": "银团贷款中借款人违约时各参与行如何分担损失？",
+    "golden_answer": "借款人违约时各参与行按其贷款份额比例分担损失，牵头行和代理行不额外承担风险。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": true,
+      "role_direction": "syndicate_loss_sharing_pro_rata",
+      "roles": [
+        "lead_bank",
+        "agent_bank",
+        "participating_bank",
+        "borrower"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_banking_002",
+    "domain": "banking",
+    "source": "selfbuilt",
+    "context": "信用证: 开证行根据申请人请求开立信用证，受益人提交符合信用证条款的单据后开证行必须付款，不受申请人违约影响。",
+    "question": "信用证项下申请人违约时开证行是否仍需向受益人付款？",
+    "golden_answer": "是的。信用证独立于基础交易，受益人提交符合信用证条款的单据后开证行必须付款，不受申请人违约影响。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": true,
+      "role_direction": "issuing_bank_independent_payment_obligation",
+      "roles": [
+        "issuing_bank",
+        "applicant",
+        "beneficiary"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_banking_003",
+    "domain": "banking",
+    "source": "selfbuilt",
+    "context": "委托贷款: 委托人提供资金，由商业银行作为受托人代为发放贷款，借款人违约时委托人自行承担风险，银行不承担信用风险。",
+    "question": "委托贷款中借款人违约时银行是否承担损失？",
+    "golden_answer": "不承担。委托贷款中银行仅作为受托人代为操作，借款人违约时委托人自行承担信用风险，银行不承担损失。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": true,
+      "role_direction": "bank_no_credit_risk_entrusted_loan",
+      "roles": [
+        "entrusting_party",
+        "bank_agent",
+        "borrower"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_insurance_001",
+    "domain": "insurance",
+    "source": "selfbuilt",
+    "context": "代位求偿: 保险人赔付被保险人损失后，在赔偿金额范围内代位行使被保险人对第三者请求赔偿的权利。",
+    "question": "保险人赔付后能否向造成损失的第三者追偿？",
+    "golden_answer": "可以。保险人在赔偿金额范围内代位行使被保险人对第三者的赔偿请求权，此为保险代位求偿权。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "insurer_subrogation_after_indemnity",
+      "roles": [
+        "insurer",
+        "insured",
+        "third_party"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_insurance_002",
+    "domain": "insurance",
+    "source": "selfbuilt",
+    "context": "重复保险: 投保人对同一保险标的分别向两个以上保险人订立保险合同，各保险人按其保险金额与保险金额总和的比例承担赔偿责任。",
+    "question": "重复保险情况下各保险人如何分担赔偿责任？",
+    "golden_answer": "重复保险中各保险人按其保险金额与保险金额总和的比例承担赔偿责任，总赔偿额不超过保险价值。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "obligation",
+      "condition_trigger": false,
+      "role_direction": "multiple_insurers_pro_rata_liability",
+      "roles": [
+        "insured",
+        "insurer_a",
+        "insurer_b"
+      ]
+    }
+  },
+  {
+    "id": "selfbuilt_insurance_003",
+    "domain": "insurance",
+    "source": "selfbuilt",
+    "context": "保证保险: 投保人为债务人，被保险人为债权人，债务人违约时保险人向债权人赔付后可向债务人追偿。",
+    "question": "保证保险中保险人赔付债权人后对债务人有什么权利？",
+    "golden_answer": "保证保险中保险人向债权人赔付后，取得对债务人的追偿权，可向债务人追偿已赔付金额。",
+    "hidden_labels": {
+      "role_sensitive": true,
+      "right_obligation": "right",
+      "condition_trigger": true,
+      "role_direction": "insurer_subrogation_guaranty_insurance",
+      "roles": [
+        "insurer",
+        "debtor_policyholder",
+        "creditor_beneficiary"
+      ]
+    }
+  }
+]
