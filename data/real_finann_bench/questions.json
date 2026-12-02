@@ -1,0 +1,3662 @@
+{
+  "stats": {
+    "source": "ChFinAnn (EMNLP 2019 Doc2EDAG, Data/test.json — real Chinese A-share listed company announcements)",
+    "seed": 42,
+    "total_docs": 400,
+    "same_company_sibling_docs_added": 250,
+    "total_chunks": 1198,
+    "avg_chunk_chars": 388.4,
+    "avg_chunks_per_doc": 3.0,
+    "total_questions": 150,
+    "question_breakdown": {
+      "pledge_ask_pledgee": 60,
+      "pledge_ask_pledger": 30,
+      "freeze_ask_court": 35,
+      "repurchase_control": 25
+    },
+    "questions_with_same_stock_distractors": 150,
+    "evidence_chunks_missing_company_name_in_raw_text": 18,
+    "evidence_chunks_missing_announce_date_in_raw_text": 135,
+    "doc_category_breakdown": {
+      "股权质押": 188,
+      "其他公告": 21,
+      "股权冻结": 63,
+      "股份回购": 96,
+      "股东增减持": 32
+    }
+  },
+  "questions": [
+    {
+      "id": "realfinann_pledge_001",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在亿利洁能2018年10月20日披露的股份质押公告中，股东亿利资源集团有限公司本次质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为阜新银行股份有限公司大连分行，涉及股数为105000000股。",
+      "gold_doc_id": "SH600277_2018-10-20_1205515472",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600277_2018-10-20_1205515472_c00",
+        "finann_SH600277_2018-10-20_1205515472_c01"
+      ],
+      "gold_fields": {
+        "company_short": "亿利洁能",
+        "company_full": "亿利洁能股份有限公司",
+        "stock_code": "SH600277",
+        "announce_date": "2018-10-20",
+        "target_role_entity": "阜新银行股份有限公司大连分行",
+        "given_role_entity": "亿利资源集团有限公司",
+        "target_numeric": "105000000股",
+        "pledger": "亿利资源集团有限公司",
+        "pledgee": "阜新银行股份有限公司大连分行"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_pledge_002",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在康恩贝2018年11月13日披露的股份质押公告中，股东康恩贝集团有限公司本次质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为上海浦东发展银行股份有限公司杭州西湖支行，涉及股数为4000000股。",
+      "gold_doc_id": "SH600572_2018-11-13_1205592822",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600572_2018-11-13_1205592822_c00"
+      ],
+      "gold_fields": {
+        "company_short": "康恩贝",
+        "company_full": "浙江康恩贝制药股份有限公司",
+        "stock_code": "SH600572",
+        "announce_date": "2018-11-13",
+        "target_role_entity": "上海浦东发展银行股份有限公司杭州西湖支行",
+        "given_role_entity": "康恩贝集团有限公司",
+        "target_numeric": "4000000股",
+        "pledger": "康恩贝集团有限公司",
+        "pledgee": "上海浦东发展银行股份有限公司杭州西湖支行"
+      },
+      "same_stock_docs_in_corpus": 5
+    },
+    {
+      "id": "realfinann_pledge_003",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在我爱我家2018年11月24日披露的股份质押公告中，股东西藏太和先机投资管理有限公司本次质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为浙商银行股份有限公司，涉及股数为48200000股。",
+      "gold_doc_id": "SZ000560_2018-11-24_1205629342",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ000560_2018-11-24_1205629342_c00",
+        "finann_SZ000560_2018-11-24_1205629342_c01"
+      ],
+      "gold_fields": {
+        "company_short": "我爱我家",
+        "company_full": "我爱我家控股集团股份有限公司",
+        "stock_code": "SZ000560",
+        "announce_date": "2018-11-24",
+        "target_role_entity": "浙商银行股份有限公司",
+        "given_role_entity": "西藏太和先机投资管理有限公司",
+        "target_numeric": "48200000股",
+        "pledger": "西藏太和先机投资管理有限公司",
+        "pledgee": "浙商银行股份有限公司"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_pledge_004",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "release",
+      "question": "在铜峰电子2018年11月1日披露的解除质押公告中，股东安徽铜峰电子集团有限公司本次解除质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为中国工商银行股份有限公司铜陵分行，涉及股数为2000000股。",
+      "gold_doc_id": "SH600237_2018-11-01_1205564725",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600237_2018-11-01_1205564725_c00",
+        "finann_SH600237_2018-11-01_1205564725_c01"
+      ],
+      "gold_fields": {
+        "company_short": "铜峰电子",
+        "company_full": "安徽铜峰电子股份有限公司",
+        "stock_code": "SH600237",
+        "announce_date": "2018-11-01",
+        "target_role_entity": "中国工商银行股份有限公司铜陵分行",
+        "given_role_entity": "安徽铜峰电子集团有限公司",
+        "target_numeric": "2000000股",
+        "pledger": "安徽铜峰电子集团有限公司",
+        "pledgee": "中国工商银行股份有限公司铜陵分行"
+      },
+      "same_stock_docs_in_corpus": 3
+    },
+    {
+      "id": "realfinann_pledge_005",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "release",
+      "question": "在宁波建工2018年12月18日披露的解除质押公告中，股东浙江广天日月集团股份有限公司本次解除质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为光证资管-浦发银行-质押宝76号定向资产管理计划，涉及股数为1200000股。",
+      "gold_doc_id": "SH601789_2018-12-18_1205674301",
+      "gold_evidence_chunk_ids": [
+        "finann_SH601789_2018-12-18_1205674301_c00",
+        "finann_SH601789_2018-12-18_1205674301_c01"
+      ],
+      "gold_fields": {
+        "company_short": "宁波建工",
+        "company_full": "宁波建工股份有限公司",
+        "stock_code": "SH601789",
+        "announce_date": "2018-12-18",
+        "target_role_entity": "光证资管-浦发银行-质押宝76号定向资产管理计划",
+        "given_role_entity": "浙江广天日月集团股份有限公司",
+        "target_numeric": "1200000股",
+        "pledger": "浙江广天日月集团股份有限公司",
+        "pledgee": "光证资管-浦发银行-质押宝76号定向资产管理计划"
+      },
+      "same_stock_docs_in_corpus": 5
+    },
+    {
+      "id": "realfinann_pledge_006",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在金发科技2018年10月13日披露的股份质押公告中，股东袁志敏本次质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为中国工商银行股份有限公司广州第三支行，涉及股数为510380393股。",
+      "gold_doc_id": "SH600143_2018-10-13_1205501603",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600143_2018-10-13_1205501603_c00"
+      ],
+      "gold_fields": {
+        "company_short": "金发科技",
+        "company_full": "金发科技股份有限公司",
+        "stock_code": "SH600143",
+        "announce_date": "2018-10-13",
+        "target_role_entity": "中国工商银行股份有限公司广州第三支行",
+        "given_role_entity": "袁志敏",
+        "target_numeric": "510380393股",
+        "pledger": "袁志敏",
+        "pledgee": "中国工商银行股份有限公司广州第三支行"
+      },
+      "same_stock_docs_in_corpus": 2
+    },
+    {
+      "id": "realfinann_pledge_007",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "release",
+      "question": "在康恩贝2018年11月22日披露的解除质押公告中，股东康恩贝集团有限公司本次解除质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为中信银行股份有限公司杭州分行，涉及股数为14390000股。",
+      "gold_doc_id": "SH600572_2018-11-22_1205621205",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600572_2018-11-22_1205621205_c00"
+      ],
+      "gold_fields": {
+        "company_short": "康恩贝",
+        "company_full": "浙江康恩贝制药股份有限公司",
+        "stock_code": "SH600572",
+        "announce_date": "2018-11-22",
+        "target_role_entity": "中信银行股份有限公司杭州分行",
+        "given_role_entity": "康恩贝集团有限公司",
+        "target_numeric": "14390000股",
+        "pledger": "康恩贝集团有限公司",
+        "pledgee": "中信银行股份有限公司杭州分行"
+      },
+      "same_stock_docs_in_corpus": 5
+    },
+    {
+      "id": "realfinann_pledge_008",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在海越能源2018年10月24日披露的股份质押公告中，股东浙江海越科技有限公司本次质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为中国建设银行股份有限公司三亚分行，涉及股数为14000000股。",
+      "gold_doc_id": "SH600387_2018-10-24_1205525805",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600387_2018-10-24_1205525805_c00"
+      ],
+      "gold_fields": {
+        "company_short": "海越能源",
+        "company_full": "海越能源集团股份有限公司",
+        "stock_code": "SH600387",
+        "announce_date": "2018-10-24",
+        "target_role_entity": "中国建设银行股份有限公司三亚分行",
+        "given_role_entity": "浙江海越科技有限公司",
+        "target_numeric": "14000000股",
+        "pledger": "浙江海越科技有限公司",
+        "pledgee": "中国建设银行股份有限公司三亚分行"
+      },
+      "same_stock_docs_in_corpus": 3
+    },
+    {
+      "id": "realfinann_pledge_009",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在永艺股份2018年11月9日披露的股份质押公告中，股东安吉尚诚永盛股权投资管理有限公司本次质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为招商银行股份有限公司杭州凤起支行，涉及股数为33300000股。",
+      "gold_doc_id": "SH603600_2018-11-09_1205588733",
+      "gold_evidence_chunk_ids": [
+        "finann_SH603600_2018-11-09_1205588733_c00"
+      ],
+      "gold_fields": {
+        "company_short": "永艺股份",
+        "company_full": "永艺家具股份有限公司",
+        "stock_code": "SH603600",
+        "announce_date": "2018-11-09",
+        "target_role_entity": "招商银行股份有限公司杭州凤起支行",
+        "given_role_entity": "安吉尚诚永盛股权投资管理有限公司",
+        "target_numeric": "33300000股",
+        "pledger": "安吉尚诚永盛股权投资管理有限公司",
+        "pledgee": "招商银行股份有限公司杭州凤起支行"
+      },
+      "same_stock_docs_in_corpus": 5
+    },
+    {
+      "id": "realfinann_pledge_010",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "release",
+      "question": "在瑞茂通2018年11月9日披露的解除质押公告中，股东郑州瑞茂通供应链有限公司本次解除质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为中国工商银行股份有限公司郑州二里岗支行，涉及股数为50000000股。",
+      "gold_doc_id": "SH600180_2018-11-09_1205588293",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600180_2018-11-09_1205588293_c01"
+      ],
+      "gold_fields": {
+        "company_short": "瑞茂通",
+        "company_full": "瑞茂通供应链管理股份有限公司",
+        "stock_code": "SH600180",
+        "announce_date": "2018-11-09",
+        "target_role_entity": "中国工商银行股份有限公司郑州二里岗支行",
+        "given_role_entity": "郑州瑞茂通供应链有限公司",
+        "target_numeric": "50000000股",
+        "pledger": "郑州瑞茂通供应链有限公司",
+        "pledgee": "中国工商银行股份有限公司郑州二里岗支行"
+      },
+      "same_stock_docs_in_corpus": 5
+    },
+    {
+      "id": "realfinann_pledge_011",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在万通地产2018年9月21日披露的股份质押公告中，股东万通投资控股股份有限公司本次质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为浙商银行股份有限公司北京分行，涉及股数为135000000股。",
+      "gold_doc_id": "SH600246_2018-09-21_1205458196",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600246_2018-09-21_1205458196_c00"
+      ],
+      "gold_fields": {
+        "company_short": "万通地产",
+        "company_full": "北京万通地产股份有限公司",
+        "stock_code": "SH600246",
+        "announce_date": "2018-09-21",
+        "target_role_entity": "浙商银行股份有限公司北京分行",
+        "given_role_entity": "万通投资控股股份有限公司",
+        "target_numeric": "135000000股",
+        "pledger": "万通投资控股股份有限公司",
+        "pledgee": "浙商银行股份有限公司北京分行"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_pledge_012",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "release",
+      "question": "在通化东宝2018年11月22日披露的解除质押公告中，股东东宝实业集团有限公司本次解除质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为吉林银行股份有限公司通化新华支行，涉及股数为14400000股。",
+      "gold_doc_id": "SH600867_2018-11-22_1205621203",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600867_2018-11-22_1205621203_c00",
+        "finann_SH600867_2018-11-22_1205621203_c01"
+      ],
+      "gold_fields": {
+        "company_short": "通化东宝",
+        "company_full": "通化东宝药业股份有限公司",
+        "stock_code": "SH600867",
+        "announce_date": "2018-11-22",
+        "target_role_entity": "吉林银行股份有限公司通化新华支行",
+        "given_role_entity": "东宝实业集团有限公司",
+        "target_numeric": "14400000股",
+        "pledger": "东宝实业集团有限公司",
+        "pledgee": "吉林银行股份有限公司通化新华支行"
+      },
+      "same_stock_docs_in_corpus": 5
+    },
+    {
+      "id": "realfinann_pledge_013",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在浪莎股份2018年10月11日披露的股份质押公告中，股东浪莎控股集团有限公司本次质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为中国进出口银行浙江省分行，涉及股数为9000000股。",
+      "gold_doc_id": "SH600137_2018-10-11_1205490941",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600137_2018-10-11_1205490941_c01"
+      ],
+      "gold_fields": {
+        "company_short": "浪莎股份",
+        "company_full": "四川浪莎控股股份有限公司",
+        "stock_code": "SH600137",
+        "announce_date": "2018-10-11",
+        "target_role_entity": "中国进出口银行浙江省分行",
+        "given_role_entity": "浪莎控股集团有限公司",
+        "target_numeric": "9000000股",
+        "pledger": "浪莎控股集团有限公司",
+        "pledgee": "中国进出口银行浙江省分行"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_pledge_014",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "release",
+      "question": "在维维股份2018年10月19日披露的解除质押公告中，股东维维集团股份有限公司本次解除质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为交通银行股份有限公司徐州分行，涉及股数为24500000股。",
+      "gold_doc_id": "SH600300_2018-10-19_1205511750",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600300_2018-10-19_1205511750_c01"
+      ],
+      "gold_fields": {
+        "company_short": "维维股份",
+        "company_full": "维维食品饮料股份有限公司",
+        "stock_code": "SH600300",
+        "announce_date": "2018-10-19",
+        "target_role_entity": "交通银行股份有限公司徐州分行",
+        "given_role_entity": "维维集团股份有限公司",
+        "target_numeric": "24500000股",
+        "pledger": "维维集团股份有限公司",
+        "pledgee": "交通银行股份有限公司徐州分行"
+      },
+      "same_stock_docs_in_corpus": 5
+    },
+    {
+      "id": "realfinann_pledge_015",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "release",
+      "question": "在新宝股份2018年12月13日披露的解除质押公告中，股东广东东菱凯琴集团有限公司本次解除质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为中国工商银行股份有限公司佛山顺德勒流支行，涉及股数为35490000股。",
+      "gold_doc_id": "SZ002705_2018-12-13_1205666204",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ002705_2018-12-13_1205666204_c01"
+      ],
+      "gold_fields": {
+        "company_short": "新宝股份",
+        "company_full": "广东新宝电器股份有限公司",
+        "stock_code": "SZ002705",
+        "announce_date": "2018-12-13",
+        "target_role_entity": "中国工商银行股份有限公司佛山顺德勒流支行",
+        "given_role_entity": "广东东菱凯琴集团有限公司",
+        "target_numeric": "35490000股",
+        "pledger": "广东东菱凯琴集团有限公司",
+        "pledgee": "中国工商银行股份有限公司佛山顺德勒流支行"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_pledge_016",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在浪莎股份2018年11月9日披露的股份质押公告中，股东浪莎控股集团有限公司本次质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为浙商银行股份有限公司义乌分行，涉及股数为7500000股。",
+      "gold_doc_id": "SH600137_2018-11-09_1205588110",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600137_2018-11-09_1205588110_c00",
+        "finann_SH600137_2018-11-09_1205588110_c01"
+      ],
+      "gold_fields": {
+        "company_short": "浪莎股份",
+        "company_full": "四川浪莎控股股份有限公司",
+        "stock_code": "SH600137",
+        "announce_date": "2018-11-09",
+        "target_role_entity": "浙商银行股份有限公司义乌分行",
+        "given_role_entity": "浪莎控股集团有限公司",
+        "target_numeric": "7500000股",
+        "pledger": "浪莎控股集团有限公司",
+        "pledgee": "浙商银行股份有限公司义乌分行"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_pledge_017",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在永艺股份2018年12月19日披露的股份质押公告中，股东永艺控股有限公司本次质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为招商银行股份有限公司杭州分行，涉及股数为9000000股。",
+      "gold_doc_id": "SH603600_2018-12-19_1205676767",
+      "gold_evidence_chunk_ids": [
+        "finann_SH603600_2018-12-19_1205676767_c00"
+      ],
+      "gold_fields": {
+        "company_short": "永艺股份",
+        "company_full": "永艺家具股份有限公司",
+        "stock_code": "SH603600",
+        "announce_date": "2018-12-19",
+        "target_role_entity": "招商银行股份有限公司杭州分行",
+        "given_role_entity": "永艺控股有限公司",
+        "target_numeric": "9000000股",
+        "pledger": "永艺控股有限公司",
+        "pledgee": "招商银行股份有限公司杭州分行"
+      },
+      "same_stock_docs_in_corpus": 5
+    },
+    {
+      "id": "realfinann_pledge_018",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在京山轻机2018年10月9日披露的股份质押公告中，股东京山京源科技投资有限公司本次质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为湖北京山农村商业银行股份有限公司，涉及股数为33000000股。",
+      "gold_doc_id": "SZ000821_2018-10-09_1205486369",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ000821_2018-10-09_1205486369_c00"
+      ],
+      "gold_fields": {
+        "company_short": "京山轻机",
+        "company_full": "湖北京山轻工机械股份有限公司",
+        "stock_code": "SZ000821",
+        "announce_date": "2018-10-09",
+        "target_role_entity": "湖北京山农村商业银行股份有限公司",
+        "given_role_entity": "京山京源科技投资有限公司",
+        "target_numeric": "33000000股",
+        "pledger": "京山京源科技投资有限公司",
+        "pledgee": "湖北京山农村商业银行股份有限公司"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_pledge_019",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "release",
+      "question": "在通化东宝2018年11月29日披露的解除质押公告中，股东东宝实业集团有限公司本次解除质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为吉林银行股份有限公司通化新华支行，涉及股数为13680000股。",
+      "gold_doc_id": "SH600867_2018-11-29_1205635445",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600867_2018-11-29_1205635445_c00",
+        "finann_SH600867_2018-11-29_1205635445_c01"
+      ],
+      "gold_fields": {
+        "company_short": "通化东宝",
+        "company_full": "通化东宝药业股份有限公司",
+        "stock_code": "SH600867",
+        "announce_date": "2018-11-29",
+        "target_role_entity": "吉林银行股份有限公司通化新华支行",
+        "given_role_entity": "东宝实业集团有限公司",
+        "target_numeric": "13680000股",
+        "pledger": "东宝实业集团有限公司",
+        "pledgee": "吉林银行股份有限公司通化新华支行"
+      },
+      "same_stock_docs_in_corpus": 5
+    },
+    {
+      "id": "realfinann_pledge_020",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "release",
+      "question": "在章源钨业2018年11月1日披露的解除质押公告中，股东崇义章源投资控股有限公司本次解除质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为中国进出口银行江西省分行，涉及股数为25000000股。",
+      "gold_doc_id": "SZ002378_2018-11-01_1205564738",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ002378_2018-11-01_1205564738_c01"
+      ],
+      "gold_fields": {
+        "company_short": "章源钨业",
+        "company_full": "崇义章源钨业股份有限公司",
+        "stock_code": "SZ002378",
+        "announce_date": "2018-11-01",
+        "target_role_entity": "中国进出口银行江西省分行",
+        "given_role_entity": "崇义章源投资控股有限公司",
+        "target_numeric": "25000000股",
+        "pledger": "崇义章源投资控股有限公司",
+        "pledgee": "中国进出口银行江西省分行"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_pledge_021",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在通用股份2018年10月11日披露的股份质押公告中，股东红豆集团有限公司本次质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为中国银行股份有限公司无锡锡山支行，涉及股数为24000000股。",
+      "gold_doc_id": "SH601500_2018-10-11_1205490924",
+      "gold_evidence_chunk_ids": [
+        "finann_SH601500_2018-10-11_1205490924_c00"
+      ],
+      "gold_fields": {
+        "company_short": "通用股份",
+        "company_full": "江苏通用科技股份有限公司",
+        "stock_code": "SH601500",
+        "announce_date": "2018-10-11",
+        "target_role_entity": "中国银行股份有限公司无锡锡山支行",
+        "given_role_entity": "红豆集团有限公司",
+        "target_numeric": "24000000股",
+        "pledger": "红豆集团有限公司",
+        "pledgee": "中国银行股份有限公司无锡锡山支行"
+      },
+      "same_stock_docs_in_corpus": 5
+    },
+    {
+      "id": "realfinann_pledge_022",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在泰豪科技2018年10月25日披露的股份质押公告中，股东泰豪集团有限公司本次质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为招商银行股份有限公司南昌分行，涉及股数为17000000股。",
+      "gold_doc_id": "SH600590_2018-10-25_1205530064",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600590_2018-10-25_1205530064_c00"
+      ],
+      "gold_fields": {
+        "company_short": "泰豪科技",
+        "company_full": "泰豪科技股份有限公司",
+        "stock_code": "SH600590",
+        "announce_date": "2018-10-25",
+        "target_role_entity": "招商银行股份有限公司南昌分行",
+        "given_role_entity": "泰豪集团有限公司",
+        "target_numeric": "17000000股",
+        "pledger": "泰豪集团有限公司",
+        "pledgee": "招商银行股份有限公司南昌分行"
+      },
+      "same_stock_docs_in_corpus": 2
+    },
+    {
+      "id": "realfinann_pledge_023",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在韩建河山2018年11月24日披露的股份质押公告中，股东北京韩建集团有限公司本次质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为江苏银行股份有限公司北京分行，涉及股数为41000000股。",
+      "gold_doc_id": "SH603616_2018-11-24_1205628481",
+      "gold_evidence_chunk_ids": [
+        "finann_SH603616_2018-11-24_1205628481_c00"
+      ],
+      "gold_fields": {
+        "company_short": "韩建河山",
+        "company_full": "北京韩建河山管业股份有限公司",
+        "stock_code": "SH603616",
+        "announce_date": "2018-11-24",
+        "target_role_entity": "江苏银行股份有限公司北京分行",
+        "given_role_entity": "北京韩建集团有限公司",
+        "target_numeric": "41000000股",
+        "pledger": "北京韩建集团有限公司",
+        "pledgee": "江苏银行股份有限公司北京分行"
+      },
+      "same_stock_docs_in_corpus": 3
+    },
+    {
+      "id": "realfinann_pledge_024",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在东阳光科2018年9月28日披露的股份质押公告中，股东宜昌东阳光药业股份有限公司本次质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为上海浦东发展银行股份有限公司广州天河支行，涉及股数为10000000股。",
+      "gold_doc_id": "SH600673_2018-09-28_1205472355",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600673_2018-09-28_1205472355_c00"
+      ],
+      "gold_fields": {
+        "company_short": "东阳光科",
+        "company_full": "广东东阳光科技控股股份有限公司",
+        "stock_code": "SH600673",
+        "announce_date": "2018-09-28",
+        "target_role_entity": "上海浦东发展银行股份有限公司广州天河支行",
+        "given_role_entity": "宜昌东阳光药业股份有限公司",
+        "target_numeric": "10000000股",
+        "pledger": "宜昌东阳光药业股份有限公司",
+        "pledgee": "上海浦东发展银行股份有限公司广州天河支行"
+      },
+      "same_stock_docs_in_corpus": 2
+    },
+    {
+      "id": "realfinann_pledge_025",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "release",
+      "question": "在新亚制程2018年9月28日披露的解除质押公告中，股东深圳市新力达电子集团有限公司本次解除质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为江苏银行股份有限公司深圳分行，涉及股数为10000000股。",
+      "gold_doc_id": "SZ002388_2018-09-28_1205476537",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ002388_2018-09-28_1205476537_c00"
+      ],
+      "gold_fields": {
+        "company_short": "新亚制程",
+        "company_full": "深圳市新亚电子制程股份有限公司",
+        "stock_code": "SZ002388",
+        "announce_date": "2018-09-28",
+        "target_role_entity": "江苏银行股份有限公司深圳分行",
+        "given_role_entity": "深圳市新力达电子集团有限公司",
+        "target_numeric": "10000000股",
+        "pledger": "深圳市新力达电子集团有限公司",
+        "pledgee": "江苏银行股份有限公司深圳分行"
+      },
+      "same_stock_docs_in_corpus": 3
+    },
+    {
+      "id": "realfinann_pledge_026",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在宁波建工2018年12月14日披露的股份质押公告中，股东浙江广天日月集团股份有限公司本次质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为光证资管-宁波银行-质押宝66号定向资产管理计划，涉及股数为29166667股。",
+      "gold_doc_id": "SH601789_2018-12-14_1205669456",
+      "gold_evidence_chunk_ids": [
+        "finann_SH601789_2018-12-14_1205669456_c00"
+      ],
+      "gold_fields": {
+        "company_short": "宁波建工",
+        "company_full": "宁波建工股份有限公司",
+        "stock_code": "SH601789",
+        "announce_date": "2018-12-14",
+        "target_role_entity": "光证资管-宁波银行-质押宝66号定向资产管理计划",
+        "given_role_entity": "浙江广天日月集团股份有限公司",
+        "target_numeric": "29166667股",
+        "pledger": "浙江广天日月集团股份有限公司",
+        "pledgee": "光证资管-宁波银行-质押宝66号定向资产管理计划"
+      },
+      "same_stock_docs_in_corpus": 5
+    },
+    {
+      "id": "realfinann_pledge_027",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "release",
+      "question": "在易尚展示2018年9月25日披露的解除质押公告中，股东王玉政本次解除质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为上海浦东发展银行股份有限公司深圳分行，涉及股数为3000000股。",
+      "gold_doc_id": "SZ002751_2018-09-25_1205462762",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ002751_2018-09-25_1205462762_c00"
+      ],
+      "gold_fields": {
+        "company_short": "易尚展示",
+        "company_full": "深圳市易尚展示股份有限公司",
+        "stock_code": "SZ002751",
+        "announce_date": "2018-09-25",
+        "target_role_entity": "上海浦东发展银行股份有限公司深圳分行",
+        "given_role_entity": "王玉政",
+        "target_numeric": "3000000股",
+        "pledger": "王玉政",
+        "pledgee": "上海浦东发展银行股份有限公司深圳分行"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_pledge_028",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在鸿达兴业2018年12月5日披露的股份质押公告中，股东广州市成禧经济发展有限公司本次质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为广州农村商业银行股份有限公司白云支行，涉及股数为38300000股。",
+      "gold_doc_id": "SZ002002_2018-12-05_1205650711",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ002002_2018-12-05_1205650711_c00"
+      ],
+      "gold_fields": {
+        "company_short": "鸿达兴业",
+        "company_full": "鸿达兴业股份有限公司",
+        "stock_code": "SZ002002",
+        "announce_date": "2018-12-05",
+        "target_role_entity": "广州农村商业银行股份有限公司白云支行",
+        "given_role_entity": "广州市成禧经济发展有限公司",
+        "target_numeric": "38300000股",
+        "pledger": "广州市成禧经济发展有限公司",
+        "pledgee": "广州农村商业银行股份有限公司白云支行"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_pledge_029",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在宋都股份2018年12月14日披露的股份质押公告中，股东浙江宋都控股有限公司本次质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为华夏银行股份有限公司杭州西湖支行，涉及股数为71000000股。",
+      "gold_doc_id": "SH600077_2018-12-14_1205669592",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600077_2018-12-14_1205669592_c00"
+      ],
+      "gold_fields": {
+        "company_short": "宋都股份",
+        "company_full": "宋都基业投资股份有限公司",
+        "stock_code": "SH600077",
+        "announce_date": "2018-12-14",
+        "target_role_entity": "华夏银行股份有限公司杭州西湖支行",
+        "given_role_entity": "浙江宋都控股有限公司",
+        "target_numeric": "71000000股",
+        "pledger": "浙江宋都控股有限公司",
+        "pledgee": "华夏银行股份有限公司杭州西湖支行"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_pledge_030",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在江苏阳光2018年12月11日披露的股份质押公告中，股东陈丽芬本次质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为无锡农村商业银行股份有限公司江阴支行，涉及股数为70000000股。",
+      "gold_doc_id": "SH600220_2018-12-11_1205660652",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600220_2018-12-11_1205660652_c00"
+      ],
+      "gold_fields": {
+        "company_short": "江苏阳光",
+        "company_full": "江苏阳光股份有限公司",
+        "stock_code": "SH600220",
+        "announce_date": "2018-12-11",
+        "target_role_entity": "无锡农村商业银行股份有限公司江阴支行",
+        "given_role_entity": "陈丽芬",
+        "target_numeric": "70000000股",
+        "pledger": "陈丽芬",
+        "pledgee": "无锡农村商业银行股份有限公司江阴支行"
+      },
+      "same_stock_docs_in_corpus": 5
+    },
+    {
+      "id": "realfinann_pledge_031",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在智慧能源2018年11月22日披露的股份质押公告中，股东远东控股集团有限公司本次质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为上海浦东发展银行股份有限公司无锡分行，涉及股数为70000000股。",
+      "gold_doc_id": "SH600869_2018-11-22_1205621010",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600869_2018-11-22_1205621010_c00"
+      ],
+      "gold_fields": {
+        "company_short": "智慧能源",
+        "company_full": "远东智慧能源股份有限公司",
+        "stock_code": "SH600869",
+        "announce_date": "2018-11-22",
+        "target_role_entity": "上海浦东发展银行股份有限公司无锡分行",
+        "given_role_entity": "远东控股集团有限公司",
+        "target_numeric": "70000000股",
+        "pledger": "远东控股集团有限公司",
+        "pledgee": "上海浦东发展银行股份有限公司无锡分行"
+      },
+      "same_stock_docs_in_corpus": 5
+    },
+    {
+      "id": "realfinann_pledge_032",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "release",
+      "question": "在智慧能源2018年12月21日披露的解除质押公告中，股东远东控股集团有限公司本次解除质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为中国工商银行股份有限公司宜兴支行，涉及股数为160000000股。",
+      "gold_doc_id": "SH600869_2018-12-21_1205681444",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600869_2018-12-21_1205681444_c00"
+      ],
+      "gold_fields": {
+        "company_short": "智慧能源",
+        "company_full": "远东智慧能源股份有限公司",
+        "stock_code": "SH600869",
+        "announce_date": "2018-12-21",
+        "target_role_entity": "中国工商银行股份有限公司宜兴支行",
+        "given_role_entity": "远东控股集团有限公司",
+        "target_numeric": "160000000股",
+        "pledger": "远东控股集团有限公司",
+        "pledgee": "中国工商银行股份有限公司宜兴支行"
+      },
+      "same_stock_docs_in_corpus": 5
+    },
+    {
+      "id": "realfinann_pledge_033",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在众泰汽车2018年9月20日披露的股份质押公告中，股东铁牛集团有限公司本次质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为浙商银行股份有限公司金华永康支行，涉及股数为56500000股。",
+      "gold_doc_id": "SZ000980_2018-09-20_1205455553",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ000980_2018-09-20_1205455553_c00"
+      ],
+      "gold_fields": {
+        "company_short": "众泰汽车",
+        "company_full": "众泰汽车股份有限公司",
+        "stock_code": "SZ000980",
+        "announce_date": "2018-09-20",
+        "target_role_entity": "浙商银行股份有限公司金华永康支行",
+        "given_role_entity": "铁牛集团有限公司",
+        "target_numeric": "56500000股",
+        "pledger": "铁牛集团有限公司",
+        "pledgee": "浙商银行股份有限公司金华永康支行"
+      },
+      "same_stock_docs_in_corpus": 2
+    },
+    {
+      "id": "realfinann_pledge_034",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "release",
+      "question": "在南京银行2018年12月7日披露的解除质押公告中，股东南京紫金投资集团有限责任公司本次解除质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为中国农业银行股份有限公司南京建邺支行，涉及股数为10458000股。",
+      "gold_doc_id": "SH601009_2018-12-07_1205655985",
+      "gold_evidence_chunk_ids": [
+        "finann_SH601009_2018-12-07_1205655985_c00"
+      ],
+      "gold_fields": {
+        "company_short": "南京银行",
+        "company_full": "南京银行股份有限公司",
+        "stock_code": "SH601009",
+        "announce_date": "2018-12-07",
+        "target_role_entity": "中国农业银行股份有限公司南京建邺支行",
+        "given_role_entity": "南京紫金投资集团有限责任公司",
+        "target_numeric": "10458000股",
+        "pledger": "南京紫金投资集团有限责任公司",
+        "pledgee": "中国农业银行股份有限公司南京建邺支行"
+      },
+      "same_stock_docs_in_corpus": 3
+    },
+    {
+      "id": "realfinann_pledge_035",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "release",
+      "question": "在章源钨业2018年11月29日披露的解除质押公告中，股东崇义章源投资控股有限公司本次解除质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为中国进出口银行江西省分行，涉及股数为20000000股。",
+      "gold_doc_id": "SZ002378_2018-11-29_1205635396",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ002378_2018-11-29_1205635396_c00"
+      ],
+      "gold_fields": {
+        "company_short": "章源钨业",
+        "company_full": "崇义章源钨业股份有限公司",
+        "stock_code": "SZ002378",
+        "announce_date": "2018-11-29",
+        "target_role_entity": "中国进出口银行江西省分行",
+        "given_role_entity": "崇义章源投资控股有限公司",
+        "target_numeric": "20000000股",
+        "pledger": "崇义章源投资控股有限公司",
+        "pledgee": "中国进出口银行江西省分行"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_pledge_036",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在佳都科技2018年12月7日披露的股份质押公告中，股东广州佳都集团有限公司本次质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为中国工商银行股份有限公司广州白云路支行，涉及股数为110000000股。",
+      "gold_doc_id": "SH600728_2018-12-07_1205655997",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600728_2018-12-07_1205655997_c00"
+      ],
+      "gold_fields": {
+        "company_short": "佳都科技",
+        "company_full": "佳都新太科技股份有限公司",
+        "stock_code": "SH600728",
+        "announce_date": "2018-12-07",
+        "target_role_entity": "中国工商银行股份有限公司广州白云路支行",
+        "given_role_entity": "广州佳都集团有限公司",
+        "target_numeric": "110000000股",
+        "pledger": "广州佳都集团有限公司",
+        "pledgee": "中国工商银行股份有限公司广州白云路支行"
+      },
+      "same_stock_docs_in_corpus": 3
+    },
+    {
+      "id": "realfinann_pledge_037",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在博雅生物2018年12月24日披露的股份质押公告中，股东廖昕晰本次质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为中信银行股份有限公司南昌分行，涉及股数为511200股。",
+      "gold_doc_id": "SZ300294_2018-12-24_1205686784",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ300294_2018-12-24_1205686784_c00"
+      ],
+      "gold_fields": {
+        "company_short": "博雅生物",
+        "company_full": "博雅生物制药集团股份有限公司",
+        "stock_code": "SZ300294",
+        "announce_date": "2018-12-24",
+        "target_role_entity": "中信银行股份有限公司南昌分行",
+        "given_role_entity": "廖昕晰",
+        "target_numeric": "511200股",
+        "pledger": "廖昕晰",
+        "pledgee": "中信银行股份有限公司南昌分行"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_pledge_038",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在辅仁药业2018年9月14日披露的股份质押公告中，股东辅仁药业集团有限公司本次质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为渤海银行股份有限公司郑州分行，涉及股数为3095444股。",
+      "gold_doc_id": "SH600781_2018-09-14_1205434051",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600781_2018-09-14_1205434051_c00"
+      ],
+      "gold_fields": {
+        "company_short": "辅仁药业",
+        "company_full": "辅仁药业集团实业股份有限公司",
+        "stock_code": "SH600781",
+        "announce_date": "2018-09-14",
+        "target_role_entity": "渤海银行股份有限公司郑州分行",
+        "given_role_entity": "辅仁药业集团有限公司",
+        "target_numeric": "3095444股",
+        "pledger": "辅仁药业集团有限公司",
+        "pledgee": "渤海银行股份有限公司郑州分行"
+      },
+      "same_stock_docs_in_corpus": 3
+    },
+    {
+      "id": "realfinann_pledge_039",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在珍宝岛2018年12月22日披露的股份质押公告中，股东虎林创达投资有限公司本次质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为龙江银行股份有限公司哈尔滨东大直支行，涉及股数为85600000股。",
+      "gold_doc_id": "SH603567_2018-12-22_1205684659",
+      "gold_evidence_chunk_ids": [
+        "finann_SH603567_2018-12-22_1205684659_c00"
+      ],
+      "gold_fields": {
+        "company_short": "珍宝岛",
+        "company_full": "黑龙江珍宝岛药业股份有限公司",
+        "stock_code": "SH603567",
+        "announce_date": "2018-12-22",
+        "target_role_entity": "龙江银行股份有限公司哈尔滨东大直支行",
+        "given_role_entity": "虎林创达投资有限公司",
+        "target_numeric": "85600000股",
+        "pledger": "虎林创达投资有限公司",
+        "pledgee": "龙江银行股份有限公司哈尔滨东大直支行"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_pledge_040",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在恩华药业2018年12月27日披露的股份质押公告中，股东徐州恩华投资有限公司本次质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为江苏银行股份有限公司徐州分行，涉及股数为10000000股。",
+      "gold_doc_id": "SZ002262_2018-12-27_1205692528",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ002262_2018-12-27_1205692528_c00"
+      ],
+      "gold_fields": {
+        "company_short": "恩华药业",
+        "company_full": "江苏恩华药业股份有限公司",
+        "stock_code": "SZ002262",
+        "announce_date": "2018-12-27",
+        "target_role_entity": "江苏银行股份有限公司徐州分行",
+        "given_role_entity": "徐州恩华投资有限公司",
+        "target_numeric": "10000000股",
+        "pledger": "徐州恩华投资有限公司",
+        "pledgee": "江苏银行股份有限公司徐州分行"
+      },
+      "same_stock_docs_in_corpus": 2
+    },
+    {
+      "id": "realfinann_pledge_041",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "release",
+      "question": "在香江控股2018年11月16日披露的解除质押公告中，股东南方香江集团有限公司本次解除质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为招商银行股份有限公司深圳分行，涉及股数为161000000股。",
+      "gold_doc_id": "SH600162_2018-11-16_1205605505",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600162_2018-11-16_1205605505_c00",
+        "finann_SH600162_2018-11-16_1205605505_c01"
+      ],
+      "gold_fields": {
+        "company_short": "香江控股",
+        "company_full": "深圳香江控股股份有限公司",
+        "stock_code": "SH600162",
+        "announce_date": "2018-11-16",
+        "target_role_entity": "招商银行股份有限公司深圳分行",
+        "given_role_entity": "南方香江集团有限公司",
+        "target_numeric": "161000000股",
+        "pledger": "南方香江集团有限公司",
+        "pledgee": "招商银行股份有限公司深圳分行"
+      },
+      "same_stock_docs_in_corpus": 5
+    },
+    {
+      "id": "realfinann_pledge_042",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在维维股份2018年9月19日披露的股份质押公告中，股东维维集团股份有限公司本次质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为江苏银行股份有限公司徐州城南支行，涉及股数为26000000股。",
+      "gold_doc_id": "SH600300_2018-09-19_1205446542",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600300_2018-09-19_1205446542_c00"
+      ],
+      "gold_fields": {
+        "company_short": "维维股份",
+        "company_full": "维维食品饮料股份有限公司",
+        "stock_code": "SH600300",
+        "announce_date": "2018-09-19",
+        "target_role_entity": "江苏银行股份有限公司徐州城南支行",
+        "given_role_entity": "维维集团股份有限公司",
+        "target_numeric": "26000000股",
+        "pledger": "维维集团股份有限公司",
+        "pledgee": "江苏银行股份有限公司徐州城南支行"
+      },
+      "same_stock_docs_in_corpus": 5
+    },
+    {
+      "id": "realfinann_pledge_043",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在东阳光科2018年12月20日披露的股份质押公告中，股东宜昌东阳光药业股份有限公司本次质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为渤海银行股份有限公司宜昌分行，涉及股数为50000000股。",
+      "gold_doc_id": "SH600673_2018-12-20_1205678712",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600673_2018-12-20_1205678712_c00"
+      ],
+      "gold_fields": {
+        "company_short": "东阳光科",
+        "company_full": "广东东阳光科技控股股份有限公司",
+        "stock_code": "SH600673",
+        "announce_date": "2018-12-20",
+        "target_role_entity": "渤海银行股份有限公司宜昌分行",
+        "given_role_entity": "宜昌东阳光药业股份有限公司",
+        "target_numeric": "50000000股",
+        "pledger": "宜昌东阳光药业股份有限公司",
+        "pledgee": "渤海银行股份有限公司宜昌分行"
+      },
+      "same_stock_docs_in_corpus": 2
+    },
+    {
+      "id": "realfinann_pledge_044",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在永鼎股份2018年12月21日披露的股份质押公告中，股东永鼎集团有限公司本次质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为江苏银行股份有限公司吴江支行，涉及股数为82000000股。",
+      "gold_doc_id": "SH600105_2018-12-21_1205681030",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600105_2018-12-21_1205681030_c00"
+      ],
+      "gold_fields": {
+        "company_short": "永鼎股份",
+        "company_full": "江苏永鼎股份有限公司",
+        "stock_code": "SH600105",
+        "announce_date": "2018-12-21",
+        "target_role_entity": "江苏银行股份有限公司吴江支行",
+        "given_role_entity": "永鼎集团有限公司",
+        "target_numeric": "82000000股",
+        "pledger": "永鼎集团有限公司",
+        "pledgee": "江苏银行股份有限公司吴江支行"
+      },
+      "same_stock_docs_in_corpus": 5
+    },
+    {
+      "id": "realfinann_pledge_045",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在创力集团2018年9月22日披露的股份质押公告中，股东中煤机械集团有限公司本次质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为宁波银行股份有限公司温州分行，涉及股数为12000000股。",
+      "gold_doc_id": "SH603012_2018-09-22_1205461970",
+      "gold_evidence_chunk_ids": [
+        "finann_SH603012_2018-09-22_1205461970_c00"
+      ],
+      "gold_fields": {
+        "company_short": "创力集团",
+        "company_full": "上海创力集团股份有限公司",
+        "stock_code": "SH603012",
+        "announce_date": "2018-09-22",
+        "target_role_entity": "宁波银行股份有限公司温州分行",
+        "given_role_entity": "中煤机械集团有限公司",
+        "target_numeric": "12000000股",
+        "pledger": "中煤机械集团有限公司",
+        "pledgee": "宁波银行股份有限公司温州分行"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_pledge_046",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在赛轮金宇2018年10月17日披露的股份质押公告中，股东新华联控股有限公司本次质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为渤海银行股份有限公司郑州分行，涉及股数为100000000股。",
+      "gold_doc_id": "SH601058_2018-10-17_1205507910",
+      "gold_evidence_chunk_ids": [
+        "finann_SH601058_2018-10-17_1205507910_c00"
+      ],
+      "gold_fields": {
+        "company_short": "赛轮金宇",
+        "company_full": "赛轮金宇集团股份有限公司",
+        "stock_code": "SH601058",
+        "announce_date": "2018-10-17",
+        "target_role_entity": "渤海银行股份有限公司郑州分行",
+        "given_role_entity": "新华联控股有限公司",
+        "target_numeric": "100000000股",
+        "pledger": "新华联控股有限公司",
+        "pledgee": "渤海银行股份有限公司郑州分行"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_pledge_047",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "release",
+      "question": "在宋都股份2018年12月18日披露的解除质押公告中，股东浙江宋都控股有限公司本次解除质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为华夏银行股份有限公司杭州西湖支行，涉及股数为20000000股。",
+      "gold_doc_id": "SH600077_2018-12-18_1205674508",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600077_2018-12-18_1205674508_c00"
+      ],
+      "gold_fields": {
+        "company_short": "宋都股份",
+        "company_full": "宋都基业投资股份有限公司",
+        "stock_code": "SH600077",
+        "announce_date": "2018-12-18",
+        "target_role_entity": "华夏银行股份有限公司杭州西湖支行",
+        "given_role_entity": "浙江宋都控股有限公司",
+        "target_numeric": "20000000股",
+        "pledger": "浙江宋都控股有限公司",
+        "pledgee": "华夏银行股份有限公司杭州西湖支行"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_pledge_048",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在通用股份2018年9月21日披露的股份质押公告中，股东红豆集团有限公司本次质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为中国光大银行股份有限公司无锡分行，涉及股数为20000000股。",
+      "gold_doc_id": "SH601500_2018-09-21_1205458924",
+      "gold_evidence_chunk_ids": [
+        "finann_SH601500_2018-09-21_1205458924_c00"
+      ],
+      "gold_fields": {
+        "company_short": "通用股份",
+        "company_full": "江苏通用科技股份有限公司",
+        "stock_code": "SH601500",
+        "announce_date": "2018-09-21",
+        "target_role_entity": "中国光大银行股份有限公司无锡分行",
+        "given_role_entity": "红豆集团有限公司",
+        "target_numeric": "20000000股",
+        "pledger": "红豆集团有限公司",
+        "pledgee": "中国光大银行股份有限公司无锡分行"
+      },
+      "same_stock_docs_in_corpus": 5
+    },
+    {
+      "id": "realfinann_pledge_049",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在吉林森工2018年9月14日披露的股份质押公告中，股东中国吉林森林工业集团有限责任公司本次质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为中国建设银行股份有限公司长春西安大路支行，涉及股数为52000000股。",
+      "gold_doc_id": "SH600189_2018-09-14_1205434008",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600189_2018-09-14_1205434008_c00",
+        "finann_SH600189_2018-09-14_1205434008_c01"
+      ],
+      "gold_fields": {
+        "company_short": "吉林森工",
+        "company_full": "吉林森林工业股份有限公司",
+        "stock_code": "SH600189",
+        "announce_date": "2018-09-14",
+        "target_role_entity": "中国建设银行股份有限公司长春西安大路支行",
+        "given_role_entity": "中国吉林森林工业集团有限责任公司",
+        "target_numeric": "52000000股",
+        "pledger": "中国吉林森林工业集团有限责任公司",
+        "pledgee": "中国建设银行股份有限公司长春西安大路支行"
+      },
+      "same_stock_docs_in_corpus": 3
+    },
+    {
+      "id": "realfinann_pledge_050",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "release",
+      "question": "在香江控股2018年10月26日披露的解除质押公告中，股东南方香江集团有限公司本次解除质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为招商银行股份有限公司深圳分行，涉及股数为280000000股。",
+      "gold_doc_id": "SH600162_2018-10-26_1205537871",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600162_2018-10-26_1205537871_c00",
+        "finann_SH600162_2018-10-26_1205537871_c01"
+      ],
+      "gold_fields": {
+        "company_short": "香江控股",
+        "company_full": "深圳香江控股股份有限公司",
+        "stock_code": "SH600162",
+        "announce_date": "2018-10-26",
+        "target_role_entity": "招商银行股份有限公司深圳分行",
+        "given_role_entity": "南方香江集团有限公司",
+        "target_numeric": "280000000股",
+        "pledger": "南方香江集团有限公司",
+        "pledgee": "招商银行股份有限公司深圳分行"
+      },
+      "same_stock_docs_in_corpus": 5
+    },
+    {
+      "id": "realfinann_pledge_051",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在百华悦邦2018年9月12日披露的股份质押公告中，股东北京达安世纪投资管理有限公司本次质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为北京银行股份有限公司双秀支行，涉及股数为1900000股。",
+      "gold_doc_id": "SZ300736_2018-09-12_1205432351",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ300736_2018-09-12_1205432351_c00"
+      ],
+      "gold_fields": {
+        "company_short": "百华悦邦",
+        "company_full": "北京百华悦邦科技股份有限公司",
+        "stock_code": "SZ300736",
+        "announce_date": "2018-09-12",
+        "target_role_entity": "北京银行股份有限公司双秀支行",
+        "given_role_entity": "北京达安世纪投资管理有限公司",
+        "target_numeric": "1900000股",
+        "pledger": "北京达安世纪投资管理有限公司",
+        "pledgee": "北京银行股份有限公司双秀支行"
+      },
+      "same_stock_docs_in_corpus": 3
+    },
+    {
+      "id": "realfinann_pledge_052",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在湘油泵2018年10月26日披露的股份质押公告中，股东许仲秋本次质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为中国工商银行股份有限公司衡阳分行，涉及股数为4800000股。",
+      "gold_doc_id": "SH603319_2018-10-26_1205536363",
+      "gold_evidence_chunk_ids": [
+        "finann_SH603319_2018-10-26_1205536363_c00"
+      ],
+      "gold_fields": {
+        "company_short": "湘油泵",
+        "company_full": "湖南机油泵股份有限公司",
+        "stock_code": "SH603319",
+        "announce_date": "2018-10-26",
+        "target_role_entity": "中国工商银行股份有限公司衡阳分行",
+        "given_role_entity": "许仲秋",
+        "target_numeric": "4800000股",
+        "pledger": "许仲秋",
+        "pledgee": "中国工商银行股份有限公司衡阳分行"
+      },
+      "same_stock_docs_in_corpus": 2
+    },
+    {
+      "id": "realfinann_pledge_053",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在纽威股份2018年12月21日披露的股份质押公告中，股东苏州正和投资有限公司本次质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为中国工商银行股份有限公司苏州分行，涉及股数为36000000股。",
+      "gold_doc_id": "SH603699_2018-12-21_1205681046",
+      "gold_evidence_chunk_ids": [
+        "finann_SH603699_2018-12-21_1205681046_c00"
+      ],
+      "gold_fields": {
+        "company_short": "纽威股份",
+        "company_full": "苏州纽威阀门股份有限公司",
+        "stock_code": "SH603699",
+        "announce_date": "2018-12-21",
+        "target_role_entity": "中国工商银行股份有限公司苏州分行",
+        "given_role_entity": "苏州正和投资有限公司",
+        "target_numeric": "36000000股",
+        "pledger": "苏州正和投资有限公司",
+        "pledgee": "中国工商银行股份有限公司苏州分行"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_pledge_054",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在浙大网新2018年10月26日披露的股份质押公告中，股东浙江浙大网新集团有限公司本次质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为中信银行股份有限公司杭州分行，涉及股数为2000000股。",
+      "gold_doc_id": "SH600797_2018-10-26_1205538786",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600797_2018-10-26_1205538786_c00"
+      ],
+      "gold_fields": {
+        "company_short": "浙大网新",
+        "company_full": "浙大网新科技股份有限公司",
+        "stock_code": "SH600797",
+        "announce_date": "2018-10-26",
+        "target_role_entity": "中信银行股份有限公司杭州分行",
+        "given_role_entity": "浙江浙大网新集团有限公司",
+        "target_numeric": "2000000股",
+        "pledger": "浙江浙大网新集团有限公司",
+        "pledgee": "中信银行股份有限公司杭州分行"
+      },
+      "same_stock_docs_in_corpus": 3
+    },
+    {
+      "id": "realfinann_pledge_055",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "release",
+      "question": "在南京银行2018年11月30日披露的解除质押公告中，股东南京紫金投资集团有限责任公司本次解除质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为中国工商银行股份有限公司南京汉府支行，涉及股数为56277914股。",
+      "gold_doc_id": "SH601009_2018-11-30_1205640083",
+      "gold_evidence_chunk_ids": [
+        "finann_SH601009_2018-11-30_1205640083_c00"
+      ],
+      "gold_fields": {
+        "company_short": "南京银行",
+        "company_full": "南京银行股份有限公司",
+        "stock_code": "SH601009",
+        "announce_date": "2018-11-30",
+        "target_role_entity": "中国工商银行股份有限公司南京汉府支行",
+        "given_role_entity": "南京紫金投资集团有限责任公司",
+        "target_numeric": "56277914股",
+        "pledger": "南京紫金投资集团有限责任公司",
+        "pledgee": "中国工商银行股份有限公司南京汉府支行"
+      },
+      "same_stock_docs_in_corpus": 3
+    },
+    {
+      "id": "realfinann_pledge_056",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "release",
+      "question": "在易尚展示2018年9月18日披露的解除质押公告中，股东王玉政本次解除质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为上海浦东发展银行股份有限公司深圳分行，涉及股数为3550000股。",
+      "gold_doc_id": "SZ002751_2018-09-18_1205443474",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ002751_2018-09-18_1205443474_c00"
+      ],
+      "gold_fields": {
+        "company_short": "易尚展示",
+        "company_full": "深圳市易尚展示股份有限公司",
+        "stock_code": "SZ002751",
+        "announce_date": "2018-09-18",
+        "target_role_entity": "上海浦东发展银行股份有限公司深圳分行",
+        "given_role_entity": "王玉政",
+        "target_numeric": "3550000股",
+        "pledger": "王玉政",
+        "pledgee": "上海浦东发展银行股份有限公司深圳分行"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_pledge_057",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在瑞茂通2018年9月22日披露的股份质押公告中，股东郑州瑞茂通供应链有限公司本次质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为郑州银行股份有限公司纬五路支行，涉及股数为30000000股。",
+      "gold_doc_id": "SH600180_2018-09-22_1205462363",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600180_2018-09-22_1205462363_c00"
+      ],
+      "gold_fields": {
+        "company_short": "瑞茂通",
+        "company_full": "瑞茂通供应链管理股份有限公司",
+        "stock_code": "SH600180",
+        "announce_date": "2018-09-22",
+        "target_role_entity": "郑州银行股份有限公司纬五路支行",
+        "given_role_entity": "郑州瑞茂通供应链有限公司",
+        "target_numeric": "30000000股",
+        "pledger": "郑州瑞茂通供应链有限公司",
+        "pledgee": "郑州银行股份有限公司纬五路支行"
+      },
+      "same_stock_docs_in_corpus": 5
+    },
+    {
+      "id": "realfinann_pledge_058",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "release",
+      "question": "在永鼎股份2018年12月25日披露的解除质押公告中，股东永鼎集团有限公司本次解除质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为江苏银行股份有限公司吴江支行，涉及股数为16000000股。",
+      "gold_doc_id": "SH600105_2018-12-25_1205686982",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600105_2018-12-25_1205686982_c00"
+      ],
+      "gold_fields": {
+        "company_short": "永鼎股份",
+        "company_full": "江苏永鼎股份有限公司",
+        "stock_code": "SH600105",
+        "announce_date": "2018-12-25",
+        "target_role_entity": "江苏银行股份有限公司吴江支行",
+        "given_role_entity": "永鼎集团有限公司",
+        "target_numeric": "16000000股",
+        "pledger": "永鼎集团有限公司",
+        "pledgee": "江苏银行股份有限公司吴江支行"
+      },
+      "same_stock_docs_in_corpus": 5
+    },
+    {
+      "id": "realfinann_pledge_059",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在江苏阳光2018年10月17日披露的股份质押公告中，股东郁琴芬本次质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为恒丰银行股份有限公司无锡分行，涉及股数为1800000股。",
+      "gold_doc_id": "SH600220_2018-10-17_1205507756",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600220_2018-10-17_1205507756_c00"
+      ],
+      "gold_fields": {
+        "company_short": "江苏阳光",
+        "company_full": "江苏阳光股份有限公司",
+        "stock_code": "SH600220",
+        "announce_date": "2018-10-17",
+        "target_role_entity": "恒丰银行股份有限公司无锡分行",
+        "given_role_entity": "郁琴芬",
+        "target_numeric": "1800000股",
+        "pledger": "郁琴芬",
+        "pledgee": "恒丰银行股份有限公司无锡分行"
+      },
+      "same_stock_docs_in_corpus": 5
+    },
+    {
+      "id": "realfinann_pledge_060",
+      "category": "pledge_ask_pledgee",
+      "event_type": "EquityPledge",
+      "action": "release",
+      "question": "在圆通速递2018年12月29日披露的解除质押公告中，股东上海圆通蛟龙投资发展（集团）有限公司本次解除质押对应的质权人（金融机构）是哪家？涉及多少股？",
+      "answer": "质权人为中国工商银行股份有限公司上海市青浦支行，涉及股数为79000000股。",
+      "gold_doc_id": "SH600233_2018-12-29_1205700336",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600233_2018-12-29_1205700336_c00"
+      ],
+      "gold_fields": {
+        "company_short": "圆通速递",
+        "company_full": "圆通速递股份有限公司",
+        "stock_code": "SH600233",
+        "announce_date": "2018-12-29",
+        "target_role_entity": "中国工商银行股份有限公司上海市青浦支行",
+        "given_role_entity": "上海圆通蛟龙投资发展（集团）有限公司",
+        "target_numeric": "79000000股",
+        "pledger": "上海圆通蛟龙投资发展（集团）有限公司",
+        "pledgee": "中国工商银行股份有限公司上海市青浦支行"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_pledge_061",
+      "category": "pledge_ask_pledger",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在时代万恒2018年11月10日披露的股份质押公告中，向中国建设银行股份有限公司大连甘井子新区支行办理本次股份质押的出质股东（质押人）是谁？涉及多少股？",
+      "answer": "出质股东（质押人）为辽宁时代万恒控股集团有限公司，涉及股数为17000000股。",
+      "gold_doc_id": "SH600241_2018-11-10_1205589857",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600241_2018-11-10_1205589857_c00"
+      ],
+      "gold_fields": {
+        "company_short": "时代万恒",
+        "company_full": "辽宁时代万恒股份有限公司",
+        "stock_code": "SH600241",
+        "announce_date": "2018-11-10",
+        "target_role_entity": "辽宁时代万恒控股集团有限公司",
+        "given_role_entity": "中国建设银行股份有限公司大连甘井子新区支行",
+        "target_numeric": "17000000股",
+        "pledger": "辽宁时代万恒控股集团有限公司",
+        "pledgee": "中国建设银行股份有限公司大连甘井子新区支行"
+      },
+      "same_stock_docs_in_corpus": 2
+    },
+    {
+      "id": "realfinann_pledge_062",
+      "category": "pledge_ask_pledger",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在联明股份2018年12月13日披露的股份质押公告中，向上海银行股份有限公司广中路支行办理本次股份质押的出质股东（质押人）是谁？涉及多少股？",
+      "answer": "出质股东（质押人）为上海联明投资集团有限公司，涉及股数为21000000股。",
+      "gold_doc_id": "SH603006_2018-12-13_1205666012",
+      "gold_evidence_chunk_ids": [
+        "finann_SH603006_2018-12-13_1205666012_c00"
+      ],
+      "gold_fields": {
+        "company_short": "联明股份",
+        "company_full": "上海联明机械股份有限公司",
+        "stock_code": "SH603006",
+        "announce_date": "2018-12-13",
+        "target_role_entity": "上海联明投资集团有限公司",
+        "given_role_entity": "上海银行股份有限公司广中路支行",
+        "target_numeric": "21000000股",
+        "pledger": "上海联明投资集团有限公司",
+        "pledgee": "上海银行股份有限公司广中路支行"
+      },
+      "same_stock_docs_in_corpus": 5
+    },
+    {
+      "id": "realfinann_pledge_063",
+      "category": "pledge_ask_pledger",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在新湖中宝2018年11月15日披露的股份质押公告中，向中国农业银行股份有限公司杭州保俶支行办理本次股份质押的出质股东（质押人）是谁？涉及多少股？",
+      "answer": "出质股东（质押人）为浙江恒兴力控股集团有限公司，涉及股数为39000000股。",
+      "gold_doc_id": "SH600208_2018-11-15_1205603617",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600208_2018-11-15_1205603617_c00"
+      ],
+      "gold_fields": {
+        "company_short": "新湖中宝",
+        "company_full": "新湖中宝股份有限公司",
+        "stock_code": "SH600208",
+        "announce_date": "2018-11-15",
+        "target_role_entity": "浙江恒兴力控股集团有限公司",
+        "given_role_entity": "中国农业银行股份有限公司杭州保俶支行",
+        "target_numeric": "39000000股",
+        "pledger": "浙江恒兴力控股集团有限公司",
+        "pledgee": "中国农业银行股份有限公司杭州保俶支行"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_pledge_064",
+      "category": "pledge_ask_pledger",
+      "event_type": "EquityPledge",
+      "action": "release",
+      "question": "在新亚制程2018年11月13日披露的解除质押公告中，向上海浦东发展银行股份有限公司深圳分行办理本次股份解除质押的出质股东（质押人）是谁？涉及多少股？",
+      "answer": "出质股东（质押人）为深圳市新力达电子集团有限公司，涉及股数为10000000股。",
+      "gold_doc_id": "SZ002388_2018-11-13_1205601061",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ002388_2018-11-13_1205601061_c00"
+      ],
+      "gold_fields": {
+        "company_short": "新亚制程",
+        "company_full": "深圳市新亚电子制程股份有限公司",
+        "stock_code": "SZ002388",
+        "announce_date": "2018-11-13",
+        "target_role_entity": "深圳市新力达电子集团有限公司",
+        "given_role_entity": "上海浦东发展银行股份有限公司深圳分行",
+        "target_numeric": "10000000股",
+        "pledger": "深圳市新力达电子集团有限公司",
+        "pledgee": "上海浦东发展银行股份有限公司深圳分行"
+      },
+      "same_stock_docs_in_corpus": 3
+    },
+    {
+      "id": "realfinann_pledge_065",
+      "category": "pledge_ask_pledger",
+      "event_type": "EquityPledge",
+      "action": "release",
+      "question": "在华策影视2018年12月7日披露的解除质押公告中，向招商银行股份有限公司杭州高新支行办理本次股份解除质押的出质股东（质押人）是谁？涉及多少股？",
+      "answer": "出质股东（质押人）为傅梅城，涉及股数为90000000股。",
+      "gold_doc_id": "SZ300133_2018-12-07_1205657332",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ300133_2018-12-07_1205657332_c00"
+      ],
+      "gold_fields": {
+        "company_short": "华策影视",
+        "company_full": "浙江华策影视股份有限公司",
+        "stock_code": "SZ300133",
+        "announce_date": "2018-12-07",
+        "target_role_entity": "傅梅城",
+        "given_role_entity": "招商银行股份有限公司杭州高新支行",
+        "target_numeric": "90000000股",
+        "pledger": "傅梅城",
+        "pledgee": "招商银行股份有限公司杭州高新支行"
+      },
+      "same_stock_docs_in_corpus": 5
+    },
+    {
+      "id": "realfinann_pledge_066",
+      "category": "pledge_ask_pledger",
+      "event_type": "EquityPledge",
+      "action": "release",
+      "question": "在华策影视2018年10月11日披露的解除质押公告中，向中国进出口银行办理本次股份解除质押的出质股东（质押人）是谁？涉及多少股？",
+      "answer": "出质股东（质押人）为杭州大策投资有限公司，涉及股数为25600000股。",
+      "gold_doc_id": "SZ300133_2018-10-11_1205493482",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ300133_2018-10-11_1205493482_c00"
+      ],
+      "gold_fields": {
+        "company_short": "华策影视",
+        "company_full": "浙江华策影视股份有限公司",
+        "stock_code": "SZ300133",
+        "announce_date": "2018-10-11",
+        "target_role_entity": "杭州大策投资有限公司",
+        "given_role_entity": "中国进出口银行",
+        "target_numeric": "25600000股",
+        "pledger": "杭州大策投资有限公司",
+        "pledgee": "中国进出口银行"
+      },
+      "same_stock_docs_in_corpus": 5
+    },
+    {
+      "id": "realfinann_pledge_067",
+      "category": "pledge_ask_pledger",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在中恒电气2018年9月8日披露的股份质押公告中，向中信银行股份有限公司杭州分行办理本次股份质押的出质股东（质押人）是谁？涉及多少股？",
+      "answer": "出质股东（质押人）为杭州中恒科技投资有限公司，涉及股数为13500000股。",
+      "gold_doc_id": "SZ002364_2018-09-08_1205424685",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ002364_2018-09-08_1205424685_c00",
+        "finann_SZ002364_2018-09-08_1205424685_c01"
+      ],
+      "gold_fields": {
+        "company_short": "中恒电气",
+        "company_full": "杭州中恒电气股份有限公司",
+        "stock_code": "SZ002364",
+        "announce_date": "2018-09-08",
+        "target_role_entity": "杭州中恒科技投资有限公司",
+        "given_role_entity": "中信银行股份有限公司杭州分行",
+        "target_numeric": "13500000股",
+        "pledger": "杭州中恒科技投资有限公司",
+        "pledgee": "中信银行股份有限公司杭州分行"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_pledge_068",
+      "category": "pledge_ask_pledger",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在亿晶光电2018年9月21日披露的股份质押公告中，向中国进出口银行江苏省分行办理本次股份质押的出质股东（质押人）是谁？涉及多少股？",
+      "answer": "出质股东（质押人）为荀建华，涉及股数为40000000股。",
+      "gold_doc_id": "SH600537_2018-09-21_1205458095",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600537_2018-09-21_1205458095_c00"
+      ],
+      "gold_fields": {
+        "company_short": "亿晶光电",
+        "company_full": "亿晶光电科技股份有限公司",
+        "stock_code": "SH600537",
+        "announce_date": "2018-09-21",
+        "target_role_entity": "荀建华",
+        "given_role_entity": "中国进出口银行江苏省分行",
+        "target_numeric": "40000000股",
+        "pledger": "荀建华",
+        "pledgee": "中国进出口银行江苏省分行"
+      },
+      "same_stock_docs_in_corpus": 2
+    },
+    {
+      "id": "realfinann_pledge_069",
+      "category": "pledge_ask_pledger",
+      "event_type": "EquityPledge",
+      "action": "release",
+      "question": "在老百姓2018年11月28日披露的解除质押公告中，向招商银行股份有限公司长沙分行办理本次股份解除质押的出质股东（质押人）是谁？涉及多少股？",
+      "answer": "出质股东（质押人）为湖南老百姓医药投资管理有限公司，涉及股数为3500000股。",
+      "gold_doc_id": "SH603883_2018-11-28_1205633440",
+      "gold_evidence_chunk_ids": [
+        "finann_SH603883_2018-11-28_1205633440_c00"
+      ],
+      "gold_fields": {
+        "company_short": "老百姓",
+        "company_full": "老百姓大药房连锁股份有限公司",
+        "stock_code": "SH603883",
+        "announce_date": "2018-11-28",
+        "target_role_entity": "湖南老百姓医药投资管理有限公司",
+        "given_role_entity": "招商银行股份有限公司长沙分行",
+        "target_numeric": "3500000股",
+        "pledger": "湖南老百姓医药投资管理有限公司",
+        "pledgee": "招商银行股份有限公司长沙分行"
+      },
+      "same_stock_docs_in_corpus": 3
+    },
+    {
+      "id": "realfinann_pledge_070",
+      "category": "pledge_ask_pledger",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在君正集团2018年10月31日披露的股份质押公告中，向中国民生银行股份有限公司广州分行办理本次股份质押的出质股东（质押人）是谁？涉及多少股？",
+      "answer": "出质股东（质押人）为杜江涛，涉及股数为50000000股。",
+      "gold_doc_id": "SH601216_2018-10-31_1205562452",
+      "gold_evidence_chunk_ids": [
+        "finann_SH601216_2018-10-31_1205562452_c00"
+      ],
+      "gold_fields": {
+        "company_short": "君正集团",
+        "company_full": "内蒙古君正能源化工集团股份有限公司",
+        "stock_code": "SH601216",
+        "announce_date": "2018-10-31",
+        "target_role_entity": "杜江涛",
+        "given_role_entity": "中国民生银行股份有限公司广州分行",
+        "target_numeric": "50000000股",
+        "pledger": "杜江涛",
+        "pledgee": "中国民生银行股份有限公司广州分行"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_pledge_071",
+      "category": "pledge_ask_pledger",
+      "event_type": "EquityPledge",
+      "action": "release",
+      "question": "在安阳钢铁2018年9月11日披露的解除质押公告中，向中原银行股份有限公司安阳分行办理本次股份解除质押的出质股东（质押人）是谁？涉及多少股？",
+      "answer": "出质股东（质押人）为安阳钢铁集团有限责任公司，涉及股数为290000000股。",
+      "gold_doc_id": "SH600569_2018-09-11_1205427549",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600569_2018-09-11_1205427549_c00"
+      ],
+      "gold_fields": {
+        "company_short": "安阳钢铁",
+        "company_full": "安阳钢铁股份有限公司",
+        "stock_code": "SH600569",
+        "announce_date": "2018-09-11",
+        "target_role_entity": "安阳钢铁集团有限责任公司",
+        "given_role_entity": "中原银行股份有限公司安阳分行",
+        "target_numeric": "290000000股",
+        "pledger": "安阳钢铁集团有限责任公司",
+        "pledgee": "中原银行股份有限公司安阳分行"
+      },
+      "same_stock_docs_in_corpus": 2
+    },
+    {
+      "id": "realfinann_pledge_072",
+      "category": "pledge_ask_pledger",
+      "event_type": "EquityPledge",
+      "action": "release",
+      "question": "在东风股份2018年12月28日披露的解除质押公告中，向中国工商银行股份有限公司汕头分行办理本次股份解除质押的出质股东（质押人）是谁？涉及多少股？",
+      "answer": "出质股东（质押人）为香港东风投资集团有限公司，涉及股数为100000000股。",
+      "gold_doc_id": "SH601515_2018-12-28_1205695058",
+      "gold_evidence_chunk_ids": [
+        "finann_SH601515_2018-12-28_1205695058_c00"
+      ],
+      "gold_fields": {
+        "company_short": "东风股份",
+        "company_full": "汕头东风印刷股份有限公司",
+        "stock_code": "SH601515",
+        "announce_date": "2018-12-28",
+        "target_role_entity": "香港东风投资集团有限公司",
+        "given_role_entity": "中国工商银行股份有限公司汕头分行",
+        "target_numeric": "100000000股",
+        "pledger": "香港东风投资集团有限公司",
+        "pledgee": "中国工商银行股份有限公司汕头分行"
+      },
+      "same_stock_docs_in_corpus": 3
+    },
+    {
+      "id": "realfinann_pledge_073",
+      "category": "pledge_ask_pledger",
+      "event_type": "EquityPledge",
+      "action": "release",
+      "question": "在东百集团2018年12月29日披露的解除质押公告中，向中国民生银行股份有限公司福州分行办理本次股份解除质押的出质股东（质押人）是谁？涉及多少股？",
+      "answer": "出质股东（质押人）为福建丰琪投资有限公司，涉及股数为29000000股。",
+      "gold_doc_id": "SH600693_2018-12-29_1205698191",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600693_2018-12-29_1205698191_c00"
+      ],
+      "gold_fields": {
+        "company_short": "东百集团",
+        "company_full": "福建东百集团股份有限公司",
+        "stock_code": "SH600693",
+        "announce_date": "2018-12-29",
+        "target_role_entity": "福建丰琪投资有限公司",
+        "given_role_entity": "中国民生银行股份有限公司福州分行",
+        "target_numeric": "29000000股",
+        "pledger": "福建丰琪投资有限公司",
+        "pledgee": "中国民生银行股份有限公司福州分行"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_pledge_074",
+      "category": "pledge_ask_pledger",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在禾望电气2018年9月22日披露的股份质押公告中，向上海浦东发展银行股份有限公司深圳分行办理本次股份质押的出质股东（质押人）是谁？涉及多少股？",
+      "answer": "出质股东（质押人）为夏泉波，涉及股数为4100000股。",
+      "gold_doc_id": "SH603063_2018-09-22_1205461487",
+      "gold_evidence_chunk_ids": [
+        "finann_SH603063_2018-09-22_1205461487_c00"
+      ],
+      "gold_fields": {
+        "company_short": "禾望电气",
+        "company_full": "深圳市禾望电气股份有限公司",
+        "stock_code": "SH603063",
+        "announce_date": "2018-09-22",
+        "target_role_entity": "夏泉波",
+        "given_role_entity": "上海浦东发展银行股份有限公司深圳分行",
+        "target_numeric": "4100000股",
+        "pledger": "夏泉波",
+        "pledgee": "上海浦东发展银行股份有限公司深圳分行"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_pledge_075",
+      "category": "pledge_ask_pledger",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在金证股份2018年10月18日披露的股份质押公告中，向上海浦东发展银行股份有限公司深圳分行办理本次股份质押的出质股东（质押人）是谁？涉及多少股？",
+      "answer": "出质股东（质押人）为赵剑，涉及股数为5000000股。",
+      "gold_doc_id": "SH600446_2018-10-18_1205510159",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600446_2018-10-18_1205510159_c00"
+      ],
+      "gold_fields": {
+        "company_short": "金证股份",
+        "company_full": "深圳市金证科技股份有限公司",
+        "stock_code": "SH600446",
+        "announce_date": "2018-10-18",
+        "target_role_entity": "赵剑",
+        "given_role_entity": "上海浦东发展银行股份有限公司深圳分行",
+        "target_numeric": "5000000股",
+        "pledger": "赵剑",
+        "pledgee": "上海浦东发展银行股份有限公司深圳分行"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_pledge_076",
+      "category": "pledge_ask_pledger",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在联明股份2018年11月13日披露的股份质押公告中，向杭州银行股份有限公司上海浦东支行办理本次股份质押的出质股东（质押人）是谁？涉及多少股？",
+      "answer": "出质股东（质押人）为上海联明投资集团有限公司，涉及股数为12500000股。",
+      "gold_doc_id": "SH603006_2018-11-13_1205592738",
+      "gold_evidence_chunk_ids": [
+        "finann_SH603006_2018-11-13_1205592738_c00"
+      ],
+      "gold_fields": {
+        "company_short": "联明股份",
+        "company_full": "上海联明机械股份有限公司",
+        "stock_code": "SH603006",
+        "announce_date": "2018-11-13",
+        "target_role_entity": "上海联明投资集团有限公司",
+        "given_role_entity": "杭州银行股份有限公司上海浦东支行",
+        "target_numeric": "12500000股",
+        "pledger": "上海联明投资集团有限公司",
+        "pledgee": "杭州银行股份有限公司上海浦东支行"
+      },
+      "same_stock_docs_in_corpus": 5
+    },
+    {
+      "id": "realfinann_pledge_077",
+      "category": "pledge_ask_pledger",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在和邦生物2018年10月13日披露的股份质押公告中，向华夏银行股份有限公司成都分行办理本次股份质押的出质股东（质押人）是谁？涉及多少股？",
+      "answer": "出质股东（质押人）为四川和邦投资集团有限公司，涉及股数为123000000股。",
+      "gold_doc_id": "SH603077_2018-10-13_1205500191",
+      "gold_evidence_chunk_ids": [
+        "finann_SH603077_2018-10-13_1205500191_c00"
+      ],
+      "gold_fields": {
+        "company_short": "和邦生物",
+        "company_full": "四川和邦生物科技股份有限公司",
+        "stock_code": "SH603077",
+        "announce_date": "2018-10-13",
+        "target_role_entity": "四川和邦投资集团有限公司",
+        "given_role_entity": "华夏银行股份有限公司成都分行",
+        "target_numeric": "123000000股",
+        "pledger": "四川和邦投资集团有限公司",
+        "pledgee": "华夏银行股份有限公司成都分行"
+      },
+      "same_stock_docs_in_corpus": 2
+    },
+    {
+      "id": "realfinann_pledge_078",
+      "category": "pledge_ask_pledger",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在时代万恒2018年10月12日披露的股份质押公告中，向中国建设银行股份有限公司大连甘井子新区支行办理本次股份质押的出质股东（质押人）是谁？涉及多少股？",
+      "answer": "出质股东（质押人）为辽宁时代万恒控股集团有限公司，涉及股数为10000000股。",
+      "gold_doc_id": "SH600241_2018-10-12_1205492918",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600241_2018-10-12_1205492918_c00"
+      ],
+      "gold_fields": {
+        "company_short": "时代万恒",
+        "company_full": "辽宁时代万恒股份有限公司",
+        "stock_code": "SH600241",
+        "announce_date": "2018-10-12",
+        "target_role_entity": "辽宁时代万恒控股集团有限公司",
+        "given_role_entity": "中国建设银行股份有限公司大连甘井子新区支行",
+        "target_numeric": "10000000股",
+        "pledger": "辽宁时代万恒控股集团有限公司",
+        "pledgee": "中国建设银行股份有限公司大连甘井子新区支行"
+      },
+      "same_stock_docs_in_corpus": 2
+    },
+    {
+      "id": "realfinann_pledge_079",
+      "category": "pledge_ask_pledger",
+      "event_type": "EquityPledge",
+      "action": "release",
+      "question": "在华仪电气2018年9月20日披露的解除质押公告中，向恒丰银行股份有限公司泉州分行办理本次股份解除质押的出质股东（质押人）是谁？涉及多少股？",
+      "answer": "出质股东（质押人）为华仪集团有限公司，涉及股数为4000000股。",
+      "gold_doc_id": "SH600290_2018-09-20_1205455788",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600290_2018-09-20_1205455788_c00"
+      ],
+      "gold_fields": {
+        "company_short": "华仪电气",
+        "company_full": "华仪电气股份有限公司",
+        "stock_code": "SH600290",
+        "announce_date": "2018-09-20",
+        "target_role_entity": "华仪集团有限公司",
+        "given_role_entity": "恒丰银行股份有限公司泉州分行",
+        "target_numeric": "4000000股",
+        "pledger": "华仪集团有限公司",
+        "pledgee": "恒丰银行股份有限公司泉州分行"
+      },
+      "same_stock_docs_in_corpus": 2
+    },
+    {
+      "id": "realfinann_pledge_080",
+      "category": "pledge_ask_pledger",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在科达股份2018年11月22日披露的股份质押公告中，向齐商银行股份有限公司东营垦利支行办理本次股份质押的出质股东（质押人）是谁？涉及多少股？",
+      "answer": "出质股东（质押人）为山东科达集团有限公司，涉及股数为66000000股。",
+      "gold_doc_id": "SH600986_2018-11-22_1205621559",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600986_2018-11-22_1205621559_c00"
+      ],
+      "gold_fields": {
+        "company_short": "科达股份",
+        "company_full": "科达集团股份有限公司",
+        "stock_code": "SH600986",
+        "announce_date": "2018-11-22",
+        "target_role_entity": "山东科达集团有限公司",
+        "given_role_entity": "齐商银行股份有限公司东营垦利支行",
+        "target_numeric": "66000000股",
+        "pledger": "山东科达集团有限公司",
+        "pledgee": "齐商银行股份有限公司东营垦利支行"
+      },
+      "same_stock_docs_in_corpus": 5
+    },
+    {
+      "id": "realfinann_pledge_081",
+      "category": "pledge_ask_pledger",
+      "event_type": "EquityPledge",
+      "action": "release",
+      "question": "在九洲药业2018年10月9日披露的解除质押公告中，向宁波银行股份有限公司台州分行办理本次股份解除质押的出质股东（质押人）是谁？涉及多少股？",
+      "answer": "出质股东（质押人）为浙江中贝九洲集团有限公司，涉及股数为21600000股。",
+      "gold_doc_id": "SH603456_2018-10-09_1205486688",
+      "gold_evidence_chunk_ids": [
+        "finann_SH603456_2018-10-09_1205486688_c00"
+      ],
+      "gold_fields": {
+        "company_short": "九洲药业",
+        "company_full": "浙江九洲药业股份有限公司",
+        "stock_code": "SH603456",
+        "announce_date": "2018-10-09",
+        "target_role_entity": "浙江中贝九洲集团有限公司",
+        "given_role_entity": "宁波银行股份有限公司台州分行",
+        "target_numeric": "21600000股",
+        "pledger": "浙江中贝九洲集团有限公司",
+        "pledgee": "宁波银行股份有限公司台州分行"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_pledge_082",
+      "category": "pledge_ask_pledger",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在华夏幸福2018年12月8日披露的股份质押公告中，向上海光大证券资产管理有限公司办理本次股份质押的出质股东（质押人）是谁？涉及多少股？",
+      "answer": "出质股东（质押人）为华夏幸福基业控股股份公司，涉及股数为48500000股。",
+      "gold_doc_id": "SH600340_2018-12-08_1205658833",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600340_2018-12-08_1205658833_c00"
+      ],
+      "gold_fields": {
+        "company_short": "华夏幸福",
+        "company_full": "华夏幸福基业股份有限公司",
+        "stock_code": "SH600340",
+        "announce_date": "2018-12-08",
+        "target_role_entity": "华夏幸福基业控股股份公司",
+        "given_role_entity": "上海光大证券资产管理有限公司",
+        "target_numeric": "48500000股",
+        "pledger": "华夏幸福基业控股股份公司",
+        "pledgee": "上海光大证券资产管理有限公司"
+      },
+      "same_stock_docs_in_corpus": 3
+    },
+    {
+      "id": "realfinann_pledge_083",
+      "category": "pledge_ask_pledger",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在道森股份2018年10月26日披露的股份质押公告中，向华泰证券股份有限公司办理本次股份质押的出质股东（质押人）是谁？涉及多少股？",
+      "answer": "出质股东（质押人）为江苏道森投资有限公司，涉及股数为4340000股。",
+      "gold_doc_id": "SH603800_2018-10-26_1205537735",
+      "gold_evidence_chunk_ids": [
+        "finann_SH603800_2018-10-26_1205537735_c00"
+      ],
+      "gold_fields": {
+        "company_short": "道森股份",
+        "company_full": "苏州道森钻采设备股份有限公司",
+        "stock_code": "SH603800",
+        "announce_date": "2018-10-26",
+        "target_role_entity": "江苏道森投资有限公司",
+        "given_role_entity": "华泰证券股份有限公司",
+        "target_numeric": "4340000股",
+        "pledger": "江苏道森投资有限公司",
+        "pledgee": "华泰证券股份有限公司"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_pledge_084",
+      "category": "pledge_ask_pledger",
+      "event_type": "EquityPledge",
+      "action": "release",
+      "question": "在碧水源2018年11月23日披露的解除质押公告中，向中国国际金融股份有限公司办理本次股份解除质押的出质股东（质押人）是谁？涉及多少股？",
+      "answer": "出质股东（质押人）为刘振国，涉及股数为11448197股。",
+      "gold_doc_id": "SZ300070_2018-11-23_1205628732",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ300070_2018-11-23_1205628732_c00",
+        "finann_SZ300070_2018-11-23_1205628732_c01"
+      ],
+      "gold_fields": {
+        "company_short": "碧水源",
+        "company_full": "北京碧水源科技股份有限公司",
+        "stock_code": "SZ300070",
+        "announce_date": "2018-11-23",
+        "target_role_entity": "刘振国",
+        "given_role_entity": "中国国际金融股份有限公司",
+        "target_numeric": "11448197股",
+        "pledger": "刘振国",
+        "pledgee": "中国国际金融股份有限公司"
+      },
+      "same_stock_docs_in_corpus": 3
+    },
+    {
+      "id": "realfinann_pledge_085",
+      "category": "pledge_ask_pledger",
+      "event_type": "EquityPledge",
+      "action": "release",
+      "question": "在永安行2018年11月19日披露的解除质押公告中，向中国国际金融股份有限公司办理本次股份解除质押的出质股东（质押人）是谁？涉及多少股？",
+      "answer": "出质股东（质押人）为孙继胜，涉及股数为1260000股。",
+      "gold_doc_id": "SH603776_2018-11-19_1205614854",
+      "gold_evidence_chunk_ids": [
+        "finann_SH603776_2018-11-19_1205614854_c01"
+      ],
+      "gold_fields": {
+        "company_short": "永安行",
+        "company_full": "永安行科技股份有限公司",
+        "stock_code": "SH603776",
+        "announce_date": "2018-11-19",
+        "target_role_entity": "孙继胜",
+        "given_role_entity": "中国国际金融股份有限公司",
+        "target_numeric": "1260000股",
+        "pledger": "孙继胜",
+        "pledgee": "中国国际金融股份有限公司"
+      },
+      "same_stock_docs_in_corpus": 3
+    },
+    {
+      "id": "realfinann_pledge_086",
+      "category": "pledge_ask_pledger",
+      "event_type": "EquityPledge",
+      "action": "release",
+      "question": "在海越能源2018年9月13日披露的解除质押公告中，向浙商证券资产管理有限公司办理本次股份解除质押的出质股东（质押人）是谁？涉及多少股？",
+      "answer": "出质股东（质押人）为浙江海越科技有限公司，涉及股数为424900股。",
+      "gold_doc_id": "SH600387_2018-09-13_1205432440",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600387_2018-09-13_1205432440_c00"
+      ],
+      "gold_fields": {
+        "company_short": "海越能源",
+        "company_full": "海越能源集团股份有限公司",
+        "stock_code": "SH600387",
+        "announce_date": "2018-09-13",
+        "target_role_entity": "浙江海越科技有限公司",
+        "given_role_entity": "浙商证券资产管理有限公司",
+        "target_numeric": "424900股",
+        "pledger": "浙江海越科技有限公司",
+        "pledgee": "浙商证券资产管理有限公司"
+      },
+      "same_stock_docs_in_corpus": 3
+    },
+    {
+      "id": "realfinann_pledge_087",
+      "category": "pledge_ask_pledger",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在凯美特气2018年12月21日披露的股份质押公告中，向湘财证券股份有限公司办理本次股份质押的出质股东（质押人）是谁？涉及多少股？",
+      "answer": "出质股东（质押人）为浩讯科技有限公司，涉及股数为77000000股。",
+      "gold_doc_id": "SZ002549_2018-12-21_1205681099",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ002549_2018-12-21_1205681099_c00",
+        "finann_SZ002549_2018-12-21_1205681099_c01"
+      ],
+      "gold_fields": {
+        "company_short": "凯美特气",
+        "company_full": "湖南凯美特气体股份有限公司",
+        "stock_code": "SZ002549",
+        "announce_date": "2018-12-21",
+        "target_role_entity": "浩讯科技有限公司",
+        "given_role_entity": "湘财证券股份有限公司",
+        "target_numeric": "77000000股",
+        "pledger": "浩讯科技有限公司",
+        "pledgee": "湘财证券股份有限公司"
+      },
+      "same_stock_docs_in_corpus": 3
+    },
+    {
+      "id": "realfinann_pledge_088",
+      "category": "pledge_ask_pledger",
+      "event_type": "EquityPledge",
+      "action": "release",
+      "question": "在帝欧家居2018年12月20日披露的解除质押公告中，向华泰证券股份有限公司办理本次股份解除质押的出质股东（质押人）是谁？涉及多少股？",
+      "answer": "出质股东（质押人）为陈伟，涉及股数为1696430股。",
+      "gold_doc_id": "SZ002798_2018-12-20_1205679196",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ002798_2018-12-20_1205679196_c00"
+      ],
+      "gold_fields": {
+        "company_short": "帝欧家居",
+        "company_full": "帝欧家居股份有限公司",
+        "stock_code": "SZ002798",
+        "announce_date": "2018-12-20",
+        "target_role_entity": "陈伟",
+        "given_role_entity": "华泰证券股份有限公司",
+        "target_numeric": "1696430股",
+        "pledger": "陈伟",
+        "pledgee": "华泰证券股份有限公司"
+      },
+      "same_stock_docs_in_corpus": 2
+    },
+    {
+      "id": "realfinann_pledge_089",
+      "category": "pledge_ask_pledger",
+      "event_type": "EquityPledge",
+      "action": "pledge",
+      "question": "在新力金融2018年10月11日披露的股份质押公告中，向华安证券股份有限公司办理本次股份质押的出质股东（质押人）是谁？涉及多少股？",
+      "answer": "出质股东（质押人）为安徽新力投资集团有限公司，涉及股数为16392000股。",
+      "gold_doc_id": "SH600318_2018-10-11_1205491801",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600318_2018-10-11_1205491801_c00"
+      ],
+      "gold_fields": {
+        "company_short": "新力金融",
+        "company_full": "安徽新力金融股份有限公司",
+        "stock_code": "SH600318",
+        "announce_date": "2018-10-11",
+        "target_role_entity": "安徽新力投资集团有限公司",
+        "given_role_entity": "华安证券股份有限公司",
+        "target_numeric": "16392000股",
+        "pledger": "安徽新力投资集团有限公司",
+        "pledgee": "华安证券股份有限公司"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_pledge_090",
+      "category": "pledge_ask_pledger",
+      "event_type": "EquityPledge",
+      "action": "release",
+      "question": "在南大光电2018年9月25日披露的解除质押公告中，向德邦证券股份有限公司办理本次股份解除质押的出质股东（质押人）是谁？涉及多少股？",
+      "answer": "出质股东（质押人）为上海同华创业投资股份有限公司，涉及股数为1411000股。",
+      "gold_doc_id": "SZ300346_2018-09-25_1205464957",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ300346_2018-09-25_1205464957_c01"
+      ],
+      "gold_fields": {
+        "company_short": "南大光电",
+        "company_full": "江苏南大光电材料股份有限公司",
+        "stock_code": "SZ300346",
+        "announce_date": "2018-09-25",
+        "target_role_entity": "上海同华创业投资股份有限公司",
+        "given_role_entity": "德邦证券股份有限公司",
+        "target_numeric": "1411000股",
+        "pledger": "上海同华创业投资股份有限公司",
+        "pledgee": "德邦证券股份有限公司"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_freeze_001",
+      "category": "freeze_ask_court",
+      "event_type": "EquityFreeze",
+      "action": "freeze",
+      "question": "在鹏起2018年11月1日披露的股权冻结公告中，对股东张朋起所持股份实施司法冻结的法院/司法机构是哪家？冻结了多少股？",
+      "answer": "实施司法冻结的机构为广东省广州市越秀区人民法院，冻结股数为152999169股。",
+      "gold_doc_id": "SH600614_2018-11-01_1205565528",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600614_2018-11-01_1205565528_c00"
+      ],
+      "gold_fields": {
+        "company_short": "鹏起",
+        "company_full": "鹏起科技发展股份有限公司",
+        "stock_code": "SH600614",
+        "announce_date": "2018-11-01",
+        "target_role_entity": "广东省广州市越秀区人民法院",
+        "given_role_entity": "张朋起",
+        "target_numeric": "152999169股",
+        "equity_holder": "张朋起",
+        "legal_institution": "广东省广州市越秀区人民法院"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_freeze_002",
+      "category": "freeze_ask_court",
+      "event_type": "EquityFreeze",
+      "action": "freeze",
+      "question": "在ST大控2018年12月20日披露的股权冻结公告中，对股东大连长富瑞华集团有限公司所持股份实施司法冻结的法院/司法机构是哪家？冻结了多少股？",
+      "answer": "实施司法冻结的机构为辽宁省沈阳市中级人民法院，冻结股数为520000000股。",
+      "gold_doc_id": "SH600747_2018-12-20_1205678621",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600747_2018-12-20_1205678621_c00",
+        "finann_SH600747_2018-12-20_1205678621_c01"
+      ],
+      "gold_fields": {
+        "company_short": "ST大控",
+        "company_full": "大连大福控股股份有限公司",
+        "stock_code": "SH600747",
+        "announce_date": "2018-12-20",
+        "target_role_entity": "辽宁省沈阳市中级人民法院",
+        "given_role_entity": "大连长富瑞华集团有限公司",
+        "target_numeric": "520000000股",
+        "equity_holder": "大连长富瑞华集团有限公司",
+        "legal_institution": "辽宁省沈阳市中级人民法院"
+      },
+      "same_stock_docs_in_corpus": 2
+    },
+    {
+      "id": "realfinann_freeze_003",
+      "category": "freeze_ask_court",
+      "event_type": "EquityFreeze",
+      "action": "freeze",
+      "question": "在中天能源2018年12月11日披露的股权冻结公告中，对股东青岛中天资产管理有限公司所持股份实施司法冻结的法院/司法机构是哪家？冻结了多少股？",
+      "answer": "实施司法冻结的机构为北京市高级人民法院，冻结股数为219243588股。",
+      "gold_doc_id": "SH600856_2018-12-11_1205661534",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600856_2018-12-11_1205661534_c00",
+        "finann_SH600856_2018-12-11_1205661534_c01"
+      ],
+      "gold_fields": {
+        "company_short": "中天能源",
+        "company_full": "长春中天能源股份有限公司",
+        "stock_code": "SH600856",
+        "announce_date": "2018-12-11",
+        "target_role_entity": "北京市高级人民法院",
+        "given_role_entity": "青岛中天资产管理有限公司",
+        "target_numeric": "219243588股",
+        "equity_holder": "青岛中天资产管理有限公司",
+        "legal_institution": "北京市高级人民法院"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_freeze_004",
+      "category": "freeze_ask_court",
+      "event_type": "EquityFreeze",
+      "action": "freeze",
+      "question": "在华闻传媒2018年10月17日披露的股权冻结公告中，对股东国广环球资产管理有限公司所持股份实施司法冻结的法院/司法机构是哪家？冻结了多少股？",
+      "answer": "实施司法冻结的机构为上海市第二中级人民法院，冻结股数为163800244股。",
+      "gold_doc_id": "SZ000793_2018-10-17_1205508137",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ000793_2018-10-17_1205508137_c01"
+      ],
+      "gold_fields": {
+        "company_short": "华闻传媒",
+        "company_full": "华闻传媒投资集团股份有限公司",
+        "stock_code": "SZ000793",
+        "announce_date": "2018-10-17",
+        "target_role_entity": "上海市第二中级人民法院",
+        "given_role_entity": "国广环球资产管理有限公司",
+        "target_numeric": "163800244股",
+        "equity_holder": "国广环球资产管理有限公司",
+        "legal_institution": "上海市第二中级人民法院"
+      },
+      "same_stock_docs_in_corpus": 2
+    },
+    {
+      "id": "realfinann_freeze_005",
+      "category": "freeze_ask_court",
+      "event_type": "EquityFreeze",
+      "action": "freeze",
+      "question": "在粤泰股份2018年10月26日披露的股权冻结公告中，对股东西藏棕枫创业投资有限公司所持股份实施司法冻结的法院/司法机构是哪家？冻结了多少股？",
+      "answer": "实施司法冻结的机构为北京市第三中级人民法院，冻结股数为155605106股。",
+      "gold_doc_id": "SH600393_2018-10-26_1205538500",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600393_2018-10-26_1205538500_c01"
+      ],
+      "gold_fields": {
+        "company_short": "粤泰股份",
+        "company_full": "广州粤泰集团股份有限公司",
+        "stock_code": "SH600393",
+        "announce_date": "2018-10-26",
+        "target_role_entity": "北京市第三中级人民法院",
+        "given_role_entity": "西藏棕枫创业投资有限公司",
+        "target_numeric": "155605106股",
+        "equity_holder": "西藏棕枫创业投资有限公司",
+        "legal_institution": "北京市第三中级人民法院"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_freeze_006",
+      "category": "freeze_ask_court",
+      "event_type": "EquityFreeze",
+      "action": "freeze",
+      "question": "在中珠医疗2018年12月5日披露的股权冻结公告中，对股东珠海中珠集团股份有限公司所持股份实施司法冻结的法院/司法机构是哪家？冻结了多少股？",
+      "answer": "实施司法冻结的机构为广东省珠海市中级人民法院，冻结股数为474930391股。",
+      "gold_doc_id": "SH600568_2018-12-05_1205650377",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600568_2018-12-05_1205650377_c00",
+        "finann_SH600568_2018-12-05_1205650377_c01"
+      ],
+      "gold_fields": {
+        "company_short": "中珠医疗",
+        "company_full": "中珠医疗控股股份有限公司",
+        "stock_code": "SH600568",
+        "announce_date": "2018-12-05",
+        "target_role_entity": "广东省珠海市中级人民法院",
+        "given_role_entity": "珠海中珠集团股份有限公司",
+        "target_numeric": "474930391股",
+        "equity_holder": "珠海中珠集团股份有限公司",
+        "legal_institution": "广东省珠海市中级人民法院"
+      },
+      "same_stock_docs_in_corpus": 5
+    },
+    {
+      "id": "realfinann_freeze_007",
+      "category": "freeze_ask_court",
+      "event_type": "EquityFreeze",
+      "action": "freeze",
+      "question": "在欧浦智网2018年12月21日披露的股权冻结公告中，对股东佛山市中基投资有限公司所持股份实施司法冻结的法院/司法机构是哪家？冻结了多少股？",
+      "answer": "实施司法冻结的机构为佛山市顺德区人民法院，冻结股数为500855934股。",
+      "gold_doc_id": "SZ002711_2018-12-21_1205681587",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ002711_2018-12-21_1205681587_c00"
+      ],
+      "gold_fields": {
+        "company_short": "欧浦智网",
+        "company_full": "欧浦智网股份有限公司",
+        "stock_code": "SZ002711",
+        "announce_date": "2018-12-21",
+        "target_role_entity": "佛山市顺德区人民法院",
+        "given_role_entity": "佛山市中基投资有限公司",
+        "target_numeric": "500855934股",
+        "equity_holder": "佛山市中基投资有限公司",
+        "legal_institution": "佛山市顺德区人民法院"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_freeze_008",
+      "category": "freeze_ask_court",
+      "event_type": "EquityFreeze",
+      "action": "freeze",
+      "question": "在莲花健康2018年10月23日披露的股权冻结公告中，对股东浙江睿康投资有限公司所持股份实施司法冻结的法院/司法机构是哪家？冻结了多少股？",
+      "answer": "实施司法冻结的机构为江苏省高级人民法院，冻结股数为125122472股。",
+      "gold_doc_id": "SH600186_2018-10-23_1205522256",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600186_2018-10-23_1205522256_c00",
+        "finann_SH600186_2018-10-23_1205522256_c01",
+        "finann_SH600186_2018-10-23_1205522256_c02"
+      ],
+      "gold_fields": {
+        "company_short": "莲花健康",
+        "company_full": "莲花健康产业集团股份有限公司",
+        "stock_code": "SH600186",
+        "announce_date": "2018-10-23",
+        "target_role_entity": "江苏省高级人民法院",
+        "given_role_entity": "浙江睿康投资有限公司",
+        "target_numeric": "125122472股",
+        "equity_holder": "浙江睿康投资有限公司",
+        "legal_institution": "江苏省高级人民法院"
+      },
+      "same_stock_docs_in_corpus": 2
+    },
+    {
+      "id": "realfinann_freeze_009",
+      "category": "freeze_ask_court",
+      "event_type": "EquityFreeze",
+      "action": "freeze",
+      "question": "在方盛制药2018年12月26日披露的股权冻结公告中，对股东方锦程所持股份实施司法冻结的法院/司法机构是哪家？冻结了多少股？",
+      "answer": "实施司法冻结的机构为湖北省高级人民法院，冻结股数为31359400股。",
+      "gold_doc_id": "SH603998_2018-12-26_1205689464",
+      "gold_evidence_chunk_ids": [
+        "finann_SH603998_2018-12-26_1205689464_c00"
+      ],
+      "gold_fields": {
+        "company_short": "方盛制药",
+        "company_full": "湖南方盛制药股份有限公司",
+        "stock_code": "SH603998",
+        "announce_date": "2018-12-26",
+        "target_role_entity": "湖北省高级人民法院",
+        "given_role_entity": "方锦程",
+        "target_numeric": "31359400股",
+        "equity_holder": "方锦程",
+        "legal_institution": "湖北省高级人民法院"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_freeze_010",
+      "category": "freeze_ask_court",
+      "event_type": "EquityFreeze",
+      "action": "freeze",
+      "question": "在莲花健康2018年10月11日披露的股权冻结公告中，对股东浙江睿康投资有限公司所持股份实施司法冻结的法院/司法机构是哪家？冻结了多少股？",
+      "answer": "实施司法冻结的机构为北京市第三中级人民法院，冻结股数为125122472股。",
+      "gold_doc_id": "SH600186_2018-10-11_1205491673",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600186_2018-10-11_1205491673_c00",
+        "finann_SH600186_2018-10-11_1205491673_c01",
+        "finann_SH600186_2018-10-11_1205491673_c02"
+      ],
+      "gold_fields": {
+        "company_short": "莲花健康",
+        "company_full": "莲花健康产业集团股份有限公司",
+        "stock_code": "SH600186",
+        "announce_date": "2018-10-11",
+        "target_role_entity": "北京市第三中级人民法院",
+        "given_role_entity": "浙江睿康投资有限公司",
+        "target_numeric": "125122472股",
+        "equity_holder": "浙江睿康投资有限公司",
+        "legal_institution": "北京市第三中级人民法院"
+      },
+      "same_stock_docs_in_corpus": 2
+    },
+    {
+      "id": "realfinann_freeze_011",
+      "category": "freeze_ask_court",
+      "event_type": "EquityFreeze",
+      "action": "freeze",
+      "question": "在当代东方2018年10月17日披露的股权冻结公告中，对股东北京先锋亚太投资有限公司所持股份实施司法冻结的法院/司法机构是哪家？冻结了多少股？",
+      "answer": "实施司法冻结的机构为北京市第三中级人民法院，冻结股数为2278860股。",
+      "gold_doc_id": "SZ000673_2018-10-17_1205508335",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ000673_2018-10-17_1205508335_c01",
+        "finann_SZ000673_2018-10-17_1205508335_c02",
+        "finann_SZ000673_2018-10-17_1205508335_c03"
+      ],
+      "gold_fields": {
+        "company_short": "当代东方",
+        "company_full": "当代东方投资股份有限公司",
+        "stock_code": "SZ000673",
+        "announce_date": "2018-10-17",
+        "target_role_entity": "北京市第三中级人民法院",
+        "given_role_entity": "北京先锋亚太投资有限公司",
+        "target_numeric": "2278860股",
+        "equity_holder": "北京先锋亚太投资有限公司",
+        "legal_institution": "北京市第三中级人民法院"
+      },
+      "same_stock_docs_in_corpus": 2
+    },
+    {
+      "id": "realfinann_freeze_012",
+      "category": "freeze_ask_court",
+      "event_type": "EquityFreeze",
+      "action": "freeze",
+      "question": "在华塑控股2018年9月12日披露的股权冻结公告中，对股东西藏麦田创业投资有限公司所持股份实施司法冻结的法院/司法机构是哪家？冻结了多少股？",
+      "answer": "实施司法冻结的机构为四川省成都市中级人民法院，冻结股数为198200000股。",
+      "gold_doc_id": "SZ000509_2018-09-12_1205429929",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ000509_2018-09-12_1205429929_c00",
+        "finann_SZ000509_2018-09-12_1205429929_c01",
+        "finann_SZ000509_2018-09-12_1205429929_c02"
+      ],
+      "gold_fields": {
+        "company_short": "华塑控股",
+        "company_full": "华塑控股股份有限公司",
+        "stock_code": "SZ000509",
+        "announce_date": "2018-09-12",
+        "target_role_entity": "四川省成都市中级人民法院",
+        "given_role_entity": "西藏麦田创业投资有限公司",
+        "target_numeric": "198200000股",
+        "equity_holder": "西藏麦田创业投资有限公司",
+        "legal_institution": "四川省成都市中级人民法院"
+      },
+      "same_stock_docs_in_corpus": 2
+    },
+    {
+      "id": "realfinann_freeze_013",
+      "category": "freeze_ask_court",
+      "event_type": "EquityFreeze",
+      "action": "freeze",
+      "question": "在宏图高科2018年12月20日披露的股权冻结公告中，对股东三胞集团有限公司所持股份实施司法冻结的法院/司法机构是哪家？冻结了多少股？",
+      "answer": "实施司法冻结的机构为江苏省南京市中级人民法院，冻结股数为248474132股。",
+      "gold_doc_id": "SH600122_2018-12-20_1205679664",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600122_2018-12-20_1205679664_c00",
+        "finann_SH600122_2018-12-20_1205679664_c01",
+        "finann_SH600122_2018-12-20_1205679664_c02"
+      ],
+      "gold_fields": {
+        "company_short": "宏图高科",
+        "company_full": "江苏宏图高科技股份有限公司",
+        "stock_code": "SH600122",
+        "announce_date": "2018-12-20",
+        "target_role_entity": "江苏省南京市中级人民法院",
+        "given_role_entity": "三胞集团有限公司",
+        "target_numeric": "248474132股",
+        "equity_holder": "三胞集团有限公司",
+        "legal_institution": "江苏省南京市中级人民法院"
+      },
+      "same_stock_docs_in_corpus": 5
+    },
+    {
+      "id": "realfinann_freeze_014",
+      "category": "freeze_ask_court",
+      "event_type": "EquityFreeze",
+      "action": "freeze",
+      "question": "在中珠医疗2018年12月22日披露的股权冻结公告中，对股东珠海中珠集团股份有限公司所持股份实施司法冻结的法院/司法机构是哪家？冻结了多少股？",
+      "answer": "实施司法冻结的机构为湖北省高级人民法院，冻结股数为474930391股。",
+      "gold_doc_id": "SH600568_2018-12-22_1205684174",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600568_2018-12-22_1205684174_c00",
+        "finann_SH600568_2018-12-22_1205684174_c01",
+        "finann_SH600568_2018-12-22_1205684174_c02"
+      ],
+      "gold_fields": {
+        "company_short": "中珠医疗",
+        "company_full": "中珠医疗控股股份有限公司",
+        "stock_code": "SH600568",
+        "announce_date": "2018-12-22",
+        "target_role_entity": "湖北省高级人民法院",
+        "given_role_entity": "珠海中珠集团股份有限公司",
+        "target_numeric": "474930391股",
+        "equity_holder": "珠海中珠集团股份有限公司",
+        "legal_institution": "湖北省高级人民法院"
+      },
+      "same_stock_docs_in_corpus": 5
+    },
+    {
+      "id": "realfinann_freeze_015",
+      "category": "freeze_ask_court",
+      "event_type": "EquityFreeze",
+      "action": "freeze",
+      "question": "在仁东控股2018年9月12日披露的股权冻结公告中，对股东阿拉山口市民众创新股权投资有限合伙企业所持股份实施司法冻结的法院/司法机构是哪家？冻结了多少股？",
+      "answer": "实施司法冻结的机构为深圳市福田区人民法院，冻结股数为15436017股。",
+      "gold_doc_id": "SZ002647_2018-09-12_1205430096",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ002647_2018-09-12_1205430096_c00",
+        "finann_SZ002647_2018-09-12_1205430096_c01"
+      ],
+      "gold_fields": {
+        "company_short": "仁东控股",
+        "company_full": "仁东控股股份有限公司",
+        "stock_code": "SZ002647",
+        "announce_date": "2018-09-12",
+        "target_role_entity": "深圳市福田区人民法院",
+        "given_role_entity": "阿拉山口市民众创新股权投资有限合伙企业",
+        "target_numeric": "15436017股",
+        "equity_holder": "阿拉山口市民众创新股权投资有限合伙企业",
+        "legal_institution": "深圳市福田区人民法院"
+      },
+      "same_stock_docs_in_corpus": 3
+    },
+    {
+      "id": "realfinann_freeze_016",
+      "category": "freeze_ask_court",
+      "event_type": "EquityFreeze",
+      "action": "freeze",
+      "question": "在江泉实业2018年12月5日披露的股权冻结公告中，对股东深圳市大生农业集团有限公司所持股份实施司法冻结的法院/司法机构是哪家？冻结了多少股？",
+      "answer": "实施司法冻结的机构为深圳市罗湖区人民法院，冻结股数为68103198股。",
+      "gold_doc_id": "SH600212_2018-12-05_1205650380",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600212_2018-12-05_1205650380_c00"
+      ],
+      "gold_fields": {
+        "company_short": "江泉实业",
+        "company_full": "山东江泉实业股份有限公司",
+        "stock_code": "SH600212",
+        "announce_date": "2018-12-05",
+        "target_role_entity": "深圳市罗湖区人民法院",
+        "given_role_entity": "深圳市大生农业集团有限公司",
+        "target_numeric": "68103198股",
+        "equity_holder": "深圳市大生农业集团有限公司",
+        "legal_institution": "深圳市罗湖区人民法院"
+      },
+      "same_stock_docs_in_corpus": 2
+    },
+    {
+      "id": "realfinann_freeze_017",
+      "category": "freeze_ask_court",
+      "event_type": "EquityFreeze",
+      "action": "freeze",
+      "question": "在宏图高科2018年10月12日披露的股权冻结公告中，对股东三胞集团有限公司所持股份实施司法冻结的法院/司法机构是哪家？冻结了多少股？",
+      "answer": "实施司法冻结的机构为江苏省南京市中级人民法院，冻结股数为248474132股。",
+      "gold_doc_id": "SH600122_2018-10-12_1205493895",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600122_2018-10-12_1205493895_c00",
+        "finann_SH600122_2018-10-12_1205493895_c01",
+        "finann_SH600122_2018-10-12_1205493895_c02",
+        "finann_SH600122_2018-10-12_1205493895_c04"
+      ],
+      "gold_fields": {
+        "company_short": "宏图高科",
+        "company_full": "江苏宏图高科技股份有限公司",
+        "stock_code": "SH600122",
+        "announce_date": "2018-10-12",
+        "target_role_entity": "江苏省南京市中级人民法院",
+        "given_role_entity": "三胞集团有限公司",
+        "target_numeric": "248474132股",
+        "equity_holder": "三胞集团有限公司",
+        "legal_institution": "江苏省南京市中级人民法院"
+      },
+      "same_stock_docs_in_corpus": 5
+    },
+    {
+      "id": "realfinann_freeze_018",
+      "category": "freeze_ask_court",
+      "event_type": "EquityFreeze",
+      "action": "freeze",
+      "question": "在南京新百2018年10月12日披露的股权冻结公告中，对股东三胞集团有限公司所持股份实施司法冻结的法院/司法机构是哪家？冻结了多少股？",
+      "answer": "实施司法冻结的机构为江苏省南京市中级人民法院，冻结股数为484482721股。",
+      "gold_doc_id": "SH600682_2018-10-12_1205493702",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600682_2018-10-12_1205493702_c00"
+      ],
+      "gold_fields": {
+        "company_short": "南京新百",
+        "company_full": "南京新街口百货商店股份有限公司",
+        "stock_code": "SH600682",
+        "announce_date": "2018-10-12",
+        "target_role_entity": "江苏省南京市中级人民法院",
+        "given_role_entity": "三胞集团有限公司",
+        "target_numeric": "484482721股",
+        "equity_holder": "三胞集团有限公司",
+        "legal_institution": "江苏省南京市中级人民法院"
+      },
+      "same_stock_docs_in_corpus": 5
+    },
+    {
+      "id": "realfinann_freeze_019",
+      "category": "freeze_ask_court",
+      "event_type": "EquityFreeze",
+      "action": "freeze",
+      "question": "在东方金钰2018年10月30日披露的股权冻结公告中，对股东云南兴龙实业有限公司所持股份实施司法冻结的法院/司法机构是哪家？冻结了多少股？",
+      "answer": "实施司法冻结的机构为北京市高级人民法院，冻结股数为424132942股。",
+      "gold_doc_id": "SH600086_2018-10-30_1205556922",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600086_2018-10-30_1205556922_c00"
+      ],
+      "gold_fields": {
+        "company_short": "东方金钰",
+        "company_full": "东方金钰股份有限公司",
+        "stock_code": "SH600086",
+        "announce_date": "2018-10-30",
+        "target_role_entity": "北京市高级人民法院",
+        "given_role_entity": "云南兴龙实业有限公司",
+        "target_numeric": "424132942股",
+        "equity_holder": "云南兴龙实业有限公司",
+        "legal_institution": "北京市高级人民法院"
+      },
+      "same_stock_docs_in_corpus": 2
+    },
+    {
+      "id": "realfinann_freeze_020",
+      "category": "freeze_ask_court",
+      "event_type": "EquityFreeze",
+      "action": "freeze",
+      "question": "在中天能源2018年9月13日披露的股权冻结公告中，对股东青岛中天资产管理有限公司所持股份实施司法冻结的法院/司法机构是哪家？冻结了多少股？",
+      "answer": "实施司法冻结的机构为山东省日照市中级人民法院，冻结股数为219243588股。",
+      "gold_doc_id": "SH600856_2018-09-13_1205432171",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600856_2018-09-13_1205432171_c00"
+      ],
+      "gold_fields": {
+        "company_short": "中天能源",
+        "company_full": "长春中天能源股份有限公司",
+        "stock_code": "SH600856",
+        "announce_date": "2018-09-13",
+        "target_role_entity": "山东省日照市中级人民法院",
+        "given_role_entity": "青岛中天资产管理有限公司",
+        "target_numeric": "219243588股",
+        "equity_holder": "青岛中天资产管理有限公司",
+        "legal_institution": "山东省日照市中级人民法院"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_freeze_021",
+      "category": "freeze_ask_court",
+      "event_type": "EquityFreeze",
+      "action": "freeze",
+      "question": "在*ST信通2018年12月1日披露的股权冻结公告中，对股东亿阳集团股份有限公司所持股份实施司法冻结的法院/司法机构是哪家？冻结了多少股？",
+      "answer": "实施司法冻结的机构为北京市海淀区人民法院，冻结股数为207573483股。",
+      "gold_doc_id": "SH600289_2018-12-01_1205643640",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600289_2018-12-01_1205643640_c00",
+        "finann_SH600289_2018-12-01_1205643640_c01"
+      ],
+      "gold_fields": {
+        "company_short": "*ST信通",
+        "company_full": "亿阳信通股份有限公司",
+        "stock_code": "SH600289",
+        "announce_date": "2018-12-01",
+        "target_role_entity": "北京市海淀区人民法院",
+        "given_role_entity": "亿阳集团股份有限公司",
+        "target_numeric": "207573483股",
+        "equity_holder": "亿阳集团股份有限公司",
+        "legal_institution": "北京市海淀区人民法院"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_freeze_022",
+      "category": "freeze_ask_court",
+      "event_type": "EquityFreeze",
+      "action": "freeze",
+      "question": "在海航基础2018年12月4日披露的股权冻结公告中，对股东海航实业集团有限公司所持股份实施司法冻结的法院/司法机构是哪家？冻结了多少股？",
+      "answer": "实施司法冻结的机构为陕西省高级人民法院，冻结股数为128214170股。",
+      "gold_doc_id": "SH600515_2018-12-04_1205647639",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600515_2018-12-04_1205647639_c01"
+      ],
+      "gold_fields": {
+        "company_short": "海航基础",
+        "company_full": "海航基础设施投资集团股份有限公司",
+        "stock_code": "SH600515",
+        "announce_date": "2018-12-04",
+        "target_role_entity": "陕西省高级人民法院",
+        "given_role_entity": "海航实业集团有限公司",
+        "target_numeric": "128214170股",
+        "equity_holder": "海航实业集团有限公司",
+        "legal_institution": "陕西省高级人民法院"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_freeze_023",
+      "category": "freeze_ask_court",
+      "event_type": "EquityFreeze",
+      "action": "freeze",
+      "question": "在粤泰股份2018年10月24日披露的股权冻结公告中，对股东西藏棕枫创业投资有限公司所持股份实施司法冻结的法院/司法机构是哪家？冻结了多少股？",
+      "answer": "实施司法冻结的机构为北京市第三中级人民法院，冻结股数为155605106股。",
+      "gold_doc_id": "SH600393_2018-10-24_1205526381",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600393_2018-10-24_1205526381_c01"
+      ],
+      "gold_fields": {
+        "company_short": "粤泰股份",
+        "company_full": "广州粤泰集团股份有限公司",
+        "stock_code": "SH600393",
+        "announce_date": "2018-10-24",
+        "target_role_entity": "北京市第三中级人民法院",
+        "given_role_entity": "西藏棕枫创业投资有限公司",
+        "target_numeric": "155605106股",
+        "equity_holder": "西藏棕枫创业投资有限公司",
+        "legal_institution": "北京市第三中级人民法院"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_freeze_024",
+      "category": "freeze_ask_court",
+      "event_type": "EquityFreeze",
+      "action": "freeze",
+      "question": "在当代东方2018年11月16日披露的股权冻结公告中，对股东鹰潭市当代投资集团有限公司所持股份实施司法冻结的法院/司法机构是哪家？冻结了多少股？",
+      "answer": "实施司法冻结的机构为江西省鹰潭市中级人民法院，冻结股数为85400000股。",
+      "gold_doc_id": "SZ000673_2018-11-16_1205606206",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ000673_2018-11-16_1205606206_c00"
+      ],
+      "gold_fields": {
+        "company_short": "当代东方",
+        "company_full": "当代东方投资股份有限公司",
+        "stock_code": "SZ000673",
+        "announce_date": "2018-11-16",
+        "target_role_entity": "江西省鹰潭市中级人民法院",
+        "given_role_entity": "鹰潭市当代投资集团有限公司",
+        "target_numeric": "85400000股",
+        "equity_holder": "鹰潭市当代投资集团有限公司",
+        "legal_institution": "江西省鹰潭市中级人民法院"
+      },
+      "same_stock_docs_in_corpus": 2
+    },
+    {
+      "id": "realfinann_freeze_025",
+      "category": "freeze_ask_court",
+      "event_type": "EquityFreeze",
+      "action": "freeze",
+      "question": "在中央商场2018年11月17日披露的股权冻结公告中，对股东祝义财所持股份实施司法冻结的法院/司法机构是哪家？冻结了多少股？",
+      "answer": "实施司法冻结的机构为北京市高级人民法院，冻结股数为476687416股。",
+      "gold_doc_id": "SH600280_2018-11-17_1205612025",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600280_2018-11-17_1205612025_c00",
+        "finann_SH600280_2018-11-17_1205612025_c01"
+      ],
+      "gold_fields": {
+        "company_short": "中央商场",
+        "company_full": "经中国证券登记结算有限责任公司",
+        "stock_code": "SH600280",
+        "announce_date": "2018-11-17",
+        "target_role_entity": "北京市高级人民法院",
+        "given_role_entity": "祝义财",
+        "target_numeric": "476687416股",
+        "equity_holder": "祝义财",
+        "legal_institution": "北京市高级人民法院"
+      },
+      "same_stock_docs_in_corpus": 2
+    },
+    {
+      "id": "realfinann_freeze_026",
+      "category": "freeze_ask_court",
+      "event_type": "EquityFreeze",
+      "action": "freeze",
+      "question": "在鹏起2018年11月16日披露的股权冻结公告中，对股东张朋起所持股份实施司法冻结的法院/司法机构是哪家？冻结了多少股？",
+      "answer": "实施司法冻结的机构为广东省广州市越秀区人民法院，冻结股数为152999169股。",
+      "gold_doc_id": "SH600614_2018-11-16_1205606149",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600614_2018-11-16_1205606149_c00"
+      ],
+      "gold_fields": {
+        "company_short": "鹏起",
+        "company_full": "鹏起科技发展股份有限公司",
+        "stock_code": "SH600614",
+        "announce_date": "2018-11-16",
+        "target_role_entity": "广东省广州市越秀区人民法院",
+        "given_role_entity": "张朋起",
+        "target_numeric": "152999169股",
+        "equity_holder": "张朋起",
+        "legal_institution": "广东省广州市越秀区人民法院"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_freeze_027",
+      "category": "freeze_ask_court",
+      "event_type": "EquityFreeze",
+      "action": "freeze",
+      "question": "在南京新百2018年12月20日披露的股权冻结公告中，对股东三胞集团有限公司所持股份实施司法冻结的法院/司法机构是哪家？冻结了多少股？",
+      "answer": "实施司法冻结的机构为江苏省南京市中级人民法院，冻结股数为484482721股。",
+      "gold_doc_id": "SH600682_2018-12-20_1205679662",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600682_2018-12-20_1205679662_c00"
+      ],
+      "gold_fields": {
+        "company_short": "南京新百",
+        "company_full": "南京新街口百货商店股份有限公司",
+        "stock_code": "SH600682",
+        "announce_date": "2018-12-20",
+        "target_role_entity": "江苏省南京市中级人民法院",
+        "given_role_entity": "三胞集团有限公司",
+        "target_numeric": "484482721股",
+        "equity_holder": "三胞集团有限公司",
+        "legal_institution": "江苏省南京市中级人民法院"
+      },
+      "same_stock_docs_in_corpus": 5
+    },
+    {
+      "id": "realfinann_freeze_028",
+      "category": "freeze_ask_court",
+      "event_type": "EquityFreeze",
+      "action": "freeze",
+      "question": "在文投控股2018年11月3日披露的股权冻结公告中，对股东耀莱文化产业股份有限公司所持股份实施司法冻结的法院/司法机构是哪家？冻结了多少股？",
+      "answer": "实施司法冻结的机构为北京市第二中级人民法院，冻结股数为282212000股。",
+      "gold_doc_id": "SH600715_2018-11-03_1205579270",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600715_2018-11-03_1205579270_c00",
+        "finann_SH600715_2018-11-03_1205579270_c01",
+        "finann_SH600715_2018-11-03_1205579270_c02"
+      ],
+      "gold_fields": {
+        "company_short": "文投控股",
+        "company_full": "文投控股股份有限公司",
+        "stock_code": "SH600715",
+        "announce_date": "2018-11-03",
+        "target_role_entity": "北京市第二中级人民法院",
+        "given_role_entity": "耀莱文化产业股份有限公司",
+        "target_numeric": "282212000股",
+        "equity_holder": "耀莱文化产业股份有限公司",
+        "legal_institution": "北京市第二中级人民法院"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_freeze_029",
+      "category": "freeze_ask_court",
+      "event_type": "EquityFreeze",
+      "action": "freeze",
+      "question": "在华闻传媒2018年12月5日披露的股权冻结公告中，对股东国广环球资产管理有限公司所持股份实施司法冻结的法院/司法机构是哪家？冻结了多少股？",
+      "answer": "实施司法冻结的机构为上海市第二中级人民法院，冻结股数为163800244股。",
+      "gold_doc_id": "SZ000793_2018-12-05_1205649952",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ000793_2018-12-05_1205649952_c01"
+      ],
+      "gold_fields": {
+        "company_short": "华闻传媒",
+        "company_full": "华闻传媒投资集团股份有限公司",
+        "stock_code": "SZ000793",
+        "announce_date": "2018-12-05",
+        "target_role_entity": "上海市第二中级人民法院",
+        "given_role_entity": "国广环球资产管理有限公司",
+        "target_numeric": "163800244股",
+        "equity_holder": "国广环球资产管理有限公司",
+        "legal_institution": "上海市第二中级人民法院"
+      },
+      "same_stock_docs_in_corpus": 2
+    },
+    {
+      "id": "realfinann_freeze_030",
+      "category": "freeze_ask_court",
+      "event_type": "EquityFreeze",
+      "action": "freeze",
+      "question": "在凯撒旅游2018年10月27日披露的股权冻结公告中，对股东大集控股有限公司所持股份实施司法冻结的法院/司法机构是哪家？冻结了多少股？",
+      "answer": "实施司法冻结的机构为海南省海口市中级人民法院，冻结股数为42847964股。",
+      "gold_doc_id": "SZ000796_2018-10-27_1205547115",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ000796_2018-10-27_1205547115_c00"
+      ],
+      "gold_fields": {
+        "company_short": "凯撒旅游",
+        "company_full": "海航凯撒旅游集团股份有限公司",
+        "stock_code": "SZ000796",
+        "announce_date": "2018-10-27",
+        "target_role_entity": "海南省海口市中级人民法院",
+        "given_role_entity": "大集控股有限公司",
+        "target_numeric": "42847964股",
+        "equity_holder": "大集控股有限公司",
+        "legal_institution": "海南省海口市中级人民法院"
+      },
+      "same_stock_docs_in_corpus": 2
+    },
+    {
+      "id": "realfinann_freeze_031",
+      "category": "freeze_ask_court",
+      "event_type": "EquityFreeze",
+      "action": "freeze",
+      "question": "在汇源通信2018年11月23日披露的股权冻结公告中，对股东广州蕙富骐骥投资合伙企业所持股份实施司法冻结的法院/司法机构是哪家？冻结了多少股？",
+      "answer": "实施司法冻结的机构为四川省成都高新技术产业开发区人民法院，冻结股数为29600000股。",
+      "gold_doc_id": "SZ000586_2018-11-23_1205626964",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ000586_2018-11-23_1205626964_c01",
+        "finann_SZ000586_2018-11-23_1205626964_c05"
+      ],
+      "gold_fields": {
+        "company_short": "汇源通信",
+        "company_full": "四川汇源光通信股份有限公司",
+        "stock_code": "SZ000586",
+        "announce_date": "2018-11-23",
+        "target_role_entity": "四川省成都高新技术产业开发区人民法院",
+        "given_role_entity": "广州蕙富骐骥投资合伙企业",
+        "target_numeric": "29600000股",
+        "equity_holder": "广州蕙富骐骥投资合伙企业",
+        "legal_institution": "四川省成都高新技术产业开发区人民法院"
+      },
+      "same_stock_docs_in_corpus": 2
+    },
+    {
+      "id": "realfinann_freeze_032",
+      "category": "freeze_ask_court",
+      "event_type": "EquityFreeze",
+      "action": "freeze",
+      "question": "在华业资本2018年11月30日披露的股权冻结公告中，对股东华业发展（深圳）有限公司所持股份实施司法冻结的法院/司法机构是哪家？冻结了多少股？",
+      "answer": "实施司法冻结的机构为安徽省高级人民法院，冻结股数为291607931股。",
+      "gold_doc_id": "SH600240_2018-11-30_1205640900",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600240_2018-11-30_1205640900_c00",
+        "finann_SH600240_2018-11-30_1205640900_c01"
+      ],
+      "gold_fields": {
+        "company_short": "华业资本",
+        "company_full": "北京华业资本控股股份有限公司",
+        "stock_code": "SH600240",
+        "announce_date": "2018-11-30",
+        "target_role_entity": "安徽省高级人民法院",
+        "given_role_entity": "华业发展（深圳）有限公司",
+        "target_numeric": "291607931股",
+        "equity_holder": "华业发展（深圳）有限公司",
+        "legal_institution": "安徽省高级人民法院"
+      },
+      "same_stock_docs_in_corpus": 5
+    },
+    {
+      "id": "realfinann_freeze_033",
+      "category": "freeze_ask_court",
+      "event_type": "EquityFreeze",
+      "action": "freeze",
+      "question": "在华业资本2018年11月16日披露的股权冻结公告中，对股东华业发展（深圳）有限公司所持股份实施司法冻结的法院/司法机构是哪家？冻结了多少股？",
+      "answer": "实施司法冻结的机构为北京市高级人民法院，冻结股数为291607931股。",
+      "gold_doc_id": "SH600240_2018-11-16_1205606564",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600240_2018-11-16_1205606564_c00",
+        "finann_SH600240_2018-11-16_1205606564_c01"
+      ],
+      "gold_fields": {
+        "company_short": "华业资本",
+        "company_full": "北京华业资本控股股份有限公司",
+        "stock_code": "SH600240",
+        "announce_date": "2018-11-16",
+        "target_role_entity": "北京市高级人民法院",
+        "given_role_entity": "华业发展（深圳）有限公司",
+        "target_numeric": "291607931股",
+        "equity_holder": "华业发展（深圳）有限公司",
+        "legal_institution": "北京市高级人民法院"
+      },
+      "same_stock_docs_in_corpus": 5
+    },
+    {
+      "id": "realfinann_freeze_034",
+      "category": "freeze_ask_court",
+      "event_type": "EquityFreeze",
+      "action": "freeze",
+      "question": "在汇源通信2018年10月12日披露的股权冻结公告中，对股东广州蕙富骐骥投资合伙企业所持股份实施司法冻结的法院/司法机构是哪家？冻结了多少股？",
+      "answer": "实施司法冻结的机构为四川省成都高新技术产业开发区人民法院，冻结股数为10400000股。",
+      "gold_doc_id": "SZ000586_2018-10-12_1205493449",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ000586_2018-10-12_1205493449_c00",
+        "finann_SZ000586_2018-10-12_1205493449_c01",
+        "finann_SZ000586_2018-10-12_1205493449_c06",
+        "finann_SZ000586_2018-10-12_1205493449_c07",
+        "finann_SZ000586_2018-10-12_1205493449_c08"
+      ],
+      "gold_fields": {
+        "company_short": "汇源通信",
+        "company_full": "四川汇源光通信股份有限公司",
+        "stock_code": "SZ000586",
+        "announce_date": "2018-10-12",
+        "target_role_entity": "四川省成都高新技术产业开发区人民法院",
+        "given_role_entity": "广州蕙富骐骥投资合伙企业",
+        "target_numeric": "10400000股",
+        "equity_holder": "广州蕙富骐骥投资合伙企业",
+        "legal_institution": "四川省成都高新技术产业开发区人民法院"
+      },
+      "same_stock_docs_in_corpus": 2
+    },
+    {
+      "id": "realfinann_freeze_035",
+      "category": "freeze_ask_court",
+      "event_type": "EquityFreeze",
+      "action": "freeze",
+      "question": "在联创光电2018年9月10日披露的股权冻结公告中，对股东江西省电子集团有限公司所持股份实施司法冻结的法院/司法机构是哪家？冻结了多少股？",
+      "answer": "实施司法冻结的机构为江西省南昌市中级人民法院，冻结股数为93762092股。",
+      "gold_doc_id": "SH600363_2018-09-10_1205426287",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600363_2018-09-10_1205426287_c00",
+        "finann_SH600363_2018-09-10_1205426287_c03"
+      ],
+      "gold_fields": {
+        "company_short": "联创光电",
+        "company_full": "江西联创光电科技股份有限公司",
+        "stock_code": "SH600363",
+        "announce_date": "2018-09-10",
+        "target_role_entity": "江西省南昌市中级人民法院",
+        "given_role_entity": "江西省电子集团有限公司",
+        "target_numeric": "93762092股",
+        "equity_holder": "江西省电子集团有限公司",
+        "legal_institution": "江西省南昌市中级人民法院"
+      },
+      "same_stock_docs_in_corpus": 2
+    },
+    {
+      "id": "realfinann_repurchase_001",
+      "category": "repurchase_control",
+      "event_type": "EquityRepurchase",
+      "action": "repurchase",
+      "question": "在众信旅游2018年11月20日披露的股份回购公告中，公司回购的股份数量是多少？支付总金额是多少？",
+      "answer": "公司回购股份数量为113500股，支付总金额为734345.0元。",
+      "gold_doc_id": "SZ002707_2018-11-20_1205616261",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ002707_2018-11-20_1205616261_c05",
+        "finann_SZ002707_2018-11-20_1205616261_c06",
+        "finann_SZ002707_2018-11-20_1205616261_c09"
+      ],
+      "gold_fields": {
+        "company_short": "众信旅游",
+        "company_full": "众信旅游集团股份有限公司",
+        "stock_code": "SZ002707",
+        "announce_date": "2018-11-20",
+        "target_role_entity": "",
+        "given_role_entity": "众信旅游集团股份有限公司",
+        "target_numeric": "113500股",
+        "target_amount": "734345.0元"
+      },
+      "same_stock_docs_in_corpus": 2
+    },
+    {
+      "id": "realfinann_repurchase_002",
+      "category": "repurchase_control",
+      "event_type": "EquityRepurchase",
+      "action": "repurchase",
+      "question": "在陕西煤业2018年12月12日披露的股份回购公告中，公司回购的股份数量是多少？支付总金额是多少？",
+      "answer": "公司回购股份数量为100000000股，支付总金额为835380462.47元。",
+      "gold_doc_id": "SH601225_2018-12-12_1205663300",
+      "gold_evidence_chunk_ids": [
+        "finann_SH601225_2018-12-12_1205663300_c01",
+        "finann_SH601225_2018-12-12_1205663300_c02"
+      ],
+      "gold_fields": {
+        "company_short": "陕西煤业",
+        "company_full": "陕西煤业股份有限公司",
+        "stock_code": "SH601225",
+        "announce_date": "2018-12-12",
+        "target_role_entity": "",
+        "given_role_entity": "陕西煤业股份有限公司",
+        "target_numeric": "100000000股",
+        "target_amount": "835380462.47元"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_repurchase_003",
+      "category": "repurchase_control",
+      "event_type": "EquityRepurchase",
+      "action": "repurchase",
+      "question": "在华帝股份2018年12月13日披露的股份回购公告中，公司回购的股份数量是多少？支付总金额是多少？",
+      "answer": "公司回购股份数量为750300股，支付总金额为6706450.0元。",
+      "gold_doc_id": "SZ002035_2018-12-13_1205667243",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ002035_2018-12-13_1205667243_c01"
+      ],
+      "gold_fields": {
+        "company_short": "华帝股份",
+        "company_full": "华帝股份有限公司",
+        "stock_code": "SZ002035",
+        "announce_date": "2018-12-13",
+        "target_role_entity": "",
+        "given_role_entity": "华帝股份有限公司",
+        "target_numeric": "750300股",
+        "target_amount": "6706450.0元"
+      },
+      "same_stock_docs_in_corpus": 2
+    },
+    {
+      "id": "realfinann_repurchase_004",
+      "category": "repurchase_control",
+      "event_type": "EquityRepurchase",
+      "action": "repurchase",
+      "question": "在南威软件2018年10月13日披露的股份回购公告中，公司回购的股份数量是多少？支付总金额是多少？",
+      "answer": "公司回购股份数量为572480股，支付总金额为4511662.46元。",
+      "gold_doc_id": "SH603636_2018-10-13_1205501862",
+      "gold_evidence_chunk_ids": [
+        "finann_SH603636_2018-10-13_1205501862_c01"
+      ],
+      "gold_fields": {
+        "company_short": "南威软件",
+        "company_full": "南威软件股份有限公司",
+        "stock_code": "SH603636",
+        "announce_date": "2018-10-13",
+        "target_role_entity": "",
+        "given_role_entity": "南威软件股份有限公司",
+        "target_numeric": "572480股",
+        "target_amount": "4511662.46元"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_repurchase_005",
+      "category": "repurchase_control",
+      "event_type": "EquityRepurchase",
+      "action": "repurchase",
+      "question": "在大族激光2018年10月30日披露的股份回购公告中，公司回购的股份数量是多少？支付总金额是多少？",
+      "answer": "公司回购股份数量为12056936股，支付总金额为389998793.63元。",
+      "gold_doc_id": "SZ002008_2018-10-30_1205551772",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ002008_2018-10-30_1205551772_c01"
+      ],
+      "gold_fields": {
+        "company_short": "大族激光",
+        "company_full": "大族激光科技产业集团股份有限公司",
+        "stock_code": "SZ002008",
+        "announce_date": "2018-10-30",
+        "target_role_entity": "",
+        "given_role_entity": "大族激光科技产业集团股份有限公司",
+        "target_numeric": "12056936股",
+        "target_amount": "389998793.63元"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_repurchase_006",
+      "category": "repurchase_control",
+      "event_type": "EquityRepurchase",
+      "action": "repurchase",
+      "question": "在运达科技2018年12月4日披露的股份回购公告中，公司回购的股份数量是多少？支付总金额是多少？",
+      "answer": "公司回购股份数量为1268300股，支付总金额为7246725.0元。",
+      "gold_doc_id": "SZ300440_2018-12-04_1205650399",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ300440_2018-12-04_1205650399_c01"
+      ],
+      "gold_fields": {
+        "company_short": "运达科技",
+        "company_full": "成都运达科技股份有限公司",
+        "stock_code": "SZ300440",
+        "announce_date": "2018-12-04",
+        "target_role_entity": "",
+        "given_role_entity": "成都运达科技股份有限公司",
+        "target_numeric": "1268300股",
+        "target_amount": "7246725.0元"
+      },
+      "same_stock_docs_in_corpus": 2
+    },
+    {
+      "id": "realfinann_repurchase_007",
+      "category": "repurchase_control",
+      "event_type": "EquityRepurchase",
+      "action": "repurchase",
+      "question": "在美的集团2018年12月1日披露的股份回购公告中，公司回购的股份数量是多少？支付总金额是多少？",
+      "answer": "公司回购股份数量为63984766股，支付总金额为2799622086.0元。",
+      "gold_doc_id": "SZ000333_2018-12-01_1205642801",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ000333_2018-12-01_1205642801_c01",
+        "finann_SZ000333_2018-12-01_1205642801_c02"
+      ],
+      "gold_fields": {
+        "company_short": "美的集团",
+        "company_full": "美的集团股份有限公司",
+        "stock_code": "SZ000333",
+        "announce_date": "2018-12-01",
+        "target_role_entity": "",
+        "given_role_entity": "美的集团股份有限公司",
+        "target_numeric": "63984766股",
+        "target_amount": "2799622086.0元"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_repurchase_008",
+      "category": "repurchase_control",
+      "event_type": "EquityRepurchase",
+      "action": "repurchase",
+      "question": "在美年健康2018年12月21日披露的股份回购公告中，公司回购的股份数量是多少？支付总金额是多少？",
+      "answer": "公司回购股份数量为1330000股，支付总金额为19813442.6元。",
+      "gold_doc_id": "SZ002044_2018-12-21_1205681586",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ002044_2018-12-21_1205681586_c01"
+      ],
+      "gold_fields": {
+        "company_short": "美年健康",
+        "company_full": "美年大健康产业控股股份有限公司",
+        "stock_code": "SZ002044",
+        "announce_date": "2018-12-21",
+        "target_role_entity": "",
+        "given_role_entity": "美年大健康产业控股股份有限公司",
+        "target_numeric": "1330000股",
+        "target_amount": "19813442.6元"
+      },
+      "same_stock_docs_in_corpus": 2
+    },
+    {
+      "id": "realfinann_repurchase_009",
+      "category": "repurchase_control",
+      "event_type": "EquityRepurchase",
+      "action": "repurchase",
+      "question": "在天泽信息2018年11月1日披露的股份回购公告中，公司回购的股份数量是多少？支付总金额是多少？",
+      "answer": "公司回购股份数量为6496970股，支付总金额为93818594.24元。",
+      "gold_doc_id": "SZ300209_2018-11-01_1205574612",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ300209_2018-11-01_1205574612_c01",
+        "finann_SZ300209_2018-11-01_1205574612_c02"
+      ],
+      "gold_fields": {
+        "company_short": "天泽信息",
+        "company_full": "天泽信息产业股份有限公司",
+        "stock_code": "SZ300209",
+        "announce_date": "2018-11-01",
+        "target_role_entity": "",
+        "given_role_entity": "天泽信息产业股份有限公司",
+        "target_numeric": "6496970股",
+        "target_amount": "93818594.24元"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_repurchase_010",
+      "category": "repurchase_control",
+      "event_type": "EquityRepurchase",
+      "action": "repurchase",
+      "question": "在中电兴发2018年9月18日披露的股份回购公告中，公司回购的股份数量是多少？支付总金额是多少？",
+      "answer": "公司回购股份数量为12454745股，支付总金额为90027336.01元。",
+      "gold_doc_id": "SZ002298_2018-09-18_1205442967",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ002298_2018-09-18_1205442967_c03",
+        "finann_SZ002298_2018-09-18_1205442967_c04"
+      ],
+      "gold_fields": {
+        "company_short": "中电兴发",
+        "company_full": "安徽中电兴发与鑫龙科技股份有限公司",
+        "stock_code": "SZ002298",
+        "announce_date": "2018-09-18",
+        "target_role_entity": "",
+        "given_role_entity": "安徽中电兴发与鑫龙科技股份有限公司",
+        "target_numeric": "12454745股",
+        "target_amount": "90027336.01元"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_repurchase_011",
+      "category": "repurchase_control",
+      "event_type": "EquityRepurchase",
+      "action": "repurchase",
+      "question": "在科达股份2018年12月6日披露的股份回购公告中，公司回购的股份数量是多少？支付总金额是多少？",
+      "answer": "公司回购股份数量为3341200股，支付总金额为19999451.85元。",
+      "gold_doc_id": "SH600986_2018-12-06_1205653101",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600986_2018-12-06_1205653101_c01"
+      ],
+      "gold_fields": {
+        "company_short": "科达股份",
+        "company_full": "科达集团股份有限公司",
+        "stock_code": "SH600986",
+        "announce_date": "2018-12-06",
+        "target_role_entity": "",
+        "given_role_entity": "科达集团股份有限公司",
+        "target_numeric": "3341200股",
+        "target_amount": "19999451.85元"
+      },
+      "same_stock_docs_in_corpus": 5
+    },
+    {
+      "id": "realfinann_repurchase_012",
+      "category": "repurchase_control",
+      "event_type": "EquityRepurchase",
+      "action": "repurchase",
+      "question": "在美的集团2018年10月10日披露的股份回购公告中，公司回购的股份数量是多少？支付总金额是多少？",
+      "answer": "公司回购股份数量为39332706股，支付总金额为1799726974.66元。",
+      "gold_doc_id": "SZ000333_2018-10-10_1205489930",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ000333_2018-10-10_1205489930_c01",
+        "finann_SZ000333_2018-10-10_1205489930_c02"
+      ],
+      "gold_fields": {
+        "company_short": "美的集团",
+        "company_full": "美的集团股份有限公司",
+        "stock_code": "SZ000333",
+        "announce_date": "2018-10-10",
+        "target_role_entity": "",
+        "given_role_entity": "美的集团股份有限公司",
+        "target_numeric": "39332706股",
+        "target_amount": "1799726974.66元"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_repurchase_013",
+      "category": "repurchase_control",
+      "event_type": "EquityRepurchase",
+      "action": "repurchase",
+      "question": "在长荣股份2018年10月8日披露的股份回购公告中，公司回购的股份数量是多少？支付总金额是多少？",
+      "answer": "公司回购股份数量为10096274股，支付总金额为115113619.61元。",
+      "gold_doc_id": "SZ300195_2018-10-08_1205486446",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ300195_2018-10-08_1205486446_c01",
+        "finann_SZ300195_2018-10-08_1205486446_c02"
+      ],
+      "gold_fields": {
+        "company_short": "长荣股份",
+        "company_full": "天津长荣科技集团股份有限公司",
+        "stock_code": "SZ300195",
+        "announce_date": "2018-10-08",
+        "target_role_entity": "",
+        "given_role_entity": "天津长荣科技集团股份有限公司",
+        "target_numeric": "10096274股",
+        "target_amount": "115113619.61元"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_repurchase_014",
+      "category": "repurchase_control",
+      "event_type": "EquityRepurchase",
+      "action": "repurchase",
+      "question": "在红豆股份2018年12月6日披露的股份回购公告中，公司回购的股份数量是多少？支付总金额是多少？",
+      "answer": "公司回购股份数量为95842222股，支付总金额为394152167.52元。",
+      "gold_doc_id": "SH600400_2018-12-06_1205652409",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600400_2018-12-06_1205652409_c02",
+        "finann_SH600400_2018-12-06_1205652409_c03"
+      ],
+      "gold_fields": {
+        "company_short": "红豆股份",
+        "company_full": "江苏红豆实业股份有限公司",
+        "stock_code": "SH600400",
+        "announce_date": "2018-12-06",
+        "target_role_entity": "",
+        "given_role_entity": "江苏红豆实业股份有限公司",
+        "target_numeric": "95842222股",
+        "target_amount": "394152167.52元"
+      },
+      "same_stock_docs_in_corpus": 5
+    },
+    {
+      "id": "realfinann_repurchase_015",
+      "category": "repurchase_control",
+      "event_type": "EquityRepurchase",
+      "action": "repurchase",
+      "question": "在八菱科技2018年10月13日披露的股份回购公告中，公司回购的股份数量是多少？支付总金额是多少？",
+      "answer": "公司回购股份数量为14464800股，支付总金额为185045729.3元。",
+      "gold_doc_id": "SZ002592_2018-10-13_1205502267",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ002592_2018-10-13_1205502267_c01",
+        "finann_SZ002592_2018-10-13_1205502267_c02"
+      ],
+      "gold_fields": {
+        "company_short": "八菱科技",
+        "company_full": "南宁八菱科技股份有限公司",
+        "stock_code": "SZ002592",
+        "announce_date": "2018-10-13",
+        "target_role_entity": "",
+        "given_role_entity": "南宁八菱科技股份有限公司",
+        "target_numeric": "14464800股",
+        "target_amount": "185045729.3元"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_repurchase_016",
+      "category": "repurchase_control",
+      "event_type": "EquityRepurchase",
+      "action": "repurchase",
+      "question": "在金字火腿2018年12月26日披露的股份回购公告中，公司回购的股份数量是多少？支付总金额是多少？",
+      "answer": "公司回购股份数量为13333403股，支付总金额为55679665.93元。",
+      "gold_doc_id": "SZ002515_2018-12-26_1205689519",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ002515_2018-12-26_1205689519_c01",
+        "finann_SZ002515_2018-12-26_1205689519_c02"
+      ],
+      "gold_fields": {
+        "company_short": "金字火腿",
+        "company_full": "金字火腿股份有限公司",
+        "stock_code": "SZ002515",
+        "announce_date": "2018-12-26",
+        "target_role_entity": "",
+        "given_role_entity": "金字火腿股份有限公司",
+        "target_numeric": "13333403股",
+        "target_amount": "55679665.93元"
+      },
+      "same_stock_docs_in_corpus": 3
+    },
+    {
+      "id": "realfinann_repurchase_017",
+      "category": "repurchase_control",
+      "event_type": "EquityRepurchase",
+      "action": "repurchase",
+      "question": "在金新农2018年11月13日披露的股份回购公告中，公司回购的股份数量是多少？支付总金额是多少？",
+      "answer": "公司回购股份数量为12923232股，支付总金额为100379636.21元。",
+      "gold_doc_id": "SZ002548_2018-11-13_1205598264",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ002548_2018-11-13_1205598264_c01"
+      ],
+      "gold_fields": {
+        "company_short": "金新农",
+        "company_full": "深圳市金新农科技股份有限公司",
+        "stock_code": "SZ002548",
+        "announce_date": "2018-11-13",
+        "target_role_entity": "",
+        "given_role_entity": "深圳市金新农科技股份有限公司",
+        "target_numeric": "12923232股",
+        "target_amount": "100379636.21元"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_repurchase_018",
+      "category": "repurchase_control",
+      "event_type": "EquityRepurchase",
+      "action": "repurchase",
+      "question": "在天士力2018年10月8日披露的股份回购公告中，公司回购的股份数量是多少？支付总金额是多少？",
+      "answer": "公司回购股份数量为3104716股，支付总金额为68160012.22元。",
+      "gold_doc_id": "SH600535_2018-10-08_1205481865",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600535_2018-10-08_1205481865_c01"
+      ],
+      "gold_fields": {
+        "company_short": "天士力",
+        "company_full": "天士力医药集团股份有限公司",
+        "stock_code": "SH600535",
+        "announce_date": "2018-10-08",
+        "target_role_entity": "",
+        "given_role_entity": "天士力医药集团股份有限公司",
+        "target_numeric": "3104716股",
+        "target_amount": "68160012.22元"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_repurchase_019",
+      "category": "repurchase_control",
+      "event_type": "EquityRepurchase",
+      "action": "repurchase",
+      "question": "在南洋股份2018年12月7日披露的股份回购公告中，公司回购的股份数量是多少？支付总金额是多少？",
+      "answer": "公司回购股份数量为11550000股，支付总金额为124211597.73元。",
+      "gold_doc_id": "SZ002212_2018-12-07_1205655478",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ002212_2018-12-07_1205655478_c02"
+      ],
+      "gold_fields": {
+        "company_short": "南洋股份",
+        "company_full": "南洋天融信科技集团股份有限公司",
+        "stock_code": "SZ002212",
+        "announce_date": "2018-12-07",
+        "target_role_entity": "",
+        "given_role_entity": "南洋天融信科技集团股份有限公司",
+        "target_numeric": "11550000股",
+        "target_amount": "124211597.73元"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_repurchase_020",
+      "category": "repurchase_control",
+      "event_type": "EquityRepurchase",
+      "action": "repurchase",
+      "question": "在红豆股份2018年10月11日披露的股份回购公告中，公司回购的股份数量是多少？支付总金额是多少？",
+      "answer": "公司回购股份数量为85133748股，支付总金额为352567866.84元。",
+      "gold_doc_id": "SH600400_2018-10-11_1205491061",
+      "gold_evidence_chunk_ids": [
+        "finann_SH600400_2018-10-11_1205491061_c01",
+        "finann_SH600400_2018-10-11_1205491061_c02"
+      ],
+      "gold_fields": {
+        "company_short": "红豆股份",
+        "company_full": "江苏红豆实业股份有限公司",
+        "stock_code": "SH600400",
+        "announce_date": "2018-10-11",
+        "target_role_entity": "",
+        "given_role_entity": "江苏红豆实业股份有限公司",
+        "target_numeric": "85133748股",
+        "target_amount": "352567866.84元"
+      },
+      "same_stock_docs_in_corpus": 5
+    },
+    {
+      "id": "realfinann_repurchase_021",
+      "category": "repurchase_control",
+      "event_type": "EquityRepurchase",
+      "action": "repurchase",
+      "question": "在神剑股份2018年10月30日披露的股份回购公告中，公司回购的股份数量是多少？支付总金额是多少？",
+      "answer": "公司回购股份数量为25021480股，支付总金额为98540264.5元。",
+      "gold_doc_id": "SZ002361_2018-10-30_1205553178",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ002361_2018-10-30_1205553178_c01",
+        "finann_SZ002361_2018-10-30_1205553178_c02"
+      ],
+      "gold_fields": {
+        "company_short": "神剑股份",
+        "company_full": "安徽神剑新材料股份有限公司",
+        "stock_code": "SZ002361",
+        "announce_date": "2018-10-30",
+        "target_role_entity": "",
+        "given_role_entity": "安徽神剑新材料股份有限公司",
+        "target_numeric": "25021480股",
+        "target_amount": "98540264.5元"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_repurchase_022",
+      "category": "repurchase_control",
+      "event_type": "EquityRepurchase",
+      "action": "repurchase",
+      "question": "在京新药业2018年12月4日披露的股份回购公告中，公司回购的股份数量是多少？支付总金额是多少？",
+      "answer": "公司回购股份数量为17849357股，支付总金额为195536100.0元。",
+      "gold_doc_id": "SZ002020_2018-12-04_1205646530",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ002020_2018-12-04_1205646530_c02"
+      ],
+      "gold_fields": {
+        "company_short": "京新药业",
+        "company_full": "浙江京新药业股份有限公司",
+        "stock_code": "SZ002020",
+        "announce_date": "2018-12-04",
+        "target_role_entity": "",
+        "given_role_entity": "浙江京新药业股份有限公司",
+        "target_numeric": "17849357股",
+        "target_amount": "195536100.0元"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_repurchase_023",
+      "category": "repurchase_control",
+      "event_type": "EquityRepurchase",
+      "action": "repurchase",
+      "question": "在天银机电2018年10月9日披露的股份回购公告中，公司回购的股份数量是多少？支付总金额是多少？",
+      "answer": "公司回购股份数量为1761759股，支付总金额为21479809.76元。",
+      "gold_doc_id": "SZ300342_2018-10-09_1205489268",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ300342_2018-10-09_1205489268_c01"
+      ],
+      "gold_fields": {
+        "company_short": "天银机电",
+        "company_full": "常熟市天银机电股份有限公司",
+        "stock_code": "SZ300342",
+        "announce_date": "2018-10-09",
+        "target_role_entity": "",
+        "given_role_entity": "常熟市天银机电股份有限公司",
+        "target_numeric": "1761759股",
+        "target_amount": "21479809.76元"
+      },
+      "same_stock_docs_in_corpus": 4
+    },
+    {
+      "id": "realfinann_repurchase_024",
+      "category": "repurchase_control",
+      "event_type": "EquityRepurchase",
+      "action": "repurchase",
+      "question": "在探路者2018年10月9日披露的股份回购公告中，公司回购的股份数量是多少？支付总金额是多少？",
+      "answer": "公司回购股份数量为5391718股，支付总金额为20960654.58元。",
+      "gold_doc_id": "SZ300005_2018-10-09_1205489682",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ300005_2018-10-09_1205489682_c01"
+      ],
+      "gold_fields": {
+        "company_short": "探路者",
+        "company_full": "探路者控股集团股份有限公司",
+        "stock_code": "SZ300005",
+        "announce_date": "2018-10-09",
+        "target_role_entity": "",
+        "given_role_entity": "探路者控股集团股份有限公司",
+        "target_numeric": "5391718股",
+        "target_amount": "20960654.58元"
+      },
+      "same_stock_docs_in_corpus": 3
+    },
+    {
+      "id": "realfinann_repurchase_025",
+      "category": "repurchase_control",
+      "event_type": "EquityRepurchase",
+      "action": "repurchase",
+      "question": "在雷科防务2018年12月4日披露的股份回购公告中，公司回购的股份数量是多少？支付总金额是多少？",
+      "answer": "公司回购股份数量为1922480股，支付总金额为10767485.08元。",
+      "gold_doc_id": "SZ002413_2018-12-04_1205645944",
+      "gold_evidence_chunk_ids": [
+        "finann_SZ002413_2018-12-04_1205645944_c01"
+      ],
+      "gold_fields": {
+        "company_short": "雷科防务",
+        "company_full": "江苏雷科防务科技股份有限公司",
+        "stock_code": "SZ002413",
+        "announce_date": "2018-12-04",
+        "target_role_entity": "",
+        "given_role_entity": "江苏雷科防务科技股份有限公司",
+        "target_numeric": "1922480股",
+        "target_amount": "10767485.08元"
+      },
+      "same_stock_docs_in_corpus": 2
+    }
+  ]
+}

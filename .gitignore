@@ -23,10 +23,8 @@ dist/
 !.env.example
 
 # Large regenerable caches & embeddings
-data/role_hyperedges/embeddings_cache.npy
-data/**/embeddings_cache.npy
+data/**/*.npy
 data/shared_corpus/shared_corpus_with_embeddings.json
-data/chunk_corpus_v2/chunks_v2_embeddings.npy
 results/**/*_rerank_cache.json
 
 # Experiment runs & temporary artifacts (regenerable)

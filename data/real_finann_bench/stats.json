@@ -1,0 +1,26 @@
+{
+  "source": "ChFinAnn (EMNLP 2019 Doc2EDAG, Data/test.json — real Chinese A-share listed company announcements)",
+  "seed": 42,
+  "total_docs": 400,
+  "same_company_sibling_docs_added": 250,
+  "total_chunks": 1198,
+  "avg_chunk_chars": 388.4,
+  "avg_chunks_per_doc": 3.0,
+  "total_questions": 150,
+  "question_breakdown": {
+    "pledge_ask_pledgee": 60,
+    "pledge_ask_pledger": 30,
+    "freeze_ask_court": 35,
+    "repurchase_control": 25
+  },
+  "questions_with_same_stock_distractors": 150,
+  "evidence_chunks_missing_company_name_in_raw_text": 18,
+  "evidence_chunks_missing_announce_date_in_raw_text": 135,
+  "doc_category_breakdown": {
+    "股权质押": 188,
+    "其他公告": 21,
+    "股权冻结": 63,
+    "股份回购": 96,
+    "股东增减持": 32
+  }
+}

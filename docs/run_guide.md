@@ -52,7 +52,27 @@ python scripts/run_eval.py --setting closed-book --methods standard --data-dir m
 python scripts/embed_chunk_corpus_v2.py
 ```
 
-### 4.2 运行 1,000 条同库强基线诊断与双通道改进对比（主推）
+### 4.2 运行真实 A 股上市公司长公告三步消融（主推，`RealFinAnn-RAG`）
+
+```bash
+# 1) 从官方 ChFinAnn Data.zip 重建 400 份公告 / 1,198 切块 / 150 题评测集（已预生成于 data/real_finann_bench/）
+python scripts/build_real_finann_bench.py --zip-path /path/to/Doc2EDAG_Data.zip
+
+# 2) 运行三步消融（standard_hybrid_rerank vs header_enriched vs doc_scoped_dual_channel）
+python -u scripts/run_real_finann_bench.py \
+  --model deepseek-v4-flash \
+  --concurrency 16 \
+  --rerank-workers 3
+
+# 3) 离线复算精确多维指标与提取高对比度真实案例（零 API Key）
+python scripts/analysis/rescore_real_finann.py
+python scripts/analysis/inspect_real_finann.py
+
+# 4) 重新生成三步消融对比图（assets/fig5_real_finann_ablation.png）
+python scripts/analysis/gen_real_finann_chart.py
+```
+
+### 4.3 运行 1,000 条中英混合压力测试库双通道对比（`Chunk Corpus v2`）
 
 ```bash
 # 1) 在 1,000 条 Chunk Corpus v2 上对比 standard_hybrid_rerank vs entity_scoped_hybrid_rerank
