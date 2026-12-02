@@ -1,0 +1,69 @@
+{
+  "schema_version": "chunk_corpus_v2",
+  "total_chunks": 1000,
+  "by_tier": {
+    "benchmark_pool": 490,
+    "external_real_clause": 510
+  },
+  "by_doc_source": {
+    "cuad": 160,
+    "fr2kg": 186,
+    "selfbuilt": 100,
+    "omnieval": 44,
+    "cuad_real": 350,
+    "contract_nli_real": 160
+  },
+  "by_language": {
+    "en": 673,
+    "zh": 327
+  },
+  "by_domain": {
+    "guarantee": 101,
+    "loan": 56,
+    "pledge": 14,
+    "factoring": 63,
+    "leasing": 73,
+    "contract": 32,
+    "supply_trade": 37,
+    "control": 40,
+    "securities": 35,
+    "banking": 2,
+    "insurance": 20,
+    "letter_of_credit": 7,
+    "general": 5,
+    "macroeconomics": 6,
+    "monetary_policy": 4,
+    "banking_regulation": 5,
+    "stock_market": 6,
+    "securities_law": 6,
+    "insurance_regulation": 5,
+    "financial_institutions": 4,
+    "commercial_contract": 309,
+    "nda_confidentiality": 170
+  },
+  "top_clause_types": {
+    "confidentiality_role_clause": 160,
+    "guarantee_clause": 85,
+    "factoring_clause": 63,
+    "leasing_clause": 56,
+    "loan_clause": 50,
+    "financial_fact_or_regulation": 44,
+    "control_clause": 40,
+    "securities_clause": 35,
+    "contract_clause": 32,
+    "supply_trade_clause": 29,
+    "anti_assignment": 24,
+    "cap_on_liability": 24,
+    "uncapped_liability": 24,
+    "audit_rights": 24,
+    "change_of_control": 24,
+    "third_party_beneficiary": 23,
+    "termination_for_convenience": 23,
+    "liquidated_damages": 23,
+    "insurance_obligation": 23,
+    "minimum_commitment": 23
+  },
+  "with_parties_mentioned": 621,
+  "with_effective_date": 319,
+  "avg_char_len": 189.3
+}

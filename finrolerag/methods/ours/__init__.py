@@ -11,12 +11,22 @@
 
 from __future__ import annotations
 
-from . import ablations, directional, directional_routed, full, routed, static_role, structure_aware  # noqa: F401  触发 register_method 副作用
+from . import (  # noqa: F401  触发 register_method 副作用
+    ablations,
+    directional,
+    directional_routed,
+    full,
+    routed,
+    static_role,
+    static_role_rerank,
+    structure_aware,
+)
 
 __all__ = [
     "RoleAwareRetriever",
     "OursFullMethod",
     "OursStaticRoleMethod",
+    "OursStaticRoleRerankMethod",
     "OursRoutedMethod",
     "OursNoRoleMethod",
     "OursNoActionMethod",

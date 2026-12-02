@@ -26,6 +26,7 @@ dist/
 data/role_hyperedges/embeddings_cache.npy
 data/**/embeddings_cache.npy
 data/shared_corpus/shared_corpus_with_embeddings.json
+data/chunk_corpus_v2/chunks_v2_embeddings.npy
 
 # Experiment runs & temporary artifacts (regenerable)
 results/runs/

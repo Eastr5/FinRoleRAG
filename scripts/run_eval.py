@@ -358,7 +358,12 @@ def build_parser() -> argparse.ArgumentParser:
                              "closed-book=mini_finrole_eval_enhanced; 也可用 env FINR_DATA_DIR 覆盖")
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--no-semantic", action="store_true",
-                        help="禁用语义检索(仅关键词), 避免 DashScope 限流")
+                        help="禁用语义检索(仅关键词), 避免远程 Embedding 限流")
+    parser.add_argument(
+        "--corpus-v2",
+        action="store_true",
+        help="使用 Chunk Corpus v2 (1,000 条带定位元数据 chunk + BM25/Vector RRF 混合检索)",
+    )
     return parser
 
 
@@ -394,7 +399,7 @@ async def run_eval(args: argparse.Namespace) -> dict[str, Any]:
     args = resolve_args(args)
     is_closed = args.setting == "closed-book"
 
-    valid_choices = set(list_methods()) | {"all", "baselines", "ablation"}
+    valid_choices = set(list_methods()) | {"all", "baselines", "ablation", "hybrid_bench"}
     if "," in args.methods:
         # 逗号分隔的方法子集 (如 "naive,ours,ours_static_role")
         methods = [m.strip() for m in args.methods.split(",") if m.strip()]
@@ -446,22 +451,41 @@ async def run_eval(args: argparse.Namespace) -> dict[str, Any]:
     print(f"  ✓ 加载 {len(questions)} 个问题")
     tracker.save_checkpoint("dataset_loaded", {"dataset": args.dataset, "question_count": len(questions)})
 
-    # 2. 向量库
+    # 2. 向量库 / 混合检索库
+    vs_methods = (
+        "standard", "standard_hybrid_rerank", "hypergraphrag",
+        "role_aware", "ours_routed",
+    )
     if is_closed:
-        needs_vs = any(m in methods for m in ("standard", "hypergraphrag", "role_aware", "ours_routed", "naive"))
+        needs_vs = any(m in methods for m in (*vs_methods, "naive"))
     else:
-        needs_vs = any(m in methods for m in ("standard", "hypergraphrag", "role_aware", "ours_routed"))
-    vector_store: SimpleVectorStore | None = None
+        needs_vs = any(m in methods for m in vs_methods)
+    vector_store: Any = None
     if needs_vs:
-        print(f"\n[2/4] 构建向量存储 ({'闭卷共享语料库' if is_closed else '开卷唯一context'})...")
-        if is_closed:
-            vector_store = _build_vector_store_closed_book(
-                questions, no_semantic=args.no_semantic, output_dir=args.output_dir
+        if getattr(args, "corpus_v2", False) or "standard_hybrid_rerank" in methods:
+            from finrolerag.query.hybrid_store import HybridChunkStore
+
+            chunks_v2_path = os.path.join(PROJECT_ROOT, "data", "chunk_corpus_v2", "chunks_v2.json")
+            emb_v2_path = os.path.join(PROJECT_ROOT, "data", "chunk_corpus_v2", "chunks_v2_embeddings.npy")
+            print(f"\n[2/4] 加载 Chunk Corpus v2 混合检索库 ({chunks_v2_path})...")
+            vector_store = HybridChunkStore.from_files(
+                chunks_v2_path,
+                embeddings_path=None if args.no_semantic else emb_v2_path,
+            )
+            print(
+                f"  ✓ HybridChunkStore 加载完成: {len(vector_store.chunks)} chunks, "
+                f"vector={'on' if vector_store._has_embedding else 'off (BM25-only)'}"
             )
         else:
-            vector_store = await _build_vector_store_open_book(
-                questions, no_semantic=args.no_semantic
-            )
+            print(f"\n[2/4] 构建向量存储 ({'闭卷共享语料库' if is_closed else '开卷唯一context'})...")
+            if is_closed:
+                vector_store = _build_vector_store_closed_book(
+                    questions, no_semantic=args.no_semantic, output_dir=args.output_dir
+                )
+            else:
+                vector_store = await _build_vector_store_open_book(
+                    questions, no_semantic=args.no_semantic
+                )
     else:
         print(f"\n[2/4] 跳过向量存储构建")
 

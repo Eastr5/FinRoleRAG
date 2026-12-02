@@ -192,17 +192,58 @@ LLM_MAX_ASYNC = 5
 LLM_MAX_TOKEN_SIZE = 8192
 LLM_REQUEST_INTERVAL = 0.5
 
-# Embedding 配置
+# Embedding & Rerank 配置 (优先硅基流动, 动态读取环境变量)
+SILICONFLOW_BASE_URL = os.environ.get("SILICONFLOW_BASE_URL", "https://api.siliconflow.cn/v1")
+SILICONFLOW_API_KEY = os.environ.get("SILICONFLOW_API_KEY", "")
+
 DASHSCOPE_BASE_URL = os.environ.get("DASHSCOPE_BASE_URL", "https://dashscope.aliyuncs.com/compatible-mode/v1")
 DASHSCOPE_API_KEY = os.environ.get("DASHSCOPE_API_KEY", "")
 DASHSCOPE_EMBEDDING_MODEL = "text-embedding-v3"
 
 P7_EMBEDDING_MODEL = "p7_bge_m3"
 
-EMBEDDING_API_KEY = os.environ.get("EMBEDDING_API_KEY", DASHSCOPE_API_KEY)
-EMBEDDING_BASE_URL = os.environ.get("EMBEDDING_BASE_URL", DASHSCOPE_BASE_URL)
-EMBEDDING_MODEL = os.environ.get("EMBEDDING_MODEL", DASHSCOPE_EMBEDDING_MODEL)
+EMBEDDING_API_KEY = os.environ.get("EMBEDDING_API_KEY", SILICONFLOW_API_KEY or DASHSCOPE_API_KEY)
+EMBEDDING_BASE_URL = os.environ.get("EMBEDDING_BASE_URL", SILICONFLOW_BASE_URL)
+EMBEDDING_MODEL = os.environ.get("EMBEDDING_MODEL", "BAAI/bge-m3")
 EMBEDDING_DIM = 1024
 EMBEDDING_MAX_TOKEN_SIZE = 8192
 EMBEDDING_BATCH_NUM = 16
 EMBEDDING_MAX_ASYNC = 8
+
+RERANK_API_KEY = os.environ.get("RERANK_API_KEY", SILICONFLOW_API_KEY or EMBEDDING_API_KEY)
+RERANK_BASE_URL = os.environ.get("RERANK_BASE_URL", SILICONFLOW_BASE_URL)
+RERANK_MODEL = os.environ.get("RERANK_MODEL", "BAAI/bge-reranker-v2-m3")
+
+
+def get_embedding_config() -> dict[str, str]:
+    """动态读取 Embedding 配置, 确保 load_env() 之后拿到最新环境变量."""
+    api_key = (
+        os.environ.get("EMBEDDING_API_KEY", "")
+        or os.environ.get("SILICONFLOW_API_KEY", "")
+        or os.environ.get("DASHSCOPE_API_KEY", "")
+        or EMBEDDING_API_KEY
+    )
+    base_url = (
+        os.environ.get("EMBEDDING_BASE_URL", "")
+        or os.environ.get("SILICONFLOW_BASE_URL", "")
+        or EMBEDDING_BASE_URL
+    )
+    model = os.environ.get("EMBEDDING_MODEL", "") or EMBEDDING_MODEL
+    return {"api_key": api_key, "base_url": base_url, "model": model}
+
+
+def get_rerank_config() -> dict[str, str]:
+    """动态读取 Rerank 配置 (默认硅基流动 BAAI/bge-reranker-v2-m3)."""
+    api_key = (
+        os.environ.get("RERANK_API_KEY", "")
+        or os.environ.get("SILICONFLOW_API_KEY", "")
+        or os.environ.get("EMBEDDING_API_KEY", "")
+        or RERANK_API_KEY
+    )
+    base_url = (
+        os.environ.get("RERANK_BASE_URL", "")
+        or os.environ.get("SILICONFLOW_BASE_URL", "")
+        or RERANK_BASE_URL
+    )
+    model = os.environ.get("RERANK_MODEL", "") or RERANK_MODEL
+    return {"api_key": api_key, "base_url": base_url, "model": model}

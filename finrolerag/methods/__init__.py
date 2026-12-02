@@ -14,6 +14,7 @@ from __future__ import annotations
 
 # 触发各方法模块的 @register_method 副作用
 from . import (  # noqa: F401
+    hybrid_rerank,
     hypergraphrag,
     naive,
     role_aware,

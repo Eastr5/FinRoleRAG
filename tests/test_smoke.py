@@ -18,8 +18,8 @@ class TestRegistries:
 
         methods = set(list_methods())
         expected = {
-            "naive", "standard", "hypergraphrag", "role_aware",
-            "ours", "ours_routed", "ours_static_role",
+            "naive", "standard", "standard_hybrid_rerank", "hypergraphrag", "role_aware",
+            "ours", "ours_routed", "ours_static_role", "ours_static_role_rerank",
             "ours_no_role", "ours_no_action", "ours_no_condition",
             "ours_no_transition", "ours_no_graph",
             "ours_directional", "ours_directional_routed",

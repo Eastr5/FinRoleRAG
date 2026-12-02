@@ -8,9 +8,10 @@
 
 | 目录 | 规模 | 构成（CUAD / FR2KG / SelfBuilt / OmniEval） | 用途 |
 |---|---:|---|---|
-| `data/mini_finrole_eval/` | 160 题 | 50 / 50 / 30 / 30 | 早期原始种子集（含 `benchmark_v1/pilot_set/` 划分） |
+| `data/mini_finrole_eval/` | 160 题 | 50 / 50 / 30 / 30 | 早期原始种子集 |
 | `data/mini_finrole_eval_enhanced/` | 541 题 | 200 / 191 / 100 / 50 | Phase 4 闭卷主实验评测集（含 491 题角色方向题 + 50 题非角色对照） |
 | `data/mini_finrole_eval_cleaned/` | 475 题 | 157 / 173 / 95 / 50 | 经 `scripts/analysis/golden_screen.py` 自动审计剔除 66 道角色错 golden 后的净化集（含 425 题方向题 + 50 题非角色对照） |
+| `data/chunk_corpus_v2/` | 1,000 条 | 490 条原语料（补定位元数据）+ 350 条 CUAD v1 真实条款 + 160 条 ContractNLI 真实条款 | 混合召回（BM25+向量 RRF）与 Cross-Encoder 重排对照底库（严格不含 `hidden_labels`） |
 
 此外，`data/role_hyperedges/` 提供预构建的 331 条金融角色超边（`role_hyperedges.json`）和 115 节点角色图（`role_graph.json`）。
 
@@ -36,7 +37,7 @@
 }
 ```
 
-完整 Schema 校验规则见 `data/mini_finrole_eval/data_schema.json` 与 `data/mini_finrole_eval/benchmark_v1_schema.json`。
+完整 Schema 校验规则见 `data/mini_finrole_eval/data_schema.json`。
 
 ## 3. 质量校验命令
 

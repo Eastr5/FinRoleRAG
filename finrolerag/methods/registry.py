@@ -55,6 +55,11 @@ def resolve_method_set(preset: str) -> list[str]:
             "ours_no_condition", "ours_no_transition", "ours_no_graph",
             "ours_structure_aware",
         ) if m in _REGISTRY]
+    if preset == "hybrid_bench":
+        return [m for m in (
+            "standard", "standard_hybrid_rerank",
+            "ours_static_role", "ours_static_role_rerank",
+        ) if m in _REGISTRY]
     if preset in _REGISTRY:
         return [preset]
     raise KeyError(f"Unknown preset: {preset!r}")

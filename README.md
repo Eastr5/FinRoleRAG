@@ -5,7 +5,7 @@
 **金融业务场景 RAG 落地探索与避坑实践**
 
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)
-![Tests 33 Passed](https://img.shields.io/badge/Offline%20Tests-33%20passed-0F766E?style=flat-square)
+![Tests 42 Passed](https://img.shields.io/badge/Offline%20Tests-42%20passed-0F766E?style=flat-square)
 ![License MIT](https://img.shields.io/badge/License-MIT-64748B?style=flat-square)
 
 [业务痛点](#一金融问答里rag-到底会踩哪些坑) ·
@@ -110,30 +110,31 @@ FinRoleRAG/
 ├── finrolerag/                  # 主工程包（Protocol + Registry 可插拔分层）
 │   ├── config/                  # 多供应商环境变量配置、代理自动绕过与路径管理
 │   ├── llm/                     # OpenAI-compatible 异步客户端、重试回退与 RPM 限速器
-│   ├── query/                   # 意图分流路由器（规则前置 + LLM 兜底）、分解与重排
-│   ├── methods/                 # 15 套已注册检索与消融策略（naive / standard / hypergraphrag / ours/*）
+│   ├── query/                   # 意图分流路由、双语 BM25+向量 RRF 混合库与 Cross-Encoder 重排
+│   ├── methods/                 # 17 套已注册检索与消融策略（含 hybrid_rerank 与 ours/*）
 │   ├── eval/                    # 评分器注册中心（char_f1 / llm_judge / semantic）
 │   ├── agents/                  # 数据治理 Agent（verify / diversity_check / llm_enhance）
 │   ├── pipeline/                # 并发评测执行器与答案后处理
 │   └── tracking/                # 实验追踪（manifest / state / checkpoints 断点续跑）
 ├── scripts/
 │   ├── demo_offline_report.py   # 零 API 成本一键离线验货脚本
-│   ├── run_eval.py              # 统一闭卷/开卷评测入口
+│   ├── run_eval.py              # 统一闭卷/开卷评测入口（支持 --corpus-v2 / hybrid_bench）
 │   ├── run_pipeline.py          # 阶段编排入口
-│   ├── build/                   # 共享语料库与角色超图构建脚本
+│   ├── build_chunk_corpus_v2.py # Chunk Corpus v2 构建脚本（490 原语料 + 510 真实商业条款）
+│   ├── embed_chunk_corpus_v2.py # Chunk Corpus v2 向量化脚本（SiliconFlow BGE-M3）
 │   └── analysis/                # 显著性检验、方向质检裁判、Golden 数据审计
-├── data/                        # 541 题全集、475 题净化集与预构建 331 条角色超边
+├── data/                        # 541 题全集、475 题净化集、1,000 条 Chunk v2 与 331 条角色超边
 ├── results/phase4_closedbook/   # 闭卷主实验逐题结果、跨三家族方向标签与数据审计记录
 ├── assets/                      # README 可视化实测图表
 ├── docs/                        # 架构设计、完整评测数据、金融案例集、运行指南与文献索引
-└── tests/                       # 33 项零成本离线单元测试
+└── tests/                       # 42 项零成本离线单元测试
 ```
 
 ---
 
 ## 六、1 分钟零成本离线验货
 
-克隆仓库后**无需配置任何 API Key**，即可直接跑通全部 33 项单元测试、数据规则质检，并基于落盘数据现场复算上述全部指标与真实案例：
+克隆仓库后**无需配置任何 API Key**，即可直接跑通全部 42 项单元测试、数据规则质检，并基于落盘数据现场复算上述全部指标与真实案例：
 
 ```bash
 pip install -e ".[dev]"

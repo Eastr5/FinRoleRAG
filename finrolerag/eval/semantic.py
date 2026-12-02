@@ -17,6 +17,7 @@ from finrolerag.config.llm import (
     EMBEDDING_BASE_URL,
     EMBEDDING_DIM,
     EMBEDDING_MODEL,
+    get_embedding_config,
 )
 
 import numpy as np
@@ -25,10 +26,12 @@ import openai
 
 def _get_embedding_client():
     """延迟创建 OpenAI embedding 客户端, 确保环境变量已加载."""
-    import os
-    api_key = os.environ.get("EMBEDDING_API_KEY", "") or EMBEDDING_API_KEY
-    base_url = os.environ.get("EMBEDDING_BASE_URL", "") or EMBEDDING_BASE_URL
-    return openai.OpenAI(api_key=api_key, base_url=base_url)
+    cfg = get_embedding_config()
+    return openai.OpenAI(api_key=cfg["api_key"], base_url=cfg["base_url"])
+
+
+def _get_embedding_model() -> str:
+    return get_embedding_config()["model"]
 
 
 def get_embedding(text: str) -> list[float]:
@@ -36,7 +39,7 @@ def get_embedding(text: str) -> list[float]:
     try:
         client = _get_embedding_client()
         response = client.embeddings.create(
-            model=EMBEDDING_MODEL,
+            model=_get_embedding_model(),
             input=text[:8192],
         )
         return list(response.data[0].embedding)
@@ -45,16 +48,17 @@ def get_embedding(text: str) -> list[float]:
         return [0.0] * EMBEDDING_DIM
 
 
-def get_embeddings_batch(texts: list[str], batch_size: int = 6) -> list[list[float]]:
-    """批量获取 embedding 向量 (阿里百炼 API 限制 batch_size<=10)."""
+def get_embeddings_batch(texts: list[str], batch_size: int = 16) -> list[list[float]]:
+    """批量获取 embedding 向量 (兼容硅基流动与阿里百炼)."""
     all_embeddings: list[list[float]] = []
     client = _get_embedding_client()
+    model = _get_embedding_model()
 
     for i in range(0, len(texts), batch_size):
         batch = [t[:8192] for t in texts[i:i + batch_size]]
         try:
             response = client.embeddings.create(
-                model=EMBEDDING_MODEL,
+                model=model,
                 input=batch,
             )
             all_embeddings.extend(item.embedding for item in response.data)
@@ -62,7 +66,7 @@ def get_embeddings_batch(texts: list[str], batch_size: int = 6) -> list[list[flo
             print(f"Error in batch embedding ({i}-{i+len(batch)}): {exc}")
             for text in batch:
                 try:
-                    resp = client.embeddings.create(model=EMBEDDING_MODEL, input=text)
+                    resp = client.embeddings.create(model=model, input=text)
                     all_embeddings.append(resp.data[0].embedding)
                 except Exception:  # noqa: BLE001
                     all_embeddings.append([0.0] * EMBEDDING_DIM)

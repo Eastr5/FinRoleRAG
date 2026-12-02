@@ -17,7 +17,21 @@
 from __future__ import annotations
 
 from .decomposer import QUERY_DECOMPOSITION_PROMPT, decompose_query
-from .reranker import RERANK_PROMPT, llm_rerank, llm_rerank_single, rerank_results
+from .hybrid_store import (
+    BilingualBM25,
+    HybridChunkStore,
+    detect_query_language,
+    format_chunk_for_prompt,
+    reciprocal_rank_fusion,
+    tokenize_bilingual,
+)
+from .reranker import (
+    RERANK_PROMPT,
+    llm_rerank,
+    llm_rerank_single,
+    rerank_results,
+    siliconflow_rerank,
+)
 from .router import QUERY_ROUTING_PROMPT, route_by_keywords, route_by_llm, route_query
 
 __all__ = [
@@ -30,5 +44,12 @@ __all__ = [
     "RERANK_PROMPT",
     "llm_rerank",
     "llm_rerank_single",
+    "siliconflow_rerank",
     "rerank_results",
+    "BilingualBM25",
+    "HybridChunkStore",
+    "detect_query_language",
+    "format_chunk_for_prompt",
+    "reciprocal_rank_fusion",
+    "tokenize_bilingual",
 ]

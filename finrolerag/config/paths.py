@@ -21,11 +21,14 @@ _DIRECT_BASE_URL_ENV_KEYS = (
     "YY_BASE_URL",
     "P7_BASE_URL",
     "EMBEDDING_BASE_URL",
+    "RERANK_BASE_URL",
+    "SILICONFLOW_BASE_URL",
     "DASHSCOPE_BASE_URL",
     "DEEPSEEK_BASE_URL",
     "XIAOMI_BASE_URL",
 )
 _DIRECT_BASE_URL_DEFAULTS = (
+    "https://api.siliconflow.cn/v1",                      # 硅基流动 embedding / rerank
     "https://dashscope.aliyuncs.com/compatible-mode/v1",  # 阿里百炼 embedding / Qwen
     "https://api.deepseek.com",                           # DeepSeek 官方接口
 )

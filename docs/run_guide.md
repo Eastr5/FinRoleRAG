@@ -16,7 +16,7 @@ conda activate finrolerag
 ## 2. 零成本离线验货（无需 API Key）
 
 ```bash
-# 1) 运行 33 个离线单元测试
+# 1) 运行 42 个离线单元测试（含 Chunk Corpus v2 零泄漏、双语 BM25/RRF 与 Mock 重排校验）
 pytest tests/ -q
 
 # 2) 基于落盘结果重算闭卷显著性、跨家族混淆率与裁判一致性，并展示真实案例
@@ -31,7 +31,7 @@ python -m finrolerag.agents --mode check --input-dir data/mini_finrole_eval_clea
 
 ## 3. 在线评测配置与冒烟测试
 
-复制 `.env.example` 为 `.env`，配置需要调用的模型供应商密钥（如 `DEEPSEEK_API_KEY`、`DASHSCOPE_API_KEY`）：
+复制 `.env.example` 为 `.env`，配置需要调用的模型供应商密钥（如 `DEEPSEEK_API_KEY`、`SILICONFLOW_API_KEY`）：
 
 ```bash
 cp .env.example .env
@@ -40,20 +40,31 @@ cp .env.example .env
 放量前先跑小规模闭卷冒烟，确认凭据与限速配置正常：
 
 ```bash
-python scripts/tools/smoke_test.py
+python scripts/run_eval.py --setting closed-book --methods standard --data-dir mini_finrole_eval_cleaned --max-questions 3 --preferred-model deepseek-v4-pro --no-semantic
 ```
 
 ## 4. 完整闭卷评测流水线
 
-### 4.1 构建共享语料库 Embedding（首次闭卷评测前执行）
+### 4.1 构建 Chunk Corpus v2 向量缓存（首次混合召回 + 重排评测前执行）
 
 ```bash
-python scripts/build/build_shared_corpus.py
+# 使用硅基流动 BAAI/bge-m3 为 1,000 条 Chunk v2 生成向量缓存（不提交至版本库）
+python scripts/embed_chunk_corpus_v2.py
 ```
 
-脚本会将 541 题的 `context` 去重汇总并生成 `data/shared_corpus/shared_corpus_with_embeddings.json`（已列入 `.gitignore`，不提交至版本库）。
+### 4.2 运行混合召回 + 重排对照实验（Chunk Corpus v2）
 
-### 4.2 运行闭卷对比与消融评测
+```bash
+python scripts/run_eval.py \
+  --setting closed-book \
+  --corpus-v2 \
+  --data-dir mini_finrole_eval_cleaned \
+  --methods hybrid_bench \
+  --preferred-model deepseek-v4-pro \
+  --concurrency 10
+```
+
+### 4.3 运行闭卷全量对比与消融评测
 
 使用统一入口 `scripts/run_eval.py`（或编排入口 `scripts/run_pipeline.py`）：
 
