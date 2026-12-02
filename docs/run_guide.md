@@ -61,7 +61,7 @@ python -u scripts/run_in_corpus_bench.py \
   --concurrency 16 \
   --resume
 
-# 2) 运行零 LLM 裁判多维验收（Entity-F1 / 是非极性一致率 / BGE-M3 语义相似度 / 串台率）
+# 2) 运行多维确定性指标验收（Entity-F1 / 是非极性一致率 / BGE-M3 语义相似度 / 串台率）
 python -u scripts/analysis/score_in_corpus_multimetric.py
 
 # 3) 重新生成双通道架构图与多维对比图（assets/fig3_*.png, assets/fig4_*.png）
