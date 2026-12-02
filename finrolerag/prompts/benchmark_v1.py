@@ -20,6 +20,7 @@ Answer:"""
 
 STANDARD_PROMPT = """Based on the following context, answer the question concisely in ONE sentence (15-40 words).
 Do NOT start with "Based on" or "According to".
+Always answer in the SAME language as the Question (use Chinese for Chinese questions, English for English questions).
 
 Context:
 {retrieved_context}

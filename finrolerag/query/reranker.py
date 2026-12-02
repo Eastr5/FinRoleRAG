@@ -18,6 +18,8 @@ import requests
 from finrolerag.config.llm import get_rerank_config
 from finrolerag.prompts.reranker import RERANK_PROMPT
 
+_RERANK_SESSION = requests.Session()
+
 
 def _extract_rerank_document_text(result: Dict[str, Any]) -> str:
     """将 chunk 或 role hyperedge 结果统一序列化为重排器可读文本."""
@@ -88,7 +90,7 @@ def _call_siliconflow_rerank_sync(
     last_exc: Exception | None = None
     for attempt in range(max_retries):
         try:
-            resp = requests.post(endpoint, json=payload, headers=headers, timeout=timeout)
+            resp = _RERANK_SESSION.post(endpoint, json=payload, headers=headers, timeout=timeout)
             if resp.status_code == 200:
                 data = resp.json()
                 return list(data.get("results", []))

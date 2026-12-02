@@ -23,11 +23,24 @@ from finrolerag.config.llm import (
 import numpy as np
 import openai
 
+_CLIENT_CACHE: dict[tuple[str, str], openai.OpenAI] = {}
+_EMBEDDING_CACHE: dict[tuple[str, str], list[float]] = {}
+
 
 def _get_embedding_client():
-    """延迟创建 OpenAI embedding 客户端, 确保环境变量已加载."""
+    """延迟创建并复用 OpenAI embedding 客户端 (连接池 + 显式超时, 避免单次挂起)."""
     cfg = get_embedding_config()
-    return openai.OpenAI(api_key=cfg["api_key"], base_url=cfg["base_url"])
+    key = (cfg["base_url"], cfg["api_key"])
+    client = _CLIENT_CACHE.get(key)
+    if client is None:
+        client = openai.OpenAI(
+            api_key=cfg["api_key"],
+            base_url=cfg["base_url"],
+            timeout=25.0,
+            max_retries=2,
+        )
+        _CLIENT_CACHE[key] = client
+    return client
 
 
 def _get_embedding_model() -> str:
@@ -35,42 +48,73 @@ def _get_embedding_model() -> str:
 
 
 def get_embedding(text: str) -> list[float]:
-    """获取文本的 embedding 向量."""
+    """获取文本的 embedding 向量 (带内存缓存, 同一问题跨方法复用)."""
+    model = _get_embedding_model()
+    snippet = text[:8192]
+    cache_key = (model, snippet)
+    cached = _EMBEDDING_CACHE.get(cache_key)
+    if cached is not None:
+        return cached
     try:
         client = _get_embedding_client()
         response = client.embeddings.create(
-            model=_get_embedding_model(),
-            input=text[:8192],
+            model=model,
+            input=snippet,
         )
-        return list(response.data[0].embedding)
+        vec = list(response.data[0].embedding)
+        _EMBEDDING_CACHE[cache_key] = vec
+        return vec
     except Exception as exc:  # noqa: BLE001
         print(f"Error getting embedding: {exc}")
         return [0.0] * EMBEDDING_DIM
 
 
-def get_embeddings_batch(texts: list[str], batch_size: int = 16) -> list[list[float]]:
-    """批量获取 embedding 向量 (兼容硅基流动与阿里百炼)."""
+def get_embeddings_batch(texts: list[str], batch_size: int = 32) -> list[list[float]]:
+    """批量获取 embedding 向量 (兼容硅基流动与阿里百炼, 自动写入内存缓存)."""
     all_embeddings: list[list[float]] = []
     client = _get_embedding_client()
     model = _get_embedding_model()
 
-    for i in range(0, len(texts), batch_size):
-        batch = [t[:8192] for t in texts[i:i + batch_size]]
+    # 检查未命中项, 批量请求后按原顺序回填
+    missing_indices: list[int] = []
+    missing_texts: list[str] = []
+    results: list[list[float] | None] = [None] * len(texts)
+
+    for idx, t in enumerate(texts):
+        snippet = t[:8192]
+        cached = _EMBEDDING_CACHE.get((model, snippet))
+        if cached is not None:
+            results[idx] = cached
+        else:
+            missing_indices.append(idx)
+            missing_texts.append(snippet)
+
+    for i in range(0, len(missing_texts), batch_size):
+        batch = missing_texts[i : i + batch_size]
+        batch_indices = missing_indices[i : i + batch_size]
         try:
             response = client.embeddings.create(
                 model=model,
                 input=batch,
             )
-            all_embeddings.extend(item.embedding for item in response.data)
+            ordered = sorted(response.data, key=lambda x: x.index)
+            for local_idx, item in zip(batch_indices, ordered):
+                vec = list(item.embedding)
+                results[local_idx] = vec
+                _EMBEDDING_CACHE[(model, texts[local_idx][:8192])] = vec
         except Exception as exc:  # noqa: BLE001
             print(f"Error in batch embedding ({i}-{i+len(batch)}): {exc}")
-            for text in batch:
+            for local_idx, text in zip(batch_indices, batch):
                 try:
                     resp = client.embeddings.create(model=model, input=text)
-                    all_embeddings.append(resp.data[0].embedding)
+                    vec = list(resp.data[0].embedding)
+                    results[local_idx] = vec
+                    _EMBEDDING_CACHE[(model, text)] = vec
                 except Exception:  # noqa: BLE001
-                    all_embeddings.append([0.0] * EMBEDDING_DIM)
+                    results[local_idx] = [0.0] * EMBEDDING_DIM
 
+    for r in results:
+        all_embeddings.append(r if r is not None else [0.0] * EMBEDDING_DIM)
     return all_embeddings
 
 

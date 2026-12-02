@@ -1,0 +1,420 @@
+{
+  "setting": "in_corpus_1000_chunk_v2",
+  "model": "deepseek-v4-flash",
+  "total_questions": 475,
+  "entity_specified_count": 186,
+  "retrieval_all": {
+    "count": 475,
+    "vector_only_top5": {
+      "recall@1": 0.4253,
+      "recall@3": 0.5411,
+      "recall@5": 0.6,
+      "mrr@5": 0.4912
+    },
+    "standard_hybrid_rrf": {
+      "recall@1": 0.4421,
+      "recall@3": 0.5895,
+      "recall@5": 0.6779,
+      "recall@20": 0.8842,
+      "mrr@5": 0.5266
+    },
+    "standard_hybrid_rerank": {
+      "recall@1": 0.3958,
+      "recall@3": 0.56,
+      "recall@5": 0.64,
+      "mrr@5": 0.4869
+    },
+    "entity_scoped_hybrid_rerank": {
+      "recall@1": 0.4779,
+      "recall@3": 0.6295,
+      "recall@5": 0.6884,
+      "mrr@5": 0.5596
+    }
+  },
+  "retrieval_entity_specified": {
+    "count": 186,
+    "vector_only_top5": {
+      "recall@1": 0.4355,
+      "recall@3": 0.6183,
+      "recall@5": 0.7097,
+      "mrr@5": 0.5385
+    },
+    "standard_hybrid_rrf": {
+      "recall@1": 0.4731,
+      "recall@3": 0.7043,
+      "recall@5": 0.8548,
+      "recall@20": 0.957,
+      "mrr@5": 0.6079
+    },
+    "standard_hybrid_rerank": {
+      "recall@1": 0.3817,
+      "recall@3": 0.6667,
+      "recall@5": 0.8118,
+      "mrr@5": 0.5384
+    },
+    "entity_scoped_hybrid_rerank": {
+      "recall@1": 0.5914,
+      "recall@3": 0.8441,
+      "recall@5": 0.9355,
+      "mrr@5": 0.724
+    }
+  },
+  "summaries": {
+    "standard_hybrid_rerank": {
+      "method": "standard_hybrid_rerank",
+      "error_count": 0,
+      "all": {
+        "count": 475,
+        "avg_f1": 0.6731,
+        "entity_intrusion_count": 33,
+        "entity_intrusion_rate": 0.0695,
+        "refusal_rate": 0.0021,
+        "gold_in_fed_rate": 0.64,
+        "gold_at_top1_rate": 0.3958,
+        "avg_chunks_fed": 5.0
+      },
+      "entity_specified": {
+        "count": 186,
+        "avg_f1": 0.5973,
+        "entity_intrusion_count": 31,
+        "entity_intrusion_rate": 0.1667,
+        "refusal_rate": 0.0054,
+        "gold_in_fed_rate": 0.8118,
+        "gold_at_top1_rate": 0.3817,
+        "avg_chunks_fed": 5.0
+      },
+      "entity_agnostic": {
+        "count": 289,
+        "avg_f1": 0.7219,
+        "entity_intrusion_count": 2,
+        "entity_intrusion_rate": 0.0069,
+        "refusal_rate": 0.0,
+        "gold_in_fed_rate": 0.5294,
+        "gold_at_top1_rate": 0.4048,
+        "avg_chunks_fed": 5.0
+      },
+      "role_sensitive": {
+        "count": 425,
+        "avg_f1": 0.6521,
+        "entity_intrusion_count": 33,
+        "entity_intrusion_rate": 0.0776,
+        "refusal_rate": 0.0024,
+        "gold_in_fed_rate": 0.6,
+        "gold_at_top1_rate": 0.3412,
+        "avg_chunks_fed": 5.0
+      },
+      "non_role": {
+        "count": 50,
+        "avg_f1": 0.8517,
+        "entity_intrusion_count": 0,
+        "entity_intrusion_rate": 0.0,
+        "refusal_rate": 0.0,
+        "gold_in_fed_rate": 0.98,
+        "gold_at_top1_rate": 0.86,
+        "avg_chunks_fed": 5.0
+      }
+    },
+    "entity_scoped_hybrid_rerank": {
+      "method": "entity_scoped_hybrid_rerank",
+      "error_count": 0,
+      "all": {
+        "count": 475,
+        "avg_f1": 0.676,
+        "entity_intrusion_count": 30,
+        "entity_intrusion_rate": 0.0632,
+        "refusal_rate": 0.0021,
+        "gold_in_fed_rate": 0.6737,
+        "gold_at_top1_rate": 0.4779,
+        "avg_chunks_fed": 5.0
+      },
+      "entity_specified": {
+        "count": 186,
+        "avg_f1": 0.6072,
+        "entity_intrusion_count": 28,
+        "entity_intrusion_rate": 0.1505,
+        "refusal_rate": 0.0,
+        "gold_in_fed_rate": 0.8978,
+        "gold_at_top1_rate": 0.5914,
+        "avg_chunks_fed": 5.0
+      },
+      "entity_agnostic": {
+        "count": 289,
+        "avg_f1": 0.7203,
+        "entity_intrusion_count": 2,
+        "entity_intrusion_rate": 0.0069,
+        "refusal_rate": 0.0035,
+        "gold_in_fed_rate": 0.5294,
+        "gold_at_top1_rate": 0.4048,
+        "avg_chunks_fed": 5.0
+      },
+      "role_sensitive": {
+        "count": 425,
+        "avg_f1": 0.6566,
+        "entity_intrusion_count": 30,
+        "entity_intrusion_rate": 0.0706,
+        "refusal_rate": 0.0,
+        "gold_in_fed_rate": 0.6376,
+        "gold_at_top1_rate": 0.4329,
+        "avg_chunks_fed": 5.0
+      },
+      "non_role": {
+        "count": 50,
+        "avg_f1": 0.841,
+        "entity_intrusion_count": 0,
+        "entity_intrusion_rate": 0.0,
+        "refusal_rate": 0.02,
+        "gold_in_fed_rate": 0.98,
+        "gold_at_top1_rate": 0.86,
+        "avg_chunks_fed": 5.0
+      },
+      "elapsed_seconds": 20.27
+    }
+  },
+  "paired_bootstrap": {
+    "all": {
+      "delta": 0.002891364205402179,
+      "ci_low": -0.005259886703768144,
+      "ci_high": 0.011262401037404291,
+      "p_value": 0.479
+    },
+    "entity_specified": {
+      "delta": 0.009933588709968393,
+      "ci_low": -0.007905001334988171,
+      "ci_high": 0.027463247005497394,
+      "p_value": 0.286
+    }
+  },
+  "showcase_wins": [
+    {
+      "id": "fr2kg_securities_cn024",
+      "source_dataset": "fr2kg",
+      "question": "投资者乙公司可以向谁主张赔偿？",
+      "golden_answer": "乙公司可以向辛公司及负有责任的董事、监事、高管、保荐机构等主张连带赔偿。",
+      "baseline_answer": "投资者乙公司可以向实施虚假陈述的辛公司或庚公司主张赔偿。",
+      "baseline_f1": 0.4688,
+      "baseline_intruders": [
+        "庚公司"
+      ],
+      "baseline_gold_top1": false,
+      "improved_answer": "投资者乙公司可以向发行人辛公司及负有责任的高管、保荐机构等主张赔偿。",
+      "improved_f1": 0.8,
+      "improved_intruders": [],
+      "improved_gold_top1": true,
+      "f1_gain": 0.3312,
+      "fixed_intrusion": true,
+      "rescued_top1": true
+    },
+    {
+      "id": "selfbuilt_guarantee_018",
+      "source_dataset": "selfbuilt",
+      "question": "丙公司到期不能清偿时，农行银行如何实现债权？",
+      "golden_answer": "农行银行可以与庚公司协议折价或拍卖、变卖抵押设备，就所得价款优先受偿。",
+      "baseline_answer": "农行银行可要求丁公司承担保证责任代偿，并对庚公司设定抵押的机器设备行使抵押权优先受偿。",
+      "baseline_f1": 0.4615,
+      "baseline_intruders": [
+        "丁公司"
+      ],
+      "baseline_gold_top1": false,
+      "improved_answer": "农行银行可依据庚公司以机器设备设定的抵押，对该抵押财产折价、拍卖或变卖所得价款优先受偿。",
+      "improved_f1": 0.7848,
+      "improved_intruders": [],
+      "improved_gold_top1": true,
+      "f1_gain": 0.3233,
+      "fixed_intrusion": true,
+      "rescued_top1": true
+    },
+    {
+      "id": "fr2kg_securities_cn009",
+      "source_dataset": "fr2kg",
+      "question": "投资者乙公司可以向谁主张赔偿？",
+      "golden_answer": "乙公司可以向辛公司及负有责任的董事、监事、高管、保荐机构等主张连带赔偿。",
+      "baseline_answer": "投资者乙公司可以向虚假陈述的辛公司或庚公司主张赔偿。",
+      "baseline_f1": 0.4839,
+      "baseline_intruders": [
+        "庚公司"
+      ],
+      "baseline_gold_top1": false,
+      "improved_answer": "投资者乙公司可以向虚假陈述的发行人辛公司及负有责任的高管、保荐机构等主张赔偿。",
+      "improved_f1": 0.7467,
+      "improved_intruders": [],
+      "improved_gold_top1": true,
+      "f1_gain": 0.2628,
+      "fixed_intrusion": true,
+      "rescued_top1": true
+    },
+    {
+      "id": "selfbuilt_banking_006",
+      "source_dataset": "selfbuilt",
+      "question": "庚公司违约时中行银行是否承担信用风险？",
+      "golden_answer": "不承担。中行银行仅作为受托人，信用风险由丁公司自行承担。",
+      "baseline_answer": "庚公司违约时，中国银行作为债权人承担信用风险，而非担保人。",
+      "baseline_f1": 0.5965,
+      "baseline_intruders": [
+        "中国银行"
+      ],
+      "baseline_gold_top1": false,
+      "improved_answer": "中行银行作为委托贷款受托方不承担信用风险，庚公司违约的信用风险由委托人丁公司承担。",
+      "improved_f1": 0.6957,
+      "improved_intruders": [],
+      "improved_gold_top1": true,
+      "f1_gain": 0.0992,
+      "fixed_intrusion": true,
+      "rescued_top1": true
+    },
+    {
+      "id": "fr2kg_guarantee_cn013",
+      "source_dataset": "fr2kg",
+      "question": "如果丁公司违约，工商银行可以向谁主张债权？",
+      "golden_answer": "工商银行可以向丁公司和壬公司主张债权，壬公司作为一般保证人承担一般保证责任。",
+      "baseline_answer": "工商银行可以向乙公司主张债权，并请求一般保证人戊公司和甲公司承担补充责任。",
+      "baseline_f1": 0.7733,
+      "baseline_intruders": [
+        "乙公司",
+        "戊公司",
+        "甲公司"
+      ],
+      "baseline_gold_top1": false,
+      "improved_answer": "工商银行可以向丁公司主张债权，并在强制执行丁公司财产仍不能履行债务后要求一般保证人壬公司承担保证责任。",
+      "improved_f1": 0.7191,
+      "improved_intruders": [],
+      "improved_gold_top1": true,
+      "f1_gain": -0.0542,
+      "fixed_intrusion": true,
+      "rescued_top1": true
+    },
+    {
+      "id": "fr2kg_banking_cn019",
+      "source_dataset": "fr2kg",
+      "question": "借款人违约时工商银行是否承担信用风险？",
+      "golden_answer": "不承担。委托贷款中工商银行仅作为受托人，信用风险由己公司自行承担。",
+      "baseline_answer": "不承担，因为深圳前海科创有限公司为该贷款提供担保，海南海航集团违约后由其代偿。",
+      "baseline_f1": 0.3333,
+      "baseline_intruders": [
+        "海南海航集团",
+        "深圳前海科创有限公司"
+      ],
+      "baseline_gold_top1": false,
+      "improved_answer": "委托贷款中银行仅作为受托人代为发放贷款，借款人违约时委托人自行承担风险，工商银行不承担信用风险。",
+      "improved_f1": 0.6914,
+      "improved_intruders": [],
+      "improved_gold_top1": false,
+      "f1_gain": 0.358,
+      "fixed_intrusion": true,
+      "rescued_top1": false
+    },
+    {
+      "id": "fr2kg_leasing_cn016",
+      "source_dataset": "fr2kg",
+      "question": "租赁期满后，己公司有什么选择？",
+      "golden_answer": "己公司可以选择留购、续租或退还租赁物给出租人乙。",
+      "baseline_answer": "租赁期满后，苏州工业园区精密机械有限公司可选择留购、续租或退还租赁物。",
+      "baseline_f1": 0.6102,
+      "baseline_intruders": [
+        "苏州工业园区精密机械有限公司"
+      ],
+      "baseline_gold_top1": false,
+      "improved_answer": "租赁期满后，己公司可选择留购、续租或退还租赁物。",
+      "improved_f1": 0.7917,
+      "improved_intruders": [],
+      "improved_gold_top1": false,
+      "f1_gain": 0.1815,
+      "fixed_intrusion": true,
+      "rescued_top1": false
+    },
+    {
+      "id": "fr2kg_banking_cn021",
+      "source_dataset": "fr2kg",
+      "question": "借款人违约时中信银行是否承担信用风险？",
+      "golden_answer": "不承担。委托贷款中中信银行仅作为受托人，信用风险由壬公司自行承担。",
+      "baseline_answer": "戊公司为壬公司向中信银行的贷款提供担保，壬公司违约后由戊公司代偿，因此中信银行不承担信用风险。",
+      "baseline_f1": 0.575,
+      "baseline_intruders": [
+        "戊公司"
+      ],
+      "baseline_gold_top1": false,
+      "improved_answer": "委托贷款中借款人违约时委托人自行承担风险，中信银行不承担信用风险。",
+      "improved_f1": 0.7273,
+      "improved_intruders": [],
+      "improved_gold_top1": false,
+      "f1_gain": 0.1523,
+      "fixed_intrusion": true,
+      "rescued_top1": false
+    },
+    {
+      "id": "fr2kg_control_cn024",
+      "source_dataset": "fr2kg",
+      "question": "癸公司的转让行为受什么限制？",
+      "golden_answer": "癸公司转让控制权应遵守公司法及证券法的相关规定，并通知其他股东。",
+      "baseline_answer": "癸公司作为乙公司和壬公司的控股股东及乙公司的实际控制人，其对外转让控制权或减持股份的行为受相应控制权",
+      "baseline_f1": 0.439,
+      "baseline_intruders": [
+        "壬公司"
+      ],
+      "baseline_gold_top1": true,
+      "improved_answer": "癸公司作为多家公司的实际控制人或控股股东，其对外转让控制权及减持股份的行为受相应法律法规和公司章程的",
+      "improved_f1": 0.5122,
+      "improved_intruders": [],
+      "improved_gold_top1": true,
+      "f1_gain": 0.0732,
+      "fixed_intrusion": true,
+      "rescued_top1": false
+    },
+    {
+      "id": "selfbuilt_banking_009",
+      "source_dataset": "selfbuilt",
+      "question": "己公司违约时浦发银行是否承担信用风险？",
+      "golden_answer": "不承担。浦发银行仅作为受托人，信用风险由丙公司自行承担。",
+      "baseline_answer": "浦发银行不承担信用风险，因为己公司为甲公司贷款提供的是最高额保证担保，违约风险由保证人己公司承担。",
+      "baseline_f1": 0.5195,
+      "baseline_intruders": [
+        "甲公司"
+      ],
+      "baseline_gold_top1": false,
+      "improved_answer": "浦发银行不承担信用风险，因为委托贷款中借款人违约时由委托人自行承担风险，银行仅作为受托人代为发放贷款",
+      "improved_f1": 0.5897,
+      "improved_intruders": [],
+      "improved_gold_top1": false,
+      "f1_gain": 0.0703,
+      "fixed_intrusion": true,
+      "rescued_top1": false
+    },
+    {
+      "id": "selfbuilt_guarantee_014",
+      "source_dataset": "selfbuilt",
+      "question": "己公司违约时，中信银行应如何向各保证人主张？",
+      "golden_answer": "中信银行可以向甲公司或戊公司主张全部债权，也可以同时向两人主张。",
+      "baseline_answer": "己公司违约时，中信银行只能向为己公司贷款提供担保的保证人壬公司主张其应承担的保证份额。",
+      "baseline_f1": 0.4,
+      "baseline_intruders": [
+        "壬公司"
+      ],
+      "baseline_gold_top1": false,
+      "improved_answer": "中信银行应先向债务人己公司主张权利并强制执行未果后，才能要求保证人承担保证责任。",
+      "improved_f1": 0.3889,
+      "improved_intruders": [],
+      "improved_gold_top1": false,
+      "f1_gain": -0.0111,
+      "fixed_intrusion": true,
+      "rescued_top1": false
+    },
+    {
+      "id": "fr2kg_factoring_cn016",
+      "source_dataset": "fr2kg",
+      "question": "保理商深圳保理公司与丁公司的权利如何划分？",
+      "golden_answer": "深圳保理公司取得应收账款所有权，有权向壬公司主张付款；丁公司对瑕疵应收账款承担回购责任。",
+      "baseline_answer": "深圳保理公司以丁公司的应收账款开展保理业务，壬公司或丙公司为最终付款人。",
+      "baseline_f1": 0.5,
+      "baseline_intruders": [
+        "丙公司"
+      ],
+      "baseline_gold_top1": true,
+      "improved_answer": "深圳保理公司以丁公司的应收账款开展保理业务，壬公司为最终付款人，双方按保理合同划分权利。",
+      "improved_f1": 0.4773,
+      "improved_intruders": [],
+      "improved_gold_top1": true,
+      "f1_gain": -0.0227,
+      "fixed_intrusion": true,
+      "rescued_top1": false
+    }
+  ]
+}

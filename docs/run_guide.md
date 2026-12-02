@@ -52,7 +52,23 @@ python scripts/run_eval.py --setting closed-book --methods standard --data-dir m
 python scripts/embed_chunk_corpus_v2.py
 ```
 
-### 4.2 运行混合召回 + 重排对照实验（Chunk Corpus v2）
+### 4.2 运行 1,000 条同库强基线诊断与双通道改进对比（主推）
+
+```bash
+# 1) 在 1,000 条 Chunk Corpus v2 上对比 standard_hybrid_rerank vs entity_scoped_hybrid_rerank
+python -u scripts/run_in_corpus_bench.py \
+  --model deepseek-v4-flash \
+  --concurrency 16 \
+  --resume
+
+# 2) 运行零 LLM 裁判多维验收（Entity-F1 / 是非极性一致率 / BGE-M3 语义相似度 / 串台率）
+python -u scripts/analysis/score_in_corpus_multimetric.py
+
+# 3) 重新生成双通道架构图与多维对比图（assets/fig3_*.png, assets/fig4_*.png）
+python scripts/analysis/gen_phase5_charts.py
+```
+
+### 4.3 运行闭卷混合召回 + 重排对照实验（Chunk Corpus v2）
 
 ```bash
 python scripts/run_eval.py \
@@ -60,11 +76,11 @@ python scripts/run_eval.py \
   --corpus-v2 \
   --data-dir mini_finrole_eval_cleaned \
   --methods hybrid_bench \
-  --preferred-model deepseek-v4-pro \
-  --concurrency 10
+  --preferred-model deepseek-v4-flash \
+  --concurrency 16
 ```
 
-### 4.3 运行闭卷全量对比与消融评测
+### 4.4 运行闭卷全量对比与消融评测
 
 使用统一入口 `scripts/run_eval.py`（或编排入口 `scripts/run_pipeline.py`）：
 

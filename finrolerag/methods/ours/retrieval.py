@@ -371,7 +371,7 @@ class RoleAwareRetriever:
             from finrolerag.eval.semantic import get_embeddings_batch  # type: ignore
 
             texts = self._get_hyperedge_texts()
-            self._hyperedge_embeddings = get_embeddings_batch(texts, batch_size=6)
+            self._hyperedge_embeddings = get_embeddings_batch(texts, batch_size=32)
             emb_matrix = np.array(self._hyperedge_embeddings, dtype=np.float32)
             norms = np.linalg.norm(emb_matrix, axis=1, keepdims=True)
             norms[norms == 0] = 1.0

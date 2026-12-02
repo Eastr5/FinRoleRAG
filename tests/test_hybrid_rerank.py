@@ -190,7 +190,7 @@ class TestSiliconFlowRerankAndMethods:
             ]
         }
 
-        with patch("finrolerag.query.reranker.requests.post", return_value=mock_resp) as mock_post:
+        with patch("finrolerag.query.reranker._RERANK_SESSION.post", return_value=mock_resp) as mock_post:
             out = asyncio.run(
                 siliconflow_rerank(
                     "Who pays upon default?",
@@ -213,7 +213,7 @@ class TestSiliconFlowRerankAndMethods:
         mock_resp.status_code = 402
         mock_resp.text = '{"code":30001,"message":"insufficient balance"}'
 
-        with patch("finrolerag.query.reranker.requests.post", return_value=mock_resp):
+        with patch("finrolerag.query.reranker._RERANK_SESSION.post", return_value=mock_resp):
             with pytest.raises(RuntimeError, match="402"):
                 asyncio.run(
                     siliconflow_rerank(
@@ -296,7 +296,7 @@ class TestSiliconFlowRerankAndMethods:
         mock_llm = AsyncMock(return_value="ABC Corp acts as guarantor.")
 
         method = get_method("ours_static_role_rerank")
-        with patch("finrolerag.query.reranker.requests.post", return_value=mock_resp), patch(
+        with patch("finrolerag.query.reranker._RERANK_SESSION.post", return_value=mock_resp), patch(
             "finrolerag.methods.ours.static_role_rerank.call_llm_with_retry", mock_llm
         ), patch("finrolerag.query.reranker.get_rerank_config", return_value={"api_key": "sk-dummy", "base_url": "https://api.siliconflow.cn/v1", "model": "BAAI/bge-reranker-v2-m3"}):
             ans = asyncio.run(

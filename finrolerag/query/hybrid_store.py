@@ -158,6 +158,25 @@ def format_chunk_for_prompt(result: dict[str, Any]) -> str:
     text = result.get("context") or result.get("text") or ""
     meta = result.get("metadata") or {}
     chunk_id = result.get("chunk_id") or ""
+    lang = meta.get("language") or detect_query_language(text)
+    if lang == "zh":
+        domain_zh = {
+            "guarantee": "担保",
+            "pledge": "质押",
+            "factoring": "保理",
+            "leasing": "租赁",
+            "letter_of_credit": "信用证",
+            "loan": "贷款",
+            "supply_trade": "买卖",
+            "securities": "证券",
+            "insurance": "保险",
+            "control": "控制权",
+            "banking": "银行",
+        }.get(str(meta.get("domain", "")), str(meta.get("domain", "")))
+        parts = [p for p in (chunk_id, meta.get("doc_source"), domain_zh) if p]
+        if parts:
+            return f"[条款{' | '.join(str(p) for p in parts)}] {text}"
+        return text
     parts = [p for p in (chunk_id, meta.get("doc_source"), meta.get("domain"), meta.get("clause_type")) if p]
     if parts:
         header = " | ".join(str(p) for p in parts)
@@ -336,8 +355,11 @@ class HybridChunkStore:
                         vec_rank_list.append(idx)
                         vec_score_map[idx] = sim
 
-        # 3. RRF Fusion (gracefully falls back to BM25-only if vectors absent)
-        if vec_rank_list:
+        # 3. RRF Fusion (supports pure vector, pure BM25, or hybrid RRF)
+        if vec_rank_list and bm25_weight <= 0.0:
+            fused = [(vec_score_map[idx], idx) for idx in vec_rank_list]
+            recall_mode = "vector_only"
+        elif vec_rank_list:
             fused = reciprocal_rank_fusion(
                 [bm25_rank_list, vec_rank_list],
                 weights=[bm25_weight, vector_weight],
@@ -372,11 +394,14 @@ class HybridChunkStore:
         top_k: int = 3,
         exclude_question_id: str | None = None,
     ) -> list[dict[str, Any]]:
-        """Drop-in compatible interface with SimpleVectorStore.search()."""
+        """Drop-in compatible interface with SimpleVectorStore.search() (pure dense vector baseline)."""
         return self.search_hybrid(
             query,
             top_k=top_k,
             exclude_question_id=exclude_question_id,
+            auto_filter_language=False,
+            bm25_weight=0.0,
+            vector_weight=1.0,
         )
 
 

@@ -476,6 +476,13 @@ async def run_eval(args: argparse.Namespace) -> dict[str, Any]:
                 f"  ✓ HybridChunkStore 加载完成: {len(vector_store.chunks)} chunks, "
                 f"vector={'on' if vector_store._has_embedding else 'off (BM25-only)'}"
             )
+            if not args.no_semantic and vector_store._has_embedding:
+                from finrolerag.eval.semantic import get_embeddings_batch
+
+                q_texts = list({q["question"] for q in questions if q.get("question")})
+                print(f"  预热 {len(q_texts)} 条查询向量缓存 (batch_size=32)...")
+                get_embeddings_batch(q_texts, batch_size=32)
+                print("  ✓ 查询向量缓存预热完成")
         else:
             print(f"\n[2/4] 构建向量存储 ({'闭卷共享语料库' if is_closed else '开卷唯一context'})...")
             if is_closed:

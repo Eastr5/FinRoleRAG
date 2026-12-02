@@ -1,0 +1,9 @@
+{
+  "chunks_file": "chunks_v2.json",
+  "embeddings_file": "chunks_v2_embeddings.npy",
+  "model": "BAAI/bge-m3",
+  "base_url": "https://api.siliconflow.cn/v1",
+  "count": 1000,
+  "dim": 1024,
+  "elapsed_seconds": 6.38
+}
