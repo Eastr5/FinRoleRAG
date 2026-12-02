@@ -246,7 +246,7 @@ def draw_fig3_architecture(metrics: dict, out_path: Path) -> None:
     sem_i = m_all["entity_scoped_hybrid_rerank"]["semantic_sim"] * 100
 
     _rounded_box(ax, 0.748, 0.045, 0.227, 0.165, fc=TEAL_BG, ec=TEAL, lw=1.5, radius=0.014)
-    ax.text(0.8615, 0.192, "实测核心收益（零 LLM 裁判）", fontsize=9.3, fontweight="bold", color=TEAL, ha="center", va="top")
+    ax.text(0.8615, 0.192, "核心实测收益", fontsize=9.3, fontweight="bold", color=TEAL, ha="center", va="top")
     ax.text(
         0.8615, 0.152,
         f"具名 Recall@1：{r1_b:.1f}% → {r1_i:.1f}% (+{r1_i - r1_b:.1f}pt)\n"
@@ -396,7 +396,7 @@ def draw_fig4_multimetric(metrics: dict, out_path: Path) -> None:
     ax2.invert_yaxis()
     ax2.set_xlim(0, 118)
     ax2.set_xlabel("百分比 (%)", fontsize=9.2, color=SLATE)
-    ax2.set_title("B. 生成层零 LLM 裁判多维验收（475 题 · DeepSeek-V4-Flash）", fontsize=11.5, fontweight="bold", color=NAVY, pad=28, loc="left")
+    ax2.set_title("B. 生成层多维确定性验收（475 题 · DeepSeek-V4-Flash）", fontsize=11.5, fontweight="bold", color=NAVY, pad=28, loc="left")
     ax2.grid(axis="x", linestyle="--", alpha=0.45, color=BORDER, zorder=0)
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
@@ -405,13 +405,13 @@ def draw_fig4_multimetric(metrics: dict, out_path: Path) -> None:
     ax2.legend(loc="upper left", bbox_to_anchor=(0.0, 1.075), frameon=True, facecolor="white", edgecolor=BORDER, fontsize=8.0, ncol=2)
 
     fig.suptitle(
-        "FinRoleRAG · 1,000 条同库检索升级与零 LLM 裁判多维实测对比",
+        "FinRoleRAG · 1,000 条同库检索升级与多维实测对比",
         fontsize=14.2, fontweight="bold", color=NAVY, y=0.99,
     )
     plt.tight_layout(rect=[0, 0.02, 1, 0.94])
     fig.text(
         0.01, 0.005,
-        "数据来源：Chunk Corpus v2（490 原条款 + 510 CUAD/ContractNLI 真实条款）· 475 题清洗集 · 全部指标纯代码/BGE-M3 向量算出，无大模型裁判。",
+        "数据来源：Chunk Corpus v2（490 原条款 + 510 CUAD/ContractNLI 真实条款）· 475 题清洗集 · 检索指标、实体/极性断言与 BGE-M3 语义分均离线可复现。",
         fontsize=8.0, color=MUTED,
     )
 
