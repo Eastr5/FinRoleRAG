@@ -16,7 +16,7 @@ conda activate finrolerag
 ## 2. 零成本离线验货（无需 API Key）
 
 ```bash
-# 1) 运行 42 个离线单元测试（含 Chunk Corpus v2 零泄漏、双语 BM25/RRF 与 Mock 重排校验）
+# 1) 运行 42 个离线单元测试（含 Chunk Corpus v2 元数据、双语 BM25/RRF 与 Mock 重排校验）
 pytest tests/ -q
 
 # 2) 基于落盘结果重算闭卷显著性、跨家族混淆率与裁判一致性，并展示真实案例

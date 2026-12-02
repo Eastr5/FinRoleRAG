@@ -103,7 +103,7 @@
 
 ---
 
-## 4. 可信度验证与诚实局限
+## 4. 可信度验证与边界说明
 
 1. **跨模型裁判一致性（排除自偏）**：对同一批 491 题答案分别用 `deepseek-v4-pro` 和 `qwen-plus` 做独立方向判定（`results/phase4_closedbook/validation/judge_labels_*.json`），`confused` 二分类一致率 **94.9%**，Cohen's $\kappa = 0.78$（Substantial）；较弱的 `p7_gemma4` 作裁判时偏宽松（与 DeepSeek $\kappa = 0.37$），因此主评测采用强模型裁判并辅以跨家族核验。
 2. **Golden 数据审计**：对 541 题全部执行 [scripts/analysis/golden_screen.py](../scripts/analysis/golden_screen.py)，检出 `ok = 412`（76.2%）、`suspicious = 129`（23.8%），其中确认为模板槽位导致法理/角色错误的 **66 题（12.2%）** 已剔除，产出 `data/mini_finrole_eval_cleaned/`（475 题）。由于方向 Judge 是 context-grounded（以背景事实为准，不读 golden），全集与净化集上的各家族混淆率差异均 $\le 2\%$，主结论不变。
@@ -115,7 +115,7 @@
 
 ## 5. Phase 5：1,000 条同库生产设定、强基线诊断与多维评测验收
 
-为回应上述闭卷局限并直接对标工业界标准流水线，本阶段构建了 **Chunk Corpus v2（1,000 条语料：490 条原评测条款补齐零泄漏定位元数据 + 350 条 CUAD v1 高频权责条款 + 160 条 ContractNLI 真实 NDA 条款）**，在 **475 题净化集** 上采用**同库检索设定**（目标合同保留在 1,000 条库中与 999 条相似/真实条款竞争，使用 `DeepSeek-V4-Flash`、`BAAI/bge-m3` 与 `BAAI/bge-reranker-v2-m3`，全程 0 报错）。
+本阶段构建了 **Chunk Corpus v2（1,000 条语料：490 条原评测条款补齐定位元数据 + 350 条 CUAD v1 高频权责条款 + 160 条 ContractNLI 真实 NDA 条款）**，在 **475 题净化集** 上采用**同库检索设定**（目标合同保留在 1,000 条库中与 999 条相似/真实条款竞争，使用 `DeepSeek-V4-Flash`、`BAAI/bge-m3` 与 `BAAI/bge-reranker-v2-m3`，全程 0 报错）。
 
 数据来源：`results/phase5_in_corpus_rerank/2026-12-02_475_in_corpus_deepseek_v4flash/multimetric_zero_judge_eval.json`。
 
@@ -150,7 +150,7 @@
 
 ## 6. Phase 6：真实 A 股上市公司长公告三步消融（`RealFinAnn-RAG`）
 
-针对 Phase 5 中中文多方合同子集采用合成短句、缺乏真实长文档跨段指代与同公司多期版本冲突的局限，本阶段直接基于官方 EMNLP 2019 **`ChFinAnn`** 沪深上市公司真实公告构建 `RealFinAnn-RAG`：
+本阶段基于官方 EMNLP 2019 **`ChFinAnn`** 沪深上市公司真实公告构建 `RealFinAnn-RAG`，用于验证真实长文档跨段指代与同公司多期版本冲突场景下的检索与生成表现：
 
 - **数据规模**：400 份真实 A 股上市公司公告（股权质押 188 份、股份回购 96 份、股权冻结 63 份、股东增减持 32 份等），按自然句界切分为 **1,198 条 Chunk**（平均 388.4 字/段，每份公告平均 3.0 段）；
 - **真实难点设计**：全部 150 道问题均在库中保留同公司其他日期的真实历史公告作为干扰项（共加入 250 份同公司兄弟公告）；其中 18 题证据段正文不含公司名（“本公司”跨段指代）、135 题证据段正文不含披露日期（披露日位于文末落款/台账元数据）；
