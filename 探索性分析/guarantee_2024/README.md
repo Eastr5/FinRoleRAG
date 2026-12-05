@@ -22,6 +22,7 @@ python -I -X utf8 scripts/s5_chunk.py work/docs_text.json work/chunks.json
 python -I -X utf8 scripts/s6_resolve_gold.py work/questions_draft.json work/chunks.json work/questions.json
 python -I -X utf8 scripts/s7_bm25_recall.py work/questions.json work/chunks.json ../..   # 仅检索，无需密钥
 python -X utf8 scripts/s8_run_rag.py work ../.. deepseek-v4-flash                        # 闭卷 / 基线 / 给齐证据
+python -X utf8 scripts/s9_role_eval.py work ../.. deepseek-v4-flash 3                     # 按角色逐项评分，每组 3 次
 ```
 
 `raw_pdf/`、`docs_text.json`、`chunks.json`、`key_sentences.md` 和向量缓存不进 git，按上面的步骤重建。
@@ -36,4 +37,5 @@ python -X utf8 scripts/s8_run_rag.py work ../.. deepseek-v4-flash               
 | `work/key_sentences.md` | 每份公告的候选担保句，供人工浏览 |
 | `work/doc_meta.json` | 166 份公告的代码、日期、标题和巨潮链接 |
 | `work/run_deepseek-v4-flash.json` | 三组条件的逐题回答、检索结果和评分 |
+| `work/role_eval_deepseek-v4-flash.json` | 结构化输出的逐次回答与角色评分 |
 | `RESULTS.md` | 试点结论 |
