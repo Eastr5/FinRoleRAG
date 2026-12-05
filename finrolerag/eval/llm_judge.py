@@ -39,7 +39,7 @@ class LLMJudgeScorer:
         *,
         question: str | None = None,
         context: str | None = None,
-    ) -> dict[str, float]:
+    ) -> dict[str, Any]:
         return await llm_judge_single(
             question=question or "",
             golden_answer=golden,
@@ -54,7 +54,7 @@ class LLMJudgeScorer:
         *,
         question: str | None = None,
         context: str | None = None,
-    ) -> dict[str, float]:
+    ) -> dict[str, Any]:
         return asyncio.run(self.__call__(
             answer, golden, question=question, context=context,
         ))

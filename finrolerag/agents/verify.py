@@ -20,6 +20,7 @@ import os
 import re
 from collections import Counter
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
 from finrolerag.config.agents import (
@@ -30,6 +31,7 @@ from finrolerag.config.agents import (
     VALID_DOMAINS,
     VALID_RIGHT_OBLIGATION,
 )
+from finrolerag.tracking.cache import write_json
 
 from .base import Agent
 from .registry import register_agent
@@ -176,11 +178,13 @@ def verify_dataset(questions: List[Dict]) -> VerificationReport:
     duplicate_ids = {i: c for i, c in id_counts.items() if c > 1}
     for q in questions:
         qid = q.get("id", "<missing>")
+        previous_errors = report.errors
         _verify_one(q, qid, report)
         if qid in duplicate_ids:
             report.add(Issue(qid, "error", "duplicate_id",
                              f"id {qid} 出现 {duplicate_ids[qid]} 次"))
-    report.passed = report.total - report.errors
+        if report.errors == previous_errors:
+            report.passed += 1
     report.stats = _compute_stats(questions, duplicate_ids)
     return report
 
@@ -213,9 +217,7 @@ class VerifyAgent:
             quality_reports[fn] = qr.to_dict()
             print(f"[AGENT/verify] {fn}: total={qr.total}, "
                   f"errors={qr.errors}, warnings={qr.warnings}, passed={qr.passed}")
-        os.makedirs(os.path.dirname(quality_out), exist_ok=True)
-        with open(quality_out, "w", encoding="utf-8") as f:
-            json.dump(quality_reports, f, ensure_ascii=False, indent=2)
+        write_json(Path(quality_out), quality_reports)
         return {
             "status": "ok",
             "summary": {

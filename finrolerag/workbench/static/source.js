@@ -40,7 +40,7 @@ const SourceReader = (() => {
     return at < 0 ? null : [positions[at], positions[at + needle.length - 1] + 1];
   }
 
-  function render(root, data, corpus, chunkId, requestedQuote) {
+  function render(root, data, corpus, chunkId, requestedQuote, onSelect) {
     const src = data.origin;
     const selected = data.parts.find((p) => p.chunk_id === chunkId);
     const quote = selected?.text.includes(requestedQuote) ? requestedQuote : '';
@@ -78,6 +78,11 @@ const SourceReader = (() => {
       choices.append(element('strong', '', '包含相同条款的合同'));
       for (const c of src.choices) {
         const a = anchor(c.title, url(corpus, chunkId, quote, c.id));
+        if (onSelect) a.addEventListener('click', (event) => {
+          if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          onSelect(c.id);
+        });
         if (c.id === src.selected_document) a.setAttribute('aria-current', 'page');
         choices.append(a);
       }
@@ -130,7 +135,7 @@ const SourceReader = (() => {
     requestAnimationFrame(locate);
   }
 
-  async function load(root, corpus, chunkId, quote = '', documentId = '', signal) {
+  async function load(root, corpus, chunkId, quote = '', documentId = '', signal, onSelect) {
     root.textContent = '正在载入原文…';
     root.setAttribute('aria-busy', 'true');
     try {
@@ -141,7 +146,7 @@ const SourceReader = (() => {
       );
       if (!resp.ok) throw Error('未找到这个片段对应的来源记录。');
       const data = await resp.json();
-      if (!signal?.aborted) render(root, data, corpus, chunkId, quote);
+      if (!signal?.aborted) render(root, data, corpus, chunkId, quote, onSelect);
     } catch (error) {
       if (!signal?.aborted) root.textContent = error.message || '原文暂时无法载入，请刷新重试。';
     } finally {
@@ -161,8 +166,12 @@ if (sourcePage) {
       }
     });
   }
-  const [, , corpus, chunkId] = location.pathname.split('/').map(decodeURIComponent);
-  const quote = new URLSearchParams(location.hash.slice(1)).get('quote') || '';
-  const selected = new URLSearchParams(location.search).get('document') || '';
-  SourceReader.load(sourcePage, corpus, chunkId, quote, selected);
+  try {
+    const [, , corpus, chunkId] = location.pathname.split('/').map(decodeURIComponent);
+    const quote = new URLSearchParams(location.hash.slice(1)).get('quote') || '';
+    const selected = new URLSearchParams(location.search).get('document') || '';
+    SourceReader.load(sourcePage, corpus, chunkId, quote, selected);
+  } catch {
+    sourcePage.textContent = '原文链接格式无效，请从检索结果重新打开。';
+  }
 }

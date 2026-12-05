@@ -48,7 +48,7 @@ def run_check(payload: Dict[str, Any]) -> Dict[str, Any]:
     if v.get("status") != "ok":
         return {"status": "failed", "stage": "verify", "verify": v}
     d = get_agent("diversity_check").run(payload)
-    return {"status": "ok", "verify": v, "diversity": d}
+    return {"status": d["status"], "verify": v, "diversity": d}
 
 
 def run_dry(payload: Dict[str, Any]) -> Dict[str, Any]:
@@ -61,7 +61,7 @@ def run_dry(payload: Dict[str, Any]) -> Dict[str, Any]:
     if c.get("status") != "ok":
         return {"status": "failed", "stage": "check", "check": c}
     e = get_agent("llm_enhance").run({**payload, "apply": False})
-    return {"status": "ok", "check": c, "enhance": e}
+    return {"status": e["status"], "check": c, "enhance": e}
 
 
 def run_apply(payload: Dict[str, Any]) -> Dict[str, Any]:
@@ -74,7 +74,7 @@ def run_apply(payload: Dict[str, Any]) -> Dict[str, Any]:
     if c.get("status") != "ok":
         return {"status": "failed", "stage": "check", "check": c}
     e = get_agent("llm_enhance").run(payload)
-    return {"status": "ok", "check": c, "enhance": e}
+    return {"status": e["status"], "check": c, "enhance": e}
 
 
 # ============================================================

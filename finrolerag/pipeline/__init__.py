@@ -8,6 +8,7 @@ from .runner import (
     run_method,
     run_methods,
     score_results,
+    score_results_async,
 )
 
 __all__ = [
@@ -16,4 +17,5 @@ __all__ = [
     "run_method",
     "run_methods",
     "score_results",
+    "score_results_async",
 ]

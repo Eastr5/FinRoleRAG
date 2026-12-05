@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import os
 from typing import Any
+from urllib.parse import urlsplit
 
 
 # ============================================================
@@ -126,12 +127,34 @@ def get_provider_rpm(model_name: str) -> int:
 # 供应商配置 (动态读取环境变量)
 # ============================================================
 
+_SILICONFLOW_URL = "https://api.siliconflow.cn/v1"
+_DASHSCOPE_URL = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+
+
+def clean_api_key(value: str | None) -> str:
+    key = (value or "").strip()
+    return "" if key.lower().startswith("your_") else key
+
+
+def is_no_auth_endpoint(base_url: str) -> bool:
+    hosts = {"localhost", "127.0.0.1", "::1"}
+    hosts.update(h.strip().lower() for h in os.getenv("LLM_NO_AUTH_HOSTS", "").split(",") if h.strip())
+    return urlsplit(base_url).hostname in hosts
+
+
+def _endpoint(variable: str, default: str = "") -> str:
+    return os.getenv(variable, "").strip().rstrip("/") or default
+
+
 def _get_provider_config(provider: str) -> dict[str, str]:
     """动态读取供应商配置, 确保拿到最新的环境变量值."""
     if provider == "yy":
+        generic_url = _endpoint("LLM_BASE_URL")
+        base_url = _endpoint("YY_BASE_URL", generic_url)
         return {
-            "base_url": os.environ.get("YY_BASE_URL", os.environ.get("LLM_BASE_URL", "")),
-            "api_key": os.environ.get("YY_API_KEY", os.environ.get("LLM_API_KEY", "")),
+            "base_url": base_url,
+            "api_key": clean_api_key(os.getenv("YY_API_KEY"))
+            or (os.getenv("LLM_API_KEY", "") if base_url == generic_url else ""),
         }
     if provider == "p7":
         return {
@@ -139,10 +162,11 @@ def _get_provider_config(provider: str) -> dict[str, str]:
             "api_key": os.environ.get("P7_API_KEY", ""),
         }
     if provider == "dashscope":
-        # 复用 embedding 的 DashScope key (EMBEDDING_API_KEY 或 DASHSCOPE_API_KEY)
+        base_url = _endpoint("DASHSCOPE_BASE_URL", _DASHSCOPE_URL)
         return {
-            "base_url": os.environ.get("DASHSCOPE_BASE_URL", "https://dashscope.aliyuncs.com/compatible-mode/v1"),
-            "api_key": os.environ.get("DASHSCOPE_API_KEY", "") or os.environ.get("EMBEDDING_API_KEY", ""),
+            "base_url": base_url,
+            "api_key": clean_api_key(os.getenv("DASHSCOPE_API_KEY"))
+            or (os.getenv("EMBEDDING_API_KEY", "") if _endpoint("EMBEDDING_BASE_URL") == base_url else ""),
         }
     if provider == "deepseek":
         return {
@@ -168,14 +192,10 @@ def get_llm_config(model_name: str) -> dict[str, str]:
     不使用 lru_cache, 因为环境变量可能在运行时变化 (如 load_env).
     兼容未知模型: fallback 到默认 LLM_BASE_URL/LLM_API_KEY.
     """
-    provider = MODEL_TO_PROVIDER.get(model_name)
-    if provider:
-        cfg = _get_provider_config(provider)
-        return {"base_url": cfg["base_url"], "api_key": cfg["api_key"], "model": model_name}
-    # 未知模型 fallback
+    cfg = _get_provider_config(MODEL_TO_PROVIDER.get(model_name, ""))
     return {
-        "base_url": os.environ.get("LLM_BASE_URL", "https://api.deepseek.com"),
-        "api_key": os.environ.get("LLM_API_KEY", ""),
+        "base_url": cfg["base_url"].strip().rstrip("/"),
+        "api_key": clean_api_key(cfg["api_key"]),
         "model": model_name,
     }
 
@@ -184,70 +204,75 @@ def get_llm_config(model_name: str) -> dict[str, str]:
 # 向后兼容的模块级变量 (从环境变量读取, 仅用于其他模块直接引用)
 # ============================================================
 
-YY_BASE_URL = os.environ.get("YY_BASE_URL", os.environ.get("LLM_BASE_URL", ""))
-YY_API_KEY = os.environ.get("YY_API_KEY", os.environ.get("LLM_API_KEY", ""))
-P7_BASE_URL = os.environ.get("P7_BASE_URL", "")
-P7_API_KEY = os.environ.get("P7_API_KEY", "")
+_yy = get_llm_config("yy_glm")
+YY_BASE_URL = _yy["base_url"]
+YY_API_KEY = _yy["api_key"]
+P7_BASE_URL = _endpoint("P7_BASE_URL")
+P7_API_KEY = clean_api_key(os.getenv("P7_API_KEY"))
 
-LLM_API_KEY = os.environ.get("LLM_API_KEY", os.environ.get("DEEPSEEK_API_KEY", YY_API_KEY))
-LLM_BASE_URL = os.environ.get("LLM_BASE_URL", "https://api.deepseek.com")
+LLM_BASE_URL = _endpoint("LLM_BASE_URL", "https://api.deepseek.com")
+LLM_API_KEY = clean_api_key(os.getenv("LLM_API_KEY"))
+if not LLM_API_KEY and LLM_BASE_URL == _endpoint("DEEPSEEK_BASE_URL", "https://api.deepseek.com"):
+    LLM_API_KEY = clean_api_key(os.getenv("DEEPSEEK_API_KEY"))
+if not LLM_API_KEY and LLM_BASE_URL == YY_BASE_URL:
+    LLM_API_KEY = YY_API_KEY
 LLM_MODEL_NAME = os.environ.get("LLM_MODEL_NAME", "deepseek-v4-pro")
 LLM_MAX_ASYNC = 5
 LLM_MAX_TOKEN_SIZE = 8192
 LLM_REQUEST_INTERVAL = 0.5
 
 # Embedding & Rerank 配置 (优先硅基流动, 动态读取环境变量)
-SILICONFLOW_BASE_URL = os.environ.get("SILICONFLOW_BASE_URL", "https://api.siliconflow.cn/v1")
-SILICONFLOW_API_KEY = os.environ.get("SILICONFLOW_API_KEY", "")
+SILICONFLOW_BASE_URL = _endpoint("SILICONFLOW_BASE_URL", _SILICONFLOW_URL)
+SILICONFLOW_API_KEY = clean_api_key(os.getenv("SILICONFLOW_API_KEY"))
 
-DASHSCOPE_BASE_URL = os.environ.get("DASHSCOPE_BASE_URL", "https://dashscope.aliyuncs.com/compatible-mode/v1")
-DASHSCOPE_API_KEY = os.environ.get("DASHSCOPE_API_KEY", "")
+DASHSCOPE_BASE_URL = _endpoint("DASHSCOPE_BASE_URL", _DASHSCOPE_URL)
+DASHSCOPE_API_KEY = clean_api_key(os.getenv("DASHSCOPE_API_KEY"))
 DASHSCOPE_EMBEDDING_MODEL = "text-embedding-v3"
 
 P7_EMBEDDING_MODEL = "p7_bge_m3"
 
-EMBEDDING_API_KEY = os.environ.get("EMBEDDING_API_KEY", SILICONFLOW_API_KEY or DASHSCOPE_API_KEY)
-EMBEDDING_BASE_URL = os.environ.get("EMBEDDING_BASE_URL", SILICONFLOW_BASE_URL)
-EMBEDDING_MODEL = os.environ.get("EMBEDDING_MODEL", "BAAI/bge-m3")
 EMBEDDING_DIM = 1024
 EMBEDDING_MAX_TOKEN_SIZE = 8192
 EMBEDDING_BATCH_NUM = 16
 EMBEDDING_MAX_ASYNC = 8
 
-RERANK_API_KEY = os.environ.get("RERANK_API_KEY", SILICONFLOW_API_KEY or EMBEDDING_API_KEY)
-RERANK_BASE_URL = os.environ.get("RERANK_BASE_URL", SILICONFLOW_BASE_URL)
-RERANK_MODEL = os.environ.get("RERANK_MODEL", "BAAI/bge-reranker-v2-m3")
-
 
 def get_embedding_config() -> dict[str, str]:
-    """动态读取 Embedding 配置, 确保 load_env() 之后拿到最新环境变量."""
-    api_key = (
-        os.environ.get("EMBEDDING_API_KEY", "")
-        or os.environ.get("SILICONFLOW_API_KEY", "")
-        or os.environ.get("DASHSCOPE_API_KEY", "")
-        or EMBEDDING_API_KEY
-    )
-    base_url = (
-        os.environ.get("EMBEDDING_BASE_URL", "")
-        or os.environ.get("SILICONFLOW_BASE_URL", "")
-        or EMBEDDING_BASE_URL
-    )
-    model = os.environ.get("EMBEDDING_MODEL", "") or EMBEDDING_MODEL
+    """A service-specific credential wins. Shared credentials follow their endpoint."""
+    silicon_url = _endpoint("SILICONFLOW_BASE_URL", _SILICONFLOW_URL)
+    dash_url = _endpoint("DASHSCOPE_BASE_URL", _DASHSCOPE_URL)
+    silicon_key = clean_api_key(os.getenv("SILICONFLOW_API_KEY"))
+    dash_key = clean_api_key(os.getenv("DASHSCOPE_API_KEY"))
+    api_key = clean_api_key(os.getenv("EMBEDDING_API_KEY"))
+    default_url = dash_url if dash_key and not (silicon_key or api_key) else silicon_url
+    base_url = _endpoint("EMBEDDING_BASE_URL", default_url)
+    use_dash = base_url == dash_url and (base_url != silicon_url or not silicon_key)
+    if not api_key:
+        if use_dash:
+            api_key = dash_key
+        elif base_url == silicon_url:
+            api_key = silicon_key
+    model = os.getenv("EMBEDDING_MODEL") or (DASHSCOPE_EMBEDDING_MODEL if use_dash else "BAAI/bge-m3")
     return {"api_key": api_key, "base_url": base_url, "model": model}
 
 
 def get_rerank_config() -> dict[str, str]:
     """动态读取 Rerank 配置 (默认硅基流动 BAAI/bge-reranker-v2-m3)."""
-    api_key = (
-        os.environ.get("RERANK_API_KEY", "")
-        or os.environ.get("SILICONFLOW_API_KEY", "")
-        or os.environ.get("EMBEDDING_API_KEY", "")
-        or RERANK_API_KEY
-    )
-    base_url = (
-        os.environ.get("RERANK_BASE_URL", "")
-        or os.environ.get("SILICONFLOW_BASE_URL", "")
-        or RERANK_BASE_URL
-    )
-    model = os.environ.get("RERANK_MODEL", "") or RERANK_MODEL
+    silicon_url = _endpoint("SILICONFLOW_BASE_URL", _SILICONFLOW_URL)
+    base_url = _endpoint("RERANK_BASE_URL", silicon_url)
+    api_key = clean_api_key(os.getenv("RERANK_API_KEY"))
+    if not api_key and base_url == silicon_url:
+        api_key = clean_api_key(os.getenv("SILICONFLOW_API_KEY"))
+    model = os.getenv("RERANK_MODEL") or "BAAI/bge-reranker-v2-m3"
     return {"api_key": api_key, "base_url": base_url, "model": model}
+
+
+# Compatibility snapshots for callers importing constants. Runtime clients use the getters above.
+_embedding = get_embedding_config()
+EMBEDDING_API_KEY = _embedding["api_key"]
+EMBEDDING_BASE_URL = _embedding["base_url"]
+EMBEDDING_MODEL = _embedding["model"]
+_rerank = get_rerank_config()
+RERANK_API_KEY = _rerank["api_key"]
+RERANK_BASE_URL = _rerank["base_url"]
+RERANK_MODEL = _rerank["model"]

@@ -7,7 +7,7 @@ from time import perf_counter
 
 from finrolerag.query.contracts import entity_match_count
 from .reader import compose
-from .retrieval import NAMES, capabilities, search_text
+from .retrieval import NAMES, capabilities, filing_event, search_text
 
 
 async def run(library, question, corpus="auto", mode="local", previous="", document=""):
@@ -35,6 +35,7 @@ async def run(library, question, corpus="auto", mode="local", previous="", docum
         "mode": mode,
         "corpus": corpus,
         "sources": [],
+        "document": "",
         "paragraphs": [],
         "options": [],
         "notice": "",
@@ -49,7 +50,7 @@ async def run(library, question, corpus="auto", mode="local", previous="", docum
         }
 
     yield step("route", "解析问题", "running")
-    name, effective, parsed = library.resolve(question, corpus, previous)
+    name, effective, parsed = library.resolve(question, corpus, previous, document)
     result.update(corpus=name or corpus, effective=effective)
     yield step(
         "route",
@@ -68,7 +69,12 @@ async def run(library, question, corpus="auto", mode="local", previous="", docum
         yield finish()
         return
     book = library.books[name]
-    scope = await asyncio.to_thread(book.scope, effective, parsed, document)
+    event = (
+        filing_event(question, include_role=False)
+        if previous and document and name == "filings" else None
+    )
+    scope = await asyncio.to_thread(book.scope, effective, parsed, document, event)
+    result["document"] = scope.document
     pool = scope.indices
     yield step(
         "scope",

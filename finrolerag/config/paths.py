@@ -82,6 +82,8 @@ def load_env(env_file: Path | None = None) -> None:
                 continue
             key, _, val = line.partition("=")
             key, val = key.strip(), val.strip()
+            if len(val) >= 2 and val[0] == val[-1] and val[0] in {"'", '"'}:
+                val = val[1:-1]
             if key and key not in os.environ:
                 os.environ[key] = val
     # 无论 .env 是否存在, 都配置代理绕过 (endpoint 有内置默认值)

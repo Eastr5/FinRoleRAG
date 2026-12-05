@@ -10,7 +10,7 @@ from typing import Any, Dict, List, Tuple
 
 import requests
 
-from finrolerag.config.llm import get_rerank_config
+from finrolerag.config.llm import clean_api_key, get_rerank_config
 from finrolerag.prompts.reranker import RERANK_PROMPT
 
 _RERANK_SESSION = requests.Session()
@@ -41,8 +41,10 @@ def _call_siliconflow_rerank_sync(
 ) -> list[dict[str, Any]]:
     """同步调用硅基流动 / OpenAI-compatible `/rerank` 接口."""
     cfg = get_rerank_config()
-    eff_key = api_key or cfg["api_key"]
     eff_base = (base_url or cfg["base_url"]).rstrip("/")
+    eff_key = clean_api_key(api_key)
+    if not eff_key and eff_base == cfg["base_url"].rstrip("/"):
+        eff_key = cfg["api_key"]
     eff_model = model or cfg["model"]
 
     if not eff_key:

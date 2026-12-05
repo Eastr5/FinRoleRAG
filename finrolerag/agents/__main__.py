@@ -1,4 +1,4 @@
-"""CLI 入口: python -m finrolerag.agents [check|dry|apply] [args]
+"""CLI 入口: python -m finrolerag.agents [--mode MODE | --apply] [args]
 
 三种模式 (与源 extension_agent/run_agent.py 行为一致):
     check        — 只跑 verify + diversity_check (零 LLM 成本, 推荐)
@@ -9,16 +9,11 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
 import time
 
-from finrolerag.tracking.bootstrap import bootstrap_project_paths
-
-# 让 scripts/ 也能 import finrolerag
-bootstrap_project_paths(__file__, levels_up=3)
-
-from finrolerag.agents import list_agents  # noqa: E402
-from finrolerag.agents.pipeline import run_apply, run_check, run_dry  # noqa: E402
+from finrolerag.agents import list_agents
+from finrolerag.agents.pipeline import run_apply, run_check, run_dry
+from finrolerag.config.paths import load_env
 
 
 def main() -> int:
@@ -27,7 +22,7 @@ def main() -> int:
     )
     parser.add_argument(
         "--mode", choices=["check", "enhance_dry", "enhance_apply"],
-        default="check", help="check=只跑验证, enhance_dry=干跑 LLM, enhance_apply=实际调 LLM",
+        help="check=只跑验证（默认）, enhance_dry=干跑 LLM, enhance_apply=实际调 LLM",
     )
     parser.add_argument("--input-dir", default="data/mini_finrole_eval")
     parser.add_argument("--output-dir", default="data/mini_finrole_eval_enhanced")
@@ -41,6 +36,9 @@ def main() -> int:
     parser.add_argument("--apply", action="store_true",
                         help="enhance_apply 模式下实际调 LLM (与 --mode enhance_apply 等价)")
     args = parser.parse_args()
+    if args.apply and args.mode not in (None, "enhance_apply"):
+        parser.error("--apply 与 --mode check / enhance_dry 不能同时使用")
+    args.mode = args.mode or ("enhance_apply" if args.apply else "check")
 
     print("=" * 60)
     print("finrolerag.agents v0.1.0")
@@ -70,13 +68,15 @@ def main() -> int:
     elif args.mode == "enhance_dry":
         result = run_dry(payload)
     else:
+        load_env()
         result = run_apply(payload)
 
     elapsed = time.time() - t0
     print(f"\nDone in {elapsed:.1f}s, status={result.get('status')}")
-    print(f"Summary: {json.dumps(result.get('verify', {}).get('summary') or result.get('check', {}).get('verify', {}).get('summary') or result.get('summary'), ensure_ascii=False, default=str)}")
+    stage = result.get("enhance") or result.get("verify") or result
+    print(f"Summary: {json.dumps(stage.get('summary', stage.get('error')), ensure_ascii=False)}")
     return 0 if result.get("status") == "ok" else 1
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())

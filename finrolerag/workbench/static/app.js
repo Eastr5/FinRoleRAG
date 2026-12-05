@@ -11,10 +11,22 @@ const historyKey = 'finrolerag.workbench.v1';
 let catalog, current, follow, controller, docController, sourceTrigger;
 let sequence = 0;
 let history = [];
+function records(items) {
+  return Array.isArray(items) && items.every((x) => x && typeof x === 'object' && !Array.isArray(x));
+}
+
+function usableRun(run) {
+  const r = run?.result;
+  return typeof run?.id === 'string' && typeof run.question === 'string' && records(run.steps)
+    && records(r?.paragraphs) && r.paragraphs.every((p) => typeof p.text === 'string' && records(p.citations))
+    && records(r.sources) && r.sources.every((s) => typeof s.chunk_id === 'string' && typeof s.ref === 'string')
+    && records(r.options) && r.options.every((o) => typeof o.doc_id === 'string');
+}
+
 try {
   const saved = JSON.parse(localStorage.getItem(historyKey) || '[]');
   if (Array.isArray(saved))
-    history = saved.filter((r) => r && r.result && Array.isArray(r.steps)).slice(0, 12);
+    history = saved.filter(usableRun).slice(0, 12);
 } catch {
   /* Private browsing can disable local storage. */
 }
@@ -24,7 +36,7 @@ function navigation(open) {
   $('nav').inert = !open && matchMedia('(max-width:800px)').matches;
   $('scrim').hidden = !open;
   $('menu').setAttribute('aria-expanded', String(open));
-  if (!open && document.activeElement.closest('.rail') && matchMedia('(max-width:800px)').matches)
+  if (!open && document.activeElement?.closest('.rail') && matchMedia('(max-width:800px)').matches)
     $('menu').focus();
 }
 matchMedia('(max-width:800px)').addEventListener('change', () => navigation(false));
@@ -87,7 +99,9 @@ function save() {
 function setFollow(context) {
   follow = context;
   $('follow-context').hidden = !context;
-  $('follow-context').querySelector('span').textContent = context ? '追问 · ' + context.question : '';
+  $('follow-context').querySelector('span').textContent = context
+    ? ['追问', context.question, context.documentTitle].filter(Boolean).join(' · ')
+    : '';
 }
 
 function selectCorpus(value) {
@@ -95,6 +109,7 @@ function selectCorpus(value) {
   if (input) input.checked = true;
 }
 function controls(busy) {
+  $('submit').formNoValidate = busy;
   $('submit').innerHTML = busy
     ? '停止检索 <b aria-hidden="true">■</b>'
     : '开始检索 <b aria-hidden="true">↗</b>';
@@ -130,7 +145,7 @@ function renderFlow() {
   const recall = current.steps.find((s) => s.id === 'recall')?.details;
   const lanes = ['A', 'B'].map((channel) => {
     const selected = sources.filter((s) => s.channel === channel).length;
-    const count = recall?.[channel]?.length || 0;
+    const count = Array.isArray(recall?.[channel]) ? recall[channel].length : 0;
     const title = channel === 'A' ? '主体通道' : '全局通道';
     return (
       '<button class="lane lane-' +
@@ -172,10 +187,11 @@ function renderFlow() {
     '</div>';
 }
 
-function renderTrace() {
+function renderTrace(changedStep) {
   const steps = current?.steps || [];
-  renderFlow();
-  const opened = new Set(Array.from($('trace').querySelectorAll('details[open]'), (s) => s.dataset.key));
+  const trace = $('trace');
+  if (!changedStep) renderFlow();
+  const opened = new Set(Array.from(trace.querySelectorAll('details[open]'), (s) => s.dataset.key));
   $('duration').textContent = current?.result ? formatTime(current.result.elapsed_ms) : '';
   if (!steps.length) {
     $('trace').innerHTML = '<div class="empty">提交问题后可逐步查看工具调用和候选段落。</div>';
@@ -199,18 +215,16 @@ function renderTrace() {
       )
       .join('');
   }
-  $('trace').innerHTML = steps
+  const html = (changedStep ? [changedStep] : steps)
     .map((s) => {
-      const d = s.details,
+      const d = s.details || {},
         running = s.state === 'running';
       let view = '',
         small = '';
       if (s.id === 'route' && d.parsed) {
         const p = d.parsed;
         const chips = [
-          ...(p.stock_codes || []),
-          ...(p.companies || []),
-          ...(p.entities || []),
+          ...[p.stock_codes, p.companies, p.entities].filter(Array.isArray).flat(),
           p.date,
           p.language === 'en' ? '英语' : p.language === 'zh' ? '中文' : null,
         ].filter(Boolean);
@@ -220,14 +234,14 @@ function renderTrace() {
           '</p><div class="scope-chips">' +
           chips.map((x) => '<span>' + esc(x) + '</span>').join('') +
           '</div>';
-      } else if (s.id === 'scope' && d.total !== undefined) {
+      } else if (s.id === 'scope' && Number.isFinite(d.total)) {
         view =
           '<p>主体候选来自 ' +
-          d.documents +
+          esc(d.documents) +
           ' 份文档，全库可检索 ' +
           d.total.toLocaleString() +
           ' 段。</p>';
-      } else if (s.id === 'recall' && d.A) {
+      } else if (s.id === 'recall' && records(d.A) && records(d.B)) {
         small =
           '<span class="branches"><span class="branch">A 主体 ' +
           d.A.length +
@@ -256,7 +270,7 @@ function renderTrace() {
               );
             })
             .join('');
-      } else if (s.id === 'merge' && d.selected) {
+      } else if (s.id === 'merge' && records(d.selected)) {
         view =
           '<p>' +
           esc(d.ranking) +
@@ -275,7 +289,7 @@ function renderTrace() {
                 '</button>',
             )
             .join('');
-      } else if (s.id === 'answer' && d.citations) {
+      } else if (s.id === 'answer' && Array.isArray(d.citations)) {
         view = '<p>已核对的引用 ' + (d.citations.map(esc).join('、') || '0') + '</p>';
       }
       const trail = !running && view ? '<span class="arrow" aria-hidden="true">›</span>' : '';
@@ -303,9 +317,25 @@ function renderTrace() {
       );
     })
     .join('');
+  if (!changedStep) {
+    trace.innerHTML = html;
+    return;
+  }
+  const old = Array.from(trace.children).find((node) => node.dataset.key === changedStep.id);
+  if (old) {
+    const focused = old.contains(document.activeElement);
+    old.insertAdjacentHTML('afterend', html);
+    const updated = old.nextElementSibling;
+    old.remove();
+    if (focused) updated.querySelector('summary').focus({ preventScroll: true });
+  } else {
+    trace.querySelector('.empty')?.remove();
+    trace.insertAdjacentHTML('beforeend', html);
+  }
 }
 
 function formatTime(ms) {
+  if (!Number.isFinite(ms)) return '';
   return ms >= 1000 ? (ms / 1000).toFixed(1) + ' s' : ms + ' ms';
 }
 
@@ -396,11 +426,13 @@ function renderResult() {
     (r.status === 'clarify' ? '补充问题' : '继续追问') +
     ' ↗</button></div></article>';
   $('follow').onclick = () => {
+    const doc = r.document ?? current.document ?? '';
     setFollow({
       question: current.question,
       effective: r.effective,
       corpus: r.corpus,
-      document: current.document || '',
+      document: doc,
+      documentTitle: doc ? '当前公告 · ' + (r.sources.find((s) => s.doc_id === doc)?.title || doc) : '',
     });
     if (r.corpus !== 'auto') selectCorpus(r.corpus);
     $('question').value = '';
@@ -491,12 +523,13 @@ async function submitQuestion(question, settings = {}) {
         const index = current.steps.findIndex((s) => s.id === e.id);
         if (index < 0) current.steps.push(e);
         else current.steps[index] = e;
-        renderTrace();
+        renderTrace(e);
       } else if (e.type === 'result') {
         ended = true;
         current.result = e.result;
         renderResult();
-        renderTrace();
+        renderFlow();
+        $('duration').textContent = formatTime(e.result.elapsed_ms);
         save();
       } else if (e.type === 'error') throw Error(e.message);
     }
@@ -518,10 +551,10 @@ async function submitQuestion(question, settings = {}) {
       if (s.state === 'running') {
         s.state = 'stopped';
         s.summary = '已中断';
+        renderTrace(s);
       }
     }
     renderResult();
-    renderTrace();
   } finally {
     if (seq === sequence) {
       controller = null;
@@ -545,17 +578,23 @@ $('question').onkeydown = (e) => {
   }
 };
 
-async function showSource(id, quote = '') {
+async function showSource(id, quote = '', documentId = '') {
   const corpus = current?.result?.corpus || namesFromTrace();
   if (!corpus) return;
   docController?.abort();
   docController = new AbortController();
   const req = docController;
-  sourceTrigger = document.activeElement;
   const dlg = $('inspector');
-  $('source-permalink').href = SourceReader.url(corpus, id, quote);
-  if (!dlg.open) dlg.showModal();
-  await SourceReader.load($('doc-content'), corpus, id, quote, '', req.signal);
+  $('source-permalink').href = SourceReader.url(corpus, id, quote, documentId);
+  if (!dlg.open) {
+    sourceTrigger = document.activeElement;
+    dlg.showModal();
+  }
+  const content = $('doc-content');
+  await SourceReader.load(content, corpus, id, quote, documentId, req.signal,
+    (selected) => showSource(id, quote, selected));
+  if (documentId && !req.signal.aborted)
+    content.querySelector('.origin-choices [aria-current="page"]')?.focus({ preventScroll: true });
 }
 function namesFromTrace() {
   const title = current?.steps.find((s) => s.id === 'route')?.summary;

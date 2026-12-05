@@ -18,12 +18,15 @@ import os
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
+from requests import HTTPError
+
 from finrolerag.config.llm import (
     MODEL_TO_PROVIDER,
-    P7_CHAT_MODELS,
     YY_CHAT_MODELS,
+    clean_api_key,
     get_llm_config,
     get_model_extra_params,
+    is_no_auth_endpoint,
 )
 from finrolerag.llm.rpm_limiter import acquire_rpm_slot
 
@@ -37,23 +40,13 @@ _LLM_EXECUTOR = ThreadPoolExecutor(max_workers=_EXECUTOR_WORKERS, thread_name_pr
 _FALLBACK_ORDER: dict[str, list[str]] = {
     "yy": list(YY_CHAT_MODELS.keys()),
     "p7": ["p7_glm51", "p7_gemma4", "p7_qwen35"],
-    "deepseek": ["deepseek-chat"],  # 单模型, 无同供应商回退
     "xiaomi": ["mimo-v2.5-pro"],    # 单模型, 无同供应商回退
 }
 
 
 def _is_missing_api_key(api_key: str | None, base_url: str = "") -> bool:
     """判断 API Key 是否缺失. 对于本机或环境变量声明的免鉴权网关, 不视为缺失."""
-    normalized = (api_key or "").strip()
-    extra_hosts = {
-        h.strip() for h in os.environ.get("LLM_NO_AUTH_HOSTS", "").split(",") if h.strip()
-    }
-    no_auth_hosts = {"localhost", "127.0.0.1"} | extra_hosts
-    if base_url:
-        for host in no_auth_hosts:
-            if host in base_url:
-                return False
-    return normalized in {"", "your_llm_api_key_here"}
+    return not clean_api_key(api_key) and not is_no_auth_endpoint(base_url)
 
 
 async def call_llm_completion(
@@ -71,8 +64,8 @@ async def call_llm_completion(
     import requests as _requests
 
     headers: dict[str, str] = {"Content-Type": "application/json"}
-    if api_key and api_key.strip():
-        headers["Authorization"] = f"Bearer {api_key.strip()}"
+    if key := clean_api_key(api_key):
+        headers["Authorization"] = f"Bearer {key}"
 
     payload: dict[str, Any] = {
         "model": model,
@@ -82,7 +75,7 @@ async def call_llm_completion(
     }
     payload.update(get_model_extra_params(model))  # 供应商特定参数 (如 MiMo 关闭推理)
 
-    url = f"{base_url}/chat/completions"
+    url = f"{base_url.rstrip('/')}/chat/completions"
 
     # RPM 限速: 预约时间槽, sleep 到时刻后发请求 (RPM=0 时 no-op)
     await acquire_rpm_slot(model)
@@ -109,8 +102,8 @@ async def call_llm_stream(
     import requests as _requests
 
     headers: dict[str, str] = {"Content-Type": "application/json"}
-    if api_key and api_key.strip():
-        headers["Authorization"] = f"Bearer {api_key.strip()}"
+    if key := clean_api_key(api_key):
+        headers["Authorization"] = f"Bearer {key}"
 
     payload: dict[str, Any] = {
         "model": model,
@@ -126,7 +119,7 @@ async def call_llm_stream(
     def _sync_stream() -> str:
         full_content = ""
         with _requests.post(
-            f"{base_url}/chat/completions",
+            f"{base_url.rstrip('/')}/chat/completions",
             headers=headers,
             json=payload,
             timeout=60,
@@ -173,7 +166,7 @@ async def call_llm_with_retry(
     """
     last_error: Exception | None = None
 
-    provider = MODEL_TO_PROVIDER.get(preferred_model, "yy")
+    provider = MODEL_TO_PROVIDER.get(preferred_model, "")
     fallback_models = _FALLBACK_ORDER.get(provider, []) if allow_fallback else []
     models_to_try = [preferred_model] + [m for m in fallback_models if m != preferred_model]
 
@@ -183,10 +176,7 @@ async def call_llm_with_retry(
         model_api_key = cfg["api_key"]
 
         if _is_missing_api_key(model_api_key, model_base_url):
-            last_error = RuntimeError(
-                f"Missing API key for model '{model_name}'. "
-                f"Set YY_API_KEY or LLM_API_KEY for yy_* models, and P7_API_KEY for p7_* models."
-            )
+            last_error = RuntimeError(f"Missing API key for model '{model_name}'")
             print(f"    [WARN] {model_name} skipped: missing API key")
             continue
 
@@ -202,8 +192,13 @@ async def call_llm_with_retry(
                 await asyncio.sleep(retry_delay)
             except Exception as exc:  # noqa: BLE001
                 last_error = exc
+                status = exc.response.status_code if isinstance(exc, HTTPError) and exc.response is not None else None
+                if status in (401, 402, 403):
+                    raise RuntimeError(f"LLM request rejected for {model_name} (HTTP {status})") from exc
+                if status is not None and 400 <= status < 500 and status not in (408, 409, 425, 429):
+                    break
                 # 429 Rate Limit: 额外退避 10s, 避免重试风暴
-                is_rate_limited = "429" in str(exc)
+                is_rate_limited = status == 429 or (status is None and "429" in str(exc))
                 wait = retry_delay * (2 ** attempt)
                 if is_rate_limited:
                     wait += 10.0

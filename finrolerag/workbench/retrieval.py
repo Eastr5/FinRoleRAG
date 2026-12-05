@@ -10,15 +10,16 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 from threading import Lock
-from urllib.parse import urlsplit
 
 import numpy as np
 
 from finrolerag.config.llm import (
     LLM_MODEL_NAME,
+    clean_api_key,
     get_embedding_config,
     get_llm_config,
     get_rerank_config,
+    is_no_auth_endpoint,
 )
 from finrolerag.eval.semantic import get_embeddings_batch
 from finrolerag.query.channels import merge_channels
@@ -47,6 +48,16 @@ CONTRACT_TERMS = re.compile(
     re.IGNORECASE,
 )
 BROWSE = re.compile(r"有哪些|列出|列举|汇总|对比|各期|历次|概览")
+FILING_EVENT = re.compile(r"解除.{0,8}?质押|解押|解质|质押|回购|冻结|增持|减持")
+SAME_DAY = re.compile(r"同一?天|同日|当天|当日")
+
+
+def filing_event(text, *, include_role=True):
+    match = FILING_EVENT.search(text)
+    if not match:
+        return "质押" if include_role and "质权" in text else ""
+    event = match.group()
+    return "解除质押" if event.startswith("解") else event
 
 
 def search_text(question):
@@ -59,17 +70,13 @@ def search_text(question):
 
 
 def configured(cfg: dict) -> bool:
-    key = cfg["api_key"].strip()
-    return bool(cfg["base_url"] and key and not key.lower().startswith("your_"))
+    return bool(cfg["base_url"] and clean_api_key(cfg["api_key"]))
 
 
 def capabilities():
     model = os.environ.get("LLM_MODEL_NAME") or LLM_MODEL_NAME
     reader = get_llm_config(model)
-    no_auth_hosts = {"localhost", "127.0.0.1"} | {
-        host.strip() for host in os.environ.get("LLM_NO_AUTH_HOSTS", "").split(",") if host.strip()
-    }
-    local_reader = urlsplit(reader["base_url"]).hostname in no_auth_hosts
+    local_reader = is_no_auth_endpoint(reader["base_url"])
     reranker, embedding = get_rerank_config(), get_embedding_config()
     return {
         "reader": model if configured(reader) or local_reader else None,
@@ -84,6 +91,7 @@ class Scope:
     options: list[dict] = field(default_factory=list)
     status: str = "ready"
     notice: str = ""
+    document: str = ""
 
 
 class Corpus:
@@ -170,7 +178,7 @@ class Corpus:
             for doc in sorted(docs, reverse=True)
         ]
 
-    def scope(self, question, parsed, document):
+    def scope(self, question, parsed, document, followup_event=None):
         if not self.catalog:
             targets = {e.lower() for e in parsed["entities"]}
             if not targets and not CONTRACT_TERMS.search(question):
@@ -214,31 +222,26 @@ class Corpus:
                     status="insufficient", notice="库中没有找到指定披露日期的公告。请核对日期。"
                 )
         options = self.filing_options(indices)
+        # A follow-up about a role (e.g. 质权人) can concern either a pledge or its release.
+        if followup_event == "" and any(o["doc_id"] == document for o in options):
+            return Scope(indices=list(self.docs[document]), document=document)
+        intent = followup_event or filing_event(question)
+        if intent and (not browse or (document and followup_event)):
+            matches = [o for o in options if filing_event(o["label"]) == intent]
+            if matches:
+                options = matches
+                ids = {o["doc_id"] for o in matches}
+                indices = [i for i in indices if self.rows[i]["doc_id"] in ids]
+            elif document and followup_event:
+                return Scope(status="insufficient", notice=f"当前范围内没有找到{intent}公告。")
         if document and any(o["doc_id"] == document for o in options):
-            return Scope(indices=list(self.docs[document]))
+            return Scope(indices=list(self.docs[document]), document=document)
         if len(options) > 1 and not browse:
-            intent = re.search(r"质押|质权|解押|解质|回购|冻结", question)
-            if intent:
-                category = "质押" if re.search(r"质押|质权|解押|解质", question) else intent.group()
-                release = bool(re.search(r"解除|解押|解质", question))
-                matches = [
-                    o
-                    for o in options
-                    if category in o["label"]
-                    and (
-                        category != "质押"
-                        or bool(re.search(r"解除|解押|解质", o["label"])) == release
-                    )
-                ]
-                if matches:
-                    options = matches
-                    ids = {o["doc_id"] for o in options}
-                    indices = [i for i in indices if self.rows[i]["doc_id"] in ids]
-            if len(options) > 1:
-                return Scope(
-                    indices, options, "clarify", "找到了多份公告。请选择本次要核对的披露文件。"
-                )
-        return Scope(indices=indices)
+            return Scope(
+                indices, options, "clarify", "找到了多份公告。请选择本次要核对的披露文件。"
+            )
+        active = options[0]["doc_id"] if document and len(options) == 1 else ""
+        return Scope(indices=indices, document=active)
 
     def candidates(self, question, parsed, pool, vec):
         if self.catalog:
@@ -322,17 +325,32 @@ class Library:
             return "contracts"
         return None
 
-    def resolve(self, question, requested, previous):
+    def resolve(self, question, requested, previous, document=""):
         old_route = self.route(previous) if previous else None
         name = requested if requested in NAMES else (self.route(question) or old_route)
+        if (
+            requested not in NAMES
+            and old_route == "filings"
+            and document in self.books["filings"].docs
+            and SAME_DAY.search(question)
+            and filing_event(question)
+            and "合同" not in question
+        ):
+            name = "filings"
         if not name:
             return None, question, {}
         prior = previous if old_route in (name, None) else ""
         if name == "filings":
-            catalog = self.books[name].catalog
+            book = self.books[name]
+            catalog = book.catalog
             parsed = catalog.parse(question)
             if prior:
                 old = catalog.parse(prior)
+                if document in book.docs and SAME_DAY.search(question):
+                    anchor_date = book.rows[book.docs[document][0]]["metadata"]["announce_date"]
+                    if not parsed["date"]:
+                        question = f"{question}（{anchor_date}）"
+                        parsed = catalog.parse(question)
                 only_date = parsed["date"] and re.fullmatch(
                     r"[\s\d年月日./，。？?那一份的号-]+", question
                 )
@@ -347,8 +365,9 @@ class Library:
                     context = old["stock_codes"][:]
                     if old["date"] and not parsed["date"]:
                         context.append(old["date"])
-                    if not re.search(r"解除质押|质押|回购|冻结|增持|减持", question):
-                        context.extend(re.findall(r"解除质押|质押|回购|冻结|增持|减持", prior)[:1])
+                    prior_event = filing_event(prior)
+                    if prior_event and not filing_event(question):
+                        context.append(prior_event)
                     if context:
                         question = f"{question}（{' '.join(context)}）"
                 parsed = catalog.parse(question)

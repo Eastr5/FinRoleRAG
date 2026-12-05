@@ -14,9 +14,12 @@ Pipeline 编排: runner.py.
 from __future__ import annotations
 
 import asyncio
+import inspect
 import re
 import time
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from statistics import mean
 from typing import Any
 
 from finrolerag.methods.registry import get_method, resolve_method_set
@@ -289,55 +292,62 @@ async def run_methods(
     return all_results
 
 
-def score_results(
+def _method_report(method, rows, scorer_name):
+    metrics = defaultdict(list)
+    breakdowns = {field: defaultdict(list) for field in ("subtype", "source_dataset", "question_type")}
+    for row in rows:
+        scores = row["scores"]
+        for key, value in scores.items():
+            if isinstance(value, (int, float)):
+                metrics[key].append(value)
+        if "f1" in scores:
+            for field, groups in breakdowns.items():
+                groups[row.get(field, "unknown")].append(scores["f1"])
+
+    report = {"method": method, "total_questions": len(rows), "results": rows}
+    if scorer_name == "char_f1" or "f1" in metrics:
+        for field, output in (("subtype", "subtype_f1"), ("source_dataset", "source_f1"),
+                              ("question_type", "question_type_f1")):
+            report[output] = {group: mean(values) for group, values in breakdowns[field].items()}
+    if not rows and scorer_name == "char_f1":
+        report.update(avg_f1=0.0, avg_em=0.0, avg_recall=0.0, avg_precision=0.0)
+    report.update({f"avg_{key}": mean(values) for key, values in metrics.items()})
+    return report
+
+
+async def score_results_async(
     results: list[dict[str, Any]], scorer_name: str = "char_f1"
 ) -> dict[str, Any]:
-    """
-    对一组结果做评分 (按 method 分组).
-
-    Returns:
-        dict 含 method/total_questions/avg_f1/avg_em/.../results
-    """
+    """Score each row against its reference, grouping mixed-method inputs by method."""
     from finrolerag.eval import get_scorer
 
     scorer = get_scorer(scorer_name)
-    scored: list[dict[str, Any]] = []
-    by_subtype: dict[str, list[float]] = defaultdict(list)
-    by_source: dict[str, list[float]] = defaultdict(list)
-    by_question_type: dict[str, list[float]] = defaultdict(list)
-
+    row_scores = []
     for item in results:
-        scores = scorer(item.get("answer", ""), item.get("gold_answer", ""))
-        item["scores"] = scores
-        scored.append(item)
-        by_subtype[item.get("subtype", "unknown")].append(scores.get("f1", 0.0))
-        by_source[item.get("source_dataset", "unknown")].append(scores.get("f1", 0.0))
-        by_question_type[item.get("question_type", "unknown")].append(
-            scores.get("f1", 0.0)
+        scores = scorer(
+            item.get("answer", ""), item.get("gold_answer", item.get("golden_answer", "")),
+            question=item.get("question"), context=item.get("context"),
         )
+        row_scores.append(await scores if inspect.isawaitable(scores) else scores)
 
-    f1s = [item["scores"].get("f1", 0.0) for item in scored]
-    ems = [item["scores"].get("em", 0.0) for item in scored]
-    recalls = [item["scores"].get("recall", 0.0) for item in scored]
-    precisions = [item["scores"].get("precision", 0.0) for item in scored]
+    groups = defaultdict(list)
+    for item, scores in zip(results, row_scores):
+        item["scores"] = scores
+        groups[item.get("method", "unknown")].append(item)
+    if len(groups) <= 1:
+        return _method_report(next(iter(groups), "unknown"), results, scorer_name)
+    by_method = {method: _method_report(method, rows, scorer_name) for method, rows in groups.items()}
+    return {"total_questions": len(results), "by_method": by_method, "results": results}
 
-    method_label = results[0].get("method", "unknown") if results else "unknown"
-    return {
-        "method": method_label,
-        "total_questions": len(scored),
-        "avg_f1": sum(f1s) / len(f1s) if f1s else 0.0,
-        "avg_em": sum(ems) / len(ems) if ems else 0.0,
-        "avg_recall": sum(recalls) / len(recalls) if recalls else 0.0,
-        "avg_precision": sum(precisions) / len(precisions) if precisions else 0.0,
-        "subtype_f1": {
-            k: sum(v) / len(v) for k, v in by_subtype.items() if v
-        },
-        "source_f1": {k: sum(v) / len(v) for k, v in by_source.items() if v},
-        "question_type_f1": {
-            k: sum(v) / len(v) for k, v in by_question_type.items() if v
-        },
-        "results": scored,
-    }
+
+def score_results(results: list[dict[str, Any]], scorer_name: str = "char_f1") -> dict[str, Any]:
+    """Return the single-method report or a by_method mapping. Async callers can await score_results_async."""
+    try:
+        asyncio.get_running_loop()
+    except RuntimeError:
+        return asyncio.run(score_results_async(results, scorer_name))
+    with ThreadPoolExecutor(max_workers=1) as worker:
+        return worker.submit(asyncio.run, score_results_async(results, scorer_name)).result()
 
 
 __all__ = [
@@ -345,5 +355,6 @@ __all__ = [
     "run_method",
     "run_methods",
     "score_results",
+    "score_results_async",
     "load_all_datasets",
 ]

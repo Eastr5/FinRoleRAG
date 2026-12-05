@@ -18,6 +18,7 @@ import os
 import re
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any, Dict, List
 
 from finrolerag.config.agents import (
@@ -25,6 +26,8 @@ from finrolerag.config.agents import (
     CN_COMPANY_RE,
     EN_ROLES,
 )
+
+from finrolerag.tracking.cache import write_json
 
 from .base import Agent
 from .registry import register_agent
@@ -190,9 +193,7 @@ class DiversityCheckAgent:
             print(f"[AGENT/diversity] {fn}: low_div={len(dr.low_diversity_domains)}, "
                   f"tpl_overuse={len(dr.template_overuse)}, "
                   f"ent_overuse={len(dr.entity_overuse)}")
-        os.makedirs(os.path.dirname(diversity_out), exist_ok=True)
-        with open(diversity_out, "w", encoding="utf-8") as f_out:
-            json.dump(diversity_reports, f_out, ensure_ascii=False, indent=2)
+        write_json(Path(diversity_out), diversity_reports)
         return {
             "status": "ok",
             "summary": {

@@ -94,6 +94,51 @@ def test_agent_clarifies_and_uses_selected_document_or_followup(library):
     assert not execute(library, "火星天气", corpus="contracts")[-1]["result"]["paragraphs"]
 
 
+@pytest.mark.parametrize("previous", ["浪莎股份的质权银行是哪家？", "浪莎股份2018年10月11日的质押公告"])
+def test_selected_filing_can_switch_event_then_keep_the_new_document(library, previous):
+    pledge = "SH600137_2018-10-11_1205490941"
+    release = "SH600137_2018-10-11_1205490940"
+    switched = execute(
+        library, "同一天解除质押的是多少股？", previous=previous, document=pledge
+    )[-1]["result"]
+    assert switched["corpus"] == "filings"
+    assert switched["document"] == release
+    assert "12000000股" in switched["paragraphs"][0]["text"]
+    continued = execute(
+        library, "这份公告的质权银行是哪家？", previous=switched["effective"], document=release
+    )[-1]["result"]
+    assert continued["document"] == release
+    assert {s["doc_id"] for s in continued["sources"] if s["channel"] == "A"} == {release}
+    absent = execute(library, "同日回购公告涉及多少股？", previous=previous, document=pledge)[-1]["result"]
+    assert absent["status"] == "insufficient" and not absent["paragraphs"]
+
+
+def test_explicit_event_precedes_document_in_direct_queries(library):
+    result = execute(
+        library, "浪莎股份2018年10月11日的解除质押公告涉及多少股？",
+        document="SH600137_2018-10-11_1205490941",
+    )[-1]["result"]
+    assert result["document"] == "SH600137_2018-10-11_1205490940"
+    assert "12000000股" in result["paragraphs"][0]["text"]
+
+
+def test_claim_limit_validates_every_displayed_citation(monkeypatch):
+    sentences = [f"第{i}条约定了借款人的还款义务。" for i in range(1, 10)]
+    sources = [{"ref": "E1", "title": "借款合同", "date": "", "text": "".join(sentences)}]
+    claims = [{"text": s, "quote": s, "ref": "E1"} for s in sentences]
+
+    async def answer(*args, **kwargs):
+        return json.dumps({"claims": claims})
+
+    monkeypatch.setattr(reader, "call_llm_with_retry", answer)
+    paragraphs, method, notice = asyncio.run(reader.compose("还款义务有哪些？", sources, {"E1"}, "model"))
+    assert [p["text"] for p in paragraphs] == sentences[:8]
+    assert method == "model" and not notice
+    claims[7]["quote"] = "不在原文中"
+    _, method, notice = asyncio.run(reader.compose("还款义务有哪些？", sources, {"E1"}, "model"))
+    assert method == "原文摘录" and "引用" in notice
+
+
 def test_contract_partial_party_matches_are_visible_but_do_not_answer(library):
     result = execute(library, "Zebra Bank 向丁公司发放贷款的保证人是谁？")[-1]["result"]
     assert result["status"] == "insufficient" and result["sources"]

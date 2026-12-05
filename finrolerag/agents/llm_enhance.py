@@ -14,6 +14,7 @@ import os
 import re
 from collections import Counter
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 from finrolerag.llm.client import call_llm_with_retry
@@ -23,6 +24,7 @@ from finrolerag.prompts.llm_enhance import (
     REPHRASE_NATURAL_PROMPT,
 )
 from finrolerag.config.agents import TEMPLATE_PATTERN
+from finrolerag.tracking.cache import write_json
 
 from .base import Agent
 from .registry import register_agent
@@ -176,8 +178,7 @@ async def _rewrite_one(task: EnhanceTask, dry_run: bool, model: str) -> EnhanceT
     if dry_run:
         return task  # status 仍为 pending
     try:
-        resp = await asyncio.to_thread(
-            call_llm_with_retry,
+        resp = await call_llm_with_retry(
             task.prompt,
             temperature=0.4,
             preferred_model=model,
@@ -284,6 +285,7 @@ class LLMEnhanceAgent:
                 merged_diversity[k].extend(fn_report.get(k, []))
 
         all_results: Dict[str, Any] = {}
+        datasets = {}
         for fn in sorted(os.listdir(input_dir)):
             if not fn.endswith(".json") or "schema" in fn:
                 continue
@@ -329,14 +331,9 @@ class LLMEnhanceAgent:
                 continue
 
             # 实际执行
-            if not tasks:
-                continue
-            asyncio.run(_rewrite_batch(tasks, dry_run=False, model=model, concurrency=concurrency))
-            new_data, _ = merge_rewrites(data, tasks)
-            os.makedirs(output_dir, exist_ok=True)
-            out_path = os.path.join(output_dir, fn)
-            with open(out_path, "w", encoding="utf-8") as f_out:
-                json.dump(new_data, f_out, ensure_ascii=False, indent=2)
+            if tasks:
+                asyncio.run(_rewrite_batch(tasks, dry_run=False, model=model, concurrency=concurrency))
+            datasets[fn], _ = merge_rewrites(data, tasks)
             all_results[fn] = {
                 "total": len(tasks),
                 "rewritten": sum(1 for t in tasks if t.status == "rewritten"),
@@ -351,15 +348,19 @@ class LLMEnhanceAgent:
                   f"rewritten={all_results[fn]['rewritten']}/{all_results[fn]['total']}, "
                   f"failed={all_results[fn]['failed']}")
 
-        os.makedirs(os.path.dirname(enhance_report_path), exist_ok=True)
-        with open(enhance_report_path, "w", encoding="utf-8") as f:
-            json.dump(all_results, f, ensure_ascii=False, indent=2)
+        write_json(Path(enhance_report_path), all_results)
+        failed = sum(r.get("failed", 0) for r in all_results.values())
+        if not failed:
+            for filename, questions in datasets.items():
+                write_json(Path(output_dir) / filename, questions)
 
         return {
-            "status": "ok",
+            "status": "failed" if failed else "ok",
             "mode": "apply" if apply else "dry_run",
             "summary": {
                 "files": len(all_results),
+                "failed": failed,
+                "rewritten": sum(r.get("rewritten", 0) for r in all_results.values()),
                 "total_candidates": sum(r.get("total_candidates", r.get("total", 0)) for r in all_results.values()),
             },
             "output": enhance_report_path,

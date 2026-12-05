@@ -1,12 +1,13 @@
 """
 Scorer Protocol — 评分器抽象.
 
-任何 Scorer 只需实现 `__call__(answer, golden, **kwargs) -> dict[str, float]`.
+评分器可以同步或异步返回指标和标签。
 """
 
 from __future__ import annotations
 
-from typing import Protocol, runtime_checkable
+from collections.abc import Awaitable
+from typing import Any, Protocol, runtime_checkable
 
 
 @runtime_checkable
@@ -22,8 +23,8 @@ class Scorer(Protocol):
         *,
         question: str | None = None,
         context: str | None = None,
-    ) -> dict[str, float]:
-        """Return a flat dict of metric -> float (>=0, ideally <=1)."""
+    ) -> dict[str, Any] | Awaitable[dict[str, Any]]:
+        """Return numeric metrics and optional labels, directly or asynchronously."""
         ...
 
 
