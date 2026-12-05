@@ -37,12 +37,14 @@ from finrolerag.query.filings import FilingCatalog, without_query_dates
 from finrolerag.query.hybrid_store import HybridChunkStore, detect_query_language
 from finrolerag.query.reranker import siliconflow_rerank
 
+from .sources import origin, source_label
+
 NAMES = {"filings": "上市公告", "contracts": "合同条款"}
 FILING_TERMS = re.compile(r"公告|披露|股票代码|回购|轮候冻结|股东|上市公司|股票|股权质押")
 CONTRACT_TERMS = re.compile(
     r"合同|条款|担保|贷款|债权|债务|出租|承租|租赁|受托|违约|保证|保理|追偿|代偿|保密|信用证|质押|出质|"
     r"\b(?:contract|clause|loan|borrower|lender|guarant\w*|lease|assign\w*|obligation|agreement|confidential\w*|nda|indemn\w*)\b",
-    re.I,
+    re.IGNORECASE,
 )
 BROWSE = re.compile(r"有哪些|列出|列举|汇总|对比|各期|历次|概览")
 
@@ -87,6 +89,7 @@ class Scope:
 class Corpus:
     def __init__(self, name: str, path: Path, cache: Path):
         self.name, self.cache = name, cache
+        self.data = path.resolve().parents[1]
         self.rows = json.loads(path.read_text(encoding="utf-8"))["chunks"]
         self.by_id = {c["chunk_id"]: i for i, c in enumerate(self.rows)}
         self.docs = defaultdict(list)
@@ -139,18 +142,21 @@ class Corpus:
             "date": m.get("announce_date", ""),
             "stock": m.get("stock_code", ""),
             "kind": m.get("event_category") or m.get("domain", ""),
+            "source_label": source_label(m),
             "section": m.get("chunk_index", self.positions[i]) + 1,
             "total": m.get("total_chunks", len(self.docs[m["doc_id"]])),
         }
 
-    def document(self, chunk_id):
+    def document(self, chunk_id, document=None):
         i = self.by_id[chunk_id]
         source = self.source(i)
+        parts = [self.source(j) for j in self.docs[source["doc_id"]]]
         return {
             "title": source["title"],
             "doc_id": source["doc_id"],
             "selected": chunk_id,
-            "parts": [self.source(j) for j in self.docs[source["doc_id"]]],
+            "parts": parts,
+            "origin": origin(self.data, self.rows[i], parts, document),
         }
 
     def filing_options(self, pool):
@@ -331,7 +337,7 @@ class Library:
                     r"[\s\d年月日./，。？?那一份的号-]+", question
                 )
                 only_issuer = question.strip(" 。？?") in parsed["companies"] or re.fullmatch(
-                    r"(?:SH|SZ|BJ)?\d{6}(?:\.(?:SH|SZ|BJ))?", question, re.I
+                    r"(?:SH|SZ|BJ)?\d{6}(?:\.(?:SH|SZ|BJ))?", question, re.IGNORECASE
                 )
                 if only_date:
                     question = f"{without_query_dates(prior)}（{parsed['date']}）"

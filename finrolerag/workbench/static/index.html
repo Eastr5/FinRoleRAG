@@ -7,6 +7,7 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/assets/style.css">
   <title>金融检索工作台 · FinRoleRAG</title>
+  <script defer src="/assets/source.js"></script>
   <script defer src="/assets/app.js"></script>
 </head>
 <body>
@@ -54,7 +55,7 @@
     </main>
   </div>
   <dialog id="inspector" aria-labelledby="doc-title"><div class="drawer">
-    <div class="drawer-head"><strong>证据原文</strong><button id="close-source" class="icon-button" aria-label="关闭原文">×</button></div>
+    <div class="drawer-head"><strong>来源原文</strong><a id="source-permalink" class="origin-link" href="/" target="_blank" rel="noopener">独立阅读 ↗</a><button id="close-source" class="icon-button" aria-label="关闭原文">×</button></div>
     <div id="doc-content"></div>
   </div></dialog>
 </body>

@@ -14,8 +14,10 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
 
 from finrolerag.config.paths import PROJECT_ROOT, load_env
+
 from .engine import run
 from .retrieval import Library, capabilities
+from .sources import UnknownSourceDocument
 
 STATIC = Path(__file__).with_name("static")
 EXAMPLES = [
@@ -30,7 +32,7 @@ EXAMPLES = [
         "question": "中电兴发2018年9月18日的回购公告中，回购股数和支付总金额是多少？",
     },
     {
-        "title": "委托贷款 · 风险归属",
+        "title": "委托贷款 · 三方关系",
         "corpus": "contracts",
         "question": "丁公司委托中行银行向庚公司发放贷款，条款如何描述三方的委托关系？",
     },
@@ -81,12 +83,24 @@ def create_app(data_dir: Path | None = None, cache_dir: Path | None = None):
             "examples": EXAMPLES,
         }
 
-    @app.get("/api/sources/{corpus}/{chunk_id}")
-    def source(corpus: str, chunk_id: str):
+    def lookup(corpus: str, chunk_id: str):
         book = app.state.library.books.get(corpus)
         if not book or chunk_id not in book.by_id:
             raise HTTPException(404, "未找到该证据段")
-        return book.document(chunk_id)
+        return book
+
+    @app.get("/sources/{corpus}/{chunk_id}")
+    def source_page(corpus: str, chunk_id: str):
+        lookup(corpus, chunk_id)
+        return FileResponse(STATIC / "source.html")
+
+    @app.get("/api/sources/{corpus}/{chunk_id}")
+    def source(corpus: str, chunk_id: str, document: str | None = None):
+        book = lookup(corpus, chunk_id)
+        try:
+            return book.document(chunk_id, document)
+        except UnknownSourceDocument as exc:
+            raise HTTPException(404, "未找到与片段匹配的来源文件") from exc
 
     @app.post("/api/query")
     async def query(payload: Query):

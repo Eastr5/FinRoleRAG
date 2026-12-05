@@ -597,6 +597,8 @@ textarea::placeholder {
   padding: 10px 3px;
   border-bottom: 1px solid var(--line);
   transition: background 0.14s;
+  color: var(--ink);
+  text-decoration: none;
 }
 .source-row:hover {
   background: #edf3e8;
@@ -629,7 +631,11 @@ textarea::placeholder {
   overflow-wrap: anywhere;
 }
 .go {
-  color: #5d7c65;
+  color: var(--green);
+  font-size: 12px;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .trace-step {
   position: relative;
@@ -799,30 +805,129 @@ dialog[open] {
   color: var(--muted);
   overflow-wrap: anywhere;
 }
-.doc-part {
-  padding: 12px 13px;
-  border-left: 2px solid var(--line);
-  margin: 14px 0;
+.drawer-head .origin-link {
+  margin-left: auto;
+  margin-right: 14px;
 }
-.doc-part.selected {
-  background: #e9f1e4;
-  border-color: var(--green);
+.origin-head {
+  margin: 20px 0 14px;
 }
-.doc-part h4 {
+.origin-head .doc-title {
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+}
+.origin-kind {
   font-size: 12px;
+  font-weight: 650;
   color: var(--green);
-  margin: 0 0 5px;
 }
-.doc-part p {
-  line-height: 1.85;
-  font-size: 14px;
+.origin-note,
+.cited-excerpt {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 10px 0;
+}
+.origin-tools,
+.origin-roles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin: 12px 0;
+}
+.origin-roles {
+  gap: 1px;
+  align-items: stretch;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--line);
+  overflow: hidden;
+}
+.origin-roles div {
+  flex: 1;
+  min-width: 7em;
+  padding: 9px 12px;
+  background: #edf2e9;
+}
+.origin-roles dt {
+  font-size: 11px;
+  color: var(--muted);
+}
+.origin-roles dd {
+  font-weight: 650;
+  margin: 3px 0 0;
+}
+.origin-link,
+.origin-jump,
+.reading-bar a {
+  color: var(--green);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.origin-jump {
+  padding: 0;
+}
+.origin-choices {
+  display: grid;
+  gap: 6px;
+  margin: 14px 0;
+  overflow-wrap: anywhere;
+}
+.origin-choices strong {
+  font-size: 13px;
+}
+.origin-choices [aria-current='page'] {
+  font-weight: 700;
+}
+.original-text {
+  background: #fff;
+  padding: 16px 20px;
+  margin: 12px 0 22px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  max-height: 58dvh;
+  overflow: auto;
+  scroll-padding-top: 20px;
+  line-height: 1.9;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  margin: 0;
+  tab-size: 4;
 }
-.doc-part mark {
-  background: #d1e8a9;
+.original-text:focus-visible {
+  outline: 2px solid var(--green);
+}
+.origin-hit {
+  background: #e2efd9;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.original-text mark {
+  background: #c8e59f;
   color: inherit;
+}
+.reading-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px max(18px, calc((100% - 940px) / 2));
+  border-bottom: 1px solid var(--line);
+}
+.reading-bar strong {
+  color: var(--green);
+}
+.reading-page .reading-sheet {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 15px clamp(15px, 3vw, 38px) 30px;
+}
+.reading-page .doc-title {
+  font-size: clamp(20px, 3vw, 30px);
+}
+.reading-page .original-text {
+  max-height: 66dvh;
+  padding: clamp(14px, 3vw, 30px);
 }
 @keyframes appear {
   from {

@@ -174,6 +174,7 @@ def test_model_mode_calls_configured_tools_and_validates_quotes(library, monkeyp
 def test_browser_api_stream_and_document(tmp_path, monkeypatch):
     pytest.importorskip("fastapi")
     from fastapi.testclient import TestClient
+
     from finrolerag.workbench import api
 
     monkeypatch.setattr(
@@ -192,4 +193,63 @@ def test_browser_api_stream_and_document(tmp_path, monkeypatch):
         hit = result["sources"][0]
         doc = web.get(f"/api/sources/filings/{hit['chunk_id']}").json()
         assert doc["doc_id"] == hit["doc_id"]
+        page = web.get(f"/sources/filings/{hit['chunk_id']}")
+        assert page.status_code == 200 and "/assets/source.js" in page.text
+        assert web.get("/assets/source.js").status_code == 200
+        assert web.get("/sources/contracts/missing").status_code == 404
         assert web.get("/api/sources/contracts/missing").status_code == 404
+        assert web.get("/api/sources/contracts/cnli_real_072?document=unrelated").status_code == 404
+
+
+def test_source_reader_preserves_filing_context_and_cited_span(library):
+    book = library.books["filings"]
+    doc = book.document("finann_SH600137_2018-10-11_1205490941_c01")
+    parts, origin = doc["parts"], doc["origin"]
+    full = "".join(s["text"] for s in origin["segments"])
+    assert origin["kind"] == "document" and full.startswith(parts[0]["text"])
+    assert full.endswith(parts[-1]["text"])
+    assert full.count(parts[1]["text"].splitlines()[0]) == 1
+    assert [s["text"] for s in origin["segments"] if s["hit"]] == [parts[1]["text"]]
+    assert "浪莎控股集团有限公司（以下简称“该公司”）" in full
+    assert origin["links"][0]["url"].endswith("/2018-10-11/1205490941.PDF")
+
+
+def test_benchmark_origin_exposes_only_record_context_and_roles(library, tmp_path):
+    from finrolerag.workbench.sources import origin
+
+    book = library.books["contracts"]
+    chunk = book.rows[book.by_id["bench_selfbuilt_078"]]
+    resolved = book.document(chunk["chunk_id"])["origin"]
+    assert resolved["kind"] == "context" and "selfbuilt_banking_006" in resolved["record"]
+    assert resolved["segments"] == [{"text": chunk["text"], "hit": True}]
+    assert [(r["role"], r["name"]) for r in resolved["roles"]] == [
+        ("委托方", "丁公司"),
+        ("受托放款银行", "中行银行"),
+        ("借款方", "庚公司"),
+    ]
+    assert "信用风险" not in json.dumps(resolved, ensure_ascii=False)
+    assert origin(tmp_path, chunk, [])["kind"] == "excerpt"
+
+
+def test_external_contracts_show_source_spans_and_ambiguity(library):
+    from finrolerag.workbench.sources import origin as resolve_origin
+
+    book = library.books["contracts"]
+    doc = book.document("cuad_real_090")
+    origin = doc["origin"]
+    spans = [s["text"] for s in origin["segments"] if s["hit"]]
+    chunk = book.rows[book.by_id["cuad_real_090"]]["text"]
+    assert origin["kind"] == "document"
+    assert ["".join(s.split()) for s in spans] == [
+        "".join(s.split()) for s in chunk.split("<omitted>")
+    ]
+    assert sum(len(s["text"]) for s in origin["segments"]) > len(chunk)
+    row = book.rows[book.by_id["cuad_real_090"]]
+    changed = {**row, "metadata": {**row["metadata"], "doc_id": "another_contract"}}
+    assert resolve_origin(book.data, changed, [])["kind"] == "excerpt"
+    ambiguous = book.document("cnli_real_072")["origin"]
+    assert ambiguous["kind"] == "ambiguous" and len(ambiguous["choices"]) == 2
+    for choice in ambiguous["choices"]:
+        selected = book.document("cnli_real_072", choice["id"])["origin"]
+        assert selected["kind"] == "document" and selected["title"] == choice["title"]
+        assert selected["selected_document"] == choice["id"]

@@ -68,8 +68,13 @@ function renderNav() {
     : '<div class="rail-empty">暂无查询记录</div>';
 }
 
+function rememberRun(id) {
+  window.history.replaceState({ ...window.history.state, finRoleRun: id }, '');
+}
+
 function save() {
   if (current.preview) return;
+  rememberRun(current.id);
   history = [current, ...history.filter((x) => x.id !== current.id)].slice(0, 12);
   try {
     localStorage.setItem(historyKey, JSON.stringify(history));
@@ -98,6 +103,7 @@ function controls(busy) {
 
 function clearRun() {
   ++sequence;
+  rememberRun(null);
   controller?.abort();
   controller = null;
   current = null;
@@ -319,6 +325,13 @@ function renderResult() {
     $('answer').innerHTML = '<div class="empty">' + esc(message) + '</div>';
     return;
   }
+  const cited = new Set(r.paragraphs.flatMap((p) => p.citations.map((c) => c.ref)));
+  const labels = new Set(
+    r.sources
+      .filter((s) => cited.has(s.ref))
+      .map((s) => s.source_label)
+      .filter(Boolean),
+  );
   const paragraphs = r.paragraphs
     .map(
       (p) =>
@@ -336,7 +349,7 @@ function renderResult() {
               esc(c.ref) +
               '">' +
               esc(c.ref) +
-              '</button>',
+              ' 原文</button>',
           )
           .join('') +
         '</p>',
@@ -360,7 +373,13 @@ function renderResult() {
     : '';
   $('answer').innerHTML =
     '<article class="result-sheet"><div class="kind"><span class="quote-mark" aria-hidden="true">❝</span>' +
-    esc(r.paragraphs.length ? r.method : r.status === 'clarify' ? '范围确认' : '证据核对') +
+    esc(
+      r.paragraphs.length
+        ? [r.method, ...labels].join(' · ')
+        : r.status === 'clarify'
+          ? '范围确认'
+          : '证据核对',
+    ) +
     '</div>' +
     paragraphs +
     (r.notice ? '<p class="notice">' + esc(r.notice) + '</p>' : '') +
@@ -388,7 +407,6 @@ function renderResult() {
     $('question').focus();
   };
   if (!r.sources.length) return;
-  const cited = new Set(r.paragraphs.flatMap((p) => p.citations.map((c) => c.ref)));
   $('evidence').innerHTML =
     '<div class="source-head"><h3>引用与证据</h3><span class="mono">' +
     r.sources.length +
@@ -396,21 +414,22 @@ function renderResult() {
     r.sources
       .map((s) => {
         const meta = [
-          s.date || s.kind,
+          s.date || s.source_label || s.kind,
           '通道 ' + s.channel,
-          r.corpus === 'filings' || s.total > 1 ? '第 ' + s.section + '/' + s.total + ' 段' : '合同条款',
+          r.corpus === 'filings' ? '第 ' + s.section + '/' + s.total + ' 段' : '入库条款',
         ];
         if (cited.has(s.ref)) meta.push('回答已引用');
+        const quote = r.paragraphs.flatMap((p) => p.citations).find((c) => c.ref === s.ref)?.quote || '';
         return (
-          '<button type="button" class="source-row" data-source="' +
-          esc(s.chunk_id) +
+          '<a class="source-row" href="' +
+          esc(SourceReader.url(r.corpus, s.chunk_id, quote)) +
           '"><span class="source-id">' +
           esc(s.ref) +
           '</span><span class="source-copy"><strong>' +
           esc(s.title) +
           '</strong><small>' +
           esc(meta.join(' · ')) +
-          '</small></span><span class="go" aria-hidden="true">↗</span></button>'
+          '</small></span><span class="go">查看原文 ↗</span></a>'
         );
       })
       .join('');
@@ -534,54 +553,9 @@ async function showSource(id, quote = '') {
   const req = docController;
   sourceTrigger = document.activeElement;
   const dlg = $('inspector');
-  $('doc-content').textContent = '正在载入原文…';
+  $('source-permalink').href = SourceReader.url(corpus, id, quote);
   if (!dlg.open) dlg.showModal();
-  try {
-    const response = await fetch(
-      '/api/sources/' + encodeURIComponent(corpus) + '/' + encodeURIComponent(id),
-      { signal: req.signal },
-    );
-    if (!response.ok) throw Error('该证据段暂时无法打开。');
-    const d = await response.json();
-    if (docController !== req) return;
-    $('doc-content').innerHTML =
-      '<h3 class="doc-title" id="doc-title">' +
-      esc(d.title) +
-      '</h3><div class="doc-meta">' +
-      esc(d.doc_id) +
-      '</div>' +
-      d.parts
-        .map((p) => {
-          const selected = p.chunk_id === id;
-          const at = selected && quote ? p.text.indexOf(quote) : -1;
-          const text =
-            at < 0
-              ? esc(p.text)
-              : esc(p.text.slice(0, at)) +
-                '<mark>' +
-                esc(quote) +
-                '</mark>' +
-                esc(p.text.slice(at + quote.length));
-          return (
-            '<section class="doc-part' +
-            (selected ? ' selected' : '') +
-            '"><h4>' +
-            (selected ? '引用段落 · ' : '') +
-            '第 ' +
-            p.section +
-            ' 段</h4><div class="doc-meta">' +
-            esc(p.chunk_id) +
-            '</div><p>' +
-            text +
-            '</p></section>'
-          );
-        })
-        .join('');
-    const target = $('doc-content').querySelector('mark') || $('doc-content').querySelector('.selected');
-    if (target) dlg.scrollTop += target.getBoundingClientRect().top - dlg.getBoundingClientRect().top - 100;
-  } catch (e) {
-    if (docController === req && e.name !== 'AbortError') $('doc-content').textContent = e.message;
-  }
+  await SourceReader.load($('doc-content'), corpus, id, quote, '', req.signal);
 }
 function namesFromTrace() {
   const title = current?.steps.find((s) => s.id === 'route')?.summary;
@@ -610,6 +584,7 @@ document.addEventListener('click', (e) => {
     controller?.abort();
     controller = null;
     current = history[Number(b.dataset.history)];
+    rememberRun(current.id);
     setFollow(null);
     navigation(false);
     controls(false);
@@ -659,12 +634,17 @@ async function start() {
     online.textContent = models.length ? '模型增强' : '模型增强（未配置）';
     $('mode').title = models.length ? models.join(' / ') : '可在服务端配置 .env 启用模型增强';
     renderNav();
-    if (sequence || $('question').value) return;
-    if (history.length) {
-      $('history').querySelector('button').click();
+    if (sequence) return;
+    const draft = $('question').value;
+    let index = history.findIndex((entry) => entry.id === window.history.state?.finRoleRun);
+    if (index < 0) index = draft ? history.findIndex((entry) => entry.question === draft) : 0;
+    if (history[index]) {
+      $('history').querySelector('[data-history="' + index + '"]').click();
+      if (draft) $('question').value = draft;
       return;
     }
     const sample = catalog.examples[0];
+    if (draft && draft !== sample.question) return;
     await submitQuestion(sample.question, {
       corpus: 'auto',
       mode: 'local',
