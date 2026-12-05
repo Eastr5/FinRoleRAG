@@ -33,3 +33,10 @@ results/**/checkpoints/
 results/**/logs/
 *.log
 *.xlsx
+
+# 探索性分析: raw downloads and regenerable intermediates (rebuild with the scripts)
+探索性分析/**/raw_pdf/
+探索性分析/**/work/docs_text.json
+探索性分析/**/work/chunks.json
+探索性分析/**/work/key_sentences.md
+探索性分析/**/*.npy
