@@ -13,8 +13,6 @@
 | `data/mini_finrole_eval_cleaned/` | 475 题 | 157 / 173 / 95 / 50 | 经 `scripts/analysis/golden_screen.py` 自动审计剔除 66 道角色错 golden 后的净化集（含 425 题方向题 + 50 题非角色对照） |
 | `data/chunk_corpus_v2/` | 1,000 条 | 490 条原语料（补定位元数据）+ 350 条 CUAD v1 真实条款 + 160 条 ContractNLI 真实条款 | 混合召回（BM25+向量 RRF）与 Cross-Encoder 重排对照底库（严格不含 `hidden_labels`） |
 
-此外，`data/role_hyperedges/` 提供预构建的 331 条金融角色超边（`role_hyperedges.json`）和 115 节点角色图（`role_graph.json`）。
-
 ## 2. 统一 JSON Schema
 
 每道题目均包含事后分组用的 `hidden_labels`（**硬性约定：`hidden_labels` 仅用于评测分组与 Oracle 上界分析，严禁进入任何检索或生成流程**）：
