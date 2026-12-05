@@ -6,7 +6,6 @@ from . import (
     llm_enhance,
     llm_judge,
     reranker,
-    role_hyperedge,
     router,
 )
 
@@ -16,6 +15,5 @@ __all__ = [
     "llm_enhance",
     "llm_judge",
     "reranker",
-    "role_hyperedge",
     "router",
 ]

@@ -1,0 +1,183 @@
+{
+  "retriever": "metadata_filter_raw_bm25",
+  "source_questions": 150,
+  "issuers": 114,
+  "holdout_issuers": 33,
+  "no_date_target": "original filing recovery under missing date",
+  "variants": {
+    "original": {
+      "all": {
+        "n": 150,
+        "doc_r1": 0.9933,
+        "doc_r5": 1.0,
+        "ev_r1": 0.74,
+        "ev_r5": 1.0,
+        "ev_mrr5": 0.851,
+        "single_candidate_doc": 145
+      },
+      "issuer_holdout": {
+        "n": 44,
+        "doc_r1": 0.9773,
+        "doc_r5": 1.0,
+        "ev_r1": 0.6136,
+        "ev_r5": 1.0,
+        "ev_mrr5": 0.7705,
+        "single_candidate_doc": 42
+      },
+      "same_day_multiple": {
+        "n": 5,
+        "doc_r1": 0.8,
+        "doc_r5": 1.0,
+        "ev_r1": 0.4,
+        "ev_r5": 1.0,
+        "ev_mrr5": 0.64,
+        "single_candidate_doc": 0
+      }
+    },
+    "paraphrase": {
+      "all": {
+        "n": 150,
+        "doc_r1": 0.9933,
+        "doc_r5": 1.0,
+        "ev_r1": 0.7667,
+        "ev_r5": 1.0,
+        "ev_mrr5": 0.866,
+        "single_candidate_doc": 145
+      },
+      "issuer_holdout": {
+        "n": 44,
+        "doc_r1": 0.9773,
+        "doc_r5": 1.0,
+        "ev_r1": 0.6364,
+        "ev_r5": 1.0,
+        "ev_mrr5": 0.7856,
+        "single_candidate_doc": 42
+      },
+      "same_day_multiple": {
+        "n": 5,
+        "doc_r1": 0.8,
+        "doc_r5": 1.0,
+        "ev_r1": 0.4,
+        "ev_r5": 1.0,
+        "ev_mrr5": 0.64,
+        "single_candidate_doc": 0
+      }
+    },
+    "company_full": {
+      "all": {
+        "n": 150,
+        "doc_r1": 0.9933,
+        "doc_r5": 1.0,
+        "ev_r1": 0.7467,
+        "ev_r5": 1.0,
+        "ev_mrr5": 0.846,
+        "single_candidate_doc": 145
+      },
+      "issuer_holdout": {
+        "n": 44,
+        "doc_r1": 0.9773,
+        "doc_r5": 1.0,
+        "ev_r1": 0.6364,
+        "ev_r5": 1.0,
+        "ev_mrr5": 0.7667,
+        "single_candidate_doc": 42
+      },
+      "same_day_multiple": {
+        "n": 5,
+        "doc_r1": 0.8,
+        "doc_r5": 1.0,
+        "ev_r1": 0.6,
+        "ev_r5": 1.0,
+        "ev_mrr5": 0.74,
+        "single_candidate_doc": 0
+      }
+    },
+    "stock_code": {
+      "all": {
+        "n": 150,
+        "doc_r1": 1.0,
+        "doc_r5": 1.0,
+        "ev_r1": 0.86,
+        "ev_r5": 1.0,
+        "ev_mrr5": 0.9247,
+        "single_candidate_doc": 145
+      },
+      "issuer_holdout": {
+        "n": 44,
+        "doc_r1": 1.0,
+        "doc_r5": 1.0,
+        "ev_r1": 0.8409,
+        "ev_r5": 1.0,
+        "ev_mrr5": 0.9098,
+        "single_candidate_doc": 42
+      },
+      "same_day_multiple": {
+        "n": 5,
+        "doc_r1": 1.0,
+        "doc_r5": 1.0,
+        "ev_r1": 0.8,
+        "ev_r5": 1.0,
+        "ev_mrr5": 0.84,
+        "single_candidate_doc": 0
+      }
+    },
+    "slash_date": {
+      "all": {
+        "n": 150,
+        "doc_r1": 0.9933,
+        "doc_r5": 1.0,
+        "ev_r1": 0.7533,
+        "ev_r5": 1.0,
+        "ev_mrr5": 0.8577,
+        "single_candidate_doc": 145
+      },
+      "issuer_holdout": {
+        "n": 44,
+        "doc_r1": 0.9773,
+        "doc_r5": 1.0,
+        "ev_r1": 0.6136,
+        "ev_r5": 1.0,
+        "ev_mrr5": 0.7705,
+        "single_candidate_doc": 42
+      },
+      "same_day_multiple": {
+        "n": 5,
+        "doc_r1": 0.8,
+        "doc_r5": 1.0,
+        "ev_r1": 0.4,
+        "ev_r5": 1.0,
+        "ev_mrr5": 0.64,
+        "single_candidate_doc": 0
+      }
+    },
+    "no_date": {
+      "all": {
+        "n": 150,
+        "doc_r1": 0.6,
+        "doc_r5": 0.98,
+        "ev_r1": 0.48,
+        "ev_r5": 0.9067,
+        "ev_mrr5": 0.6474,
+        "single_candidate_doc": 0
+      },
+      "issuer_holdout": {
+        "n": 44,
+        "doc_r1": 0.5682,
+        "doc_r5": 0.9773,
+        "ev_r1": 0.4091,
+        "ev_r5": 0.8182,
+        "ev_mrr5": 0.5583,
+        "single_candidate_doc": 0
+      },
+      "same_day_multiple": {
+        "n": 5,
+        "doc_r1": 0.8,
+        "doc_r5": 1.0,
+        "ev_r1": 0.4,
+        "ev_r5": 0.8,
+        "ev_mrr5": 0.55,
+        "single_candidate_doc": 0
+      }
+    }
+  }
+}

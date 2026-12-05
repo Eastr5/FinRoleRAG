@@ -7,7 +7,7 @@ Pipeline 编排: runner.py.
 - SimpleVectorStore: 简单向量存储 (迁自 scripts/phase3_analysis/run_phase3_full_eval.py)
 
 注入约定:
-- caller 通过 kwargs 传 vector_store / retriever, runner 透传给 Method
+- caller 通过 kwargs 传 vector_store, runner 透传给 Method
 - 用 `pipeline/runner.py` 这一层做并发/重试/heartbeat 等
 """
 
@@ -20,7 +20,7 @@ from collections import defaultdict
 from typing import Any
 
 from finrolerag.methods.registry import get_method, resolve_method_set
-from finrolerag.methods.ours.retrieval import load_all_datasets
+from finrolerag.utils.io import load_all_datasets
 
 
 class SimpleVectorStore:
@@ -146,7 +146,6 @@ async def run_method(
     *,
     preferred_model: str = "yy_glm",
     vector_store: Any | None = None,
-    retriever: Any | None = None,
     role_keywords: list[str] | None = None,
     exclude_question_id: str | None = None,
     closed_book: bool = False,
@@ -156,12 +155,11 @@ async def run_method(
     同步单问题入口: 根据 method_name 查找 Method 并调用.
 
     Args:
-        method_name: 方法名 (e.g. "naive" / "ours" / "ours_no_role")
+        method_name: 注册的方法名，例如 "standard"
         question: 原始问题
         context: 上下文
         preferred_model: 首选模型
         vector_store: 注入到 method 的向量存储 (可选)
-        retriever: 注入到 ours 系列的角色感知检索器 (可选)
         role_keywords: 注入到 role_aware 的角色关键词 (可选)
         exclude_question_id: 排除该问题 ID 对应的上下文 (closed-book 用)
         closed_book: 闭卷模式, naive 不用上下文, 其他方法排除金标上下文
@@ -171,8 +169,6 @@ async def run_method(
     extra: dict[str, Any] = {"preferred_model": preferred_model}
     if vector_store is not None:
         extra["vector_store"] = vector_store
-    if retriever is not None:
-        extra["retriever"] = retriever
     if role_keywords is not None:
         extra["role_keywords"] = role_keywords
     if exclude_question_id is not None:
@@ -189,7 +185,6 @@ async def run_methods(
     *,
     preferred_model: str = "yy_glm",
     vector_store: Any | None = None,
-    retriever: Any | None = None,
     concurrency: int = 20,
     request_timeout: int = 45,
 ) -> list[dict[str, Any]]:
@@ -197,11 +192,10 @@ async def run_methods(
     按 preset 解析方法集合, 逐方法跑所有问题, 返回每题的 {id, method, answer, ...} 列表.
 
     Args:
-        preset: "all" / "baselines" / "ablation" / 单个方法名
+        preset: "all" / "baselines" / "hybrid_bench" / 单个方法名
         questions: list[dict], 每项至少含 id/question/context/golden_answer
         preferred_model: 首选模型
         vector_store: 共享向量存储 (可选)
-        retriever: 共享角色感知检索器 (可选)
         concurrency: 并发数
         request_timeout: 单题超时 (秒)
 
@@ -237,7 +231,6 @@ async def run_methods(
                             sample.get("context", ""),
                             preferred_model=preferred_model,
                             vector_store=vector_store,
-                            retriever=retriever,
                             role_keywords=(
                                 sample.get("hidden_labels", {}).get("roles")
                                 if method_name == "role_aware"

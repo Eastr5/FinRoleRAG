@@ -91,5 +91,4 @@ def load_env(env_file: Path | None = None) -> None:
 # 启动期副作用唯一出口: 由调用方显式触发
 # (旧 src/config.py 是在 import 时隐式触发, 现在改为显式)
 DATASETS_DIR = PROJECT_ROOT / "data" / "mini_finrole_eval"
-ROLE_HYPEREDGES_DIR = PROJECT_ROOT / "data" / "role_hyperedges"
 RESULTS_DIR = PROJECT_ROOT / "results"

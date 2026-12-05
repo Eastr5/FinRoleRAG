@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-EVAL_PATH = PROJECT_ROOT / "results" / "phase6_real_finann" / "multimetric_eval.json"
+EVAL_PATH = PROJECT_ROOT / "results" / "phase6_real_finann" / "field_eval.json"
 OUT_PATH = PROJECT_ROOT / "assets" / "fig5_real_finann_ablation.png"
 
 plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "DejaVu Sans"]
@@ -93,32 +93,32 @@ def main() -> None:
 
     # Panel B: End-to-End Generation Accuracy (DeepSeek-V4-Flash, Top-5)
     labels_b = [
-        "核心角色主体\n准确率 (125题)",
-        "司法冻结法院\n准确率 (35题)",
-        "全集股数/金额\n准确率 (150题)",
-        "回购金额/股数\n准确率 (25题)",
-        "BGE-M3\n语义相似度",
+        "目标角色规则\n命中率 (125题)",
+        "法院角色规则\n命中率 (35题)",
+        "全集股数\n精确命中 (150题)",
+        "回购金额和股数\n均命中 (25题)",
+        "所有要求字段\n均命中",
     ]
     v1_b = [
         m1["role_125"]["role_entity_acc"] * 100,
         m1["freeze_35"]["role_entity_acc"] * 100,
-        m1["all_150"]["numeric_acc"] * 100,
+        m1["all_150"]["shares_acc"] * 100,
         m1["repurchase_control_25"]["numeric_acc"] * 100,
-        m1["all_150"]["bge_semantic_sim"] * 100,
+        m1["all_150"]["all_fields_acc"] * 100,
     ]
     v2_b = [
         m2["role_125"]["role_entity_acc"] * 100,
         m2["freeze_35"]["role_entity_acc"] * 100,
-        m2["all_150"]["numeric_acc"] * 100,
+        m2["all_150"]["shares_acc"] * 100,
         m2["repurchase_control_25"]["numeric_acc"] * 100,
-        m2["all_150"]["bge_semantic_sim"] * 100,
+        m2["all_150"]["all_fields_acc"] * 100,
     ]
     v3_b = [
         m3["role_125"]["role_entity_acc"] * 100,
         m3["freeze_35"]["role_entity_acc"] * 100,
-        m3["all_150"]["numeric_acc"] * 100,
+        m3["all_150"]["shares_acc"] * 100,
         m3["repurchase_control_25"]["numeric_acc"] * 100,
-        m3["all_150"]["bge_semantic_sim"] * 100,
+        m3["all_150"]["all_fields_acc"] * 100,
     ]
 
     x2 = np.arange(len(labels_b))
@@ -140,7 +140,7 @@ def main() -> None:
                 color=col,
             )
 
-    ax2.set_title("端到端生成准确率（DeepSeek-V4-Flash，同 Top-5 预算）", fontsize=11, fontweight="bold", pad=12, color="#0F172A")
+    ax2.set_title("历史预测按字段复评（DeepSeek-V4-Flash，Top-5）", fontsize=11, fontweight="bold", pad=12, color="#0F172A")
     ax2.set_xticks(x2)
     ax2.set_xticklabels(labels_b, fontsize=8.8, color="#1E293B")
     ax2.set_ylim(0, 114)

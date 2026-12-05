@@ -11,7 +11,7 @@ Industry-aligned two-layer evaluation inspired by Promptfoo / DeepEval / RAGAS r
    - Char-F1 breakdown (Overall / Role-Sensitive / Non-Role / ZH / EN / per-dataset)
    - Paired Bootstrap significance (2,000 resamples)
 3. Disagreement & Showcase Case Miner:
-   - Extracts clean win cases (where Hybrid+Rerank or Static-Role+Rerank fixed entity intrusion / refusal / F1 drop)
+   - Extracts cases where hybrid retrieval and reranking fixed entity intrusion, refusal or an F1 drop
    - Exports a compact Markdown human-audit table (default 25 cases) to avoid black-box judge bias.
 
 Usage:
@@ -34,7 +34,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from finrolerag.methods.ours.retrieval import load_all_datasets
+from finrolerag.utils.io import load_all_datasets
 from finrolerag.query.hybrid_store import HybridChunkStore, detect_query_language
 
 # Named-entity patterns for deterministic cross-contract entity intrusion detection
@@ -378,7 +378,6 @@ def build_showcase_and_audit(
     *,
     base_method: str = "standard",
     target_method: str = "standard_hybrid_rerank",
-    alt_method: str = "ours_static_role_rerank",
     audit_limit: int = 25,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """Mine top showcase wins and high-disagreement human-audit samples."""
@@ -387,7 +386,6 @@ def build_showcase_and_audit(
 
     base_map = per_method_records[base_method]
     targ_map = per_method_records[target_method]
-    alt_map = per_method_records.get(alt_method, {})
 
     common_ids = sorted(set(base_map) & set(targ_map))
     wins: list[dict[str, Any]] = []
@@ -396,7 +394,6 @@ def build_showcase_and_audit(
     for qid in common_ids:
         b = base_map[qid]
         t = targ_map[qid]
-        a = alt_map.get(qid)
 
         f1_gain = t["f1"] - b["f1"]
         fixed_intrusion = b["has_intrusion"] and not t["has_intrusion"]
@@ -420,8 +417,6 @@ def build_showcase_and_audit(
             "f1_gain": round(f1_gain, 4),
             "fixed_intrusion": fixed_intrusion,
             "fixed_refusal": fixed_refusal,
-            "alt_answer": a["answer"] if a else "",
-            "alt_f1": round(a["f1"], 4) if a else 0.0,
         }
         if fixed_intrusion or fixed_refusal or f1_gain >= 0.15:
             wins.append(row)
@@ -507,8 +502,6 @@ def render_markdown_report(
                 f"- **`standard`（纯向量）**：{w['base_answer']}",
                 f"- **`standard_hybrid_rerank`（混合召回+重排）**：{w['target_answer']}",
             ])
-            if w["alt_answer"]:
-                lines.append(f"- **`ours_static_role_rerank`（极简角色+重排）**：{w['alt_answer']} (F1={w['alt_f1']:.3f})")
             lines.append("")
 
     if audit_rows:
@@ -568,18 +561,13 @@ def main() -> None:
     gen_stats, per_method_records = evaluate_generation_layer(args.results_dir, questions_by_id)
 
     bootstrap_stats: dict[str, Any] = {}
-    pairs = [
-        ("standard_hybrid_rerank vs standard", "standard", "standard_hybrid_rerank"),
-        ("ours_static_role_rerank vs ours_static_role", "ours_static_role", "ours_static_role_rerank"),
-        ("ours_static_role_rerank vs standard_hybrid_rerank", "standard_hybrid_rerank", "ours_static_role_rerank"),
-        ("ours_static_role vs standard", "standard", "ours_static_role"),
-    ]
-    for label, m_a, m_b in pairs:
-        if m_a in per_method_records and m_b in per_method_records:
-            common = sorted(set(per_method_records[m_a]) & set(per_method_records[m_b]))
-            sa = [per_method_records[m_a][q]["f1"] for q in common]
-            sb = [per_method_records[m_b][q]["f1"] for q in common]
-            bootstrap_stats[label] = paired_bootstrap(sa, sb)
+    if "standard" in per_method_records and "standard_hybrid_rerank" in per_method_records:
+        base = per_method_records["standard"]
+        hybrid = per_method_records["standard_hybrid_rerank"]
+        common = sorted(base.keys() & hybrid.keys())
+        bootstrap_stats["standard_hybrid_rerank vs standard"] = paired_bootstrap(
+            [base[q]["f1"] for q in common], [hybrid[q]["f1"] for q in common]
+        )
 
     wins, audit_rows = build_showcase_and_audit(per_method_records)
 

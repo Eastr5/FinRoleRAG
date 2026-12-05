@@ -7,8 +7,7 @@ scripts/phase3_analysis/run_phase3_full_eval.py::post_process_answer).
 - 提取 Answer: 后的核心答案
 - 删 Entities/Relationships 等模板头
 - 删 markdown (**、__)
-- 截断到第一个完整句
-- 自适应截断 (参考 golden 长度)
+- 保留所有作答句、数字和单位
 """
 
 from __future__ import annotations
@@ -20,11 +19,9 @@ _LEADING_PHRASES: tuple[str, ...] = (
     "Based on the provided information, ",
     "Based on the provided context, ",
     "Based on the information, ",
-    "Based on the hyperedges, ",
     "Based on the retrieved information, ",
     "According to the context, ",
     "According to the provided information, ",
-    "According to the hyperedges, ",
     "According to the retrieved information, ",
     "The answer is: ",
     "Answer: ",
@@ -67,7 +64,7 @@ def post_process_answer(answer: str, golden_answer: str = "", method: str = "") 
 
     Args:
         answer: 原始 LLM 输出
-        golden_answer: 标准答案 (用于自适应截断, 可选)
+        golden_answer: 旧调用者的兼容参数，清洗结果独立于参考答案
         method: 方法名 (保留位, 用于方法特化处理, 当前未使用)
 
     Returns:
@@ -115,37 +112,12 @@ def post_process_answer(answer: str, golden_answer: str = "", method: str = "") 
     text = re.sub(r"__+", "", text)
 
     # 6. 合并空白
-    text = re.sub(r"\s+", " ", text).strip(" -:\n\t")
+    text = re.sub(r"\s+", " ", text).strip()
 
     # 7. 去掉数字开头的列表标记
     if text and text[0].isdigit() and len(text) > 2:
         if text[1:3] in (". ", ") "):
             text = text[3:].strip()
-
-    # 8. 去重 (中英文 2-10 字短语)
-    text = re.sub(r"([\u4e00-\u9fff\w]{2,10})\1+", r"\1", text)
-
-    # 9. 截断到第一个完整句
-    for sep in ("。", "！", "？", ". ", "! ", "? "):
-        if sep in text:
-            first_sep_idx = text.index(sep)
-            text = text[: first_sep_idx + len(sep)].strip()
-            break
-
-    # 10. 自适应截断 (参考 golden 长度)
-    max_len = 200
-    if golden_answer:
-        golden_len = len(golden_answer)
-        max_len = max(50, min(300, int(golden_len * 1.5)))
-
-    if len(text) > max_len:
-        truncate_pos = max_len
-        for sep in ("。", "！", "？", ". ", "! ", "? "):
-            last_sep = text[:max_len].rfind(sep)
-            if last_sep > 0:
-                truncate_pos = last_sep + len(sep)
-                break
-        text = text[:truncate_pos].strip()
 
     return text
 

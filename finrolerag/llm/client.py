@@ -160,6 +160,7 @@ async def call_llm_with_retry(
     retry_delay: float = 1.0,
     use_p7: bool | None = None,  # 已废弃, 由 preferred_model 自动决定
     preferred_model: str = "yy_glm",
+    allow_fallback: bool = True,
 ) -> str:
     """
     带重试机制的 LLM 调用 - 根据模型名自动路由到供应商.
@@ -173,7 +174,7 @@ async def call_llm_with_retry(
     last_error: Exception | None = None
 
     provider = MODEL_TO_PROVIDER.get(preferred_model, "yy")
-    fallback_models = _FALLBACK_ORDER.get(provider, [preferred_model])
+    fallback_models = _FALLBACK_ORDER.get(provider, []) if allow_fallback else []
     models_to_try = [preferred_model] + [m for m in fallback_models if m != preferred_model]
 
     for model_name in models_to_try:

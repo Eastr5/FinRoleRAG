@@ -15,7 +15,7 @@ multi-date sibling filings in-corpus):
   3. doc_scoped_dual_channel_rerank (Full Upgrade — Metadata Propagation + Dual-Channel):
      - Channel A (Scoped Top-3): parses company/org & disclosure date strictly from
        the query text -> scopes the 1,198-chunk pool via propagated document metadata
-       -> scores with 0.50*rerank + 0.30*date_match + 0.20*entity_match -> Top-3.
+       -> scores with 0.45*rerank + 0.35*date_match + 0.20*entity_match -> Top-3.
      - Channel B (Global Fallback Top-2): deduplicated top-2 from global enriched
        hybrid rerank so the context stays at Top-5 and degrades gracefully.
 
@@ -28,13 +28,14 @@ import argparse
 import asyncio
 import datetime as dt_mod
 import json
-import math
-import re
+import hashlib
+import os
+from tempfile import NamedTemporaryFile
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Set, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
 
@@ -43,6 +44,10 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from finrolerag.config.paths import load_env
+from finrolerag.config.llm import get_llm_config, get_embedding_config, get_rerank_config
+from finrolerag.eval.finann import field_slices, retrieval_slices, score_methods
+from finrolerag.query.filings import FilingCatalog, VARIANTS, vary_question
+from finrolerag.tracking.cache import code_fingerprint, fingerprint, public_model, write_json
 from finrolerag.eval.semantic import get_embeddings_batch
 from finrolerag.llm.client import call_llm_with_retry
 from finrolerag.pipeline.postprocess import post_process_answer
@@ -53,14 +58,14 @@ from finrolerag.query.reranker import _call_siliconflow_rerank_sync
 BENCH_DIR = PROJECT_ROOT / "data" / "real_finann_bench"
 OUT_DIR = PROJECT_ROOT / "results" / "phase6_real_finann"
 
-_CN_DATE_RE = re.compile(r"(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日")
-_ISO_DATE_RE = re.compile(r"(\d{4})-(\d{1,2})-(\d{1,2})")
-_ORG_RE = re.compile(
-    r"([\u4e00-\u9fa5]{2,26}(?:集团股份有限公司|股份有限公司|有限责任公司|集团有限公司|有限公司|合伙企业|证券|银行|信托|人民法院|法院))"
+METHODS = ("standard_hybrid_rerank", "header_enriched_hybrid_rerank", "doc_scoped_dual_channel_rerank")
+RUN_ROOT = PROJECT_ROOT / "results" / "runs" / "real_finann"
+RETRIEVER_VERSION = code_fingerprint(
+    Path(__file__), PROJECT_ROOT / "finrolerag/query/filings.py",
+    PROJECT_ROOT / "finrolerag/query/hybrid_store.py", PROJECT_ROOT / "finrolerag/query/reranker.py",
 )
-_REFUSAL_RE = re.compile(
-    r"(未提及|未涉及|没有提及|未提供|无法确定|无法回答|无相关信息|无法从.*获取|所给.*未|未披露|没有提供)"
-)
+READER_VERSION = code_fingerprint(PROJECT_ROOT / "finrolerag/llm/client.py", PROJECT_ROOT / "finrolerag/config/llm.py")
+EMBEDDING_VERSION = code_fingerprint(PROJECT_ROOT / "finrolerag/eval/semantic.py")
 
 
 def enrich_chunk_text(chunk: Dict[str, Any]) -> str:
@@ -72,16 +77,6 @@ def enrich_chunk_text(chunk: Dict[str, Any]) -> str:
         f" | 第{m['chunk_index'] + 1}/{m['total_chunks']}段】"
     )
     return f"{header}\n{chunk['text']}"
-
-
-def parse_query_date(question: str) -> Optional[str]:
-    m = _CN_DATE_RE.search(question)
-    if m:
-        return f"{int(m.group(1)):04d}-{int(m.group(2)):02d}-{int(m.group(3)):02d}"
-    m2 = _ISO_DATE_RE.search(question)
-    if m2:
-        return f"{int(m2.group(1)):04d}-{int(m2.group(2)):02d}-{int(m2.group(3)):02d}"
-    return None
 
 
 def date_similarity(q_date: Optional[str], doc_date: str) -> float:
@@ -102,48 +97,12 @@ def date_similarity(q_date: Optional[str], doc_date: str) -> float:
     return 0.0
 
 
-def build_corpus_company_vocab(chunks: List[Dict[str, Any]]) -> Tuple[Set[str], Set[str]]:
-    """Build ingestion-time company/stock vocabulary strictly from chunk metadata (like bank ECIF)."""
-    shorts: Set[str] = set()
-    fulls: Set[str] = set()
-    for c in chunks:
-        m = c["metadata"]
-        if m.get("company_short"):
-            shorts.add(m["company_short"])
-        if m.get("company_full"):
-            fulls.add(m["company_full"])
-    return shorts, fulls
-
-
-def parse_query_entities(
-    question: str,
-    known_shorts: Set[str],
-    known_fulls: Set[str],
-) -> Dict[str, Any]:
-    """Extract company & org mentions strictly from question text + ingested company dictionary."""
-    matched_companies: List[str] = []
-    # Match longest first to prevent partial overlap
-    for name in sorted(known_fulls | known_shorts, key=len, reverse=True):
-        if len(name) >= 2 and name in question:
-            matched_companies.append(name)
-
-    org_mentions: List[str] = []
-    for m in _ORG_RE.findall(question):
-        cleaned = re.sub(r"^(?:在|由|向|对|将|与|和|股东|关于)+", "", m)
-        if len(cleaned) >= 4 and cleaned not in org_mentions:
-            org_mentions.append(cleaned)
-
-    return {
-        "companies": matched_companies,
-        "orgs": org_mentions,
-        "date": parse_query_date(question),
-    }
-
-
 def load_or_compute_embeddings(texts: List[str], cache_path: Path, label: str) -> np.ndarray:
+    key = fingerprint(EMBEDDING_VERSION, public_model(get_embedding_config()), texts)
+    cache_path = cache_path.with_name(f"{cache_path.stem}_{key}.npy")
     if cache_path.exists():
-        arr = np.load(cache_path)
-        if arr.shape[0] == len(texts):
+        arr = np.load(cache_path, allow_pickle=False)
+        if arr.ndim == 2 and arr.shape[0] == len(texts) and np.isfinite(arr).all() and np.all(np.linalg.norm(arr, axis=1) > 0):
             print(f"[cache] Loaded {label} embeddings: {arr.shape}")
             return arr
     print(f"[embed] Computing {label} embeddings for {len(texts)} items via SiliconFlow BAAI/bge-m3...")
@@ -159,9 +118,17 @@ def load_or_compute_embeddings(texts: List[str], cache_path: Path, label: str) -
     arr = np.asarray(all_vecs, dtype=np.float32)
     # L2 normalize for fast dot-product cosine
     norms = np.linalg.norm(arr, axis=1, keepdims=True)
-    norms = np.where(norms == 0, 1.0, norms)
+    if len(arr) != len(texts) or not np.isfinite(arr).all() or (norms == 0).any():
+        raise ValueError(f"Incomplete or zero embeddings for {label}; retry the embedding service.")
     arr = arr / norms
-    np.save(cache_path, arr)
+    cache_path.parent.mkdir(parents=True, exist_ok=True)
+    with NamedTemporaryFile(suffix=".npy", dir=cache_path.parent, delete=False) as temp:
+        temp_path = Path(temp.name)
+    try:
+        np.save(temp_path, arr)
+        os.replace(temp_path, cache_path)
+    finally:
+        temp_path.unlink(missing_ok=True)
     print(f"[embed] Saved {cache_path.name}: {arr.shape} in {time.time() - t0:.1f}s")
     return arr
 
@@ -250,15 +217,17 @@ def retrieve_all_methods(
     cache_path: Path,
     workers: int = 8,
 ) -> Dict[str, Dict[str, Any]]:
+    key = fingerprint(RETRIEVER_VERSION, public_model(get_rerank_config()),
+                      chunks, raw_texts, enriched_texts, [(q["id"], q["question"]) for q in questions],
+                      [hashlib.sha256(v.tobytes()).hexdigest() for v in (raw_embs, enriched_embs, q_embs)])
     if cache_path.exists():
         cached = json.loads(cache_path.read_text(encoding="utf-8"))
-        if len(cached) == len(questions):
-            print(f"[cache] Loaded retrieval+rerank cache for {len(cached)} questions.")
-            return cached
+        if cached.get("fingerprint") == key:
+            return cached["results"]
 
     raw_index = SimpleHybridIndex(raw_texts, raw_embs)
     enr_index = SimpleHybridIndex(enriched_texts, enriched_embs)
-    known_shorts, known_fulls = build_corpus_company_vocab(chunks)
+    catalog = FilingCatalog(chunks)
 
     print(f"[retrieve] Running 3-way hybrid retrieval + BGE-Reranker-v2-M3 on {len(questions)} questions...")
     t0 = time.time()
@@ -278,22 +247,11 @@ def retrieve_all_methods(
         enr_reranked = rerank_candidates(q_text, [i for i, _ in enr_rrf], enriched_texts, top_n=5)
 
         # 3) doc_scoped_dual_channel_rerank (Channel A: Entity+Date Metadata Scoped Top-3 + Channel B: Global Top-2)
-        parsed = parse_query_entities(q_text, known_shorts, known_fulls)
-        q_companies = set(parsed["companies"])
+        parsed = catalog.parse(q_text)
         q_orgs = parsed["orgs"]
         q_date = parsed["date"]
 
-        scoped_indices: List[int] = []
-        if q_companies:
-            for idx, c in enumerate(chunks):
-                m = c["metadata"]
-                if m["company_short"] in q_companies or m["company_full"] in q_companies:
-                    scoped_indices.append(idx)
-        elif q_orgs:
-            for idx, c in enumerate(chunks):
-                ents = set(c["metadata"].get("doc_entities", []))
-                if any(o in ents or o in c["text"] for o in q_orgs):
-                    scoped_indices.append(idx)
+        scoped_indices = catalog.scope(parsed)
 
         channel_a_selected: List[Tuple[int, float, str]] = []
         scoped_pool_size = len(scoped_indices)
@@ -369,8 +327,7 @@ def retrieve_all_methods(
             if done % 25 == 0 or done == len(questions):
                 print(f"  [retrieve] {done}/{len(questions)} ({time.time() - t0:.1f}s)")
 
-    cache_path.parent.mkdir(parents=True, exist_ok=True)
-    cache_path.write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
+    write_json(cache_path, {"fingerprint": key, "results": results})
     return results
 
 
@@ -384,11 +341,10 @@ async def run_llm_for_method(
     concurrency: int,
     out_file: Path,
 ) -> List[Dict[str, Any]]:
+    saved = {}
     if out_file.exists():
-        existing = json.loads(out_file.read_text(encoding="utf-8"))
-        if len(existing) == len(questions) and all(r.get("prediction") for r in existing):
-            print(f"[cache] Loaded LLM outputs for {method_name}: {len(existing)} rows")
-            return existing
+        saved = {row["id"]: row for row in json.loads(out_file.read_text(encoding="utf-8"))}
+    reader = public_model(get_llm_config(model))
 
     sem = asyncio.Semaphore(concurrency)
     use_enriched = method_name != "standard_hybrid_rerank"
@@ -412,15 +368,20 @@ async def run_llm_for_method(
         retrieved_context = "\n\n".join(ctx_parts)
         prompt = STANDARD_PROMPT.format(retrieved_context=retrieved_context, question=q["question"])
 
+        key = fingerprint(READER_VERSION, reader, os.getenv("DEEPSEEK_THINKING"), 0.0, q, hits, prompt)
+        old = saved.get(qid, {})
+        if old.get("input_fingerprint") == key and old.get("raw_prediction") and not old.get("error"):
+            return {**old, "prediction": post_process_answer(old["raw_prediction"])}
+        raw_ans = None
         err_msg = None
         async with sem:
             try:
                 raw_ans = await call_llm_with_retry(
                     prompt,
                     temperature=0.0,
-                    preferred_model=model,
+                    preferred_model=model, allow_fallback=False,
                 )
-                pred = post_process_answer(raw_ans, q.get("answer", ""), method=method_name)
+                pred = post_process_answer(raw_ans)
             except Exception as exc:  # noqa: BLE001
                 err_msg = f"{type(exc).__name__}: {str(exc)[:140]}"
                 pred = ""
@@ -435,6 +396,9 @@ async def run_llm_for_method(
             "question": q["question"],
             "answer": q["answer"],
             "prediction": pred,
+            "raw_prediction": raw_ans,
+            "model": model,
+            "input_fingerprint": key,
             "gold_doc_id": q["gold_doc_id"],
             "gold_evidence_chunk_ids": q["gold_evidence_chunk_ids"],
             "gold_fields": q["gold_fields"],
@@ -444,243 +408,24 @@ async def run_llm_for_method(
 
     tasks = [_call_one(q) for q in questions]
     rows = await asyncio.gather(*tasks)
-    out_file.parent.mkdir(parents=True, exist_ok=True)
-    out_file.write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
+    write_json(out_file, rows)
     errs = sum(1 for r in rows if r.get("error"))
     print(f"[llm] Finished {method_name} in {time.time() - t0:.1f}s (errors={errs})")
     return rows
 
 
-# ---------------------------------------------------------------------------
-# Deterministic Gold-Role-Grounded Multi-Metric Evaluation
-# ---------------------------------------------------------------------------
-
-def _normalize_org(name: str) -> str:
-    s = re.sub(r"\s+", "", name or "")
-    return s
-
-
-def _org_core_alias(name: str) -> str:
-    """Strip common corporate suffixes to check core institutional match."""
-    s = _normalize_org(name)
-    for suf in (
-        "股份有限公司", "有限责任公司", "集团有限公司", "有限公司", "有限合伙",
-        "（有限合伙）", "(有限合伙)", "股份公司",
-    ):
-        s = s.replace(suf, "")
-    return s
-
-
-def match_role_entity(pred: str, gold_entity: str) -> bool:
-    """Check whether prediction accurately names the gold target role entity."""
-    if not gold_entity:
-        return True
-    p = _normalize_org(pred)
-    g = _normalize_org(gold_entity)
-    if g in p:
-        return True
-    core = _org_core_alias(g)
-    if len(core) >= 3 and core in p:
-        return True
-    # Bank branch tolerance: e.g. "上海浦东发展银行股份有限公司杭州西湖支行" -> "浦发银行杭州西湖支行" or branch name + bank keyword
-    m_branch = re.search(r"([\u4e00-\u9fa5]{2,10}(?:分行|支行|营业部))", g)
-    if m_branch and m_branch.group(1) in p:
-        return True
-    # Court short name tolerance: e.g. "广东省广州市越秀区人民法院" -> "广州市越秀区人民法院" / "越秀区人民法院"
-    m_court = re.search(r"([\u4e00-\u9fa5]{2,10}(?:中级人民法院|高级人民法院|人民法院))", g)
-    if m_court and m_court.group(1) in p:
-        return True
-    return False
-
-
-def parse_cn_number(text: str) -> List[float]:
-    """Extract numeric values (converting 万/亿 units to raw floats) from Chinese financial text."""
-    s = text.replace(",", "").replace("，", "").replace(" ", "")
-    vals: List[float] = []
-    for m in re.finditer(r"(\d+(?:\.\d+)?)\s*(亿|万)?", s):
-        v = float(m.group(1))
-        unit = m.group(2)
-        if unit == "亿":
-            v *= 1e8
-        elif unit == "万":
-            v *= 1e4
-        vals.append(v)
-    return vals
-
-
-def match_numeric(pred: str, gold_num_str: str) -> bool:
-    gold_vals = parse_cn_number(gold_num_str)
-    if not gold_vals:
-        return False
-    g_val = gold_vals[0]
-    if g_val <= 0:
-        return False
-    pred_vals = parse_cn_number(pred)
-    for pv in pred_vals:
-        # Allow 0.5% rounding tolerance (e.g. 152999169股 vs 15300万股 or 1.53亿股)
-        if abs(pv - g_val) / g_val <= 0.005:
-            return True
-    return False
-
-
-def detect_cross_filing_intrusion(
-    pred: str,
-    gold_doc_text: str,
-    gold_fields: Dict[str, Any],
-    all_corpus_orgs: Set[str],
-) -> Tuple[bool, List[str]]:
-    """Detect whether prediction mentions a financial institution/court/company NOT in the target filing."""
-    if _REFUSAL_RE.search(pred):
-        return False, []
-    found_orgs = _ORG_RE.findall(pred)
-    gold_hay = _normalize_org(gold_doc_text) + " " + _normalize_org(str(gold_fields))
-    intrusions: List[str] = []
-    for raw_o in found_orgs:
-        o = re.sub(r"^(?:在|由|向|对|将|与|和|为|是|给|股东|质权人|机构|公司|冻结)+", "", raw_o)
-        if len(o) < 4:
-            continue
-        # Skip generic references
-        if o in ("股份有限公司", "有限责任公司", "集团有限公司", "人民法院", "金融机构"):
-            continue
-        core = _org_core_alias(o)
-        if _normalize_org(o) in gold_hay or (len(core) >= 4 and core in gold_hay):
-            continue
-        # Confirm it is an actual intruder entity (either in corpus org vocab or a concrete bank/broker/court/company)
-        if o in all_corpus_orgs or any(k in o for k in ("银行", "证券", "信托", "法院", "有限")):
-            intrusions.append(o)
-    return bool(intrusions), intrusions
-
-
-def evaluate_all_methods(
-    methods_rows: Dict[str, List[Dict[str, Any]]],
-    chunks: List[Dict[str, Any]],
-) -> Dict[str, Any]:
-    # Build doc_id -> full doc text and corpus org vocabulary
-    doc_texts: Dict[str, str] = {}
-    all_orgs: Set[str] = set()
-    for c in chunks:
-        did = c["doc_id"]
-        doc_texts[did] = doc_texts.get(did, "") + "\n" + c["text"]
-        for e in c["metadata"].get("doc_entities", []):
-            if len(e) >= 4:
-                all_orgs.add(e)
-
-    # Compute BGE-M3 semantic similarity between prediction and reference answer in batches
-    print("[eval] Computing BGE-M3 semantic similarity for predictions vs reference answers...")
-    ref_answers = [r["answer"] for r in next(iter(methods_rows.values()))]
-    ref_embs_list: List[List[float]] = []
-    for i in range(0, len(ref_answers), 32):
-        ref_embs_list.extend(get_embeddings_batch(ref_answers[i : i + 32]))
-    ref_embs = np.asarray(ref_embs_list, dtype=np.float32)
-    ref_embs /= np.maximum(np.linalg.norm(ref_embs, axis=1, keepdims=True), 1e-9)
-
-    summary: Dict[str, Any] = {}
-    per_question_eval: Dict[str, List[Dict[str, Any]]] = {}
-
-    for m_name, rows in methods_rows.items():
-        preds = [r["prediction"] or "" for r in rows]
-        pred_embs_list: List[List[float]] = []
-        for i in range(0, len(preds), 32):
-            pred_embs_list.extend(get_embeddings_batch(preds[i : i + 32]))
-        pred_embs = np.asarray(pred_embs_list, dtype=np.float32)
-        pred_embs /= np.maximum(np.linalg.norm(pred_embs, axis=1, keepdims=True), 1e-9)
-        sem_sims = np.sum(pred_embs * ref_embs, axis=1).tolist()
-
-        eval_items = []
-        for idx, r in enumerate(rows):
-            hits = r["retrieved"]
-            gold_doc = r["gold_doc_id"]
-            gold_ev_set = set(r["gold_evidence_chunk_ids"])
-
-            doc_ids = [h["doc_id"] for h in hits]
-            cids = [h["chunk_id"] for h in hits]
-
-            doc_r1 = int(len(doc_ids) >= 1 and doc_ids[0] == gold_doc)
-            doc_r3 = int(gold_doc in doc_ids[:3])
-            doc_r5 = int(gold_doc in doc_ids[:5])
-            doc_mrr = 0.0
-            for rk, d in enumerate(doc_ids[:5], 1):
-                if d == gold_doc:
-                    doc_mrr = 1.0 / rk
-                    break
-
-            ev_r1 = int(len(cids) >= 1 and cids[0] in gold_ev_set)
-            ev_r3 = int(any(c in gold_ev_set for c in cids[:3]))
-            ev_r5 = int(any(c in gold_ev_set for c in cids[:5]))
-            ev_mrr = 0.0
-            for rk, c in enumerate(cids[:5], 1):
-                if c in gold_ev_set:
-                    ev_mrr = 1.0 / rk
-                    break
-
-            gf = r["gold_fields"]
-            is_role_q = bool(gf.get("target_role_entity"))
-            ent_hit = match_role_entity(r["prediction"], gf.get("target_role_entity", "")) if is_role_q else None
-            num_hit = match_numeric(r["prediction"], gf.get("target_numeric", ""))
-            intruded, intr_list = detect_cross_filing_intrusion(
-                r["prediction"], doc_texts.get(gold_doc, ""), gf, all_orgs
-            )
-            refused = bool(_REFUSAL_RE.search(r["prediction"]))
-
-            eval_items.append({
-                "id": r["id"],
-                "category": r["category"],
-                "event_type": r["event_type"],
-                "doc_r1": doc_r1,
-                "doc_r3": doc_r3,
-                "doc_r5": doc_r5,
-                "doc_mrr5": doc_mrr,
-                "ev_r1": ev_r1,
-                "ev_r3": ev_r3,
-                "ev_r5": ev_r5,
-                "ev_mrr5": ev_mrr,
-                "is_role_q": is_role_q,
-                "role_entity_hit": ent_hit,
-                "numeric_hit": num_hit,
-                "exact_both_hit": bool((ent_hit is not False) and num_hit and not intruded),
-                "intruded": intruded,
-                "intrusions": intr_list,
-                "refused": refused,
-                "bge_sem": float(sem_sims[idx]),
-            })
-
-        per_question_eval[m_name] = eval_items
-
-        def _agg(subset: List[Dict[str, Any]]) -> Dict[str, Any]:
-            n = len(subset)
-            if n == 0:
-                return {"n": 0}
-            role_sub = [x for x in subset if x["is_role_q"]]
-            return {
-                "n": n,
-                "doc_recall_at_1": round(sum(x["doc_r1"] for x in subset) / n, 4),
-                "doc_recall_at_3": round(sum(x["doc_r3"] for x in subset) / n, 4),
-                "doc_recall_at_5": round(sum(x["doc_r5"] for x in subset) / n, 4),
-                "doc_mrr_at_5": round(sum(x["doc_mrr5"] for x in subset) / n, 4),
-                "ev_recall_at_1": round(sum(x["ev_r1"] for x in subset) / n, 4),
-                "ev_recall_at_3": round(sum(x["ev_r3"] for x in subset) / n, 4),
-                "ev_recall_at_5": round(sum(x["ev_r5"] for x in subset) / n, 4),
-                "ev_mrr_at_5": round(sum(x["ev_mrr5"] for x in subset) / n, 4),
-                "role_entity_acc": round(
-                    sum(1 for x in role_sub if x["role_entity_hit"]) / len(role_sub), 4
-                ) if role_sub else None,
-                "numeric_acc": round(sum(1 for x in subset if x["numeric_hit"]) / n, 4),
-                "exact_both_acc": round(sum(1 for x in subset if x["exact_both_hit"]) / n, 4),
-                "intrusion_rate": round(sum(1 for x in subset if x["intruded"]) / n, 4),
-                "refusal_rate": round(sum(1 for x in subset if x["refused"]) / n, 4),
-                "bge_semantic_sim": round(sum(x["bge_sem"] for x in subset) / n, 4),
-            }
-
-        summary[m_name] = {
-            "all_150": _agg(eval_items),
-            "role_125": _agg([x for x in eval_items if x["is_role_q"]]),
-            "pledge_forward_60": _agg([x for x in eval_items if x["category"] == "pledge_ask_pledgee"]),
-            "pledge_reverse_30": _agg([x for x in eval_items if x["category"] == "pledge_ask_pledger"]),
-            "freeze_35": _agg([x for x in eval_items if x["category"] == "freeze_ask_court"]),
-            "repurchase_control_25": _agg([x for x in eval_items if x["category"] == "repurchase_control"]),
-        }
-
-    return {"summary": summary, "per_question": per_question_eval}
+def add_semantic_scores(report: dict, methods_rows: dict) -> None:
+    """Compute cosine on the same ID-aligned predictions as field scoring."""
+    for method, rows in methods_rows.items():
+        ref = np.asarray(get_embeddings_batch([r["answer"] for r in rows]))
+        pred = np.asarray(get_embeddings_batch([r["prediction"] or " " for r in rows]))
+        norms = np.linalg.norm(ref, axis=1) * np.linalg.norm(pred, axis=1)
+        if not np.isfinite(norms).all() or (norms == 0).any():
+            raise ValueError("Semantic scoring received invalid embeddings")
+        scores = np.sum(ref * pred, axis=1) / norms
+        for row, score in zip(report["per_question"][method], scores):
+            row["bge_sem"] = float(score)
+        report["summary"][method] = field_slices(report["per_question"][method])
 
 
 def main() -> None:
@@ -688,23 +433,36 @@ def main() -> None:
     parser.add_argument("--model", default="deepseek-v4-flash")
     parser.add_argument("--concurrency", type=int, default=16)
     parser.add_argument("--rerank-workers", type=int, default=8)
+    parser.add_argument("--query-variant", choices=VARIANTS, default="original")
+    parser.add_argument("--output-dir", type=Path, default=RUN_ROOT, help="Parent for fingerprinted runs")
+    parser.add_argument("--retrieval-only", action="store_true", help="Skip reader and semantic API calls")
     args = parser.parse_args()
 
     load_env()
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
 
     chunks_data = json.loads((BENCH_DIR / "chunks.json").read_text(encoding="utf-8"))
     questions_data = json.loads((BENCH_DIR / "questions.json").read_text(encoding="utf-8"))
     chunks = chunks_data["chunks"]
-    questions = questions_data["questions"]
+    questions = [vary_question(q, args.query_variant) for q in questions_data["questions"]]
+    run_key = fingerprint(RETRIEVER_VERSION, READER_VERSION, EMBEDDING_VERSION,
+                          code_fingerprint(PROJECT_ROOT / "finrolerag/pipeline/postprocess.py", PROJECT_ROOT / "finrolerag/eval/finann.py"),
+                          chunks, questions, STANDARD_PROMPT,
+                          public_model(get_llm_config(args.model)), os.getenv("DEEPSEEK_THINKING"),
+                          public_model(get_embedding_config()), public_model(get_rerank_config()))
+    out_dir = args.output_dir / args.query_variant / run_key[:20]
+    cache_dir = args.output_dir / "embeddings"
+    print(f"Run directory: {out_dir}")
+    write_json(out_dir / "run_manifest.json", {"fingerprint": run_key, "variant": args.query_variant,
+               "reader": args.model, "embedding": get_embedding_config()["model"],
+               "reranker": get_rerank_config()["model"], "questions": len(questions)})
 
     raw_texts = [c["text"] for c in chunks]
     enriched_texts = [enrich_chunk_text(c) for c in chunks]
     q_texts = [q["question"] for q in questions]
 
-    raw_embs = load_or_compute_embeddings(raw_texts, BENCH_DIR / "embeddings_raw.npy", "raw_chunks")
-    enr_embs = load_or_compute_embeddings(enriched_texts, BENCH_DIR / "embeddings_enriched.npy", "enriched_chunks")
-    q_embs = load_or_compute_embeddings(q_texts, BENCH_DIR / "embeddings_queries.npy", "queries")
+    raw_embs = load_or_compute_embeddings(raw_texts, cache_dir / "embeddings_raw.npy", "raw_chunks")
+    enr_embs = load_or_compute_embeddings(enriched_texts, cache_dir / "embeddings_enriched.npy", "enriched_chunks")
+    q_embs = load_or_compute_embeddings(q_texts, cache_dir / "embeddings_queries.npy", "queries")
 
     retrieval_map = retrieve_all_methods(
         chunks=chunks,
@@ -714,19 +472,21 @@ def main() -> None:
         enriched_embs=enr_embs,
         questions=questions,
         q_embs=q_embs,
-        cache_path=OUT_DIR / "retrieval_rerank_cache.json",
+        cache_path=out_dir / "retrieval_rerank_cache.json",
         workers=args.rerank_workers,
     )
 
-    methods = [
-        "standard_hybrid_rerank",
-        "header_enriched_hybrid_rerank",
-        "doc_scoped_dual_channel_rerank",
-    ]
+    summary = {}
+    for method in METHODS:
+        hits = {qid: [h["chunk_id"] for h in rec[method]] for qid, rec in retrieval_map.items()}
+        summary[method], _ = retrieval_slices(questions, chunks, hits)
+    write_json(out_dir / "retrieval_eval.json", summary)
+    if args.retrieval_only:
+        return
 
     async def _run_all() -> Dict[str, List[Dict[str, Any]]]:
         out: Dict[str, List[Dict[str, Any]]] = {}
-        for m in methods:
+        for m in METHODS:
             out[m] = await run_llm_for_method(
                 method_name=m,
                 questions=questions,
@@ -735,27 +495,17 @@ def main() -> None:
                 enriched_texts=enriched_texts,
                 model=args.model,
                 concurrency=args.concurrency,
-                out_file=OUT_DIR / f"results_{m}.json",
+                out_file=out_dir / f"results_{m}.json",
             )
         return out
 
     methods_rows = asyncio.run(_run_all())
-    eval_report = evaluate_all_methods(methods_rows, chunks)
-    (OUT_DIR / "multimetric_eval.json").write_text(
-        json.dumps(eval_report, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
-
-    print("\n================ REAL FINANN-RAG 3-WAY SUMMARY (ALL 150) ================")
-    for m in methods:
-        s = eval_report["summary"][m]["all_150"]
-        r = eval_report["summary"][m]["role_125"]
-        print(
-            f"{m:34s} | DocR@1={s['doc_recall_at_1']*100:5.1f}% EvR@1={s['ev_recall_at_1']*100:5.1f}% "
-            f"EvR@5={s['ev_recall_at_5']*100:5.1f}% MRR={s['ev_mrr_at_5']:.3f} | "
-            f"RoleEnt={r['role_entity_acc']*100:5.1f}% Num={s['numeric_acc']*100:5.1f}% "
-            f"Both={s['exact_both_acc']*100:5.1f}% Intr={s['intrusion_rate']*100:4.1f}% "
-            f"Refuse={s['refusal_rate']*100:4.1f}% BGE={s['bge_semantic_sim']*100:5.1f}%"
-        )
+    report = score_methods(methods_rows, chunks, questions)
+    write_json(out_dir / "field_eval.json", report)
+    add_semantic_scores(report, methods_rows)
+    write_json(out_dir / "multimetric_eval.json", report)
+    for method, slices in report["summary"].items():
+        print(method, slices["all_150"])
 
 
 if __name__ == "__main__":

@@ -24,7 +24,7 @@ import numpy as np
 import openai
 
 _CLIENT_CACHE: dict[tuple[str, str], openai.OpenAI] = {}
-_EMBEDDING_CACHE: dict[tuple[str, str], list[float]] = {}
+_EMBEDDING_CACHE: dict[tuple[str, str, str], list[float]] = {}
 
 
 def _get_embedding_client():
@@ -43,15 +43,12 @@ def _get_embedding_client():
     return client
 
 
-def _get_embedding_model() -> str:
-    return get_embedding_config()["model"]
-
-
 def get_embedding(text: str) -> list[float]:
     """获取文本的 embedding 向量 (带内存缓存, 同一问题跨方法复用)."""
-    model = _get_embedding_model()
+    cfg = get_embedding_config()
+    model = cfg["model"]
     snippet = text[:8192]
-    cache_key = (model, snippet)
+    cache_key = (cfg["base_url"], model, snippet)
     cached = _EMBEDDING_CACHE.get(cache_key)
     if cached is not None:
         return cached
@@ -73,7 +70,9 @@ def get_embeddings_batch(texts: list[str], batch_size: int = 32) -> list[list[fl
     """批量获取 embedding 向量 (兼容硅基流动与阿里百炼, 自动写入内存缓存)."""
     all_embeddings: list[list[float]] = []
     client = _get_embedding_client()
-    model = _get_embedding_model()
+    cfg = get_embedding_config()
+    model = cfg["model"]
+    base_url = cfg["base_url"]
 
     # 检查未命中项, 批量请求后按原顺序回填
     missing_indices: list[int] = []
@@ -82,7 +81,7 @@ def get_embeddings_batch(texts: list[str], batch_size: int = 32) -> list[list[fl
 
     for idx, t in enumerate(texts):
         snippet = t[:8192]
-        cached = _EMBEDDING_CACHE.get((model, snippet))
+        cached = _EMBEDDING_CACHE.get((base_url, model, snippet))
         if cached is not None:
             results[idx] = cached
         else:
@@ -101,7 +100,7 @@ def get_embeddings_batch(texts: list[str], batch_size: int = 32) -> list[list[fl
             for local_idx, item in zip(batch_indices, ordered):
                 vec = list(item.embedding)
                 results[local_idx] = vec
-                _EMBEDDING_CACHE[(model, texts[local_idx][:8192])] = vec
+                _EMBEDDING_CACHE[(base_url, model, texts[local_idx][:8192])] = vec
         except Exception as exc:  # noqa: BLE001
             print(f"Error in batch embedding ({i}-{i+len(batch)}): {exc}")
             for local_idx, text in zip(batch_indices, batch):
@@ -109,7 +108,7 @@ def get_embeddings_batch(texts: list[str], batch_size: int = 32) -> list[list[fl
                     resp = client.embeddings.create(model=model, input=text)
                     vec = list(resp.data[0].embedding)
                     results[local_idx] = vec
-                    _EMBEDDING_CACHE[(model, text)] = vec
+                    _EMBEDDING_CACHE[(base_url, model, text)] = vec
                 except Exception:  # noqa: BLE001
                     results[local_idx] = [0.0] * EMBEDDING_DIM
 

@@ -1,6 +1,6 @@
 # 运行与复现指南
 
-本文档提供从零成本离线验货到完整在线闭卷评测的推荐命令。
+本文档提供从零成本离线验货到在线公告与合同评测的推荐命令。
 
 ## 1. 环境准备
 
@@ -16,13 +16,13 @@ conda activate finrolerag
 ## 2. 零成本离线验货（无需 API Key）
 
 ```bash
-# 1) 运行 42 个离线单元测试（含 Chunk Corpus v2 元数据、双语 BM25/RRF 与 Mock 重排校验）
+# 1) 运行离线回归测试（含 Chunk Corpus v2 元数据、双语 BM25/RRF 与 Mock 重排校验）
 pytest tests/ -q
 
-# 2) 基于落盘结果重算闭卷显著性、跨家族混淆率与裁判一致性，并展示真实案例
+# 2) 从落盘回答和实际检索片段重算公告与合同指标，查看公告案例
 python scripts/demo_offline_report.py
 
-# 3) 仅重算 Phase 4 主实验 Paired Bootstrap 显著性
+# 3) 复查历史闭卷对照中普通检索、浅层角色关键词与盲答的差异
 python scripts/analysis/analyze_significance.py results/phase4_closedbook/2026-06-13_541_all_deepseek_v4pro
 
 # 4) 运行数据集规则质检与多样性检查 Agent（零 LLM 调用）
@@ -43,7 +43,7 @@ cp .env.example .env
 python scripts/run_eval.py --setting closed-book --methods standard --data-dir mini_finrole_eval_cleaned --max-questions 3 --preferred-model deepseek-v4-pro --no-semantic
 ```
 
-## 4. 完整闭卷评测流水线
+## 4. 公告与合同评测
 
 ### 4.1 构建 Chunk Corpus v2 向量缓存（首次混合召回 + 重排评测前执行）
 
@@ -68,6 +68,15 @@ python -u scripts/run_real_finann_bench.py \
 python scripts/analysis/rescore_real_finann.py
 python scripts/analysis/inspect_real_finann.py
 
+# 用相同标注验证六种查询表达，可选输出逐题命中记录
+python scripts/analysis/check_finann_queries.py --details results/runs/query_details.json
+
+# 使用真实混合检索和 BGE 重排验证改写（需要向量和重排服务）
+python scripts/run_real_finann_bench.py --query-variant stock_code --retrieval-only
+
+# 复算指定新跑次，run-dir 取命令打印的目录
+python scripts/analysis/rescore_real_finann.py --run-dir <run_dir>
+
 # 4) 重新生成三步消融对比图（assets/fig5_real_finann_ablation.png）
 python scripts/analysis/gen_real_finann_chart.py
 ```
@@ -81,14 +90,17 @@ python -u scripts/run_in_corpus_bench.py \
   --concurrency 16 \
   --resume
 
+# 从实际送入模型的五段复算合同检索（默认读取仓库历史跑次，无需 API）
+python scripts/analysis/score_in_corpus_multimetric.py --retrieval-only
+
 # 2) 运行多维确定性指标验收（Entity-F1 / 是非极性一致率 / BGE-M3 语义相似度 / 串台率）
-python -u scripts/analysis/score_in_corpus_multimetric.py
+python -u scripts/analysis/score_in_corpus_multimetric.py --run-dir <run_dir>
 
 # 3) 重新生成双通道架构图与多维对比图（assets/fig3_*.png, assets/fig4_*.png）
 python scripts/analysis/gen_phase5_charts.py
 ```
 
-### 4.3 运行闭卷混合召回 + 重排对照实验（Chunk Corpus v2）
+### 4.4 运行闭卷混合召回 + 重排对照实验（Chunk Corpus v2）
 
 ```bash
 python scripts/run_eval.py \
@@ -100,63 +112,11 @@ python scripts/run_eval.py \
   --concurrency 16
 ```
 
-### 4.4 运行闭卷全量对比与消融评测
-
-使用统一入口 `scripts/run_eval.py`（或编排入口 `scripts/run_pipeline.py`）：
-
-```bash
-# 运行核心基线对照（naive / standard / hypergraphrag / role_aware / ours）
-python scripts/run_eval.py \
-  --setting closed-book \
-  --methods baselines \
-  --dataset all \
-  --preferred-model deepseek-v4-pro \
-  --concurrency 10
-
-# 运行全部 15 个已注册方法
-python scripts/run_eval.py \
-  --setting closed-book \
-  --methods all \
-  --dataset all \
-  --preferred-model deepseek-v4-pro \
-  --concurrency 10
-
-# 仅跑单个方法并支持断点续跑
-python scripts/run_eval.py \
-  --setting closed-book \
-  --methods ours_routed \
-  --dataset all \
-  --preferred-model deepseek-v4-pro \
-  --resume
-```
-
-开启推理对照实验时，通过环境变量切换：
-
-```bash
-# Linux / macOS
-DEEPSEEK_THINKING=enabled python scripts/run_eval.py --setting closed-book --methods baselines --preferred-model deepseek-v4-pro
-
-# PowerShell
-$env:DEEPSEEK_THINKING="enabled"
-python scripts/run_eval.py --setting closed-book --methods baselines --preferred-model deepseek-v4-pro
-```
-
-### 4.3 运行方向敏感角色混淆诊断
-
-对闭卷输出结果运行 context-grounded 方向判定：
-
-```bash
-python scripts/analysis/role_confusion_judge.py \
-  results/phase4_closedbook/2026-06-13_541_all_deepseek_v4pro/results_phase4_hypergraphrag.json \
-  --judge-model deepseek-v4-pro \
-  --concurrency 20
-```
-
-### 4.4 数据审计与增强 Agent
+### 4.5 数据审计与增强 Agent
 
 ```bash
 # 1) 自动审计 golden 答案与 context 角色方向一致性
-python scripts/analysis/golden_screen.py --judge-model deepseek-v4-pro
+python scripts/analysis/golden_screen.py results/phase4_closedbook/2026-06-13_541_all_deepseek_v4pro/results_phase4_standard.json --judge-model deepseek-v4-pro
 
 # 2) LLM 数据增强干跑（只生成候选与 prompt，不调 LLM）
 python -m finrolerag.agents --mode enhance_dry --max-candidates 20
@@ -164,4 +124,6 @@ python -m finrolerag.agents --mode enhance_dry --max-candidates 20
 
 ## 5. Run 目录结构说明
 
-所有新发起的在线实验默认写入 `results/runs/<timestamp>_<stage>_<dataset>_<method>_<model>/`（已被 `.gitignore` 忽略，避免临时跑批结果污染仓库），包含 `run_manifest.json`、`run_state.json`、`artifacts/` 与 `checkpoints/`。
+通用评测脚本 `run_eval.py` 使用 `results/runs/` 下的实验跟踪目录。公告在线跑次写入 `results/runs/real_finann/<variant>/<fingerprint>/`，合同在线跑次写入 `results/runs/in_corpus/<fingerprint>/`。指纹包含输入数据、模型、服务地址、提示词和相关实现版本。公告生成逐条校验题目、实际上下文、模型及原始输出。有效命中会以当前清洗器重新生成 `prediction`。新跑次不使用历史目录作为默认输出路径。
+
+公告历史数据包括 400 份披露、1,198 段、150 题和每个方法实际返回的 Top-5。历史文件 `results_*.json` 只有清洗后的预测，`field_eval.json` 给出对它们的独立字段复评。新跑次同时保留 `raw_prediction`、`prediction` 和模型名。原始问法及五种改写使用相同的源题、文档和证据标注。真实用户问句和独立新时期的标注需要另行收集。

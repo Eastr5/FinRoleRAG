@@ -5,9 +5,7 @@
 from __future__ import annotations
 
 import json
-import os
 from pathlib import Path
-from typing import Any
 
 
 def parse_json_response(response: str) -> dict | list | None:
@@ -53,48 +51,27 @@ def parse_json_response(response: str) -> dict | list | None:
     return None
 
 
-def load_hyperedges(filepath: str | Path) -> list[dict]:
-    """加载超边数据."""
-    with Path(filepath).open("r", encoding="utf-8") as f:
-        data = json.load(f)
-    return data.get("hyperedges", [])
-
-
-def load_graph(filepath: str | Path) -> dict:
-    """加载角色关系图."""
-    with Path(filepath).open("r", encoding="utf-8") as f:
-        return json.load(f)
-
-
-# 兼容旧签名: 第二个参数是 data_dir (str|Path)
 def load_dataset(dataset_name: str, data_dir: str | Path) -> list[dict]:
-    """加载指定数据集."""
-    filename_map = {
-        "cuad": "cuad_contract_role_qa.json",
-        "fr2kg": "fr2kg_financial_relation_qa.json",
-        "omnieval": "omnieval_multihop_control_qa.json",
-        "selfbuilt": "selfbuilt_guarantee_factoring_leasing_qa.json",
-    }
-    filepath = os.path.join(str(data_dir), filename_map.get(dataset_name, f"{dataset_name}.json"))
-    if not os.path.exists(filepath):
-        return []
-    with open(filepath, "r", encoding="utf-8") as f:
-        return json.load(f)
+    """按历史评测约定读取合同题目并附上来源。"""
+    for suffix in ("_contract_role_qa", "_financial_relation_qa", "_multihop_control_qa",
+                   "_guarantee_factoring_leasing_qa", ""):
+        path = Path(data_dir) / f"{dataset_name}{suffix}.json"
+        if path.is_file():
+            with path.open(encoding="utf-8") as source:
+                payload = json.load(source)
+            questions = payload["questions"] if isinstance(payload, dict) else payload
+            for question in questions:
+                question["_source_dataset"] = dataset_name
+            return questions
+    return []
 
 
 def load_all_datasets(data_dir: str | Path, include_omnieval: bool = True) -> list[dict]:
-    """加载所有数据集."""
+    """按评测落盘顺序加载题目，保持子集和断点的题号对齐。"""
     datasets = ["cuad", "fr2kg", "selfbuilt"]
     if include_omnieval:
-        datasets = ["cuad", "fr2kg", "omnieval", "selfbuilt"]
-
-    all_questions: list[dict] = []
-    for ds_name in datasets:
-        questions = load_dataset(ds_name, data_dir)
-        for q in questions:
-            q["_source_dataset"] = ds_name
-        all_questions.extend(questions)
-    return all_questions
+        datasets.append("omnieval")
+    return [q for name in datasets for q in load_dataset(name, data_dir)]
 
 
 def map_domain(dataset_id: str) -> str:

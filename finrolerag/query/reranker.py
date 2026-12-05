@@ -1,9 +1,4 @@
-"""检索结果重排器: 支持 Cross-Encoder API (SiliconFlow BGE-Reranker-v2-M3) 与 LLM 重排.
-
-支持两类输入条目:
-1. Chunk 文本结果 (`{"context" / "text": ..., "metadata": ...}`)
-2. Role Hyperedge 结果 (`{"hyperedge": {...}}`)
-"""
+"""使用 Cross-Encoder API 或 LLM 对召回的文本片段重排。"""
 
 from __future__ import annotations
 
@@ -22,28 +17,7 @@ _RERANK_SESSION = requests.Session()
 
 
 def _extract_rerank_document_text(result: Dict[str, Any]) -> str:
-    """将 chunk 或 role hyperedge 结果统一序列化为重排器可读文本."""
-    if "hyperedge" in result and isinstance(result["hyperedge"], dict):
-        he = result["hyperedge"]
-        parts: list[str] = []
-        for key in (
-            "entity", "role", "action", "right_or_obligation",
-            "condition", "counterparty", "domain",
-        ):
-            val = he.get(key, "")
-            if val:
-                parts.append(f"{key}: {val}")
-        transition = he.get("role_transition")
-        if transition and isinstance(transition, dict):
-            parts.append(
-                f"transition: {transition.get('from', '')} -> {transition.get('to', '')} "
-                f"(trigger: {transition.get('trigger', '')})"
-            )
-        source = he.get("source_text", "")
-        if source:
-            parts.append(f"source: {source[:240]}")
-        return " | ".join(parts)
-
+    """拼接定位元数据与片段正文，供重排器打分。"""
     text = result.get("context") or result.get("text") or ""
     meta = result.get("metadata") or {}
     prefix_parts = [

@@ -17,14 +17,7 @@ class TestRegistries:
         from finrolerag.methods import list_methods
 
         methods = set(list_methods())
-        expected = {
-            "naive", "standard", "standard_hybrid_rerank", "hypergraphrag", "role_aware",
-            "ours", "ours_routed", "ours_static_role", "ours_static_role_rerank",
-            "ours_no_role", "ours_no_action", "ours_no_condition",
-            "ours_no_transition", "ours_no_graph",
-            "ours_directional", "ours_directional_routed",
-            "ours_structure_aware",
-        }
+        expected = {"naive", "standard", "standard_hybrid_rerank", "role_aware"}
         assert methods == expected, f"方法注册表变化: {methods ^ expected}"
 
     def test_scorer_registry(self):
@@ -120,11 +113,11 @@ class TestPostprocess:
         assert "**" not in out
         assert "guarantor" in out
 
-    def test_truncates_to_first_sentence(self):
+    def test_keeps_all_requested_fields_regardless_of_reference_length(self):
         from finrolerag.pipeline import post_process_answer
 
-        out = post_process_answer("First sentence. Second sentence follows here.")
-        assert out == "First sentence."
+        raw = "回购股数为9000000股。支付总额为48200000元。"
+        assert post_process_answer(raw, "短") == post_process_answer(raw) == raw
 
     def test_empty_input(self):
         from finrolerag.pipeline import post_process_answer
@@ -281,20 +274,17 @@ class TestRunEval:
     def test_method_preset_resolution(self):
         from finrolerag.methods import resolve_method_set
 
-        assert resolve_method_set("baselines") == [
-            "naive", "standard", "hypergraphrag", "role_aware", "ours",
-        ]
-        assert "ours" in resolve_method_set("ablation")
-        assert resolve_method_set("ours") == ["ours"]
+        assert resolve_method_set("baselines") == ["naive", "standard", "role_aware"]
+        assert resolve_method_set("hybrid_bench") == ["standard", "standard_hybrid_rerank"]
 
     def test_single_method_arg(self):
         import run_eval
 
-        args = run_eval.build_parser().parse_args(["--methods", "ours_routed"])
+        args = run_eval.build_parser().parse_args(["--methods", "standard_hybrid_rerank"])
         args = run_eval.resolve_args(args)
         from finrolerag.methods import resolve_method_set
 
-        assert resolve_method_set(args.methods) == ["ours_routed"]
+        assert resolve_method_set(args.methods) == ["standard_hybrid_rerank"]
 
     def test_explicit_overrides_win(self):
         import run_eval

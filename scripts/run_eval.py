@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 """
-统一评测入口 (合并 phase1/phase2/phase3/phase4/benchmark_v1 五个旧入口).
+合同开卷与闭卷对照评测入口。
 
 设计:
 - 全部走 finrolerag.methods 注册表 (run_method) + finrolerag.eval 评分器.
@@ -11,9 +11,7 @@ from __future__ import annotations
                  检索时排除本题 context (exclude_question_id),
                  答题不注入本题 gold context (closed_book=True),
                  naive 退化为无检索盲答.
-- --methods 支持 preset (all/baselines/ablation) 或单方法名 (resolve_method_set).
-
-旧入口 -> 新命令对照见模块末尾 EQUIVALENCE 注释.
+- --methods 支持 preset (all/baselines/hybrid_bench)、单方法名或逗号分隔的列表。
 """
 
 import argparse
@@ -33,13 +31,7 @@ if str(_PROJECT_ROOT) not in sys.path:
 from finrolerag.config.paths import load_env
 from finrolerag.eval import get_scorer
 from finrolerag.methods import list_methods, resolve_method_set
-from finrolerag.methods.ours.retrieval import (
-    RoleAwareRetriever,
-    load_all_datasets,
-    load_dataset,
-    load_graph,
-    load_hyperedges,
-)
+from finrolerag.utils.io import load_all_datasets, load_dataset
 from finrolerag.pipeline import (
     SimpleVectorStore,
     post_process_answer,
@@ -167,27 +159,6 @@ def _build_vector_store_closed_book(
     return vector_store
 
 
-def _build_retriever(*, no_semantic: bool) -> RoleAwareRetriever | None:
-    """构建角色感知检索器 (ours 系列). 超边文件不存在则返回 None."""
-    hyperedges_path = os.path.join(PROJECT_ROOT, "data", "role_hyperedges", "role_hyperedges.json")
-    graph_path = os.path.join(PROJECT_ROOT, "data", "role_hyperedges", "role_graph.json")
-    if not os.path.exists(hyperedges_path):
-        print(f"  ✗ 超边文件不存在: {hyperedges_path}")
-        return None
-    hyperedges = load_hyperedges(hyperedges_path)
-    print(f"  ✓ 加载 {len(hyperedges)} 个超边")
-    graph = None
-    if os.path.exists(graph_path):
-        graph = load_graph(graph_path)
-        print(f"  ✓ 加载图: {len(graph.get('nodes', []))} 节点")
-    retriever = RoleAwareRetriever(hyperedges, graph, use_semantic=not no_semantic, use_graph=True)
-    if not no_semantic:
-        print(f"  ✓ 初始化语义索引 (可能需要几分钟)...")
-        retriever.init_semantic_index()
-    print(f"  ✓ 检索器初始化完成 (semantic={'on' if not no_semantic else 'off'})")
-    return retriever
-
-
 # ============================================================
 # 评分 (open / closed 共用; 与 phase3/phase4 一致)
 # ============================================================
@@ -301,22 +272,6 @@ def _generate_report(
                 f"{c.get('condition_trigger_f1', 0):.4f} |"
             )
 
-    ablation_methods = [m for m in comparison if m.startswith("ours")]
-    if len(ablation_methods) > 1:
-        lines.append("\n## 消融实验\n")
-        lines.append("| 配置 | F1 | vs Full |")
-        lines.append("|------|-----|---------|")
-        full_f1 = comparison.get("ours", {}).get("f1", 0)
-        for method in (
-            "ours", "ours_static_role", "ours_no_role", "ours_no_action",
-            "ours_no_condition", "ours_no_transition", "ours_no_graph",
-        ):
-            if method in comparison:
-                f1 = comparison[method]["f1"]
-                diff = f1 - full_f1
-                sign = "+" if diff >= 0 else ""
-                lines.append(f"| {method} | {f1:.4f} | {sign}{diff:.4f} |")
-
     lines.append(f"\n---\n*报告生成时间: {time.strftime('%Y-%m-%d %H:%M:%S')}*")
     with open(report_path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
@@ -337,8 +292,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--methods", type=str, default="all",
-        help=f"方法名/preset (all/baselines/ablation/<method_name>). "
-             f"可选: {sorted(set(list_methods()) | {'all', 'baselines', 'ablation'})}",
+        help=f"选择 all、baselines、hybrid_bench 或逗号分隔的方法名。方法: {', '.join(list_methods())}",
     )
     parser.add_argument("--max-questions", type=int, default=None)
     parser.add_argument(
@@ -399,9 +353,9 @@ async def run_eval(args: argparse.Namespace) -> dict[str, Any]:
     args = resolve_args(args)
     is_closed = args.setting == "closed-book"
 
-    valid_choices = set(list_methods()) | {"all", "baselines", "ablation", "hybrid_bench"}
+    valid_choices = set(list_methods()) | {"all", "baselines", "hybrid_bench"}
     if "," in args.methods:
-        # 逗号分隔的方法子集 (如 "naive,ours,ours_static_role")
+        # 逗号分隔的方法子集 (如 "naive,standard")
         methods = [m.strip() for m in args.methods.split(",") if m.strip()]
         bad = [m for m in methods if m not in set(list_methods())]
         if bad:
@@ -446,16 +400,13 @@ async def run_eval(args: argparse.Namespace) -> dict[str, Any]:
     print("=" * 60)
 
     # 1. 数据
-    print(f"\n[1/4] 加载数据集: {args.dataset} (data/{args.data_dir})")
+    print(f"\n[1/3] 加载数据集: {args.dataset} (data/{args.data_dir})")
     questions = _load_questions(args)
     print(f"  ✓ 加载 {len(questions)} 个问题")
     tracker.save_checkpoint("dataset_loaded", {"dataset": args.dataset, "question_count": len(questions)})
 
     # 2. 向量库 / 混合检索库
-    vs_methods = (
-        "standard", "standard_hybrid_rerank", "hypergraphrag",
-        "role_aware", "ours_routed",
-    )
+    vs_methods = ("standard", "standard_hybrid_rerank", "role_aware")
     if is_closed:
         needs_vs = any(m in methods for m in (*vs_methods, "naive"))
     else:
@@ -467,7 +418,7 @@ async def run_eval(args: argparse.Namespace) -> dict[str, Any]:
 
             chunks_v2_path = os.path.join(PROJECT_ROOT, "data", "chunk_corpus_v2", "chunks_v2.json")
             emb_v2_path = os.path.join(PROJECT_ROOT, "data", "chunk_corpus_v2", "chunks_v2_embeddings.npy")
-            print(f"\n[2/4] 加载 Chunk Corpus v2 混合检索库 ({chunks_v2_path})...")
+            print(f"\n[2/3] 加载 Chunk Corpus v2 混合检索库 ({chunks_v2_path})...")
             vector_store = HybridChunkStore.from_files(
                 chunks_v2_path,
                 embeddings_path=None if args.no_semantic else emb_v2_path,
@@ -484,7 +435,7 @@ async def run_eval(args: argparse.Namespace) -> dict[str, Any]:
                 get_embeddings_batch(q_texts, batch_size=32)
                 print("  ✓ 查询向量缓存预热完成")
         else:
-            print(f"\n[2/4] 构建向量存储 ({'闭卷共享语料库' if is_closed else '开卷唯一context'})...")
+            print(f"\n[2/3] 构建向量存储 ({'闭卷共享语料库' if is_closed else '开卷唯一context'})...")
             if is_closed:
                 vector_store = _build_vector_store_closed_book(
                     questions, no_semantic=args.no_semantic, output_dir=args.output_dir
@@ -494,22 +445,10 @@ async def run_eval(args: argparse.Namespace) -> dict[str, Any]:
                     questions, no_semantic=args.no_semantic
                 )
     else:
-        print(f"\n[2/4] 跳过向量存储构建")
+        print("\n[2/3] 跳过向量存储构建")
 
-    # 3. 检索器
-    needs_retriever = any(m.startswith("ours") for m in methods)
-    retriever: RoleAwareRetriever | None = None
-    if needs_retriever:
-        print(f"\n[3/4] 构建角色感知检索器...")
-        retriever = _build_retriever(no_semantic=args.no_semantic)
-        if retriever is None:
-            methods = [m for m in methods if not m.startswith("ours")]
-            print(f"  调整方法列表: {methods}")
-    else:
-        print(f"\n[3/4] 跳过检索器构建")
-
-    # 4. 评测
-    print(f"\n[4/4] 运行评测 ({args.setting})")
+    # 3. 评测
+    print(f"\n[3/3] 运行评测 ({args.setting})")
     all_results: dict[str, dict[str, Any]] = {}
     for method in methods:
         print(f"\n{'=' * 60}\n评测方法: {method} ({args.setting})\n{'=' * 60}")
@@ -524,7 +463,7 @@ async def run_eval(args: argparse.Namespace) -> dict[str, Any]:
         start_time = time.time()
         results = await _eval_method(
             method, questions, args,
-            vector_store=vector_store, retriever=retriever, is_closed=is_closed,
+            vector_store=vector_store, is_closed=is_closed,
         )
         elapsed = time.time() - start_time
         print(f"  ✓ 评测完成, 耗时 {elapsed:.2f}秒")
@@ -588,7 +527,6 @@ async def _eval_method(
     args: argparse.Namespace,
     *,
     vector_store: SimpleVectorStore | None,
-    retriever: RoleAwareRetriever | None,
     is_closed: bool,
 ) -> list[dict[str, Any]]:
     """跑单个方法. 闭卷: 分批并发; 开卷: 串行 (避免 Windows asyncio 死锁, 与 phase3 一致)."""
@@ -603,7 +541,6 @@ async def _eval_method(
         run_kwargs: dict[str, Any] = dict(
             preferred_model=args.preferred_model,
             vector_store=vector_store,
-            retriever=retriever,
             role_keywords=roles if method == "role_aware" else None,
             golden_answer=q.get("golden_answer", ""),
         )
@@ -670,31 +607,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
-
-# ============================================================
-# EQUIVALENCE — 旧入口 -> run_eval.py 命令对照
-# ============================================================
-#
-# Phase 1 baselines (run_phase1_full_eval.py --method naive):
-#   python scripts/run_eval.py --setting open-book --methods naive
-#   # 旧脚本是内联4方法; 现统一走 registry 的 naive/standard/hypergraphrag/role_aware.
-#   # 跑全部 baseline:  --methods baselines
-#
-# Phase 3 open-book (run_phase3_full_eval.py --method all):
-#   python scripts/run_eval.py --setting open-book --methods all
-#   # 消融:  --methods ablation ;  单方法:  --methods ours
-#   # 541 题:  FINR_DATA_DIR=mini_finrole_eval_enhanced (或 --data-dir mini_finrole_eval_enhanced)
-#
-# Phase 4 closed-book (run_closedbook_eval.py --method all):
-#   python scripts/run_eval.py --setting closed-book --methods all
-#   # 默认 data-dir=mini_finrole_eval_enhanced, concurrency=5 (与旧脚本一致).
-#
-# Benchmark v1 (run_benchmark_v1_eval.py --method ours --dataset-file <path>):
-#   # benchmark_v1 用的是独立 JSON 文件 + question_type/subtype 分组.
-#   # 通用对比改用:  python scripts/run_eval.py --setting open-book --methods ours
-#   # (若仍需 benchmark_v1 的 pilot_set 专用分组报告, 见 git 历史的 run_benchmark_v1_eval.py)
-#
-# Phase 2 (run_phase2_eval.py --use-router --use-reranker):
-#   # ours / ours_routed 已自带路由; 默认 runner 不再单独 wire router/reranker/decomposer.
-#   # 这些函数已迁到 finrolerag.query, 对照实验可直接 import 复用.

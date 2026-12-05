@@ -8,6 +8,7 @@ import glob
 import json
 import os
 import sys
+from itertools import combinations
 
 import numpy as np
 
@@ -63,21 +64,8 @@ def main() -> None:
 
     print(f"\n=== Paired bootstrap ({N_BOOT} 重采样, 95% CI) ===")
     print("正=前者更高; CI 不含 0 => 显著(p<0.05)\n")
-    pairs = [
-        ("ours_static_role", "naive"),
-        ("ours_static_role", "ours"),
-        ("ours_static_role", "hypergraphrag"),
-        ("ours_no_role", "ours"),
-        ("ours", "naive"),
-        ("hypergraphrag", "naive"),
-        ("ours_routed", "ours"),
-        ("ours_static_role", "ours_no_role"),
-        ("ours_static_role", "ours_routed"),
-    ]
     print(f"{'对比 (A vs B)':<40}{'ΔF1':>9}{'95%CI':>20}{'p':>8}  判定")
-    for a, b in pairs:
-        if a not in data or b not in data:
-            continue
+    for a, b in combinations(sorted(data), 2):
         obs, lo, hi, p = paired_bootstrap(data[a], data[b])
         sig = "显著" if (lo > 0 or hi < 0) else "不显著(噪声)"
         print(f"{a+' vs '+b:<40}{obs:>+9.4f}  [{lo:+.4f},{hi:+.4f}]{p:>8.3f}  {sig}")

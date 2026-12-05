@@ -23,21 +23,28 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import hashlib
+import os
 import json
 import sys
 import time
 from pathlib import Path
 from typing import Any
 
+import numpy as np
+
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from finrolerag.config.paths import load_env
+from finrolerag.config.llm import get_llm_config, get_embedding_config, get_rerank_config
+from finrolerag.tracking.cache import code_fingerprint, fingerprint, public_model, write_json
+from finrolerag.eval.fed_retrieval import update_fed_metrics
 from finrolerag.eval import get_scorer
 from finrolerag.eval.semantic import get_embeddings_batch
 from finrolerag.llm.client import call_llm_with_retry
-from finrolerag.methods.ours.retrieval import load_all_datasets
+from finrolerag.utils.io import load_all_datasets
 from finrolerag.pipeline.postprocess import post_process_answer
 from finrolerag.prompts.benchmark_v1 import STANDARD_PROMPT
 from finrolerag.query.hybrid_store import HybridChunkStore, detect_query_language, format_chunk_for_prompt
@@ -112,14 +119,9 @@ def _entity_scoped_recall(
 
     max_hits = max(h for h, _ in matched_indices)
     # Build entity-scoped pool: prioritize max_hits chunks, then partial hits
-    scoped_idx_order: list[int] = []
-    base_score_map = {r["index"]: r for r in base_pool}
-
     # Score scoped indices using BM25 + vector cosine over just the scoped subset
     scoped_all = [idx for _, idx in matched_indices]
     bm25_scores = dict((idx, sc) for sc, idx in store._bm25.score_candidates(question, scoped_all))
-
-    import numpy as np
 
     q_vec = np.asarray(q_emb, dtype=np.float32)
     q_norm = float(np.linalg.norm(q_vec)) or 1.0
@@ -206,7 +208,7 @@ def _compute_retrieval_metrics(
         "vector_only_top5": _calc("vec_top5_ids", (1, 3, 5)),
         "standard_hybrid_rrf": _calc("rrf_top20_ids", (1, 3, 5, 20)),
         "standard_hybrid_rerank": _calc("rerank_top5_ids", (1, 3, 5)),
-        "entity_scoped_hybrid_rerank": _calc("scoped_rerank_top5_ids", (1, 3, 5)),
+        "scoped_channel_a": _calc("scoped_rerank_top5_ids", (1, 3, 5)),
     }
 
 
@@ -246,8 +248,6 @@ def _summarize_method(
 
 async def run_benchmark(args: argparse.Namespace) -> None:
     load_env()
-    out_dir = Path(args.output_dir)
-    out_dir.mkdir(parents=True, exist_ok=True)
 
     questions = load_all_datasets(str(PROJECT_ROOT / "data" / args.data_dir), include_omnieval=True)
     if args.max_questions:
@@ -256,12 +256,29 @@ async def run_benchmark(args: argparse.Namespace) -> None:
 
     chunks_path = PROJECT_ROOT / "data" / "chunk_corpus_v2" / "chunks_v2.json"
     emb_path = PROJECT_ROOT / "data" / "chunk_corpus_v2" / "chunks_v2_embeddings.npy"
+    if not emb_path.is_file():
+        raise FileNotFoundError("Build corpus vectors with scripts/embed_chunk_corpus_v2.py")
+    algorithm = code_fingerprint(Path(__file__), PROJECT_ROOT / "finrolerag/query/hybrid_store.py",
+                                 PROJECT_ROOT / "finrolerag/query/reranker.py", PROJECT_ROOT / "finrolerag/pipeline/postprocess.py",
+                                 PROJECT_ROOT / "finrolerag/llm/client.py", PROJECT_ROOT / "finrolerag/eval/semantic.py",
+                                 PROJECT_ROOT / "scripts/analysis/deterministic_eval.py")
+    run_key = fingerprint(algorithm, questions, public_model(get_llm_config(args.model)),
+                          os.getenv("DEEPSEEK_THINKING"), public_model(get_embedding_config()),
+                          public_model(get_rerank_config()), STANDARD_PROMPT,
+                          [hashlib.sha256(p.read_bytes()).hexdigest() for p in (chunks_path, emb_path)])
+    out_dir = Path(args.output_dir) / run_key[:20]
+    out_dir.mkdir(parents=True, exist_ok=True)
+    print(f"Run directory: {out_dir}")
     store = HybridChunkStore.from_files(chunks_path, emb_path)
     qid_to_gold_cid = {qid: c["chunk_id"] for c in store.chunks for qid in c.get("source_question_ids", [])}
     entity_qids = {q["id"] for q in questions if extract_concrete_entities(q["question"])}
     print(f"[2/4] Loaded {len(store.chunks)} chunks | Entity-specified queries: {len(entity_qids)}/{len(questions)}")
 
     q_embs = get_embeddings_batch([q["question"] for q in questions], batch_size=32)
+    query_vectors = np.asarray(q_embs)
+    if (query_vectors.ndim != 2 or len(query_vectors) != len(questions)
+            or not np.isfinite(query_vectors).all() or np.any(np.linalg.norm(query_vectors, axis=1) == 0)):
+        raise ValueError("Incomplete or zero query embeddings; retry before caching retrieval.")
 
     # Load or build retrieval cache (both baseline & entity-scoped rerank)
     base_cache_path = out_dir / "retrieval_rerank_cache.json"
@@ -357,8 +374,8 @@ async def run_benchmark(args: argparse.Namespace) -> None:
         pairs = list(await asyncio.gather(*(_build_one(q, e) for q, e in zip(questions, q_embs))))
         base_cache = [p[0] for p in pairs]
         scoped_cache = [p[1] for p in pairs]
-        base_cache_path.write_text(json.dumps(base_cache, ensure_ascii=False, indent=2), encoding="utf-8")
-        scoped_cache_path.write_text(json.dumps(scoped_cache, ensure_ascii=False, indent=2), encoding="utf-8")
+        write_json(base_cache_path, base_cache)
+        write_json(scoped_cache_path, scoped_cache)
         print(f"      Done in {time.time() - t0:.1f}s")
 
     # Merge records for unified retrieval metric computation
@@ -368,11 +385,6 @@ async def run_benchmark(args: argparse.Namespace) -> None:
 
     ret_all = _compute_retrieval_metrics(merged_ret, qid_to_gold_cid)
     ret_ent = _compute_retrieval_metrics(merged_ret, qid_to_gold_cid, subset_ids=entity_qids)
-    print("\n=== Retrieval Metrics (All 475 Questions) ===")
-    print(json.dumps(ret_all, ensure_ascii=False, indent=2))
-    print("\n=== Retrieval Metrics (Entity-Specified Multi-Party Contracts) ===")
-    print(json.dumps(ret_ent, ensure_ascii=False, indent=2))
-
     # Stage B: Generation comparison
     scorer = get_scorer("char_f1")
     methods = ["standard_hybrid_rerank", "entity_scoped_hybrid_rerank"]
@@ -381,21 +393,14 @@ async def run_benchmark(args: argparse.Namespace) -> None:
 
     for method in methods:
         out_fp = out_dir / f"results_{method}.json"
-        if out_fp.exists() and args.resume and method == "standard_hybrid_rerank":
-            print(f"\n[4/4] Reusing existing baseline: {out_fp}")
+        if out_fp.exists() and args.resume and not args.refresh_cache:
             saved = json.loads(out_fp.read_text(encoding="utf-8"))
-            # Re-evaluate entity intrusion with updated clean regex
-            recs = saved["results"]
-            for r in recs:
-                r["intruded_entities"] = detect_entity_intrusion(
-                    r["answer"], r["question"], r["context"], r["golden_answer"]
-                )
-                r["has_intrusion"] = len(r["intruded_entities"]) > 0
-                r["gold_at_top1"] = bool(r["fed_chunk_ids"] and r["fed_chunk_ids"][0] == r["gold_chunk_id"])
-            summary = _summarize_method(recs, method, entity_qids)
-            all_records[method] = recs
-            all_summaries[method] = summary
-            continue
+            rows = saved["results"]
+            if (saved.get("fingerprint") == run_key and len(rows) == len(questions)
+                    and all(r.get("raw_prediction") for r in rows)):
+                all_records[method] = rows
+                all_summaries[method] = _summarize_method(rows, method, entity_qids)
+                continue
 
         print(f"\n[4/4] Running generation for {method} (model={args.model})...")
         t0 = time.time()
@@ -434,9 +439,10 @@ async def run_benchmark(args: argparse.Namespace) -> None:
                     retrieved = "\n\n".join(format_chunk_for_prompt(r) for r in chosen)
                     prompt = STANDARD_PROMPT.format(retrieved_context=retrieved, question=q["question"])
 
+                raw = None
                 try:
-                    raw = await call_llm_with_retry(prompt, temperature=0.2, preferred_model=args.model)
-                    ans = post_process_answer(raw, q.get("golden_answer", ""), method=method)
+                    raw = await call_llm_with_retry(prompt, temperature=0.2, preferred_model=args.model, allow_fallback=False)
+                    ans = post_process_answer(raw)
                 except Exception as exc:  # noqa: BLE001
                     ans = f"[ERROR: {type(exc).__name__}: {str(exc)[:140]}]"
 
@@ -458,6 +464,7 @@ async def run_benchmark(args: argparse.Namespace) -> None:
                     "fed_chunk_ids": fed_ids,
                     "kept_chunks": len(chosen),
                     "answer": ans,
+                    "raw_prediction": raw,
                     "f1": float(scores.get("f1", 0.0)),
                     "intruded_entities": intruders,
                     "has_intrusion": len(intruders) > 0,
@@ -468,10 +475,12 @@ async def run_benchmark(args: argparse.Namespace) -> None:
         recs = list(await asyncio.gather(*(_gen_one(q) for q in questions)))
         summary = _summarize_method(recs, method, entity_qids)
         summary["elapsed_seconds"] = round(time.time() - t0, 2)
-        out_fp.write_text(json.dumps({"summary": summary, "results": recs}, ensure_ascii=False, indent=2), encoding="utf-8")
+        write_json(out_fp, {"fingerprint": run_key, "summary": summary, "results": recs})
         all_records[method] = recs
         all_summaries[method] = summary
         print(f"      Done in {summary['elapsed_seconds']}s")
+
+    update_fed_metrics(ret_all, ret_ent, all_records, entity_qids)
 
     # Paired bootstrap & showcase wins
     b_map = {r["id"]: r for r in all_records["standard_hybrid_rerank"]}
@@ -522,7 +531,7 @@ async def run_benchmark(args: argparse.Namespace) -> None:
         "showcase_wins": wins[:12],
     }
     summary_fp = out_dir / "entity_scoped_comparison.json"
-    summary_fp.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    write_json(summary_fp, payload)
 
     # Also write concise Markdown report
     md = [
@@ -596,7 +605,7 @@ def main() -> None:
     parser.add_argument(
         "--output-dir",
         type=str,
-        default="results/phase5_in_corpus_rerank/2026-12-02_475_in_corpus_deepseek_v4flash",
+        default=PROJECT_ROOT / "results/runs/in_corpus",
     )
     parser.add_argument("--concurrency", type=int, default=16)
     parser.add_argument("--max-questions", type=int, default=None)

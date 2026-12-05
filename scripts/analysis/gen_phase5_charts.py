@@ -266,7 +266,7 @@ def draw_fig3_architecture(metrics: dict, out_path: Path) -> None:
     # Bottom caption
     ax.text(
         0.025, 0.012,
-        "注：生产部署时可将通道 A 与通道 B 候选池去重合并后单次调用 Rerank 接口（延迟与重排成本减半）；合同编号（contract_id）级硬隔离可进一步清零同公司多合同串台。",
+        "注：具名合同检索按最终送入模型的五段计分。主体通道的候选五段与合并后的五段分别记录。",
         fontsize=7.8, color=MUTED, va="bottom",
     )
 
@@ -411,7 +411,7 @@ def draw_fig4_multimetric(metrics: dict, out_path: Path) -> None:
     plt.tight_layout(rect=[0, 0.02, 1, 0.94])
     fig.text(
         0.01, 0.005,
-        "数据来源：Chunk Corpus v2（490 原条款 + 510 CUAD/ContractNLI 真实条款）· 475 题清洗集 · 检索指标、实体/极性断言与 BGE-M3 语义分均离线可复现。",
+        "数据来源：Chunk Corpus v2（490 原条款 + 510 CUAD/ContractNLI 真实条款）· 475 题清洗集 · 检索指标取实际入模段落，BGE-M3 语义分取原跑次记录。",
         fontsize=8.0, color=MUTED,
     )
 

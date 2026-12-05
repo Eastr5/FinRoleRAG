@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 
@@ -11,10 +12,13 @@ BENCH_DIR = Path("data/real_finann_bench")
 
 
 def main() -> None:
-    ev = json.loads((OUT_DIR / "multimetric_eval.json").read_text(encoding="utf-8"))
-    r_std = {r["id"]: r for r in json.loads((OUT_DIR / "results_standard_hybrid_rerank.json").read_text(encoding="utf-8"))}
-    r_enr = {r["id"]: r for r in json.loads((OUT_DIR / "results_header_enriched_hybrid_rerank.json").read_text(encoding="utf-8"))}
-    r_dual = {r["id"]: r for r in json.loads((OUT_DIR / "results_doc_scoped_dual_channel_rerank.json").read_text(encoding="utf-8"))}
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--run-dir", type=Path, default=OUT_DIR)
+    run_dir = parser.parse_args().run_dir
+    ev = json.loads((run_dir / "field_eval.json").read_text(encoding="utf-8"))
+    r_std = {r["id"]: r for r in json.loads((run_dir / "results_standard_hybrid_rerank.json").read_text(encoding="utf-8"))}
+    r_enr = {r["id"]: r for r in json.loads((run_dir / "results_header_enriched_hybrid_rerank.json").read_text(encoding="utf-8"))}
+    r_dual = {r["id"]: r for r in json.loads((run_dir / "results_doc_scoped_dual_channel_rerank.json").read_text(encoding="utf-8"))}
     chunks = {c["chunk_id"]: c for c in json.loads((BENCH_DIR / "chunks.json").read_text(encoding="utf-8"))["chunks"]}
 
     methods = [
@@ -32,10 +36,10 @@ def main() -> None:
             print(
                 f"  {m:32s}: DocR1={s['doc_recall_at_1']*100:5.1f}% EvR1={s['ev_recall_at_1']*100:5.1f}% "
                 f"EvR5={s['ev_recall_at_5']*100:5.1f}% MRR={s['ev_mrr_at_5']:.3f} | "
-                f"Role={re_acc} Num={s['numeric_acc']*100:5.1f}% Intr={s['intrusion_rate']*100:4.1f}% BGE={s['bge_semantic_sim']*100:5.1f}%"
+                f"Role={re_acc} Num={s['numeric_acc']*100:5.1f}% Intr={s['intrusion_rate']*100:4.1f}%"
             )
 
-    print("\n=== Audit 8 dual-channel flagged intrusions ===")
+    print("\n=== Audit dual-channel flagged intrusions ===")
     c = 0
     for item in ev["per_question"]["doc_scoped_dual_channel_rerank"]:
         if item["intruded"]:

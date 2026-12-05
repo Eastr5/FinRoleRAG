@@ -17,6 +17,22 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 
 class TestChunkCorpusV2Schema:
+    def test_contract_question_order_matches_saved_run(self):
+        from finrolerag.utils.io import load_all_datasets, load_dataset
+
+        data_dir = PROJECT_ROOT / "data/mini_finrole_eval_cleaned"
+        questions = load_all_datasets(data_dir)
+        archive = (PROJECT_ROOT / "results/phase5_in_corpus_rerank"
+                   / "2026-12-02_475_in_corpus_deepseek_v4flash/results_standard_hybrid_rerank.json")
+        records = json.loads(archive.read_text(encoding="utf-8"))["results"]
+        assert [(q["id"], q["_source_dataset"]) for q in questions] == [
+            (r["id"], r["source_dataset"]) for r in records
+        ]
+        assert load_all_datasets(data_dir, include_omnieval=False) == [
+            q for q in questions if q["_source_dataset"] != "omnieval"
+        ]
+        assert load_dataset("cuad", data_dir) == [q for q in questions if q["_source_dataset"] == "cuad"]
+
     def test_chunks_v2_integrity_and_no_leakage(self):
         chunks_path = PROJECT_ROOT / "data" / "chunk_corpus_v2" / "chunks_v2.json"
         assert chunks_path.exists(), "data/chunk_corpus_v2/chunks_v2.json missing"
@@ -267,52 +283,3 @@ class TestSiliconFlowRerankAndMethods:
         assert mock_rerank.await_count == 1
         prompt_sent = mock_llm.call_args.args[0]
         assert "[c1 | cuad | guarantee | guarantee_clause]" in prompt_sent
-
-    def test_ours_static_role_rerank_prunes_dynamic_fields_without_mutating_source(self):
-        from finrolerag.methods import get_method
-
-        original_he = {
-            "entity": "ABC Corp",
-            "role": "guarantor",
-            "right_or_obligation": "obligation",
-            "action": "noisy action",
-            "condition": "noisy condition",
-            "counterparty": "XYZ Bank",
-            "role_transition": {"from": "guarantor", "to": "subrogee"},
-        }
-        fake_retriever = MagicMock()
-        fake_retriever.search.return_value = [{"hyperedge": original_he, "score": 0.8, "query_info": {}}]
-        captured_results = {}
-
-        def _capture_format(results):
-            captured_results["items"] = results
-            return "Entity: ABC Corp | Role: guarantor"
-
-        fake_retriever.format_hyperedges_for_prompt.side_effect = _capture_format
-
-        mock_resp = MagicMock()
-        mock_resp.status_code = 200
-        mock_resp.json.return_value = {"results": [{"index": 0, "relevance_score": 0.88}]}
-        mock_llm = AsyncMock(return_value="ABC Corp acts as guarantor.")
-
-        method = get_method("ours_static_role_rerank")
-        with patch("finrolerag.query.reranker._RERANK_SESSION.post", return_value=mock_resp), patch(
-            "finrolerag.methods.ours.static_role_rerank.call_llm_with_retry", mock_llm
-        ), patch("finrolerag.query.reranker.get_rerank_config", return_value={"api_key": "sk-dummy", "base_url": "https://api.siliconflow.cn/v1", "model": "BAAI/bge-reranker-v2-m3"}):
-            ans = asyncio.run(
-                method(
-                    "What is ABC Corp's role?",
-                    "",
-                    retriever=fake_retriever,
-                    closed_book=True,
-                )
-            )
-
-        assert "ABC Corp" in ans
-        pruned_he = captured_results["items"][0]["hyperedge"]
-        assert pruned_he["role"] == "guarantor"
-        assert pruned_he["action"] == ""
-        assert pruned_he["condition"] == ""
-        assert pruned_he["role_transition"] is None
-        # Source hyperedge in retriever must remain unmutated
-        assert original_he["action"] == "noisy action"

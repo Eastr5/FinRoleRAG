@@ -15,6 +15,7 @@ Usage:
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import sys
@@ -27,6 +28,8 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from finrolerag.eval.fed_retrieval import update_fed_metrics
+from finrolerag.tracking.cache import write_json
 from finrolerag.config.paths import load_env
 from finrolerag.eval.semantic import get_embeddings_batch
 from scripts.analysis.deterministic_eval import (
@@ -111,7 +114,11 @@ def cosine_sim_matrix(a: np.ndarray, b: np.ndarray) -> np.ndarray:
 
 def main() -> None:
     load_env()
-    res_dir = PROJECT_ROOT / "results" / "phase5_in_corpus_rerank" / "2026-12-02_475_in_corpus_deepseek_v4flash"
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--run-dir", type=Path, default=PROJECT_ROOT / "results/phase5_in_corpus_rerank/2026-12-02_475_in_corpus_deepseek_v4flash")
+    parser.add_argument("--retrieval-only", action="store_true", help="Recompute final-context metrics without API calls")
+    args = parser.parse_args()
+    res_dir = args.run_dir
     comp = json.loads((res_dir / "entity_scoped_comparison.json").read_text(encoding="utf-8"))
     base_rows = json.loads((res_dir / "results_standard_hybrid_rerank.json").read_text(encoding="utf-8"))["results"]
     imp_rows = json.loads((res_dir / "results_entity_scoped_hybrid_rerank.json").read_text(encoding="utf-8"))["results"]
@@ -120,6 +127,25 @@ def main() -> None:
     imp_map = {r["id"]: r for r in imp_rows}
     ids = sorted(set(base_map) & set(imp_map))
     entity_qids = {qid for qid in ids if imp_map[qid].get("has_query_entities")}
+
+    records = {"standard_hybrid_rerank": base_rows, "entity_scoped_hybrid_rerank": imp_rows}
+    if set(base_map) != set(imp_map):
+        raise ValueError("Method rows must have identical question IDs")
+    for part in ("retrieval_all", "retrieval_entity_specified"):
+        # Earlier reports called the channel-A ranking the final ranking.
+        if "scoped_channel_a" not in comp[part]:
+            comp[part]["scoped_channel_a"] = comp[part]["entity_scoped_hybrid_rerank"]
+    update_fed_metrics(comp["retrieval_all"], comp["retrieval_entity_specified"], records, entity_qids)
+    if args.retrieval_only:
+        write_json(res_dir / "entity_scoped_comparison.json", comp)
+        path = res_dir / "multimetric_zero_judge_eval.json"
+        if path.exists():
+            result = json.loads(path.read_text(encoding="utf-8"))
+            for field in ("retrieval_all", "retrieval_entity_specified"):
+                result[field] = comp[field]
+            write_json(path, result)
+        print(json.dumps(comp["retrieval_entity_specified"], indent=2))
+        return
 
     # 1. Batch compute BGE-M3 embeddings for gold, baseline answers, improved answers
     print(f"Computing BGE-M3 semantic similarity for {len(ids)} questions (3 texts each)...")

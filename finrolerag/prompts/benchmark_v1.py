@@ -30,18 +30,6 @@ Question: {question}
 Answer:"""
 
 
-HYPERGRAPHRAG_PROMPT = """You are a financial knowledge graph reasoning expert.
-Answer the question based on the relationships in the context.
-Answer in ONE concise sentence (15-40 words). Do NOT start with "Based on" or "According to".
-
-Context (may contain multiple entities and relationships):
-{retrieved_context}
-
-Question: {question}
-
-Answer:"""
-
-
 ROLE_AWARE_PROMPT = """You are a financial role-aware question answering expert.
 Pay special attention to the roles of entities.
 Answer in ONE concise sentence (15-40 words). Do NOT start with "Based on" or "According to".

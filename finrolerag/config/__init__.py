@@ -32,7 +32,6 @@ from .paths import (
     DATASETS_DIR,
     PROJECT_ROOT,
     RESULTS_DIR,
-    ROLE_HYPEREDGES_DIR,
     load_env,
 )
 
@@ -62,7 +61,6 @@ __all__ = [
     "P7_EMBEDDING_MODEL",
     "PROJECT_ROOT",
     "RESULTS_DIR",
-    "ROLE_HYPEREDGES_DIR",
     "YY_API_KEY",
     "YY_BASE_URL",
     "YY_CHAT_MODELS",

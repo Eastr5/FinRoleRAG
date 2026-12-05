@@ -27,6 +27,12 @@
     "entity_scoped_hybrid_rerank": {
       "recall@1": 0.4779,
       "recall@3": 0.6295,
+      "recall@5": 0.6737,
+      "mrr@5": 0.556
+    },
+    "scoped_channel_a": {
+      "recall@1": 0.4779,
+      "recall@3": 0.6295,
       "recall@5": 0.6884,
       "mrr@5": 0.5596
     }
@@ -53,6 +59,12 @@
       "mrr@5": 0.5384
     },
     "entity_scoped_hybrid_rerank": {
+      "recall@1": 0.5914,
+      "recall@3": 0.8441,
+      "recall@5": 0.8978,
+      "mrr@5": 0.7146
+    },
+    "scoped_channel_a": {
       "recall@1": 0.5914,
       "recall@3": 0.8441,
       "recall@5": 0.9355,

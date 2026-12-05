@@ -1,6 +1,6 @@
 """FinRoleRAG 统一实验编排入口.
 
-将 diagnose / eval / ablation 阶段统一转发至 `scripts/run_eval.py`，
+将 diagnose 和 eval 阶段转发至 `scripts/run_eval.py`，
 支持闭卷（closed-book，默认）与开卷（open-book）评测设定、实验追踪与断点续跑。
 """
 from __future__ import annotations
@@ -67,19 +67,18 @@ def build_eval_command(
 def main() -> None:
     configure_utf8_output()
     parser = argparse.ArgumentParser(
-        description="FinRoleRAG 统一实验入口：支持闭卷/开卷基线对比与消融评测。"
+        description="FinRoleRAG 合同开卷与闭卷基线评测。"
     )
     subparsers = parser.add_subparsers(dest="stage", required=True)
 
     for stage_name, help_text, default_methods in (
-        ("diagnose", "运行基线诊断对比 (naive / standard / hypergraphrag)", "baselines"),
+        ("diagnose", "运行基线诊断对比 (naive / standard / role_aware)", "baselines"),
         ("eval", "运行主评测实验 (支持单方法 / baselines / all)", "all"),
-        ("ablation", "运行结构组件消融实验", "ablation"),
     ):
         sub = subparsers.add_parser(stage_name, help=help_text)
         sub.add_argument("--setting", default="closed-book", choices=["closed-book", "open-book"])
         sub.add_argument("--dataset", default="all", choices=["cuad", "fr2kg", "omnieval", "selfbuilt", "all"])
-        sub.add_argument("--methods", default=default_methods, help="方法名或 preset (baselines / ablation / all)")
+        sub.add_argument("--methods", default=default_methods, help="方法名或 preset (baselines / hybrid_bench / all)")
         sub.add_argument("--max-questions", type=int, default=None)
         sub.add_argument("--model", default="deepseek-v4-pro")
         sub.add_argument("--concurrency", type=int, default=10)

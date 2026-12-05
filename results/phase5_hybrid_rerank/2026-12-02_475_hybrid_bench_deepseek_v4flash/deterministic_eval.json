@@ -34,56 +34,6 @@
     }
   },
   "generation_layer": {
-    "ours_static_role": {
-      "total": 475,
-      "error_count": 0,
-      "error_rate": 0.0,
-      "avg_f1": 0.5808,
-      "role_sensitive_f1": 0.5786,
-      "non_role_f1": 0.5994,
-      "zh_f1": 0.5321,
-      "en_f1": 0.6794,
-      "dataset_f1": {
-        "cuad": 0.6794,
-        "fr2kg": 0.5219,
-        "omnieval": 0.5994,
-        "selfbuilt": 0.5151
-      },
-      "entity_intrusion_count": 6,
-      "entity_intrusion_rate": 0.0126,
-      "role_entity_intrusion_rate": 0.0141,
-      "refusal_count": 12,
-      "refusal_rate": 0.0253,
-      "role_refusal_rate": 0.0282,
-      "non_role_refusal_rate": 0.0,
-      "lang_mismatch_count": 6,
-      "lang_mismatch_rate": 0.0126
-    },
-    "ours_static_role_rerank": {
-      "total": 475,
-      "error_count": 0,
-      "error_rate": 0.0,
-      "avg_f1": 0.584,
-      "role_sensitive_f1": 0.5822,
-      "non_role_f1": 0.5989,
-      "zh_f1": 0.535,
-      "en_f1": 0.6832,
-      "dataset_f1": {
-        "cuad": 0.6832,
-        "fr2kg": 0.5224,
-        "omnieval": 0.5989,
-        "selfbuilt": 0.5243
-      },
-      "entity_intrusion_count": 15,
-      "entity_intrusion_rate": 0.0316,
-      "role_entity_intrusion_rate": 0.0353,
-      "refusal_count": 9,
-      "refusal_rate": 0.0189,
-      "role_refusal_rate": 0.0212,
-      "non_role_refusal_rate": 0.0,
-      "lang_mismatch_count": 2,
-      "lang_mismatch_rate": 0.0042
-    },
     "standard": {
       "total": 475,
       "error_count": 0,
@@ -141,24 +91,6 @@
       "ci_low": -0.014244897321208658,
       "ci_high": 0.01149069213465031,
       "p_value": 0.825
-    },
-    "ours_static_role_rerank vs ours_static_role": {
-      "delta": 0.003224772536693831,
-      "ci_low": -0.005172225343792702,
-      "ci_high": 0.012217656059779012,
-      "p_value": 0.462
-    },
-    "ours_static_role_rerank vs standard_hybrid_rerank": {
-      "delta": -0.0045566155389885395,
-      "ci_low": -0.02327751199740256,
-      "ci_high": 0.014188754481716888,
-      "p_value": 0.62
-    },
-    "ours_static_role vs standard": {
-      "delta": -0.009343159138743284,
-      "ci_low": -0.025146882613700697,
-      "ci_high": 0.006426100239556331,
-      "p_value": 0.254
     }
   },
   "showcase_wins": [
@@ -181,9 +113,7 @@
       "target_refusal": false,
       "f1_gain": 0.3276,
       "fixed_intrusion": true,
-      "fixed_refusal": true,
-      "alt_answer": "壬公司作为承租人，在租赁期满后享有选择权，可续租、留购或退还租赁物。",
-      "alt_f1": 0.6316
+      "fixed_refusal": true
     },
     {
       "id": "selfbuilt_securities_008",
@@ -204,9 +134,7 @@
       "target_refusal": false,
       "f1_gain": 0.414,
       "fixed_intrusion": true,
-      "fixed_refusal": false,
-      "alt_answer": "投资者戊公司可向发行人（作为侵权人/赔偿义务人）主张赔偿。",
-      "alt_f1": 0.3077
+      "fixed_refusal": false
     },
     {
       "id": "fr2kg_leasing_cn014",
@@ -228,9 +156,7 @@
       "target_refusal": false,
       "f1_gain": 0.3542,
       "fixed_intrusion": true,
-      "fixed_refusal": false,
-      "alt_answer": "租赁期满后，戊公司作为承租人有权选择续租、购买租赁物或退还租赁物。",
-      "alt_f1": 0.6316
+      "fixed_refusal": false
     },
     {
       "id": "selfbuilt_securities_011",
@@ -251,9 +177,7 @@
       "target_refusal": false,
       "f1_gain": 0.3276,
       "fixed_intrusion": true,
-      "fixed_refusal": false,
-      "alt_answer": "癸公司作为投资者可向甲公司（担保人）主张赔偿。",
-      "alt_f1": 0.4746
+      "fixed_refusal": false
     },
     {
       "id": "fr2kg_securities_cn019",
@@ -275,9 +199,7 @@
       "target_refusal": false,
       "f1_gain": 0.2901,
       "fixed_intrusion": true,
-      "fixed_refusal": false,
-      "alt_answer": "甲公司作为担保人可向乙公司或B公司等借款人主张追偿，投资者甲公司亦可向相关责任方主张赔偿。",
-      "alt_f1": 0.3951
+      "fixed_refusal": false
     },
     {
       "id": "fr2kg_securities_cn025",
@@ -299,9 +221,7 @@
       "target_refusal": false,
       "f1_gain": 0.2648,
       "fixed_intrusion": true,
-      "fixed_refusal": false,
-      "alt_answer": "甲公司作为担保人可向借款人乙公司和B公司主张赔偿。",
-      "alt_f1": 0.459
+      "fixed_refusal": false
     },
     {
       "id": "fr2kg_factoring_cn001",
@@ -326,9 +246,7 @@
       "target_refusal": false,
       "f1_gain": 0.2548,
       "fixed_intrusion": true,
-      "fixed_refusal": false,
-      "alt_answer": "在保理业务中，保理商购买应收账款后，由债务人（买方）向保理商付款。",
-      "alt_f1": 0.5424
+      "fixed_refusal": false
     },
     {
       "id": "fr2kg_leasing_cn021",
@@ -350,9 +268,7 @@
       "target_refusal": false,
       "f1_gain": 0.2333,
       "fixed_intrusion": true,
-      "fixed_refusal": false,
-      "alt_answer": "戊公司作为承租人在租赁期满后享有选择权，可续租、购买租赁物或退还租赁物。",
-      "alt_f1": 0.6333
+      "fixed_refusal": false
     },
     {
       "id": "fr2kg_banking_cn023",
@@ -374,9 +290,7 @@
       "target_refusal": false,
       "f1_gain": 0.2258,
       "fixed_intrusion": true,
-      "fixed_refusal": false,
-      "alt_answer": "平安银行作为贷款人，在借款人违约时需承担相应的信用风险。",
-      "alt_f1": 0.5574
+      "fixed_refusal": false
     },
     {
       "id": "fr2kg_leasing_cn027",
@@ -397,9 +311,7 @@
       "target_refusal": false,
       "f1_gain": 0.1935,
       "fixed_intrusion": true,
-      "fixed_refusal": false,
-      "alt_answer": "出租人承担租赁期间设备的维修义务。",
-      "alt_f1": 0.449
+      "fixed_refusal": false
     },
     {
       "id": "fr2kg_leasing_cn028",
@@ -420,9 +332,7 @@
       "target_refusal": false,
       "f1_gain": 0.1764,
       "fixed_intrusion": true,
-      "fixed_refusal": false,
-      "alt_answer": "出租人承担租赁期间设备的维修责任，但当事人另有约定或因承租人过错导致损坏的除外。",
-      "alt_f1": 0.5
+      "fixed_refusal": false
     },
     {
       "id": "fr2kg_leasing_cn022",
@@ -443,9 +353,7 @@
       "target_refusal": false,
       "f1_gain": 0.1758,
       "fixed_intrusion": true,
-      "fixed_refusal": false,
-      "alt_answer": "出租人承担租赁期间设备的维修义务，但当事人另有约定或承租人过错导致的维修除外。",
-      "alt_f1": 0.4225
+      "fixed_refusal": false
     }
   ],
   "human_audit_sample": [
@@ -469,9 +377,7 @@
       "target_refusal": false,
       "f1_gain": -0.4397,
       "fixed_intrusion": false,
-      "fixed_refusal": false,
-      "alt_answer": "工商银行作为贷款人承担借款人违约的信用风险。",
-      "alt_f1": 0.5818
+      "fixed_refusal": false
     },
     {
       "id": "selfbuilt_control_013",
@@ -493,9 +399,7 @@
       "target_refusal": false,
       "f1_gain": -0.4186,
       "fixed_intrusion": true,
-      "fixed_refusal": false,
-      "alt_answer": "辛公司作为母公司，通过控制权影响癸公司的重大决策。",
-      "alt_f1": 0.6
+      "fixed_refusal": false
     },
     {
       "id": "selfbuilt_securities_008",
@@ -516,9 +420,7 @@
       "target_refusal": false,
       "f1_gain": 0.414,
       "fixed_intrusion": true,
-      "fixed_refusal": false,
-      "alt_answer": "投资者戊公司可向发行人（作为侵权人/赔偿义务人）主张赔偿。",
-      "alt_f1": 0.3077
+      "fixed_refusal": false
     },
     {
       "id": "fr2kg_securities_cn009",
@@ -539,9 +441,7 @@
       "target_refusal": false,
       "f1_gain": 0.3881,
       "fixed_intrusion": false,
-      "fixed_refusal": false,
-      "alt_answer": "乙公司作为借款人可向担保人甲公司主张赔偿。",
-      "alt_f1": 0.4561
+      "fixed_refusal": false
     },
     {
       "id": "fr2kg_securities_cn024",
@@ -562,9 +462,7 @@
       "target_refusal": false,
       "f1_gain": 0.3817,
       "fixed_intrusion": false,
-      "fixed_refusal": false,
-      "alt_answer": "乙公司作为借款人可向担保人甲公司主张赔偿。",
-      "alt_f1": 0.4561
+      "fixed_refusal": false
     },
     {
       "id": "fr2kg_leasing_cn014",
@@ -586,9 +484,7 @@
       "target_refusal": false,
       "f1_gain": 0.3542,
       "fixed_intrusion": true,
-      "fixed_refusal": false,
-      "alt_answer": "租赁期满后，戊公司作为承租人有权选择续租、购买租赁物或退还租赁物。",
-      "alt_f1": 0.6316
+      "fixed_refusal": false
     },
     {
       "id": "selfbuilt_leasing_011",
@@ -609,9 +505,7 @@
       "target_refusal": false,
       "f1_gain": 0.3276,
       "fixed_intrusion": true,
-      "fixed_refusal": true,
-      "alt_answer": "壬公司作为承租人，在租赁期满后享有选择权，可续租、留购或退还租赁物。",
-      "alt_f1": 0.6316
+      "fixed_refusal": true
     },
     {
       "id": "selfbuilt_securities_011",
@@ -632,9 +526,7 @@
       "target_refusal": false,
       "f1_gain": 0.3276,
       "fixed_intrusion": true,
-      "fixed_refusal": false,
-      "alt_answer": "癸公司作为投资者可向甲公司（担保人）主张赔偿。",
-      "alt_f1": 0.4746
+      "fixed_refusal": false
     },
     {
       "id": "fr2kg_control_cn008",
@@ -655,9 +547,7 @@
       "target_refusal": false,
       "f1_gain": -0.3209,
       "fixed_intrusion": true,
-      "fixed_refusal": false,
-      "alt_answer": "被委托人丙公司应按委托人指示行使投票权，在授权范围内投票。",
-      "alt_f1": 0.4528
+      "fixed_refusal": false
     },
     {
       "id": "fr2kg_leasing_cn023",
@@ -680,9 +570,7 @@
       "target_refusal": false,
       "f1_gain": -0.3026,
       "fixed_intrusion": true,
-      "fixed_refusal": false,
-      "alt_answer": "出租人乙可行使租赁合同项下的权利（如收取租金、解除合同或要求违约赔偿），并在承租人违约时依约采取相应",
-      "alt_f1": 0.4615
+      "fixed_refusal": false
     },
     {
       "id": "fr2kg_securities_cn019",
@@ -704,9 +592,7 @@
       "target_refusal": false,
       "f1_gain": 0.2901,
       "fixed_intrusion": true,
-      "fixed_refusal": false,
-      "alt_answer": "甲公司作为担保人可向乙公司或B公司等借款人主张追偿，投资者甲公司亦可向相关责任方主张赔偿。",
-      "alt_f1": 0.3951
+      "fixed_refusal": false
     },
     {
       "id": "fr2kg_leasing_cn012",
@@ -729,9 +615,7 @@
       "target_refusal": false,
       "f1_gain": -0.2798,
       "fixed_intrusion": true,
-      "fixed_refusal": false,
-      "alt_answer": "出租人乙可行使租赁合同项下的权利（如收取租金、解除合同或要求违约赔偿），并履行相应义务。",
-      "alt_f1": 0.5278
+      "fixed_refusal": false
     },
     {
       "id": "fr2kg_leasing_cn013",
@@ -754,9 +638,7 @@
       "target_refusal": false,
       "f1_gain": -0.2759,
       "fixed_intrusion": true,
-      "fixed_refusal": false,
-      "alt_answer": "出租人乙可行使租赁合同项下的权利（如收取租金、解除合同或要求违约赔偿）以保障自身合法权益。",
-      "alt_f1": 0.4932
+      "fixed_refusal": false
     },
     {
       "id": "fr2kg_leasing_cn026",
@@ -779,9 +661,7 @@
       "target_refusal": false,
       "f1_gain": -0.2759,
       "fixed_intrusion": true,
-      "fixed_refusal": false,
-      "alt_answer": "出租人乙可行使租赁合同项下的权利，要求承租人履行相应义务或承担违约责任。",
-      "alt_f1": 0.4063
+      "fixed_refusal": false
     },
     {
       "id": "fr2kg_securities_cn025",
@@ -803,9 +683,7 @@
       "target_refusal": false,
       "f1_gain": 0.2648,
       "fixed_intrusion": true,
-      "fixed_refusal": false,
-      "alt_answer": "甲公司作为担保人可向借款人乙公司和B公司主张赔偿。",
-      "alt_f1": 0.459
+      "fixed_refusal": false
     },
     {
       "id": "fr2kg_factoring_cn001",
@@ -830,9 +708,7 @@
       "target_refusal": false,
       "f1_gain": 0.2548,
       "fixed_intrusion": true,
-      "fixed_refusal": false,
-      "alt_answer": "在保理业务中，保理商购买应收账款后，由债务人（买方）向保理商付款。",
-      "alt_f1": 0.5424
+      "fixed_refusal": false
     },
     {
       "id": "fr2kg_leasing_cn015",
@@ -859,9 +735,7 @@
       "target_refusal": false,
       "f1_gain": 0.24,
       "fixed_intrusion": false,
-      "fixed_refusal": false,
-      "alt_answer": "东方租赁作为出租人可行使租赁合同项下的权利，采取相应措施维护自身合法权益。",
-      "alt_f1": 0.3385
+      "fixed_refusal": false
     },
     {
       "id": "fr2kg_leasing_cn021",
@@ -883,9 +757,7 @@
       "target_refusal": false,
       "f1_gain": 0.2333,
       "fixed_intrusion": true,
-      "fixed_refusal": false,
-      "alt_answer": "戊公司作为承租人在租赁期满后享有选择权，可续租、购买租赁物或退还租赁物。",
-      "alt_f1": 0.6333
+      "fixed_refusal": false
     },
     {
       "id": "fr2kg_banking_cn023",
@@ -907,9 +779,7 @@
       "target_refusal": false,
       "f1_gain": 0.2258,
       "fixed_intrusion": true,
-      "fixed_refusal": false,
-      "alt_answer": "平安银行作为贷款人，在借款人违约时需承担相应的信用风险。",
-      "alt_f1": 0.5574
+      "fixed_refusal": false
     },
     {
       "id": "fr2kg_securities_cn007",
@@ -934,9 +804,7 @@
       "target_refusal": false,
       "f1_gain": 0.2177,
       "fixed_intrusion": false,
-      "fixed_refusal": false,
-      "alt_answer": "甲公司作为担保人可向借款人乙公司和B公司主张赔偿。",
-      "alt_f1": 0.4262
+      "fixed_refusal": false
     },
     {
       "id": "selfbuilt_guarantee_008",
@@ -957,9 +825,7 @@
       "target_refusal": true,
       "f1_gain": -0.2154,
       "fixed_intrusion": false,
-      "fixed_refusal": false,
-      "alt_answer": "壬公司代偿后取得代位求偿权，可向己公司追偿。",
-      "alt_f1": 0.8936
+      "fixed_refusal": false
     },
     {
       "id": "fr2kg_leasing_cn035",
@@ -982,9 +848,7 @@
       "target_refusal": false,
       "f1_gain": -0.2068,
       "fixed_intrusion": true,
-      "fixed_refusal": false,
-      "alt_answer": "出租人乙可行使租赁合同项下的权利，要求承租人履行相应义务或承担违约责任。",
-      "alt_f1": 0.4063
+      "fixed_refusal": false
     },
     {
       "id": "selfbuilt_leasing_009",
@@ -1005,9 +869,7 @@
       "target_refusal": false,
       "f1_gain": -0.2053,
       "fixed_intrusion": true,
-      "fixed_refusal": false,
-      "alt_answer": "出租人乙公司可行使租赁物取回权或要求承租人支付全部租金。",
-      "alt_f1": 0.4068
+      "fixed_refusal": false
     },
     {
       "id": "selfbuilt_guarantee_019",
@@ -1030,9 +892,7 @@
       "target_refusal": false,
       "f1_gain": -0.2025,
       "fixed_intrusion": false,
-      "fixed_refusal": false,
-      "alt_answer": "浦发银行作为债权人，可在丁公司到期不能清偿时依据担保关系向担保人主张债权受偿。",
-      "alt_f1": 0.2973
+      "fixed_refusal": false
     },
     {
       "id": "fr2kg_factoring_cn006",
@@ -1053,9 +913,7 @@
       "target_refusal": false,
       "f1_gain": -0.1964,
       "fixed_intrusion": false,
-      "fixed_refusal": false,
-      "alt_answer": "债务人收到明保理通知后，应确认通知并直接向保理商履行付款义务，不得再向原债权人清偿。",
-      "alt_f1": 0.6389
+      "fixed_refusal": false
     }
   ]
 }

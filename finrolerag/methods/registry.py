@@ -40,26 +40,16 @@ def resolve_method_set(preset: str) -> list[str]:
     """
     根据 preset 解析方法集合. 支持:
     - "all": 全部已注册方法
-    - "baselines": naive / standard / hypergraphrag / role_aware / ours
-    - "ablation": ours + 6 个消融
+    - "baselines": naive / standard / role_aware
+    - "hybrid_bench": standard / standard_hybrid_rerank
     - 单个方法名: [name]
     """
     if preset == "all":
         return list_methods()
     if preset == "baselines":
-        return [m for m in ("naive", "standard", "hypergraphrag", "role_aware", "ours")
-                if m in _REGISTRY]
-    if preset == "ablation":
-        return [m for m in (
-            "ours", "ours_static_role", "ours_no_role", "ours_no_action",
-            "ours_no_condition", "ours_no_transition", "ours_no_graph",
-            "ours_structure_aware",
-        ) if m in _REGISTRY]
+        return ["naive", "standard", "role_aware"]
     if preset == "hybrid_bench":
-        return [m for m in (
-            "standard", "standard_hybrid_rerank",
-            "ours_static_role", "ours_static_role_rerank",
-        ) if m in _REGISTRY]
+        return ["standard", "standard_hybrid_rerank"]
     if preset in _REGISTRY:
         return [preset]
     raise KeyError(f"Unknown preset: {preset!r}")
