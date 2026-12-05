@@ -26,11 +26,9 @@ from __future__ import annotations
 
 import argparse
 import asyncio
-import datetime as dt_mod
 import json
 import hashlib
 import os
-from tempfile import NamedTemporaryFile
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -52,7 +50,8 @@ from finrolerag.eval.semantic import get_embeddings_batch
 from finrolerag.llm.client import call_llm_with_retry
 from finrolerag.pipeline.postprocess import post_process_answer
 from finrolerag.prompts.benchmark_v1 import STANDARD_PROMPT
-from finrolerag.query.hybrid_store import BilingualBM25
+from finrolerag.query.filing_index import SimpleHybridIndex, cached_embeddings, date_similarity, enrich_chunk_text
+from finrolerag.query.channels import merge_channels
 from finrolerag.query.reranker import _call_siliconflow_rerank_sync
 
 BENCH_DIR = PROJECT_ROOT / "data" / "real_finann_bench"
@@ -61,6 +60,7 @@ OUT_DIR = PROJECT_ROOT / "results" / "phase6_real_finann"
 METHODS = ("standard_hybrid_rerank", "header_enriched_hybrid_rerank", "doc_scoped_dual_channel_rerank")
 RUN_ROOT = PROJECT_ROOT / "results" / "runs" / "real_finann"
 RETRIEVER_VERSION = code_fingerprint(
+    PROJECT_ROOT / "finrolerag/query/filing_index.py", PROJECT_ROOT / "finrolerag/query/channels.py",
     Path(__file__), PROJECT_ROOT / "finrolerag/query/filings.py",
     PROJECT_ROOT / "finrolerag/query/hybrid_store.py", PROJECT_ROOT / "finrolerag/query/reranker.py",
 )
@@ -68,113 +68,8 @@ READER_VERSION = code_fingerprint(PROJECT_ROOT / "finrolerag/llm/client.py", PRO
 EMBEDDING_VERSION = code_fingerprint(PROJECT_ROOT / "finrolerag/eval/semantic.py")
 
 
-def enrich_chunk_text(chunk: Dict[str, Any]) -> str:
-    """Format chunk with ingestion-time document-level metadata header."""
-    m = chunk["metadata"]
-    header = (
-        f"【公告来源：{m['company_full']}（简称：{m['company_short']}，代码：{m['stock_code']}）"
-        f" | 公告日期：{m['announce_date']} | 类别：{m['event_category']}"
-        f" | 第{m['chunk_index'] + 1}/{m['total_chunks']}段】"
-    )
-    return f"{header}\n{chunk['text']}"
-
-
-def date_similarity(q_date: Optional[str], doc_date: str) -> float:
-    if not q_date or not doc_date:
-        return 0.0
-    if q_date == doc_date:
-        return 1.0
-    try:
-        d1 = dt_mod.date.fromisoformat(q_date)
-        d2 = dt_mod.date.fromisoformat(doc_date)
-        diff = abs((d1 - d2).days)
-        if diff <= 3:
-            return 0.45
-        if diff <= 10:
-            return 0.15
-    except ValueError:
-        pass
-    return 0.0
-
-
 def load_or_compute_embeddings(texts: List[str], cache_path: Path, label: str) -> np.ndarray:
-    key = fingerprint(EMBEDDING_VERSION, public_model(get_embedding_config()), texts)
-    cache_path = cache_path.with_name(f"{cache_path.stem}_{key}.npy")
-    if cache_path.exists():
-        arr = np.load(cache_path, allow_pickle=False)
-        if arr.ndim == 2 and arr.shape[0] == len(texts) and np.isfinite(arr).all() and np.all(np.linalg.norm(arr, axis=1) > 0):
-            print(f"[cache] Loaded {label} embeddings: {arr.shape}")
-            return arr
-    print(f"[embed] Computing {label} embeddings for {len(texts)} items via SiliconFlow BAAI/bge-m3...")
-    t0 = time.time()
-    all_vecs: List[List[float]] = []
-    batch_size = 32
-    for i in range(0, len(texts), batch_size):
-        batch = texts[i : i + batch_size]
-        vecs = get_embeddings_batch(batch)
-        all_vecs.extend(vecs)
-        if (i // batch_size + 1) % 10 == 0 or i + batch_size >= len(texts):
-            print(f"  [{label}] {min(i + batch_size, len(texts))}/{len(texts)} ({time.time() - t0:.1f}s)")
-    arr = np.asarray(all_vecs, dtype=np.float32)
-    # L2 normalize for fast dot-product cosine
-    norms = np.linalg.norm(arr, axis=1, keepdims=True)
-    if len(arr) != len(texts) or not np.isfinite(arr).all() or (norms == 0).any():
-        raise ValueError(f"Incomplete or zero embeddings for {label}; retry the embedding service.")
-    arr = arr / norms
-    cache_path.parent.mkdir(parents=True, exist_ok=True)
-    with NamedTemporaryFile(suffix=".npy", dir=cache_path.parent, delete=False) as temp:
-        temp_path = Path(temp.name)
-    try:
-        np.save(temp_path, arr)
-        os.replace(temp_path, cache_path)
-    finally:
-        temp_path.unlink(missing_ok=True)
-    print(f"[embed] Saved {cache_path.name}: {arr.shape} in {time.time() - t0:.1f}s")
-    return arr
-
-
-class SimpleHybridIndex:
-    """Bilingual BM25 + normalized dense cosine + RRF over a fixed chunk list."""
-
-    def __init__(self, texts: List[str], embeddings: np.ndarray) -> None:
-        self.texts = texts
-        self.embeddings = embeddings
-        self.bm25 = BilingualBM25()
-        self.bm25.build(texts)
-
-    def search_rrf(
-        self,
-        query: str,
-        q_emb: np.ndarray,
-        top_k: int = 20,
-        candidate_indices: Optional[List[int]] = None,
-        rrf_k: int = 60,
-    ) -> List[Tuple[int, float]]:
-        if candidate_indices is None:
-            cand = list(range(len(self.texts)))
-        else:
-            cand = candidate_indices
-        if not cand:
-            return []
-
-        # BM25 ranking
-        bm25_scored = self.bm25.score_candidates(query, cand)
-        bm25_ranks = {idx: rank + 1 for rank, (_, idx) in enumerate(bm25_scored)}
-
-        # Dense cosine ranking
-        cand_arr = np.asarray(cand, dtype=np.int64)
-        sims = self.embeddings[cand_arr] @ q_emb
-        order = np.argsort(-sims)
-        vec_ranks = {int(cand_arr[pos]): rank + 1 for rank, pos in enumerate(order)}
-
-        fused: List[Tuple[int, float]] = []
-        for idx in cand:
-            r_b = bm25_ranks.get(idx, len(cand) + 1)
-            r_v = vec_ranks.get(idx, len(cand) + 1)
-            score = 0.5 / (rrf_k + r_b) + 0.5 / (rrf_k + r_v)
-            fused.append((idx, score))
-        fused.sort(key=lambda x: x[1], reverse=True)
-        return fused[:top_k]
+    return cached_embeddings(texts, cache_path, label, get_embeddings_batch, get_embedding_config())
 
 
 def rerank_candidates(
@@ -290,14 +185,9 @@ def retrieve_all_methods(
                 channel_a_selected.append((idx, sc, "A"))
 
         # Channel B: Global fallback Top-2 (or fill up to 5 total)
-        dual_final: List[Tuple[int, float, str]] = list(channel_a_selected)
-        seen_idx = {i for i, _, _ in dual_final}
-        for idx, rr_sc in enr_reranked:
-            if len(dual_final) >= 5:
-                break
-            if idx not in seen_idx:
-                dual_final.append((idx, rr_sc, "B"))
-                seen_idx.add(idx)
+        dual_final = merge_channels(
+            [(idx, sc) for idx, sc, _ in channel_a_selected], enr_reranked, key=lambda hit: hit[0]
+        )
 
         return qid, {
             "parsed_query": parsed,
@@ -312,7 +202,7 @@ def retrieve_all_methods(
             ],
             "doc_scoped_dual_channel_rerank": [
                 {"idx": i, "chunk_id": chunks[i]["chunk_id"], "doc_id": chunks[i]["doc_id"], "score": round(s, 5), "channel": ch}
-                for i, s, ch in dual_final
+                for (i, s), ch in dual_final
             ],
         }
 

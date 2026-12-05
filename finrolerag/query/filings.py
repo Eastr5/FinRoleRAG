@@ -30,6 +30,11 @@ def query_date(text: str) -> str | None:
     return dates.pop() if len(dates) == 1 else None
 
 
+def without_query_dates(text: str) -> str:
+    """Remove full dates before applying a date-only clarification."""
+    return _DATE.sub("", text)
+
+
 class FilingCatalog:
     def __init__(self, chunks: list[dict]):
         self.chunks = chunks

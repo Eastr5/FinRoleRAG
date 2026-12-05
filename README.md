@@ -217,7 +217,7 @@ FinRoleRAG/
 ```bash
 # 1) 克隆与安装
 git clone https://github.com/Eastr5/FinRoleRAG.git && cd FinRoleRAG
-pip install -e ".[dev]"
+pip install -e ".[dev,web]"
 
 # 2) 运行离线回归测试
 pytest tests/ -q
@@ -227,6 +227,8 @@ python scripts/analysis/rescore_real_finann.py
 python scripts/analysis/check_finann_queries.py
 python scripts/analysis/score_in_corpus_multimetric.py --retrieval-only
 ```
+
+运行 `python -m finrolerag.workbench`，打开[本地检索工作台](http://127.0.0.1:8765/)。可直接查询两套语料，展开双通道候选，并从回答引用跳转到对应原文。本地模式无需 API Key。
 
 详细配置与在线复现命令见 [docs/run_guide.md](docs/run_guide.md)；评测数据详见 [docs/evaluation_findings.md](docs/evaluation_findings.md) 与 [docs/case_studies.md](docs/case_studies.md)。
 

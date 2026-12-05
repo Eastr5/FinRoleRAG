@@ -37,17 +37,7 @@ if str(PROJECT_ROOT) not in sys.path:
 from finrolerag.utils.io import load_all_datasets
 from finrolerag.query.hybrid_store import HybridChunkStore, detect_query_language
 
-# Named-entity patterns for deterministic cross-contract entity intrusion detection
-_CN_ENTITY_RE = re.compile(
-    r"(?:[A-Z甲乙丙丁戊己庚辛壬癸]公司|[A-Z甲乙丙丁]银行|"
-    r"(?:中信|招商|工商|建设|农业|中国|交通|兴业|浦发|民生|光大|平安|华夏|广发|邮储|农行|建行|工行|中行)银行|"
-    r"[\u4e00-\u9fff]{2,10}(?:有限公司|股份有限公司|集团|保理公司|租赁公司))"
-)
-_EN_ENTITY_RE = re.compile(
-    r"\b(?:[A-Z][A-Za-z0-9&.\-]*(?:\s+[A-Z][A-Za-z0-9&.\-]*){0,3}\s+"
-    r"(?:Corp\.?|Corporation|Inc\.?|LLC|Ltd\.?|Limited|Bank|Company|Co\.?|Group|Holdings|Partners)|"
-    r"(?:Party\s+[A-Z]|Company\s+[A-Z]|Bank\s+[A-Z]))\b"
-)
+from finrolerag.query.contracts import extract_concrete_entities
 
 _REFUSAL_RE = re.compile(
     r"(?:无法确定|无法判断|无法回答|信息不足|未提供|没有提供|未提及|缺乏相关|无从得知|"
@@ -74,35 +64,6 @@ def infer_question_domain(q: dict[str, Any]) -> str:
         if any(kw in text for kw in kws):
             return dom
     return (q.get("domain") or "general").strip().lower()
-
-
-_CN_PREFIX_STOP_RE = re.compile(
-    r"^(?:.*?(?:要求|未提及|提及|因为|因此|关于|针对|对于|根据|按照|依据|作为|属于|并非|不是|"
-    r"同时由|破产时|转让后|保理中|租赁中|担保中|贷款中|合同中|协议中|条款中|"
-    r"仅|但|由|向|对|为|与|及|和|或|在|从|被|将|把|让|使|令|的|中|若|如|当|则|且|并|后|时))+"
-)
-
-
-def _clean_cn_entity(ent: str) -> str:
-    """Trim leading Chinese clause/verb prefixes captured before a company suffix."""
-    cleaned = _CN_PREFIX_STOP_RE.sub("", ent).strip()
-    return cleaned if len(cleaned) >= 4 else ent
-
-
-def extract_concrete_entities(text: str) -> set[str]:
-    """Extract concrete company/bank names (excluding generic role nouns & clause prefixes)."""
-    generic_ignore = {
-        "the company", "the bank", "the lender", "the borrower", "the guarantor",
-        "receiving party", "disclosing party", "third party",
-    }
-    found: set[str] = set()
-    for regex in (_CN_ENTITY_RE, _EN_ENTITY_RE):
-        for m in regex.finditer(text or ""):
-            raw = m.group(0).strip(" ,.;:()\"'")
-            ent = _clean_cn_entity(raw) if regex is _CN_ENTITY_RE else raw
-            if len(ent) >= 2 and ent.lower() not in generic_ignore:
-                found.add(ent)
-    return found
 
 
 def detect_entity_intrusion(

@@ -18,9 +18,13 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+web = ["fastapi>=0.110", "uvicorn>=0.23"]
 dev = [
     "pytest>=8.0",
 ]
+
+[tool.setuptools.package-data]
+"finrolerag.workbench" = ["static/*.html", "static/*.css", "static/*.js"]
 
 # flat-layout: 包在仓库根 finrolerag/, 安装后即可 `import finrolerag`
 # 无需脚本里的 sys.path.insert 黑魔法.

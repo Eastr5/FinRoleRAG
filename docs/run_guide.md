@@ -13,6 +13,21 @@ conda env create -f environment.yml
 conda activate finrolerag
 ```
 
+### 启动交互工作台
+
+在项目根目录执行：
+
+```bash
+pip install -e ".[web]"
+python -m finrolerag.workbench
+```
+
+打开 [本地工作台](http://127.0.0.1:8765/)，输入问题或选择示例。默认模式直接检索公告和合同原文，展示主体范围、BM25 候选、合并顺序与引用。披露文件有歧义时可点选文件继续，也可补充日期。可用 `--port` 更换端口，或用 `--data-dir` 指向另一份项目 `data` 目录。
+
+运行 `python scripts/analysis/check_workbench_queries.py`，可用 150 道标注公告题和每题六种问法复查本地工作台。输出按问法统计直接回答、澄清次数、引用目标公告及标注证据段的次数，以及澄清选项包含目标公告的次数。
+
+如需模型增强，按第 3 节配置服务端 `.env` 后重启，再在页面上切换运行模式。`LLM_MODEL_NAME` 指定回答模型，向量与重排复用项目的供应商配置。首次使用已配置的向量服务会为所选语料生成索引并缓存于 `results/runs/workbench/`，后续查询复用。检索轨迹会显示实际使用的服务。
+
 ## 2. 零成本离线验货（无需 API Key）
 
 ```bash

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123e36">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/assets/style.css">
+  <title>金融检索工作台 · FinRoleRAG</title>
+  <script defer src="/assets/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#question">跳到查询</a>
+  <button id="scrim" class="scrim" aria-label="关闭导航" hidden></button>
+  <aside class="rail" id="nav" aria-label="工作区导航">
+    <div class="brand"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span><div><strong>FinRole<span>RAG</span></strong><small>金融文档研究台</small></div></div>
+    <button id="new-query" class="new"><b aria-hidden="true">＋</b> 新建查询</button>
+    <nav>
+      <h2>示例查询</h2><div id="examples"></div>
+      <h2>最近查询</h2><div id="history"></div>
+    </nav>
+    <div class="inventory"><h2><i class="live-dot"></i> 已载入语料</h2>
+      <div>上市公司公告 <span id="filing-count">—</span></div><div>中英合同条款 <span id="contract-count">—</span></div>
+    </div>
+  </aside>
+  <div class="stage">
+    <header class="topbar">
+      <div class="crumb"><button id="menu" class="mobile-menu" aria-controls="nav" aria-expanded="false" aria-label="打开导航">☰</button><span class="window-icon" aria-hidden="true"></span> 工作区 <span aria-hidden="true">/</span> <strong>检索 Agent</strong></div>
+      <div class="mode-control"><i class="live-dot"></i><label for="mode">运行模式</label><select id="mode"><option value="local">本地检索</option><option value="online" disabled>模型增强（未配置）</option></select></div>
+    </header>
+    <main>
+      <div class="page-title"><h1>金融检索工作台</h1><p>查询公告与合同，沿检索轨迹核对每一条引用。</p></div>
+      <form id="composer" class="composer">
+        <div id="follow-context" class="follow-context" hidden><span></span><button type="button" aria-label="取消追问">×</button></div>
+        <label for="question" class="sr-only">研究问题</label>
+        <textarea id="question" maxlength="1000" rows="2" placeholder="输入公司、披露日期或合同主体，开始查询…" required></textarea>
+        <div class="compose-tools"><fieldset class="switches"><legend class="sr-only">检索范围</legend>
+          <label><input type="radio" name="corpus" value="auto" checked><span>自动路由</span></label>
+          <label><input type="radio" name="corpus" value="filings"><span>上市公告</span></label>
+          <label><input type="radio" name="corpus" value="contracts"><span>合同条款</span></label>
+        </fieldset><button class="submit" id="submit" type="submit">开始检索 <b aria-hidden="true">↗</b></button></div>
+      </form>
+      <div class="workspace">
+        <section class="answer-pane" aria-labelledby="answer-heading">
+          <div class="section-head"><h2 id="answer-heading">检索结果</h2><span id="result-state" class="state"></span><a class="trace-jump" href="#trace-heading">查看轨迹 ↓</a></div>
+          <div id="answer" aria-live="polite"></div>
+          <div id="evidence"></div>
+        </section>
+        <section class="trace-pane" aria-labelledby="trace-heading">
+          <div class="section-head"><h2 id="trace-heading" tabindex="-1"><span class="trace-icon" aria-hidden="true">⑂</span> 检索轨迹</h2><span id="duration" class="mono"></span></div>
+          <div id="trace"></div><div id="channel-flow"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <dialog id="inspector" aria-labelledby="doc-title"><div class="drawer">
+    <div class="drawer-head"><strong>证据原文</strong><button id="close-source" class="icon-button" aria-label="关闭原文">×</button></div>
+    <div id="doc-content"></div>
+  </div></dialog>
+</body>
+</html>

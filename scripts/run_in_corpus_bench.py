@@ -49,9 +49,10 @@ from finrolerag.pipeline.postprocess import post_process_answer
 from finrolerag.prompts.benchmark_v1 import STANDARD_PROMPT
 from finrolerag.query.hybrid_store import HybridChunkStore, detect_query_language, format_chunk_for_prompt
 from finrolerag.query.reranker import siliconflow_rerank
+from finrolerag.query.contracts import entity_match_count, entity_scoped_recall, extract_concrete_entities
+from finrolerag.query.channels import merge_channels
 from scripts.analysis.deterministic_eval import (
     detect_entity_intrusion,
-    extract_concrete_entities,
     is_refusal,
     paired_bootstrap,
 )
@@ -69,112 +70,6 @@ Context:
 Question: {question}
 
 Answer:"""
-
-
-def _entity_match_count(chunk: dict[str, Any], q_entities_low: set[str]) -> int:
-    if not q_entities_low:
-        return 0
-    text_low = (chunk.get("context") or chunk.get("text") or "").lower()
-    parties_low = " ".join(chunk.get("metadata", {}).get("parties_mentioned", [])).lower()
-    hay = f"{text_low} {parties_low}"
-    return sum(1 for e in q_entities_low if e in hay)
-
-
-def _entity_scoped_recall(
-    store: HybridChunkStore,
-    question: str,
-    q_emb: list[float],
-    *,
-    recall_k: int = 20,
-) -> tuple[list[dict[str, Any]], list[str]]:
-    """Entity-Scoped Metadata Pre-Filter + Bilingual BM25/Vector RRF."""
-    q_ents = sorted(extract_concrete_entities(question))
-    q_ents_low = {e.lower() for e in q_ents}
-    q_lang = detect_query_language(question)
-
-    # First run full-pool hybrid RRF (top_k=60) to get dense+BM25 scores
-    base_pool = store.search_hybrid(
-        question,
-        top_k=60,
-        exclude_question_id=None,
-        auto_filter_language=True,
-        bm25_weight=0.5,
-        vector_weight=0.5,
-        query_embedding=q_emb,
-    )
-    if not q_ents_low:
-        return base_pool[:recall_k], []
-
-    # Scan all same-language chunks for exact entity metadata/text hits
-    matched_indices: list[tuple[int, int]] = []
-    for idx, c in enumerate(store.chunks):
-        if c["metadata"].get("language") != q_lang:
-            continue
-        hits = _entity_match_count(c, q_ents_low)
-        if hits > 0:
-            matched_indices.append((hits, idx))
-
-    if not matched_indices:
-        return base_pool[:recall_k], q_ents
-
-    max_hits = max(h for h, _ in matched_indices)
-    # Build entity-scoped pool: prioritize max_hits chunks, then partial hits
-    # Score scoped indices using BM25 + vector cosine over just the scoped subset
-    scoped_all = [idx for _, idx in matched_indices]
-    bm25_scores = dict((idx, sc) for sc, idx in store._bm25.score_candidates(question, scoped_all))
-
-    q_vec = np.asarray(q_emb, dtype=np.float32)
-    q_norm = float(np.linalg.norm(q_vec)) or 1.0
-    q_unit = q_vec / q_norm
-    vec_scores: dict[int, float] = {}
-    if store._norm_embeddings is not None:
-        arr_idx = np.asarray(scoped_all, dtype=np.int64)
-        sims = store._norm_embeddings[arr_idx] @ q_unit
-        for idx, sim in zip(scoped_all, sims):
-            vec_scores[int(idx)] = float(sim)
-
-    bm25_ranked = [idx for idx, _ in sorted(bm25_scores.items(), key=lambda x: x[1], reverse=True)]
-    vec_ranked = [idx for idx, _ in sorted(vec_scores.items(), key=lambda x: x[1], reverse=True)]
-    bm25_pos = {idx: r for r, idx in enumerate(bm25_ranked)}
-    vec_pos = {idx: r for r, idx in enumerate(vec_ranked)}
-
-    scored_scoped: list[tuple[int, float, int]] = []
-    for hits, idx in matched_indices:
-        rrf_sc = 0.5 / (60 + bm25_pos.get(idx, 999) + 1) + 0.5 / (60 + vec_pos.get(idx, 999) + 1)
-        # Prefer max_hits tier first, ranked by RRF within tier
-        tier = 1 if hits == max_hits else 0
-        scored_scoped.append((tier, hits + rrf_sc * 10.0, idx))
-    scored_scoped.sort(key=lambda x: (x[0], x[1]), reverse=True)
-
-    candidates: list[dict[str, Any]] = []
-    seen: set[int] = set()
-    for _, sc, idx in scored_scoped[:recall_k]:
-        seen.add(idx)
-        c = store.chunks[idx]
-        candidates.append(
-            {
-                "chunk_id": c["chunk_id"],
-                "context": c["text"],
-                "text": c["text"],
-                "metadata": c["metadata"],
-                "score": float(sc),
-                "entity_hits": _entity_match_count(c, q_ents_low),
-                "entity_coverage": _entity_match_count(c, q_ents_low) / len(q_ents_low),
-                "index": idx,
-            }
-        )
-    # Pad up to recall_k with base RRF if scoped pool < recall_k
-    for r in base_pool:
-        if len(candidates) >= recall_k:
-            break
-        if r["index"] not in seen:
-            seen.add(r["index"])
-            item = dict(r)
-            item["entity_hits"] = 0
-            item["entity_coverage"] = 0.0
-            candidates.append(item)
-
-    return candidates, q_ents
 
 
 def _compute_retrieval_metrics(
@@ -258,7 +153,8 @@ async def run_benchmark(args: argparse.Namespace) -> None:
     emb_path = PROJECT_ROOT / "data" / "chunk_corpus_v2" / "chunks_v2_embeddings.npy"
     if not emb_path.is_file():
         raise FileNotFoundError("Build corpus vectors with scripts/embed_chunk_corpus_v2.py")
-    algorithm = code_fingerprint(Path(__file__), PROJECT_ROOT / "finrolerag/query/hybrid_store.py",
+    algorithm = code_fingerprint(Path(__file__), PROJECT_ROOT / "finrolerag/query/contracts.py",
+                                 PROJECT_ROOT / "finrolerag/query/channels.py", PROJECT_ROOT / "finrolerag/query/hybrid_store.py",
                                  PROJECT_ROOT / "finrolerag/query/reranker.py", PROJECT_ROOT / "finrolerag/pipeline/postprocess.py",
                                  PROJECT_ROOT / "finrolerag/llm/client.py", PROJECT_ROOT / "finrolerag/eval/semantic.py",
                                  PROJECT_ROOT / "scripts/analysis/deterministic_eval.py")
@@ -337,7 +233,7 @@ async def run_benchmark(args: argparse.Namespace) -> None:
                     # Entity-agnostic queries: preserve exact strong standard_hybrid_rerank pool!
                     s_top5 = b_rec["rerank_top5"]
                 else:
-                    scoped_cands, _ = _entity_scoped_recall(store, q["question"], q_emb, recall_k=15)
+                    scoped_cands, _ = entity_scoped_recall(store, q["question"], q_emb, recall_k=15)
                     reranked_scoped = await siliconflow_rerank(
                         q["question"], scoped_cands, top_k=len(scoped_cands), raise_on_error=True
                     )
@@ -345,7 +241,7 @@ async def run_benchmark(args: argparse.Namespace) -> None:
                     q_ents_low = {e.lower() for e in q_ents}
                     fused_items = []
                     for r in reranked_scoped:
-                        cov = _entity_match_count(r, q_ents_low) / len(q_ents_low)
+                        cov = entity_match_count(r, q_ents_low) / len(q_ents_low)
                         r_sc = float(r.get("rerank_score", 0.0))
                         # Strong bonus for exact entity coverage so BGE-Reranker cannot demote true contract
                         joint = 0.55 * r_sc + 0.45 * cov
@@ -421,21 +317,8 @@ async def run_benchmark(args: argparse.Namespace) -> None:
                     #   (supplies general financial/statutory rule when contract snippet omits it)
                     s_rec = scoped_by_id[qid]
                     b_top5 = base_by_id[qid]["rerank_top5"]
-                    if not s_rec["q_entities"]:
-                        chosen = b_top5
-                    else:
-                        chosen = []
-                        seen_cids: set[str] = set()
-                        for r in s_rec["scoped_rerank_top5"][:3]:
-                            if r["chunk_id"] not in seen_cids:
-                                seen_cids.add(r["chunk_id"])
-                                chosen.append(r)
-                        for r in b_top5:
-                            if len(chosen) >= 5:
-                                break
-                            if r["chunk_id"] not in seen_cids:
-                                seen_cids.add(r["chunk_id"])
-                                chosen.append(r)
+                    local = s_rec["scoped_rerank_top5"] if s_rec["q_entities"] else []
+                    chosen = [row for row, _ in merge_channels(local, b_top5)]
                     retrieved = "\n\n".join(format_chunk_for_prompt(r) for r in chosen)
                     prompt = STANDARD_PROMPT.format(retrieved_context=retrieved, question=q["question"])
 
