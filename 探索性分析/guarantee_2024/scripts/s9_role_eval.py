@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -24,6 +25,8 @@ from pathlib import Path
 WORK = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("work")
 REPO = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("../..")
 MODEL = sys.argv[3] if len(sys.argv) > 3 else "deepseek-v4-flash"
+QFILE = os.environ.get("QFILE", "questions.json")   # e.g. questions_v2.json
+TAG = os.environ.get("TAG", "")                       # suffix for output files, e.g. _v2
 REPEATS = int(sys.argv[4]) if len(sys.argv) > 4 else 3
 
 FIELDS = ["担保方", "被担保方", "债权人", "反担保方"]
@@ -78,7 +81,7 @@ def build_resolver(gold_relations):
     alias2ent = {}
     for rel in gold_relations:
         for f in FIELDS:
-            names = [a for a in rel[f] if a != U]
+            names = [a for a in rel[f] if a not in (U, "*")]
             if names:
                 for a in names:
                     alias2ent.setdefault(norm(a), names[0])
@@ -93,6 +96,10 @@ def build_resolver(gold_relations):
                 best, best_len = ent, len(a)
         return best
     return resolve
+
+
+def scored(rel):
+    return [f for f in FIELDS if rel[f] != ["*"]]
 
 
 def gold_entity(values) -> set:
@@ -113,13 +120,13 @@ def score_relations(gold_relations, pred_relations):
     gold_ents = [{f: gold_entity(g[f]) for f in FIELDS} for g in gold_relations]
     def overlap(p, ge):                          # parties shared regardless of direction (tie-break)
         return len({p["担保方"], p["被担保方"]} & ((ge["担保方"] | ge["被担保方"]) - {U}))
-    pairs = sorted(((sum(p[f] in ge[f] for f in FIELDS), overlap(p, ge), i, j)
+    pairs = sorted(((sum(p[f] in ge[f] for f in scored(gold_relations[i])), overlap(p, ge), i, j)
                     for i, ge in enumerate(gold_ents) for j, p in enumerate(preds)), reverse=True)
     match, used_g, used_p = {}, set(), set()
     for hit, _, i, j in pairs:                   # greedy over all pairs, best first
         if i not in used_g and j not in used_p:
             match[i] = (j, hit); used_g.add(i); used_p.add(j)
-    correct, total, reversal, fabricated = 0, len(FIELDS) * len(gold_relations), 0, 0
+    correct, total, reversal, fabricated = 0, sum(len(scored(g)) for g in gold_relations), 0, 0
     for i, ge in enumerate(gold_ents):
         if i not in match:
             continue
@@ -128,7 +135,7 @@ def score_relations(gold_relations, pred_relations):
         correct += hit
         if p["担保方"] in ge["被担保方"] - {U} and p["被担保方"] in ge["担保方"] - {U}:
             reversal += 1
-        for f in FIELDS:
+        for f in scored(gold_relations[i]):
             if ge[f] == {U} and p[f] != U:
                 fabricated += 1
     return {"field_correct": correct, "field_total": total, "reversal": reversal,
@@ -149,9 +156,9 @@ async def main():
     from finrolerag.config.paths import load_env
     load_env(REPO / ".env")
     from finrolerag.llm.client import call_llm_with_retry
-    qs = json.loads((WORK / "questions.json").read_text(encoding="utf-8"))
+    qs = json.loads((WORK / QFILE).read_text(encoding="utf-8"))
     by_id = {c["chunk_id"]: c for c in json.loads((WORK / "chunks.json").read_text(encoding="utf-8"))}
-    prev = {r["qid"]: r for r in json.loads((WORK / f"run_{MODEL}.json").read_text(encoding="utf-8"))}
+    prev = {r["qid"]: r for r in json.loads((WORK / f"run_{MODEL}{TAG}.json").read_text(encoding="utf-8"))}
 
     prompts = {}
     for q in qs:
@@ -182,14 +189,14 @@ async def main():
         if q.get("gold_relations"):
             rec["role"] = score_relations(q["gold_relations"], obj["relations"])
         records.append(rec)
-    (WORK / f"role_eval_{MODEL}.json").write_text(json.dumps(records, ensure_ascii=False, indent=1), encoding="utf-8")
+    (WORK / f"role_eval_{MODEL}{TAG}.json").write_text(json.dumps(records, ensure_ascii=False, indent=1), encoding="utf-8")
     summarize(qs, records)
 
 
 def rescore():
-    qs = json.loads((WORK / "questions.json").read_text(encoding="utf-8"))
+    qs = json.loads((WORK / QFILE).read_text(encoding="utf-8"))
     qmap = {q["qid"]: q for q in qs}
-    path = WORK / f"role_eval_{MODEL}.json"
+    path = WORK / f"role_eval_{MODEL}{TAG}.json"
     records = json.loads(path.read_text(encoding="utf-8"))
     for rec in records:
         q = qmap[rec["qid"]]
@@ -202,6 +209,11 @@ def rescore():
 
 
 def summarize(qs, records):
+    excluded = {q["qid"] for q in qs if q.get("exclude_reason")}
+    qs = [q for q in qs if q["qid"] not in excluded]
+    records = [r for r in records if r["qid"] not in excluded]
+    if excluded:
+        print("excluded:", sorted(excluded))
 
     print(f"model={MODEL} repeats={REPEATS}")
     print("条件 | 要点全中(题·次) | 角色字段准确 | 角色题全对(题·次) | 反转 | 编造 | 多报关系")

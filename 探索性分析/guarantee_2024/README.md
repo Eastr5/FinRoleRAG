@@ -11,7 +11,7 @@
 
 ## 复现
 
-在本目录下执行；最后一步需要仓库根目录的 `.env`（DeepSeek 与 SiliconFlow 密钥）。
+在本目录下执行；调用模型的步骤需要仓库根目录的 `.env`：DeepSeek 密钥和接口地址（`DEEPSEEK_*`）、Qwen 的 OpenAI 兼容接口（`LLM_BASE_URL`、`LLM_API_KEY`），以及 SiliconFlow 密钥（嵌入和重排）。
 
 ```bash
 python -X utf8 scripts/s1_pick_companies.py work/candidates.json        # 选公司（可跳过）
@@ -23,6 +23,17 @@ python -I -X utf8 scripts/s6_resolve_gold.py work/questions_draft.json work/chun
 python -I -X utf8 scripts/s7_bm25_recall.py work/questions.json work/chunks.json ../..   # 仅检索，无需密钥
 python -X utf8 scripts/s8_run_rag.py work ../.. deepseek-v4-flash                        # 闭卷 / 基线 / 给齐证据
 python -X utf8 scripts/s9_role_eval.py work ../.. deepseek-v4-flash 3                     # 按角色逐项评分，每组 3 次
+
+# 扩充题目
+python -X utf8 scripts/s10_extract_facts.py work ../.. deepseek-v4-flash                  # 逐份公告全文抽取担保事项
+python -X utf8 scripts/s10_extract_facts.py work ../.. qwen3.8-flash                      # 换一家厂商的模型独立再抽一遍
+python -I -X utf8 scripts/s11_alias_and_check.py work deepseek-v4-flash                  # 简称表 + 名称对齐 + 漏项检查
+python -I -X utf8 scripts/s11_alias_and_check.py work qwen3.8-flash
+python -I -X utf8 scripts/s12_crosscheck.py work deepseek-v4-flash qwen3.8-flash         # 两次抽取逐份比对，只保留一致的公告
+python -I -X utf8 scripts/s13_generate_questions.py work                                 # 套模板出题，生成 questions_v2.json
+python -I -X utf8 scripts/s14_audit_questions.py work qwen3.8-flash                      # 原文落地 + 汇总完整性核查
+QFILE=questions_v2.json TAG=_v2 python -X utf8 scripts/s8_run_rag.py work ../.. deepseek-v4-flash
+QFILE=questions_v2.json TAG=_v2 python -X utf8 scripts/s9_role_eval.py work ../.. deepseek-v4-flash 3
 ```
 
 `raw_pdf/`、`docs_text.json`、`chunks.json`、`key_sentences.md` 和向量缓存不进 git，按上面的步骤重建。
@@ -38,4 +49,9 @@ python -X utf8 scripts/s9_role_eval.py work ../.. deepseek-v4-flash 3           
 | `work/doc_meta.json` | 166 份公告的代码、日期、标题和巨潮链接 |
 | `work/run_deepseek-v4-flash.json` | 三组条件的逐题回答、检索结果和评分 |
 | `work/role_eval_deepseek-v4-flash.json` | 结构化输出的逐次回答与角色评分 |
+| `work/facts_<model>.json` | 各模型的全文抽取结果（按公告逐条，附原文引用）；定稿使用 flash 与 Qwen 两份，pro 为早期对照 |
+| `work/alias_table.json` | 从“以下简称”定义建立的简称表，分公告级和公司级 |
+| `work/events_verified.json` | 两次抽取一致的公告及其中的新签/展期事件 |
+| `work/questions_v2.json` | 扩充后的 56 道题，每跳附等价证据段 |
+| `work/audit_v2.md` | 每道题的原文依据与完整性核查记录 |
 | `RESULTS.md` | 试点结论 |

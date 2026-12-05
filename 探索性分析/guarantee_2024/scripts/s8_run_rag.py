@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -18,6 +19,8 @@ import numpy as np
 
 WORK, REPO = Path(sys.argv[1]), Path(sys.argv[2])
 MODEL = sys.argv[3] if len(sys.argv) > 3 else "deepseek-v4-flash"
+QFILE = os.environ.get("QFILE", "questions.json")   # e.g. questions_v2.json
+TAG = os.environ.get("TAG", "")                       # suffix for output files, e.g. _v2
 sys.path.insert(0, str(REPO))
 
 from finrolerag.config.paths import load_env  # noqa: E402
@@ -59,7 +62,7 @@ def score(answer: str, key_points) -> tuple[int, int]:
 
 
 async def main():
-    qs = json.loads((WORK / "questions.json").read_text(encoding="utf-8"))
+    qs = json.loads((WORK / QFILE).read_text(encoding="utf-8"))
     chunks = json.loads((WORK / "chunks.json").read_text(encoding="utf-8"))
     by_id = {c["chunk_id"]: c for c in chunks}
     texts = [c["text_with_header"] for c in chunks]
@@ -105,7 +108,7 @@ async def main():
             role_err = any(re.search(p, a) for p in q.get("role_errors", []))
             rec[cond] = {"answer": a, "key_hit": score(a, q["key_points"]), "role_error": role_err}
         out.append(rec)
-    (WORK / f"run_{MODEL}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    (WORK / f"run_{MODEL}{TAG}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
 
     print(f"model={MODEL}")
     for cond in ["closed_book", "baseline", "oracle"]:

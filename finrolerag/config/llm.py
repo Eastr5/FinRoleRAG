@@ -88,6 +88,9 @@ def get_model_extra_params(model_name: str) -> dict[str, Any]:
         if mode not in ("enabled", "disabled"):
             mode = "disabled"
         return {"thinking": {"type": mode}}
+    if model_name.startswith("qwen3"):
+        # Qwen3.x 默认推理; 与 DeepSeek 对齐关闭推理, QWEN_THINKING=enabled 可翻转
+        return {"enable_thinking": os.environ.get("QWEN_THINKING", "disabled").strip().lower() == "enabled"}
     return {}
 
 
