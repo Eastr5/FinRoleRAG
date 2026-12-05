@@ -42,6 +42,7 @@ DEEPSEEK_CHAT_MODELS = {
 DEEPSEEK_V4_MODELS = {
     "deepseek-v4-pro": "DeepSeek-V4-pro (推理可控, 并发500)",
     "deepseek-v4-flash": "DeepSeek-V4-flash (推理可控, 并发2500, 更快更省)",
+    "deepseek-v4.1-flash": "DeepSeek-V4.1-flash (推理可控; 经 OpenAI 兼容网关)",
 }
 
 # 小米 MiMo. 注意: v2.x 默认是推理模型, 本任务 (一句话事实问答) 经

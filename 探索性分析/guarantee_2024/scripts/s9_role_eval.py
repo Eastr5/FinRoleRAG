@@ -169,7 +169,7 @@ async def main():
         prompts[(q["qid"], "oracle")] = PROMPT_CTX.replace(
             "{context}", fmt([by_id[c] for c in gold_ids])).replace("{question}", q["question"])
 
-    sem = asyncio.Semaphore(8)
+    sem = asyncio.Semaphore(int(os.environ.get("SEM", "8")))
 
     async def ask(p):
         async with sem:
