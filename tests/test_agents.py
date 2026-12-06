@@ -2,8 +2,10 @@ import json
 import sys
 from unittest.mock import AsyncMock
 
+import pytest
+
 from finrolerag.agents import __main__ as cli
-from finrolerag.agents import llm_enhance
+from finrolerag.agents import get_agent, llm_enhance
 from finrolerag.agents.verify import verify_dataset
 
 
@@ -25,6 +27,18 @@ def test_verify_counts_failed_rows_including_duplicate_ids():
     invalid = {**valid, "id": "duplicate", "hidden_labels": {}}
     report = verify_dataset([valid, invalid, invalid])
     assert report.total == 3 and report.errors > 3 and report.passed == 1
+
+
+@pytest.mark.parametrize("mode", ["check", "enhance_dry"])
+def test_cli_reports_diversity_failure_after_successful_verify(mode, tmp_path, monkeypatch, capsys):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(sys, "argv", ["agents", "--mode", mode, "--input-dir", "."])
+    monkeypatch.setattr(
+        get_agent("diversity_check"), "run",
+        lambda payload: {"status": "failed", "error": "diversity check failed"},
+    )
+    assert cli.main() == 1
+    assert "diversity check failed" in capsys.readouterr().out.splitlines()[-1]
 
 
 def test_apply_cli_writes_reports_and_preserves_last_success_on_failure(tmp_path, monkeypatch):

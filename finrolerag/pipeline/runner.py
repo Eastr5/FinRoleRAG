@@ -296,13 +296,13 @@ def _method_report(method, rows, scorer_name):
     metrics = defaultdict(list)
     breakdowns = {field: defaultdict(list) for field in ("subtype", "source_dataset", "question_type")}
     for row in rows:
-        scores = row["scores"]
-        for key, value in scores.items():
-            if isinstance(value, (int, float)):
-                metrics[key].append(value)
-        if "f1" in scores:
-            for field, groups in breakdowns.items():
-                groups[row.get(field, "unknown")].append(scores["f1"])
+        for key, value in row["scores"].items():
+            if isinstance(value, bool) or not isinstance(value, (int, float)):
+                continue
+            metrics[key].append(value)
+            if key == "f1":
+                for field, groups in breakdowns.items():
+                    groups[row.get(field, "unknown")].append(value)
 
     report = {"method": method, "total_questions": len(rows), "results": rows}
     if scorer_name == "char_f1" or "f1" in metrics:

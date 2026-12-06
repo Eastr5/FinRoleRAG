@@ -1,7 +1,7 @@
 import asyncio
 from unittest.mock import AsyncMock
 
-from finrolerag.eval import llm_judge
+from finrolerag.eval import SCORER_REGISTRY, llm_judge
 from finrolerag.pipeline import score_results, score_results_async
 
 
@@ -25,3 +25,16 @@ def test_registered_async_judge_uses_its_own_metrics(monkeypatch):
     assert sync_report["avg_faithfulness_score"] == 1 and "avg_f1" not in sync_report
     assert judge.await_args.kwargs["question"] == "谁还款？"
     assert asyncio.run(score_results_async(rows, "llm_judge")) == sync_report
+
+
+def test_boolean_scores_are_kept_on_rows_and_excluded_from_averages(monkeypatch):
+    def scorer(answer, gold, **kwargs):
+        return {"reviewed": bool(answer), "f1": 0.5 if answer else False, "count": len(answer)}
+
+    monkeypatch.setitem(SCORER_REGISTRY, "flagged", scorer)
+    report = score_results([{"answer": "A"}, {"answer": ""}], "flagged")
+    assert report["results"][1]["scores"]["reviewed"] is False
+    assert "avg_reviewed" not in report and report["avg_count"] == 0.5
+    assert report["avg_f1"] == 0.5
+    for key in ("subtype_f1", "source_f1", "question_type_f1"):
+        assert report[key] == {"unknown": 0.5}

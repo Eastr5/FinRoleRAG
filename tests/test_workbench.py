@@ -8,6 +8,7 @@ from threading import Event
 import numpy as np
 import pytest
 
+from finrolerag.query.filings import vary_question
 from finrolerag.workbench import engine, reader, retrieval
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -120,6 +121,64 @@ def test_explicit_event_precedes_document_in_direct_queries(library):
     )[-1]["result"]
     assert result["document"] == "SH600137_2018-10-11_1205490940"
     assert "12000000股" in result["paragraphs"][0]["text"]
+
+
+@pytest.mark.parametrize(("title", "expected"), [
+    ("股份质押解除公告", {"解除质押"}),
+    ("部分股票质押登记解除的公告", {"解除质押"}),
+    ("关于股份质押登记的解除", {"解除质押"}),
+    ("股东解除部分股份质押的公告", {"解除质押"}),
+    ("控股股东部分股份解质押的公告", {"解除质押"}),
+    ("部分股份质押及部分股份解除质押的公告", {"质押", "解除质押"}),
+    ("股份质押解除及质押的公告", {"质押", "解除质押"}),
+    ("大股东股权解押及再质押公告", {"质押", "解除质押"}),
+    ("股票质押式回购交易及解除质押的公告", {"质押", "解除质押"}),
+    ("解除轮候冻结及股份质押的公告", {"冻结", "质押"}),
+    ("解除轮候冻结后再质押的公告", {"冻结", "质押"}),
+    ("部分股份解冻、轮候冻结及解除质押的公告", {"冻结", "解除质押"}),
+    ("回购公司股份的进展公告", {"回购"}),
+])
+def test_filing_title_events(title, expected):
+    assert retrieval.filing_events(title) == expected
+
+
+def test_anyang_followup_switches_to_pledge_release(library):
+    pledge = "SH600569_2018-09-26_1205464677"
+    release = "SH600569_2018-09-11_1205427549"
+    result = execute(
+        library, "那解除质押那份公告涉及多少股？",
+        previous="安阳钢铁的质押公告涉及多少股？", document=pledge,
+    )[-1]["result"]
+    assert result["status"] == "completed" and result["document"] == release
+    paragraph = result["paragraphs"][0]
+    assert "290000000股" in paragraph["text"]
+    sources = {s["ref"]: s["doc_id"] for s in result["sources"]}
+    assert {sources[c["ref"]] for c in paragraph["citations"]} == {release}
+    switched_back = execute(
+        library, "那质押的公告呢？", previous=result["effective"], document=release,
+    )[-1]["result"]
+    assert switched_back["status"] == "completed" and switched_back["document"] == pledge
+
+
+@pytest.mark.parametrize("qid", ["realfinann_pledge_020", "realfinann_pledge_088"])
+def test_undated_release_offers_combined_filing(library, qid):
+    questions = json.loads((ROOT / "data/real_finann_bench/questions.json").read_text("utf-8"))
+    case = next(q for q in questions["questions"] if q["id"] == qid)
+    query = vary_question(case, "no_date")["question"]
+    result = execute(library, query)[-1]["result"]
+    assert result["status"] == "clarify" and not result["paragraphs"]
+    options = {o["doc_id"] for o in result["options"]}
+    assert len(options) > 1 and case["gold_doc_id"] in options
+    selected = execute(library, query, document=case["gold_doc_id"])[-1]["result"]
+    assert selected["status"] == "completed" and selected["document"] == case["gold_doc_id"]
+    paragraph = selected["paragraphs"][0]
+    assert case["gold_fields"]["target_role_entity"] in paragraph["text"]
+    assert case["gold_fields"]["target_numeric"] in paragraph["text"]
+    sources = {s["ref"]: s for s in selected["sources"]}
+    for citation in paragraph["citations"]:
+        source = sources[citation["ref"]]
+        assert source["chunk_id"] in case["gold_evidence_chunk_ids"]
+        assert citation["quote"] in source["text"]
 
 
 def test_claim_limit_validates_every_displayed_citation(monkeypatch):

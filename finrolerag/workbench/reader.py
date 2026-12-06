@@ -6,6 +6,7 @@ import json
 import re
 
 from finrolerag.llm.client import call_llm_with_retry
+from finrolerag.query.filings import filing_event, filing_events
 from finrolerag.query.hybrid_store import tokenize_bilingual
 from finrolerag.utils.io import parse_json_response
 
@@ -16,14 +17,34 @@ _SIGNALS = (
     (r"多少|金额|股数|数量|how much|how many", r"\d[\d,.]*\s*(?:万|亿)?(?:股|元|shares)"),
     (r"风险|委托|贷款", r"委托|受托|信用风险|贷款"),
 )
+_SHARE_COUNT = re.compile(r"\d[\d,.]*\s*(?:万|亿)?\s*股")
+_SECTION_HEADING = re.compile(
+    r"^[ \t]*(?:[一二三四五六七八九十]+|[1-9]\d?)[、．.]([^\r\n]{1,60})\r?$", re.MULTILINE
+)
+
+
+def _release_sections(text):
+    # A section can contain multiple transactions and names split by PDF line wraps.
+    sections = _SECTION_HEADING.split(text)
+    for heading, body in zip(sections[1::2], sections[2::2]):
+        if (
+            filing_events(heading) == {"解除质押"}
+            and _SHARE_COUNT.search(body)
+            and "解除质押" in filing_events(body)
+        ):
+            yield body.strip()
 
 
 def excerpt_answer(question, sources):
     tokens = {t for t in tokenize_bilingual(question) if len(t) > 1}
+    asks_shares = bool(re.search(r"(?:多少|几)(?:万|亿)?股|股数|股份数|股票数", question))
+    release_shares = asks_shares and filing_event(question, include_role=False) == "解除质押"
     candidates = []
     seen = set()
     for ref_rank, source in enumerate(sources):
         sentences = re.split(r"(?<=[。！？；;])|(?<=[.!?])\s+|\n+", source["text"])
+        if release_shares and {"质押", "解除质押"} <= filing_events(source.get("title", "")):
+            sentences.extend(_release_sections(source["text"]))
         for pos, sentence in enumerate(sentences):
             sentence = sentence.strip()
             if len(sentence) < 8 or sentence in seen:
@@ -48,10 +69,15 @@ def excerpt_answer(question, sources):
             if re.search(r"证券代码|重要内容提示|特此公告|误导性陈述", sentence):
                 score -= 8
             if score > 0:
-                candidates.append((score, -ref_rank, -pos, sentence, source["ref"]))
+                # A historical pledge and the current release can share the same lexical score.
+                has_release_count = (
+                    release_shares and bool(_SHARE_COUNT.search(sentence))
+                    and "解除质押" in filing_events(sentence)
+                )
+                candidates.append((score, has_release_count, -ref_rank, -pos, sentence, source["ref"]))
     if not candidates:
         return []
-    _, _, _, text, ref = max(candidates)
+    *_, text, ref = max(candidates)
     return [{"text": text, "citations": [{"ref": ref, "quote": text}]}]
 
 

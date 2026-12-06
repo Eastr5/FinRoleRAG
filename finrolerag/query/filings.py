@@ -6,6 +6,7 @@ import datetime
 import hashlib
 import re
 from collections import defaultdict
+from collections.abc import Iterator
 
 from finrolerag.query.hybrid_store import BilingualBM25
 
@@ -17,7 +18,27 @@ _CODE = re.compile(
 _ORG = re.compile(
     r"([\u4e00-\u9fa5]{2,26}(?:集团股份有限公司|股份有限公司|有限责任公司|集团有限公司|有限公司|合伙企业|证券|银行|信托|人民法院|法院))"
 )
+# Match a release within one clause. 股票质押式回购 is a pledge transaction.
+_FILING_EVENT = re.compile(
+    r"(?P<release>解除(?:(?!冻结|回购|增持|减持)[^及暨和与并、，。；！？,;!?\r\n]){0,8}?质押"
+    r"|质押(?:登记)?(?:的|已经?|被)?解除|解押|解质押?)"
+    r"|质押|(?<!质押式)回购|冻结|增持|减持"
+)
 VARIANTS = ("original", "paraphrase", "company_full", "stock_code", "slash_date", "no_date")
+
+
+def _filing_event_names(text: str) -> Iterator[str]:
+    for match in _FILING_EVENT.finditer(text):
+        yield "解除质押" if match.lastgroup == "release" else match.group()
+
+
+def filing_events(text: str) -> set[str]:
+    return set(_filing_event_names(text))
+
+
+def filing_event(text: str, *, include_role: bool = True) -> str:
+    """Use the first event named in the question, ahead of later role mentions."""
+    return next(_filing_event_names(text), "质押" if include_role and "质权" in text else "")
 
 
 def query_date(text: str) -> str | None:

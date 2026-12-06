@@ -73,7 +73,10 @@ def main() -> int:
 
     elapsed = time.time() - t0
     print(f"\nDone in {elapsed:.1f}s, status={result.get('status')}")
-    stage = result.get("enhance") or result.get("verify") or result
+    check = result.get("check", result)
+    stage = result.get("enhance") or check.get("verify", check)
+    if check.get("diversity", {}).get("status") == "failed":
+        stage = check["diversity"]
     print(f"Summary: {json.dumps(stage.get('summary', stage.get('error')), ensure_ascii=False)}")
     return 0 if result.get("status") == "ok" else 1
 

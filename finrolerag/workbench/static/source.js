@@ -173,5 +173,6 @@ if (sourcePage) {
     SourceReader.load(sourcePage, corpus, chunkId, quote, selected);
   } catch {
     sourcePage.textContent = '原文链接格式无效，请从检索结果重新打开。';
+    sourcePage.removeAttribute('aria-busy');
   }
 }

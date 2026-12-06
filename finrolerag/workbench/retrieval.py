@@ -34,7 +34,7 @@ from finrolerag.query.filing_index import (
     date_similarity,
     enrich_chunk_text,
 )
-from finrolerag.query.filings import FilingCatalog, without_query_dates
+from finrolerag.query.filings import FilingCatalog, filing_event, filing_events, without_query_dates
 from finrolerag.query.hybrid_store import HybridChunkStore, detect_query_language
 from finrolerag.query.reranker import siliconflow_rerank
 
@@ -48,16 +48,7 @@ CONTRACT_TERMS = re.compile(
     re.IGNORECASE,
 )
 BROWSE = re.compile(r"有哪些|列出|列举|汇总|对比|各期|历次|概览")
-FILING_EVENT = re.compile(r"解除.{0,8}?质押|解押|解质|质押|回购|冻结|增持|减持")
 SAME_DAY = re.compile(r"同一?天|同日|当天|当日")
-
-
-def filing_event(text, *, include_role=True):
-    match = FILING_EVENT.search(text)
-    if not match:
-        return "质押" if include_role and "质权" in text else ""
-    event = match.group()
-    return "解除质押" if event.startswith("解") else event
 
 
 def search_text(question):
@@ -227,7 +218,7 @@ class Corpus:
             return Scope(indices=list(self.docs[document]), document=document)
         intent = followup_event or filing_event(question)
         if intent and (not browse or (document and followup_event)):
-            matches = [o for o in options if filing_event(o["label"]) == intent]
+            matches = [o for o in options if intent in filing_events(o["label"])]
             if matches:
                 options = matches
                 ids = {o["doc_id"] for o in matches}
