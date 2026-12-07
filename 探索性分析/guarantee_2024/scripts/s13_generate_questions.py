@@ -16,9 +16,12 @@ Types
 
 Usage: python -I -X utf8 s13_generate_questions.py <work_dir> [n_per_type...]
 Output: work/questions_v2.json
+Env (batch runs): GEN_TAG=_b2 reads events_verified_b2.json and writes questions_b2.json;
+                  QPREFIX sets the qid prefix (default V); ONLY_CODES=a.json keeps companies whose code is a key there.
 """
 import collections as C
 import json
+import os
 import random
 import re
 import sys
@@ -28,7 +31,10 @@ rng = random.Random(42)
 n = lambda s: re.sub(r"\s+", "", str(s)).replace("(", "（").replace(")", "）")
 SUFFIX = re.compile(r"(股份有限公司|有限责任公司|有限公司|集团有限公司)$")
 
-ver = json.load(open(f"{WORK}/events_verified.json", encoding="utf-8"))
+TAG = os.environ.get("GEN_TAG", "")
+QPREFIX = os.environ.get("QPREFIX", "V")
+ONLY = set(json.load(open(os.environ["ONLY_CODES"], encoding="utf-8"))) if os.environ.get("ONLY_CODES") else None
+ver = json.load(open(f"{WORK}/events_verified{TAG}.json", encoding="utf-8"))
 events, complete = ver["events"], set(ver["complete_filings"])
 for i, e in enumerate(events):                       # ids index events_verified.json (before any filtering)
     e["eid"] = f"e{i:03d}"
@@ -36,8 +42,9 @@ for i, e in enumerate(events):                       # ids index events_verified
 EXCLUDED = [e for e in events if re.search(r"反担保", e["原文"] + e["金额"] + e["反担保方"]) and e["反担保方"] not in ("未说明", "无")
             or "反担保" in e["金额"] or re.search(r"为其提供担保，公司为.{0,20}提供反担保", re.sub(r"\s+", "", e["原文"]))]
 ALL_EVENTS = events                                  # completeness checks must still see excluded events
-events = [e for e in events if e not in EXCLUDED]
-docs = {d["doc_id"]: d for d in json.load(open(f"{WORK}/doc_meta.json", encoding="utf-8"))}
+events = [e for e in events if e not in EXCLUDED and (ONLY is None or e["code"] in ONLY)]
+docs = {d["doc_id"]: d for d in json.load(open(f"{WORK}/doc_meta.json", encoding="utf-8"))
+        if ONLY is None or d["code"] in ONLY}
 chunks = json.load(open(f"{WORK}/chunks.json", encoding="utf-8"))
 alias = json.load(open(f"{WORK}/alias_table.json", encoding="utf-8"))
 
@@ -184,7 +191,7 @@ def add(qtype, question, answer, key_points, evs, rels=None, scenario="", extra=
     if any(not h["gold_chunks"] for h in hops):
         return False
     per_company[evs[0]["company"]] += 1
-    q = {"qid": f"V{len(Q)+1:03d}", "type": qtype, "scenario": scenario, "question": question, "answer": answer,
+    q = {"qid": f"{QPREFIX}{len(Q)+1:03d}", "type": qtype, "scenario": scenario, "question": question, "answer": answer,
          "key_points": key_points, "hops": hops, "source_events": [e["eid"] for e in evs]}
     if rels:
         q["gold_relations"] = rels
@@ -357,7 +364,7 @@ for x, y, cur, total in pool:
         k += 1
 
 print("excluded counter-guarantee events:", len(EXCLUDED))
-json.dump(Q, open(f"{WORK}/questions_v2.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+json.dump(Q, open(f"{WORK}/" + (f"questions{TAG}.json" if TAG else "questions_v2.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("questions", len(Q), C.Counter(q["type"] for q in Q))
 print("companies", C.Counter(docs[ALL_EVENTS[int(q["source_events"][0][1:])]["doc_id"]]["company"] for q in Q))
 print("hops per question", C.Counter(len(q["hops"]) for q in Q))
