@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -34,6 +35,20 @@ PROMPT = """你是上市公司担保公告的信息抽取员。请把下面这�
   "原文": "支持这一条的原文句子，逐字摘录，不超过150字"}}"""
 
 
+MAX_CHARS = int(os.environ.get("MAX_CHARS", "30000"))      # longer filings are split at sentence ends
+
+
+def split_text(text: str) -> list[str]:
+    if len(text) <= MAX_CHARS:
+        return [text]
+    parts, buf = [], ""
+    for sent in re.split(r"(?<=[。；])", text):
+        if buf and len(buf) + len(sent) > MAX_CHARS:
+            parts.append(buf); buf = ""
+        buf += sent
+    return parts + ([buf] if buf else [])
+
+
 def norm(s: str) -> str:
     return re.sub(r"\s+", "", str(s))
 
@@ -56,18 +71,53 @@ async def main():
     from finrolerag.llm.client import call_llm_with_retry
 
     docs = json.loads((WORK / "docs_text.json").read_text(encoding="utf-8"))
-    sem = asyncio.Semaphore(8)
+    sem = asyncio.Semaphore(int(os.environ.get("SEM", "8")))
+    done = [0]
 
-    async def one(d):
-        text = re.sub(r"\s*\n\s*", "", d["text"])
-        prompt = PROMPT.format(company=d["company"], code=d["code"], date=d["date"], title=d["title"], text=text)
+    async def part(d, text, tag):
+        prompt = PROMPT.format(company=d["company"], code=d["code"], date=d["date"], title=d["title"] + tag, text=text)
+        raw = ""
         async with sem:
             for attempt in range(3):
-                raw = await call_llm_with_retry(prompt, temperature=0.0, preferred_model=MODEL)
+                try:
+                    raw = await call_llm_with_retry(prompt, temperature=0.0, preferred_model=MODEL)
+                except Exception as exc:  # noqa: BLE001  one bad filing must not sink the whole run
+                    raw = f"ERROR {exc}"
+                    continue
                 arr = parse_array(raw)
                 if arr is not None:
-                    return d, arr, None
-            return d, [], raw[:300]
+                    return arr, None
+        return [], raw[:300]
+
+    # resume cache: one JSON line per finished filing, so an interrupted run loses nothing
+    cache_path = WORK / f"s10_cache_{MODEL}.jsonl"
+    cached = {}
+    if cache_path.exists():
+        for line in cache_path.read_text(encoding="utf-8").splitlines():
+            rec = json.loads(line)
+            if rec["err"] is None:
+                cached[rec["doc_id"]] = rec["events"]
+    print(f"resume: {len(cached)} filings already done", flush=True)
+    cache_f = open(cache_path, "a", encoding="utf-8")
+
+    async def one(d):
+        if d["doc_id"] in cached:
+            return d, cached[d["doc_id"]], None
+        d_out = await extract(d)
+        cache_f.write(json.dumps({"doc_id": d["doc_id"], "events": d_out[1], "err": d_out[2]}, ensure_ascii=False) + "\n")
+        cache_f.flush()
+        return d_out
+
+    async def extract(d):
+        text = re.sub(r"\s*\n\s*", "", d["text"])
+        parts = split_text(text)
+        tags = [""] if len(parts) == 1 else [f"（节选第{i + 1}/{len(parts)}部分）" for i in range(len(parts))]
+        outs = await asyncio.gather(*(part(d, t, g) for t, g in zip(parts, tags)))
+        done[0] += 1
+        if done[0] % 25 == 0:
+            print(f"[progress] {done[0]}/{len(docs)} filings", flush=True)
+        errs = [e for _, e in outs if e is not None]
+        return d, [ev for arr, _ in outs for ev in arr], (errs[0] if errs else None)
 
     results = await asyncio.gather(*(one(d) for d in docs))
     facts, failed = [], []

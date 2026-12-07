@@ -59,8 +59,22 @@ DASHSCOPE_CHAT_MODELS = {
     "qwen-turbo": "阿里 Qwen-Turbo (非推理, 更快)",
 }
 
+# Anthropic Claude via OpenAI 兼容中转 (`CLAUDE_API_KEY` / `CLAUDE_BASE_URL`).
+# 注意: Haiku 5.5 / Sonnet 5.5 / Opus 5.5 等拒绝非默认 temperature (400),
+# client 对本组模型不传 temperature; 输出因此不可完全复现, 靠多次重复取稳定性.
+CLAUDE_CHAT_MODELS = {
+    "claude-haiku-5-5": "Claude Haiku 5.5 (自适应推理, 低价)",
+    "claude-sonnet-5-5": "Claude Sonnet 5.5",
+}
+
+# OpenAI GPT via OpenAI 兼容中转 (`GPT_API_KEY` / `GPT_BASE_URL`), 用作交叉核对的第二抽取模型.
+GPT_CHAT_MODELS = {
+    "gpt-6.2-sol": "GPT-6.2 sol (交叉核对抽取)",
+}
+
 ALL_CHAT_MODELS = {**YY_CHAT_MODELS, **P7_CHAT_MODELS, **DEEPSEEK_CHAT_MODELS,
-                   **DEEPSEEK_V4_MODELS, **XIAOMI_CHAT_MODELS, **DASHSCOPE_CHAT_MODELS}
+                   **DEEPSEEK_V4_MODELS, **XIAOMI_CHAT_MODELS, **DASHSCOPE_CHAT_MODELS,
+                   **CLAUDE_CHAT_MODELS, **GPT_CHAT_MODELS}
 
 # 模型 -> 供应商路由
 MODEL_TO_PROVIDER: dict[str, str] = {}
@@ -74,6 +88,15 @@ for _m in XIAOMI_CHAT_MODELS:
     MODEL_TO_PROVIDER[_m] = "xiaomi"
 for _m in DASHSCOPE_CHAT_MODELS:
     MODEL_TO_PROVIDER[_m] = "dashscope"
+for _m in CLAUDE_CHAT_MODELS:
+    MODEL_TO_PROVIDER[_m] = "claude"
+for _m in GPT_CHAT_MODELS:
+    MODEL_TO_PROVIDER[_m] = "gpt"
+
+
+def supports_temperature(model_name: str) -> bool:
+    """新一代 Claude 模型对非默认 temperature 返回 400, 调用时需省略该参数."""
+    return MODEL_TO_PROVIDER.get(model_name) != "claude"
 
 
 def get_model_extra_params(model_name: str) -> dict[str, Any]:
@@ -90,6 +113,15 @@ def get_model_extra_params(model_name: str) -> dict[str, Any]:
         if mode not in ("enabled", "disabled"):
             mode = "disabled"
         return {"thinking": {"type": mode}}
+    if model_name in CLAUDE_CHAT_MODELS:
+        # 默认显式开启自适应思考; CLAUDE_READER_THINKING=disabled 可关 (Haiku 5.5 仅在 effort<=high 时允许关闭)
+        # CLAUDE_READER_EFFORT=low|medium|high|xhigh|max 可选, 不设则用模型默认 (Haiku 5.5 为 medium)
+        mode = os.environ.get("CLAUDE_READER_THINKING", "adaptive").strip().lower()
+        extra: dict[str, Any] = {"thinking": {"type": "disabled" if mode == "disabled" else "adaptive"}}
+        effort = os.environ.get("CLAUDE_READER_EFFORT", "").strip().lower()
+        if effort:
+            extra["output_config"] = {"effort": effort}
+        return extra
     if model_name.startswith("qwen3"):
         # Qwen3.x 默认推理; 与 DeepSeek 对齐关闭推理, QWEN_THINKING=enabled 可翻转
         return {"enable_thinking": os.environ.get("QWEN_THINKING", "disabled").strip().lower() == "enabled"}
@@ -172,6 +204,16 @@ def _get_provider_config(provider: str) -> dict[str, str]:
         return {
             "base_url": os.environ.get("DEEPSEEK_BASE_URL", "https://api.deepseek.com"),
             "api_key": os.environ.get("DEEPSEEK_API_KEY", ""),
+        }
+    if provider == "claude":
+        return {
+            "base_url": _endpoint("CLAUDE_BASE_URL", _endpoint("LLM_BASE_URL")),
+            "api_key": clean_api_key(os.getenv("CLAUDE_API_KEY")),
+        }
+    if provider == "gpt":
+        return {
+            "base_url": _endpoint("GPT_BASE_URL", _endpoint("LLM_BASE_URL")),
+            "api_key": clean_api_key(os.getenv("GPT_API_KEY")),
         }
     if provider == "xiaomi":
         return {

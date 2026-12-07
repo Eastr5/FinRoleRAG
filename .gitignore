@@ -40,3 +40,8 @@ results/**/logs/
 探索性分析/**/work/chunks.json
 探索性分析/**/work/key_sentences.md
 探索性分析/**/*.npy
+探索性分析/**/work/docs_text_batch1.json
+探索性分析/**/work/chunks_batch1.json
+探索性分析/**/work/s10_cache_*.jsonl
+探索性分析/**/work/*.err
+探索性分析/**/work/s15_cache_*.jsonl
