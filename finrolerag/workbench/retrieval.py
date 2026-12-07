@@ -40,7 +40,10 @@ from finrolerag.query.reranker import siliconflow_rerank
 
 from .sources import origin, source_label
 
-NAMES = {"filings": "上市公告", "contracts": "合同条款"}
+NAMES = {"filings": "上市公告", "contracts": "合同条款", "guarantees": "担保公告"}
+# Corpora of listed-company filings share company/date parsing, scoping and filing source pages.
+FILING_BOOKS = {"filings", "guarantees"}
+GUARANTEE_TERMS = re.compile(r"担保|保证|债权人|授信|2024")
 FILING_TERMS = re.compile(r"公告|披露|股票代码|回购|轮候冻结|股东|上市公司|股票|股权质押")
 CONTRACT_TERMS = re.compile(
     r"合同|条款|担保|贷款|债权|债务|出租|承租|租赁|受托|违约|保证|保理|追偿|代偿|保密|信用证|质押|出质|"
@@ -97,7 +100,7 @@ class Corpus:
         self.positions = {
             idx: pos for indices in self.docs.values() for pos, idx in enumerate(indices)
         }
-        self.catalog = FilingCatalog(self.rows) if name == "filings" else None
+        self.catalog = FilingCatalog(self.rows) if name in FILING_BOOKS else None
         if self.catalog:
             self.texts = [enrich_chunk_text(c) for c in self.rows]
             self.index = SimpleHybridIndex(self.texts)
@@ -307,8 +310,17 @@ class Library:
                 ("contracts", "chunk_corpus_v2/chunks_v2.json"),
             )
         }
+        # The 2024 guarantee filings are optional so other checkouts keep working without them.
+        guarantees = data / "guarantee_2024/chunks.json"
+        if guarantees.is_file():
+            self.books["guarantees"] = Corpus("guarantees", guarantees, cache)
 
     def route(self, question):
+        if "guarantees" in self.books and self.books["guarantees"].catalog.parse(question)["stock_codes"]:
+            # 美年健康 is in both filing corpora: 2018 pledge filings vs 2024 guarantee filings.
+            in_filings = self.books["filings"].catalog.parse(question)["stock_codes"]
+            if not in_filings or GUARANTEE_TERMS.search(question):
+                return "guarantees"
         catalog = self.books["filings"].catalog
         if catalog.parse(question)["stock_codes"] or FILING_TERMS.search(question):
             return "filings"
@@ -321,17 +333,18 @@ class Library:
         name = requested if requested in NAMES else (self.route(question) or old_route)
         if (
             requested not in NAMES
-            and old_route == "filings"
-            and document in self.books["filings"].docs
+            and old_route in FILING_BOOKS
+            and old_route in self.books
+            and document in self.books[old_route].docs
             and SAME_DAY.search(question)
             and filing_event(question)
             and "合同" not in question
         ):
-            name = "filings"
-        if not name:
+            name = old_route
+        if not name or name not in self.books:
             return None, question, {}
         prior = previous if old_route in (name, None) else ""
-        if name == "filings":
+        if name in FILING_BOOKS:
             book = self.books[name]
             catalog = book.catalog
             parsed = catalog.parse(question)

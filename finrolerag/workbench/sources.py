@@ -17,6 +17,7 @@ SAMPLES = {
     "omnieval": ("OmniEval 评测样例", "omnieval_multihop_control_qa.json"),
 }
 EXTERNAL = {"cuad_real": "CUAD v1", "contract_nli_real": "ContractNLI"}
+GUARANTEE = "guarantee_2024"
 
 
 class UnknownSourceDocument(LookupError):
@@ -25,6 +26,8 @@ class UnknownSourceDocument(LookupError):
 
 def source_label(meta):
     source = meta.get("doc_source")
+    if source == GUARANTEE:
+        return "担保公告"
     if source in SAMPLES:
         return SAMPLES[source][0]
     return EXTERNAL.get(source, "上市公告" if meta.get("announce_date") else "合同语料")
@@ -109,6 +112,8 @@ def origin(data, chunk, parts, document=None):
         "roles": [],
         "segments": [{"text": text, "hit": True}],
     }
+    if collection == GUARANTEE:
+        return guarantee_origin(data, chunk, result)
     if meta.get("announce_date"):
         result.update(
             kind="document",
@@ -198,3 +203,24 @@ def origin(data, chunk, parts, document=None):
     if urlsplit(record["url"] or "").scheme in {"http", "https"}:
         result["links"].append({"label": "发布机构原件", "url": record["url"]})
     return result
+
+
+def guarantee_origin(data, chunk, result):
+    """2024 guarantee filings: the cleaned body the chunks were cut from, with the chunk highlighted."""
+    path = data / "guarantee_2024/documents.json.gz"
+    meta = chunk["metadata"]
+    doc = source_bundle(path).get(meta["doc_id"]) if path.is_file() else None
+    span = doc["spans"].get(chunk["chunk_id"]) if doc else None
+    if not span:
+        return result
+    result.update(
+        kind="document",
+        title=doc["title"],
+        record=f"巨潮资讯 · {meta['doc_id']}",
+        note="显示由公告 PDF 提取并合并断行后的正文；表格按提取顺序排列，各列可能交错。",
+        segments=segments(doc["body"], [tuple(span)]),
+    )
+    if urlsplit(doc["url"] or "").scheme in {"http", "https"}:
+        result["links"].append({"label": "巨潮资讯 · 公告原文", "url": doc["url"]})
+    return result
+
