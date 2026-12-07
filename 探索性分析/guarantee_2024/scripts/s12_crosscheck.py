@@ -84,11 +84,11 @@ def pair_up(a, b):
         else:
             b_left.pop(j)
     return a_left, b_left
-complete, partial, stats = [], [], C.Counter()
+complete, partial, empty, stats = [], [], [], C.Counter()
 for d in docs:
     a, b = A.get(d["doc_id"], []), B.get(d["doc_id"], [])
     if not a and not b:
-        stats["两模型都无新签/展期"] += 1; continue
+        stats["两模型都无新签/展期"] += 1; empty.append(d["doc_id"]); continue
     ua, ub = pair_up(a, b)
     if not ua and not ub:
         stats["一致"] += 1; complete.append(d["doc_id"])
@@ -100,5 +100,5 @@ print(stats)
 print("不一致示例:")
 for p in partial[:8]: print("  ", p)
 verified = [dict(f, filing_complete=True) for did in complete for f in A[did]]
-json.dump({"complete_filings": complete, "events": verified}, open(f"{WORK}/" + (sys.argv[4] if len(sys.argv) > 4 else "events_verified.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+json.dump({"complete_filings": complete, "agreed_empty_filings": empty, "events": verified}, open(f"{WORK}/" + (sys.argv[4] if len(sys.argv) > 4 else "events_verified.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("verified events", len(verified), "in", len(complete), "filings;", C.Counter(f["company"] for f in verified))

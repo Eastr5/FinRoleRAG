@@ -18,6 +18,11 @@ Usage: python -I -X utf8 s13_generate_questions.py <work_dir> [n_per_type...]
 Output: work/questions_v2.json
 Env (batch runs): GEN_TAG=_b2 reads events_verified_b2.json and writes questions_b2.json;
                   QPREFIX sets the qid prefix (default V); ONLY_CODES=a.json keeps companies whose code is a key there.
+                  ONLY_TYPES=跨期汇总,跨期求和 generates only those types; QOUT=name.json overrides the output file;
+                  CAP (per company, default 10) and N_OVERRIDE=跨期汇总=30,跨期求和=12 change the counts.
+                  AGG_RULE=party: an aggregation window only needs the in-window filings that mention the guaranteed
+                  party to be complete (filings both models agree have no new/extended guarantee also count);
+                  the default (strict) needs every guarantee filing of the company in the window to be complete.
 """
 import collections as C
 import json
@@ -34,8 +39,11 @@ SUFFIX = re.compile(r"(股份有限公司|有限责任公司|有限公司|集团
 TAG = os.environ.get("GEN_TAG", "")
 QPREFIX = os.environ.get("QPREFIX", "V")
 ONLY = set(json.load(open(os.environ["ONLY_CODES"], encoding="utf-8"))) if os.environ.get("ONLY_CODES") else None
+ONLY_TYPES = set(os.environ["ONLY_TYPES"].split(",")) if os.environ.get("ONLY_TYPES") else None
+AGG_RULE = os.environ.get("AGG_RULE", "strict")
 ver = json.load(open(f"{WORK}/events_verified{TAG}.json", encoding="utf-8"))
 events, complete = ver["events"], set(ver["complete_filings"])
+agreed_empty = set(ver.get("agreed_empty_filings", []))
 for i, e in enumerate(events):                       # ids index events_verified.json (before any filtering)
     e["eid"] = f"e{i:03d}"
 # counter-guarantee structures (guarantee company in the middle) are mis-assigned by extraction -> manual only
@@ -46,6 +54,9 @@ events = [e for e in events if e not in EXCLUDED and (ONLY is None or e["code"] 
 docs = {d["doc_id"]: d for d in json.load(open(f"{WORK}/doc_meta.json", encoding="utf-8"))
         if ONLY is None or d["code"] in ONLY}
 chunks = json.load(open(f"{WORK}/chunks.json", encoding="utf-8"))
+doc_text = C.defaultdict(str)                         # filing text (normalized) for party-mention checks
+for c in chunks:
+    doc_text[c["doc_id"]] += n(c["text"])
 alias = json.load(open(f"{WORK}/alias_table.json", encoding="utf-8"))
 
 # ---------- names ----------
@@ -183,8 +194,10 @@ AMBIGUOUS = {("600282_2024-12-17_1222036488", "湖南复星合力新材料有限
 
 Q, used = [], set()
 per_company = C.Counter()
-CAP = 10
+CAP = int(os.environ.get("CAP", "10"))                 # max questions per company
 def add(qtype, question, answer, key_points, evs, rels=None, scenario="", extra=None):
+    if ONLY_TYPES and qtype not in ONLY_TYPES:
+        return False
     if per_company[evs[0]["company"]] >= CAP:
         return False
     hops = [{"event": e["eid"], "doc_date": e["date"], "gold_chunks": evidence(e)} for e in evs]
@@ -210,6 +223,9 @@ def fresh(pool):
     return [x for x in pool if not (set(x if isinstance(x, list) else [x]) & set())]
 
 N = dict(多期挑选=14, 跨期汇总=10, 跨期求和=6, 同行不同分行=6, 担保方非上市公司=8, 债权人非银行=8, 简单计算=8)
+for kv in filter(None, os.environ.get("N_OVERRIDE", "").split(",")):    # e.g. N_OVERRIDE=跨期汇总=30,跨期求和=12
+    k, v = kv.split("=")
+    N[k] = int(v)
 
 # 1) 多期挑选: party has new/extended guarantees in >=3 filings; target filing has exactly one event for it
 party_docs = C.defaultdict(set)
@@ -244,7 +260,13 @@ for (code, party), dids in party_docs.items():
                 continue
             in_window = [did for did in company_docs[code]
                          if m1 <= month(docs[did]["date"]) <= m2 and "担保" in docs[did]["title"]]
-            if not all(did in complete for did in in_window):
+            if AGG_RULE == "party":
+                names = [n(x) for x in name_variants(win[0], "被担保方")]
+                in_window = [did for did in in_window if any(x in doc_text[did] for x in names)]
+                ok = complete | agreed_empty
+            else:
+                ok = complete
+            if not all(did in ok for did in in_window):
                 continue
             # the window must contain every event of this party in those months (including excluded ones)
             all_in = [e for e in ALL_EVENTS if e["code"] == code and e["被担保方_canon"] == party
@@ -252,6 +274,7 @@ for (code, party), dids in party_docs.items():
             if len(all_in) != len(win):
                 continue
             windows.append((code, party, m1, m2, win))
+print(f"aggregation windows ({AGG_RULE}):", len(windows), C.Counter(docs[w[4][0]["doc_id"]]["company"] for w in windows).most_common())
 rng.shuffle(windows)
 k = 0
 for code, party, m1, m2, win in windows:
@@ -364,7 +387,7 @@ for x, y, cur, total in pool:
         k += 1
 
 print("excluded counter-guarantee events:", len(EXCLUDED))
-json.dump(Q, open(f"{WORK}/" + (f"questions{TAG}.json" if TAG else "questions_v2.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+json.dump(Q, open(f"{WORK}/" + (os.environ.get("QOUT") or (f"questions{TAG}.json" if TAG else "questions_v2.json")), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("questions", len(Q), C.Counter(q["type"] for q in Q))
 print("companies", C.Counter(docs[ALL_EVENTS[int(q["source_events"][0][1:])]["doc_id"]]["company"] for q in Q))
 print("hops per question", C.Counter(len(q["hops"]) for q in Q))

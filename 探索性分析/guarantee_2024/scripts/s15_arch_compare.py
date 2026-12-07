@@ -16,11 +16,14 @@ Stage 1 (default): retrieval only -> per-hop recall and full-chain recall by que
 Stage 2 (--answer N): answer with the reader (reasoning on by default) N times per variant, score as s9.
 
 Usage: python -X utf8 s15_arch_compare.py <work_dir> <repo_root> [model] [--answer N] [--variants A_base,D_scope]
+Env: QSETS=questions_agg.json limits the question files; retrieval is computed only for questions missing from
+     the cache, and answers are merged into arch_answers_<model>.json by (qid, variant).
 """
 from __future__ import annotations
 
 import asyncio
 import collections as C
+import hashlib
 import json
 import os
 import re
@@ -53,7 +56,10 @@ VARIANTS = ["A_base", "B_k10", "C_doccap", "D_scope", "E_scope_cov", "F_dual", "
 
 def load_questions():
     qs = []
-    for f in ["questions.json", "questions_v2.json", "questions_v3.json", "questions_b2.json"]:
+    files = os.environ.get("QSETS", "questions.json,questions_v2.json,questions_v3.json,questions_b2.json,questions_agg.json")
+    for f in files.split(","):
+        if not (WORK / f).exists():
+            continue
         for q in json.loads((WORK / f).read_text(encoding="utf-8")):
             if not q.get("exclude_reason"):
                 q["set"] = f
@@ -190,14 +196,33 @@ async def answer_all(qs, retrieved, chunks, reps):
     from finrolerag.llm.client import call_llm_with_retry
     sem = asyncio.Semaphore(int(os.environ.get("SEM", "4")))
 
-    done = [0]
+    done, failed = [0], [0]
+    # resume cache: one line per finished call, keyed by prompt hash + repetition, so an interrupted run
+    # loses nothing and a changed prompt (different retrieval or library) is never served from cache
+    cache_path = WORK / f"s15_cache_{MODEL}.jsonl"
+    cache = {}
+    if cache_path.exists():
+        for line in cache_path.read_text(encoding="utf-8").splitlines():
+            rec = json.loads(line)
+            cache[rec["key"]] = rec["raw"]
+    cache_f = open(cache_path, "a", encoding="utf-8")
 
-    async def ask(p):
+    async def ask(p, r):
+        key = hashlib.sha1(p.encode("utf-8")).hexdigest() + f"|{r}"
+        if key in cache:
+            return cache[key]
         async with sem:
-            out = await call_llm_with_retry(p, temperature=0.0, preferred_model=MODEL)
+            try:
+                out = await call_llm_with_retry(p, temperature=0.0, preferred_model=MODEL)
+            except Exception as exc:  # noqa: BLE001  not cached, so a rerun retries it
+                failed[0] += 1
+                print(f"[failed] {type(exc).__name__}: {str(exc)[:120]}", flush=True)
+                return ""
+        cache_f.write(json.dumps({"key": key, "raw": out}, ensure_ascii=False) + "\n")
+        cache_f.flush()
         done[0] += 1
         if done[0] % 50 == 0:
-            print(f"[progress] {done[0]}/{len(jobs)} calls", flush=True)
+            print(f"[progress] {done[0]} new calls ({len(jobs)} total, {len(cache)} cached at start)", flush=True)
         return out
     jobs = []
     for q in qs:
@@ -205,7 +230,9 @@ async def answer_all(qs, retrieved, chunks, reps):
             ctx = S9.fmt([chunks[i] for i in retrieved[q["qid"]][v]])
             p = S9.PROMPT_CTX.replace("{context}", ctx).replace("{question}", q["question"])
             jobs += [(q, v, r, p) for r in range(reps)]
-    raws = await asyncio.gather(*(ask(j[3]) for j in jobs))
+    raws = await asyncio.gather(*(ask(j[3], j[2]) for j in jobs))
+    if failed[0]:
+        print(f"[warn] {failed[0]} calls failed and were scored as empty answers; rerun to retry them", flush=True)
     recs = []
     for (q, v, r, _), raw in zip(jobs, raws):
         obj = S9.parse_json(raw)
@@ -248,6 +275,16 @@ def main():
     if cache.exists():
         saved = json.loads(cache.read_text(encoding="utf-8"))
         retrieved, scopes = saved["retrieved"], saved["scopes"]
+        missing = [q for q in qs if q["qid"] not in retrieved]
+        if missing:                                        # new questions: retrieve only those
+            embs = cached_embeddings(texts, WORK / "emb_header_bge_m3.npy", "chunks", get_embeddings_batch)
+            qv = np.asarray(get_embeddings_batch([q["question"] for q in missing]), dtype=np.float32)
+            qv /= np.linalg.norm(qv, axis=1, keepdims=True)
+            index = SimpleHybridIndex(texts, embs)
+            for q, v in zip(missing, qv):
+                retrieved[q["qid"]], scopes[q["qid"]] = retrieve(q, v, index, chunks, texts, companies)
+            cache.write_text(json.dumps({"retrieved": retrieved, "scopes": scopes}, ensure_ascii=False), encoding="utf-8")
+            print(f"retrieved {len(missing)} new questions", flush=True)
         if any("H_party_cov" not in r for r in retrieved.values()):
             add_party_variants(qs, retrieved, scopes, chunks, texts)
             cache.write_text(json.dumps({"retrieved": retrieved, "scopes": scopes}, ensure_ascii=False), encoding="utf-8")
@@ -279,10 +316,12 @@ def main():
         recs = asyncio.run(answer_all(qs, retrieved, chunks, ANSWER))
         out = WORK / f"arch_answers_{MODEL}.json"
         old = json.loads(out.read_text(encoding="utf-8")) if out.exists() else []
-        keep = [r for r in old if r["variant"] not in {x["variant"] for x in recs}]
+        new_keys = {(x["qid"], x["variant"]) for x in recs}
+        keep = [r for r in old if (r["qid"], r["variant"]) not in new_keys]
         out.write_text(json.dumps(keep + recs, ensure_ascii=False, indent=1), encoding="utf-8")
-        allrec = keep + recs
-        vs = [v for v in VARIANTS if any(r["variant"] == v for r in allrec)]
+        in_run = {q["qid"] for q in qs}                    # the table covers this run's questions only
+        allrec = [r for r in keep + recs if r["qid"] in in_run]
+        vs =[v for v in VARIANTS if any(r["variant"] == v for r in allrec)]
         print("\n全对（题·次）| " + " | ".join(vs))
         for g in groups + ["合计"]:
             cells = []

@@ -7,7 +7,8 @@
 - 来源：巨潮资讯网 2024 年公告（经 AKShare `stock_zh_a_disclosure_report_cninfo` 检索“担保”）
 - 第一批 8 家：海康威视、英科医疗、密尔克卫、四川长虹、南钢股份、阳光电源、华统股份、博世科
 - 第二批 12 家（`work/companies_batch2.json`）：永和智控、公元股份、美年健康、科恒股份、中持股份、卓朗科技、亚邦股份、慈星股份、金龙汽车、杰瑞股份、星光农机、中集车辆
-- 规模：第一批 166 份公告、1,322 段；两批合计 293 份公告、2,576 段（约 450 字/段，按句切分，相邻段重叠一句）。追加第二批后，第一批的 1,322 段逐字不变、顺序不变，原有题目的证据段 ID 仍然有效
+- 第三批 10 家（`work/companies_batch3.json`，作为同行业干扰）：天合光能、晶科能源、晶澳科技、隆基绿能、通威股份、爱旭股份、东方日升、阿特斯（光伏，对照阳光电源），蓝帆医疗、中红医疗（医用手套，对照英科医疗）
+- 规模：第一批 166 份公告、1,322 段；三批合计 434 份公告、4,167 段（约 450 字/段，按句切分，相邻段重叠一句）。每次追加新批次后，之前的段落逐字不变、顺序不变，原有题目的证据段 ID 仍然有效
 - 试点题：17 道，人工逐条核对原文；每题记录每一跳证据所在的公告和段落
 
 ## 复现
@@ -54,6 +55,18 @@ python -I -X utf8 scripts/s12_crosscheck.py work claude-haiku-5-5 gpt-6.2-sol ev
 GEN_TAG=_b2 QPREFIX=B ONLY_CODES=work/companies_batch2.json python -I -X utf8 scripts/s13_generate_questions.py work
 GEN_TAG=_b2 python -I -X utf8 scripts/s14_audit_questions.py work
 # questions_b2.json 生成后有两处人工复核修改（B016 剔除、B022 改题干），重新生成会丢失，见 RESULTS.md 第 7 轮
+
+# 第 8 轮：补跨期汇总题 + 第三批同行业公司
+# 补题：放宽窗口完整性规则（AGG_RULE=party），只出跨期题，写入 questions_agg.json
+GEN_TAG=_b2 QPREFIX=X ONLY_TYPES=跨期汇总,跨期求和 AGG_RULE=party CAP=8 N_OVERRIDE=跨期汇总=40,跨期求和=20   QOUT=questions_agg.json python -I -X utf8 scripts/s13_generate_questions.py work
+# 审核必须用覆盖被审公告的抽取结果，否则“疑似漏项”检查看不到
+AUDIT_MODELS=claude-haiku-5-5,gpt-6.2-sol QOUT=questions_agg.json GEN_TAG=_b2 python -X utf8 scripts/s14_audit_questions.py work
+# 第三批：下载、转文本、切块同上（companies_batch3.json）；s10 有缓存，只抽新增公告
+python -I -X utf8 scripts/s12_crosscheck.py work claude-haiku-5-5 gpt-6.2-sol events_verified_b3.json
+GEN_TAG=_b3 QPREFIX=C ONLY_CODES=work/companies_batch3.json AGG_RULE=party CAP=12 N_OVERRIDE=跨期汇总=20   python -I -X utf8 scripts/s13_generate_questions.py work
+AUDIT_MODELS=claude-haiku-5-5,gpt-6.2-sol GEN_TAG=_b3 python -X utf8 scripts/s14_audit_questions.py work
+# 30 家公司库上评测全部题目；作答逐次写入 work/s15_cache_<model>.jsonl，中断后重跑只补缺的
+QSETS=questions.json,questions_v2.json,questions_v3.json,questions_b2.json,questions_agg.json,questions_b3.json SEM=8   python -X utf8 scripts/s15_arch_compare.py work ../.. claude-haiku-5-5 --answer 3 --variants A_base,B_k10,D_scope,H_party_cov,I_party_dual
 ```
 
 `raw_pdf/`、`docs_text.json`、`chunks.json`（及其 `_batch1` 备份）、`key_sentences.md`、抽取缓存和向量缓存不进 git，按上面的步骤重建。
@@ -66,7 +79,7 @@ GEN_TAG=_b2 python -I -X utf8 scripts/s14_audit_questions.py work
 | `work/questions.json` | 解析后的题目，附每一跳的标准证据段 ID |
 | `work/chunks.json` | 检索库；`text_with_header` 为带公告头的版本 |
 | `work/key_sentences.md` | 每份公告的候选担保句，供人工浏览 |
-| `work/doc_meta.json` | 293 份公告（两批）的代码、日期、标题和巨潮链接 |
+| `work/doc_meta.json` | 434 份公告（三批）的代码、日期、标题和巨潮链接 |
 | `work/run_deepseek-v4-flash.json` | 三组条件的逐题回答、检索结果和评分 |
 | `work/role_eval_deepseek-v4-flash.json` | 结构化输出的逐次回答与角色评分 |
 | `work/facts_<model>.json` | 各模型的全文抽取结果（按公告逐条，附原文引用）；定稿使用 flash 与 Qwen 两份，pro 为早期对照 |
@@ -75,9 +88,14 @@ GEN_TAG=_b2 python -I -X utf8 scripts/s14_audit_questions.py work
 | `work/questions_v2.json` | 扩充后的 56 道题，每跳附等价证据段 |
 | `work/audit_v2.md` | 每道题的原文依据与完整性核查记录 |
 | `work/questions_v3.json` | 手工出的 11 道多方结构题（第 5 轮） |
-| `work/arch_retrieval_batch1.json` / `arch_retrieval.json` | 各检索方案取回的段落：8 家公司库 / 20 家公司库 |
-| `work/arch_answers_claude-haiku-5-5_batch1.json` / `arch_answers_claude-haiku-5-5.json` | Haiku 5.5 的逐次作答与评分：8 家公司库（effort medium）/ 20 家公司库（effort high） |
+| `work/arch_retrieval_batch1.json` | 8 家公司库上各检索方案取回的段落 |
+| `work/arch_answers_claude-haiku-5-5_batch1.json` | 8 家公司库上 Haiku 5.5 的逐次作答与评分（effort medium） |
 | `work/facts_claude-haiku-5-5.json`、`work/facts_gpt-6.2-sol.json` | 第 7 轮两模型对 293 份公告的全文抽取 |
 | `work/events_verified_b2.json` | 第 7 轮两模型一致的公告与事件（20 家） |
 | `work/questions_b2.json`、`work/audit_b2.md` | 第二批公司的 31 道题（30 道可用）及审核记录 |
+| `work/questions_agg.json`、`work/audit_agg.md` | 放宽规则后补出的 34 道跨期汇总题（27 道可用）及审核记录 |
+| `work/events_verified_b3.json` | 第 8 轮两模型一致的公告与事件（30 家；前 20 家与 `_b2` 相同） |
+| `work/questions_b3.json`、`work/audit_b3.md` | 第三批公司的 44 道题及审核记录 |
+| `work/arch_retrieval_20co.json` / `arch_retrieval.json` | 20 家公司库 / 30 家公司库的检索结果 |
+| `work/arch_answers_claude-haiku-5-5_20co.json` / `arch_answers_claude-haiku-5-5.json` | 20 家公司库（第 7、8 轮）/ 30 家公司库（第 8 轮，184 题 × 5 方案 × 3 次）的作答 |
 | `RESULTS.md` | 试点结论 |
