@@ -9,7 +9,24 @@
 - 第二批 12 家（`work/companies_batch2.json`）：永和智控、公元股份、美年健康、科恒股份、中持股份、卓朗科技、亚邦股份、慈星股份、金龙汽车、杰瑞股份、星光农机、中集车辆
 - 第三批 10 家（`work/companies_batch3.json`，作为同行业干扰）：天合光能、晶科能源、晶澳科技、隆基绿能、通威股份、爱旭股份、东方日升、阿特斯（光伏，对照阳光电源），蓝帆医疗、中红医疗（医用手套，对照英科医疗）
 - 规模：第一批 166 份公告、1,322 段；三批合计 434 份公告、4,167 段（约 450 字/段，按句切分，相邻段重叠一句）。每次追加新批次后，之前的段落逐字不变、顺序不变，原有题目的证据段 ID 仍然有效
-- 试点题：17 道，人工逐条核对原文；每题记录每一跳证据所在的公告和段落
+- 评测集：`work/guarantee_bench_v1.json`，184 道题（人工 28 道，两模型交叉核验后模板生成 156 道），每题记录每一跳的标准证据段、评分要点和角色字段，模板题附带来源事件的原文摘录
+
+## 评测集与当前最佳方案
+
+```bash
+python -X utf8 scripts/s16_bench.py work build    # 由 6 个题目文件合并生成 guarantee_bench_v1.json
+python -X utf8 scripts/s16_bench.py work report   # 由已保存的检索和作答结果离线复算指标，写入 work/bench_report.md
+# 用评测集重新跑一遍（需要 API）
+QSETS=guarantee_bench_v1.json SEM=8 python -X utf8 scripts/s15_arch_compare.py work ../.. claude-haiku-5-5 --answer 3 --variants A_base,H_party_cov,I_party_dual
+```
+
+当前最佳是方案 H（按被担保方锁定检索范围），流程与效果见 [`H_architecture.html`](H_architecture.html)（本地用浏览器打开）。30 家公司库、Claude Haiku 5.5、每题 3 次：
+
+| 全对（题·次） | A 基线 | D 限定公司与时间 | **H 锁定被担保方** | I（H + 全库 2 段） |
+|---|---:|---:|---:|---:|
+| 全部 184 题 | 305/552 | 397/552 | **437/552** | 424/552 |
+| 跨公告 63 题 | 59/189 | 98/189 | **135/189** | 123/189 |
+| 单公告 99 题 | 196/297 | 252/297 | 254/297 | 255/297 |
 
 ## 复现
 
@@ -98,4 +115,7 @@ QSETS=questions.json,questions_v2.json,questions_v3.json,questions_b2.json,quest
 | `work/questions_b3.json`、`work/audit_b3.md` | 第三批公司的 44 道题及审核记录 |
 | `work/arch_retrieval_20co.json` / `arch_retrieval.json` | 20 家公司库 / 30 家公司库的检索结果 |
 | `work/arch_answers_claude-haiku-5-5_20co.json` / `arch_answers_claude-haiku-5-5.json` | 20 家公司库（第 7、8 轮）/ 30 家公司库（第 8 轮，184 题 × 5 方案 × 3 次）的作答 |
-| `RESULTS.md` | 试点结论 |
+| `work/guarantee_bench_v1.json` | 合并后的评测集（184 题），各题注明来源、公司批次、题型大类 |
+| `work/bench_report.md` | 评测集指标的离线报告（`s16_bench.py report` 生成） |
+| `H_architecture.html` | 方案 H 的架构图与效果 |
+| `RESULTS.md` | 试点结论（第 1–8 轮） |

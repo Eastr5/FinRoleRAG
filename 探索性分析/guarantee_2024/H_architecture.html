@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>方案 H：锁定被担保方的检索架构</title>
+<style>
+  :root {
+    --ink: #1f2328; --muted: #656d76; --line: #d0d7de; --bg: #f6f8fa;
+    --step: #ffffff; --accent: #0b5cad; --accent-bg: #e8f1fb;
+    --fallback: #9a6700; --fallback-bg: #fff8e1; --model: #1a7f37; --model-bg: #e9f7ee;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; }
+  main { max-width: 1120px; margin: 0 auto; padding: 32px 24px 48px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 28px; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; align-items: start; }
+  .flow { display: flex; flex-direction: column; align-items: stretch; }
+  .box { background: var(--step); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; position: relative; }
+  .box h3 { margin: 0 0 6px; font-size: 16px; display: flex; align-items: center; gap: 10px; }
+  .num { display: inline-flex; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 14px; align-items: center; justify-content: center; flex: none; }
+  .box p, .box li { margin: 0; font-size: 14px; color: #33393f; }
+  .box ul { margin: 4px 0 0; padding-left: 20px; }
+  .io { background: #fff; border: 2px solid var(--ink); }
+  .key { border: 2px solid var(--accent); background: var(--accent-bg); }
+  .model { border: 2px solid var(--model); background: var(--model-bg); }
+  .model .num { background: var(--model); }
+  .arrow { height: 26px; display: flex; justify-content: center; }
+  .arrow::before { content: ""; width: 2px; background: var(--muted); }
+  .arrow-head { width: 0; height: 0; margin: -2px auto 0; border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 9px solid var(--muted); }
+  .branch { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+  .fb { background: var(--fallback-bg); border: 1px dashed var(--fallback); border-radius: 8px; padding: 8px 12px; font-size: 13px; color: #5c4400; }
+  .fb b { color: var(--fallback); }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 12.5px; background: #eef1f4; padding: 1px 5px; border-radius: 4px; }
+  .example { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .example b { color: var(--ink); font-weight: 600; }
+  aside .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 16px; }
+  aside h4 { margin: 0 0 8px; font-size: 15px; }
+  aside p, aside li { font-size: 13.5px; margin: 0; }
+  aside ul { margin: 0; padding-left: 18px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { padding: 4px 6px; border-bottom: 1px solid #eaeef2; text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--muted); font-weight: 600; }
+  tr.hl td { font-weight: 700; color: var(--accent); }
+  .bar { display: flex; height: 14px; border-radius: 4px; overflow: hidden; margin: 6px 0 4px; }
+  .bar span { display: block; height: 100%; }
+  .legend { font-size: 12px; color: var(--muted); }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } .branch { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>方案 H：锁定被担保方的检索架构</h1>
+  <p class="sub">担保公告多主体多跳试点 · 第 8 轮最佳方案 · 30 家公司、434 份公告、4,167 段</p>
+
+  <div class="layout">
+    <div class="flow">
+
+      <div class="box io">
+        <h3>输入：题目</h3>
+        <p>例：“英科医疗在2024年5月至8月披露的担保进展公告中，为<b>江西英科</b>提供的担保（不含额度预计）分别涉及哪些债权人？金额各是多少？”</p>
+      </div>
+      <div class="arrow"></div><div class="arrow-head"></div>
+
+      <div class="box">
+        <h3><span class="num">1</span>解析范围：公司 + 时间</h3>
+        <ul>
+          <li><b>公司</b>：在题面里匹配公司简称（长名优先），定位到这家公司的全部段落</li>
+          <li><b>时间</b>：题面有具体日期且当天有公告 → 只留当天的公告；有“X 月（至 Y 月）” → 只留窗口内的公告；都没有 → 不限时间</li>
+        </ul>
+        <p class="example">例：英科医疗 + 5–8 月的公告</p>
+        <div class="branch">
+          <div class="fb"><b>识别不出公司</b> → 退回方案 A（全库检索，取 5 段）<br>184 题中 1 题</div>
+          <div class="fb">175/184 题带时间窗口</div>
+        </div>
+      </div>
+      <div class="arrow"></div><div class="arrow-head"></div>
+
+      <div class="box key">
+        <h3><span class="num">2</span>锁定被担保方（H 的关键一步）</h3>
+        <ul>
+          <li>用正则从题面抽出“为 <b>X</b> 提供 / 新签 / 在……的业务”中的 <b>X</b></li>
+          <li>只保留范围内<b>正文含 X</b> 的段落（去空白后字面匹配）</li>
+        </ul>
+        <p class="example">例：只留下英科医疗 5–8 月公告里提到“江西英科”的段落，其他子公司的同类公告全部排除</p>
+        <div class="branch">
+          <div class="fb"><b>抽不出 X 或范围内没有含 X 的段落</b> → 退回方案 E（只按公司 + 时间限定，后续步骤相同）<br>184 题中 76 题</div>
+          <div class="fb">成功锁定：184 题中 107 题</div>
+        </div>
+      </div>
+      <div class="arrow"></div><div class="arrow-head"></div>
+
+      <div class="box">
+        <h3><span class="num">3</span>混合召回：BM25 + 向量 → RRF 融合</h3>
+        <ul>
+          <li>只在第 2 步留下的段落里检索</li>
+          <li>中英文 BM25 排名 + <code>BAAI/bge-m3</code> 向量余弦排名，按 RRF（k = 60）融合，取前 40 段</li>
+          <li>向量是对“公告头 + 正文”编码的</li>
+        </ul>
+      </div>
+      <div class="arrow"></div><div class="arrow-head"></div>
+
+      <div class="box">
+        <h3><span class="num">4</span>重排</h3>
+        <p><code>BAAI/bge-reranker-v2-m3</code> 用题目对这 40 段重新打分排序</p>
+      </div>
+      <div class="arrow"></div><div class="arrow-head"></div>
+
+      <div class="box key">
+        <h3><span class="num">5</span>覆盖式选段（最多 8 段）</h3>
+        <ul>
+          <li>先按重排顺序，<b>每份公告取最高分的一段</b>，保证每一期公告都有代表</li>
+          <li>名额没满，再按分数补足，最多 8 段</li>
+        </ul>
+        <p class="example">平均送入 6.2 段；跨期题要几份公告就能覆盖几份，不会被一份公告的多段占满</p>
+      </div>
+      <div class="arrow"></div><div class="arrow-head"></div>
+
+      <div class="box model">
+        <h3><span class="num">6</span>作答：Claude Haiku 5.5</h3>
+        <ul>
+          <li>每段前面拼上公告头（公司、日期、标题），编号后放进提示词</li>
+          <li>要求只根据给定段落作答、金额日期照原文写、找不到答“材料不足”</li>
+          <li>自适应思考，effort = high；输出 JSON：<code>answer</code> + <code>relations</code>（担保方、被担保方、债权人等角色）</li>
+        </ul>
+      </div>
+      <div class="arrow"></div><div class="arrow-head"></div>
+
+      <div class="box io">
+        <h3>评分</h3>
+        <p>评分要点全部命中，且有角色字段的题目角色全对，才算“全对”；每题跑 3 次</p>
+      </div>
+    </div>
+
+    <aside>
+      <div class="card">
+        <h4>和其他方案的区别</h4>
+        <ul>
+          <li><b>A 基线</b>：全库 RRF 取 20 段 → 重排 → 前 5 段</li>
+          <li><b>D</b>：做第 1 步（公司 + 时间），然后同 A 取 5 段</li>
+          <li><b>E</b>：做第 1 步，然后同第 3–5 步（覆盖式，最多 8 段）</li>
+          <li><b>H</b>：E 再加第 2 步（锁定被担保方）</li>
+          <li><b>I</b>：H 的前 6 段 + 全库 A 的 2 段</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>效果（30 家公司库，Haiku 5.5，每题 3 次）</h4>
+        <table>
+          <tr><th>全对（题·次）</th><th>A</th><th>D</th><th>H</th><th>I</th></tr>
+          <tr class="hl"><td>全部 184 题 /552</td><td>305</td><td>397</td><td>437</td><td>424</td></tr>
+          <tr><td>跨期汇总 /135</td><td>23</td><td>63</td><td>99</td><td>82</td></tr>
+          <tr><td>阳光电源+英科 /93</td><td>39</td><td>52</td><td>71</td><td>58</td></tr>
+          <tr><td>跨公告汇总 /6</td><td>0</td><td>0</td><td>0</td><td>3</td></tr>
+        </table>
+        <p class="legend" style="margin-top:8px">全部 184 题的全对率</p>
+        <div class="bar" title="A 55%"><span style="width:55%;background:#c9d1d9"></span></div>
+        <div class="bar" title="H 79%"><span style="width:79%;background:#0b5cad"></span></div>
+        <p class="legend"><span class="dot" style="background:#c9d1d9"></span>A 55%（305 / 552）　<span class="dot" style="background:#0b5cad"></span>H 79%（437 / 552）</p>
+      </div>
+
+      <div class="card">
+        <h4>为什么有效</h4>
+        <ul>
+          <li><b>锁定被担保方</b>：同一家公司常给多家子公司做担保，进展公告格式几乎一样，按被担保方过滤后，干扰公告基本被排除</li>
+          <li><b>覆盖式选段</b>：跨期题需要窗口内每一期公告，先给每份公告留一个名额，避免一份公告占满名额</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>局限</h4>
+        <ul>
+          <li><b>依赖题面</b>：公司、时间、被担保方都是从题面直接解析的，而模板题恰好都写明了。真实提问未必写全，需要换成模型做查询理解</li>
+          <li>76 / 184 题没能锁定被担保方：题面用简称而段落写全称，或句式不是“为 X 提供”</li>
+          <li>只看一个被担保方，跨公告汇总这类要综合多方的题不如 I</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</main>
+</body>
+</html>
