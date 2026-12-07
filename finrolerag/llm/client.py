@@ -24,6 +24,7 @@ from finrolerag.config.llm import (
     YY_CHAT_MODELS,
     get_llm_config,
     get_model_extra_params,
+    supports_temperature,
 )
 from finrolerag.llm.rpm_limiter import acquire_rpm_slot
 
@@ -31,6 +32,8 @@ from finrolerag.llm.rpm_limiter import acquire_rpm_slot
 # 开大到 256 (或 LLM_EXECUTOR_WORKERS), 让高并发评测的真实 HTTP 并行不被线程池卡住.
 # RPM 限速器仍独立生效 (小米等), 不受影响.
 _EXECUTOR_WORKERS = int(os.environ.get("LLM_EXECUTOR_WORKERS", "256"))
+# 单次 HTTP 读超时 (秒). 长公告全文抽取 + 推理可能超过 60s, 可用 LLM_TIMEOUT 调大.
+_TIMEOUT = float(os.environ.get("LLM_TIMEOUT", "60"))
 _LLM_EXECUTOR = ThreadPoolExecutor(max_workers=_EXECUTOR_WORKERS, thread_name_prefix="llm")
 
 # 同供应商内的回退顺序 (qwen35 放最后, 因为它容易卡住)
@@ -39,6 +42,8 @@ _FALLBACK_ORDER: dict[str, list[str]] = {
     "p7": ["p7_glm51", "p7_gemma4", "p7_qwen35"],
     "deepseek": ["deepseek-chat"],  # 单模型, 无同供应商回退
     "xiaomi": ["mimo-v2.5-pro"],    # 单模型, 无同供应商回退
+    "claude": [],                   # 不跨模型回退, 避免混入其他模型的答案
+    "gpt": [],
 }
 
 
@@ -77,9 +82,10 @@ async def call_llm_completion(
     payload: dict[str, Any] = {
         "model": model,
         "messages": [{"role": "user", "content": prompt}],
-        "temperature": temperature,
         "stream": False,
     }
+    if supports_temperature(model):
+        payload["temperature"] = temperature
     payload.update(get_model_extra_params(model))  # 供应商特定参数 (如 MiMo 关闭推理)
 
     url = f"{base_url}/chat/completions"
@@ -88,7 +94,7 @@ async def call_llm_completion(
     await acquire_rpm_slot(model)
 
     def _sync_call() -> str:
-        resp = _requests.post(url, headers=headers, json=payload, timeout=60)
+        resp = _requests.post(url, headers=headers, json=payload, timeout=_TIMEOUT)
         resp.raise_for_status()
         data = resp.json()
         return data.get("choices", [{}])[0].get("message", {}).get("content", "")
@@ -115,9 +121,10 @@ async def call_llm_stream(
     payload: dict[str, Any] = {
         "model": model,
         "messages": [{"role": "user", "content": prompt}],
-        "temperature": temperature,
         "stream": True,
     }
+    if supports_temperature(model):
+        payload["temperature"] = temperature
     payload.update(get_model_extra_params(model))  # 供应商特定参数 (如 MiMo 关闭推理)
 
     # RPM 限速: 预约时间槽, sleep 到时刻后发请求 (RPM=0 时 no-op)
@@ -129,10 +136,11 @@ async def call_llm_stream(
             f"{base_url}/chat/completions",
             headers=headers,
             json=payload,
-            timeout=60,
+            timeout=_TIMEOUT,
             stream=True,
         ) as resp:
             resp.raise_for_status()
+            resp.encoding = "utf-8"  # SSE 响应常不带 charset, requests 会按 ISO-8859-1 解码导致中文块解析失败被跳过
             for line in resp.iter_lines(decode_unicode=True):
                 line = line.strip() if line else ""
                 if not line:
@@ -143,7 +151,8 @@ async def call_llm_stream(
                     break
                 try:
                     chunk = json.loads(line)
-                    delta = chunk.get("choices", [{}])[0].get("delta", {})
+                    # 末尾的 usage 块 choices 为空列表
+                    delta = (chunk.get("choices") or [{}])[0].get("delta", {})
                     if "content" in delta and delta["content"]:
                         full_content += delta["content"]
                 except json.JSONDecodeError:
@@ -192,7 +201,9 @@ async def call_llm_with_retry(
 
         for attempt in range(max_retries):
             try:
-                content = await call_llm_completion(
+                # LLM_STREAM=1: 流式接收. 部分中转网关约 2 分钟断开非流式请求, 长输出 (如整表抽取) 需流式.
+                call = call_llm_stream if os.environ.get("LLM_STREAM", "") == "1" else call_llm_completion
+                content = await call(
                     model_base_url, model_api_key, model_name,
                     prompt, temperature,
                 )
