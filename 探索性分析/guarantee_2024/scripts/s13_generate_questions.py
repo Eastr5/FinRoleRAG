@@ -2,8 +2,7 @@
 
 Only events from filings where two independent extractions agree are used (events_verified.json).
 Aggregation questions additionally require every filing of that company inside the window to be such a filing.
-Gold evidence for each event = every chunk of the same company that mentions the guaranteed party and the amount
-(an equivalence set, not a single chunk).
+Equivalent evidence paragraphs for an event must come from its source filing.
 
 Types
   多期挑选      one filing among many similar ones for the same guaranteed party
@@ -31,6 +30,11 @@ import random
 import re
 import sys
 
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from guarantee_questions import review_questions
+from guarantee_names import usable_alias, without_trailing_gloss
+
 WORK = sys.argv[1]
 rng = random.Random(42)
 n = lambda s: re.sub(r"\s+", "", str(s)).replace("(", "（").replace(")", "）")
@@ -55,34 +59,38 @@ docs = {d["doc_id"]: d for d in json.load(open(f"{WORK}/doc_meta.json", encoding
         if ONLY is None or d["code"] in ONLY}
 chunks = json.load(open(f"{WORK}/chunks.json", encoding="utf-8"))
 doc_text = C.defaultdict(str)                         # filing text (normalized) for party-mention checks
+filing_chunks = C.defaultdict(list)
 for c in chunks:
     doc_text[c["doc_id"]] += n(c["text"])
+    filing_chunks[c["doc_id"]].append(c)
 alias = json.load(open(f"{WORK}/alias_table.json", encoding="utf-8"))
 
 # ---------- names ----------
 def short_of(e, full):
     """filing-level short name for a canonical full name, else company-level, else the full name."""
+    raw = next((without_trailing_gloss(e[f]) for f in ("被担保方", "担保方", "债权人")
+                if e.get(f + "_canon") == full), without_trailing_gloss(full))
+    forms = {n(s) for s in (full, raw) if usable_alias(s)}
     for table in (alias["by_filing"].get(e["doc_id"], {}), alias["by_company"].get(e["code"], {})):
         for sh, fu in table.items():
-            if n(fu) == n(full) and sh not in ("公司", "本公司"):
+            if n(fu) in forms and sh not in ("公司", "本公司"):
                 return sh
-    for field in ("被担保方", "担保方", "债权人"):          # keep original spacing for display
-        if e.get(field + "_canon") == full:
-            return re.sub(r"[（(][^）)]*[）)]\s*$", "", e[field]).strip()
-    return re.sub(r"（[^）]*）$", "", full)
+    return raw
 
 def name_variants(e, field):
     full = e[field + "_canon"]
-    raw = re.sub(r"（[^）]*）", "", n(e[field]))
+    raw = without_trailing_gloss(n(e[field]))
     out = {full, raw, short_of(e, full), SUFFIX.sub("", full), SUFFIX.sub("", raw)}
     for table in (alias["by_filing"].get(e["doc_id"], {}), alias["by_company"].get(e["code"], {})):
-        out |= {sh for sh, fu in table.items() if n(fu) == full and sh not in ("公司", "本公司")}
+        for sh, fu in table.items():
+            if sh not in ("公司", "本公司") and (n(fu) in (full, raw) or n(sh) == raw):
+                out.update((sh, fu))
     listed = alias["by_company"].get(e["code"], {}).get("公司", "")
     if listed and n(listed) == full:
         out.add(e["company"])                               # 证券简称, e.g. 四川长虹 / 博世科
     if field == "债权人":
         out |= {re.sub(r"(分行|支行)$", "", f) for f in set(out) | bank_forms(full)} | bank_forms(full)
-    return sorted({x for x in out if x and x != "未说明" and len(x) >= 2}, key=len, reverse=True)
+    return sorted({x for x in out if usable_alias(x) and x != "未说明" and len(x) >= 2}, key=len, reverse=True)
 
 def party_label(e):
     """display name for the guaranteed party; the listed company itself is named explicitly."""
@@ -148,13 +156,13 @@ def evidence(e):
     amts = amount_tokens(e["金额"])
     anchor = bank_forms(e["债权人"]) if e["债权人_canon"] != "未说明" else set(name_variants(e, "担保方"))
     anchor |= {sh for sh, fu in alias["by_filing"].get(e["doc_id"], {}).items() if n(fu) == e["债权人_canon"]}
+    quote = n(e["原文"])
     hit = []
-    for c in chunks:
-        if c["code"] != e["code"]:
-            continue
+    for c in filing_chunks[e["doc_id"]]:
         t = n(c["text"])
         t_nc = t.replace(",", "")
-        if any(x in t for x in names) and (not amts or any(a in t_nc for a in amts)) and any(a in t for a in anchor):
+        if (any(x in t for x in names) and (not amts or any(a in t_nc for a in amts))
+                and (any(a in t for a in anchor) or (quote and quote in t))):
             hit.append(c["chunk_id"])
     return hit
 
@@ -286,7 +294,8 @@ for code, party, m1, m2, win in windows:
          f"分别涉及哪些债权人？金额各是多少？")
     a = "；".join(f"{mmdd(e['date'])}公告：债权人{e['债权人']}，金额{e['金额']}" for e in win) + "。"
     kps = [creditor_kp(e) for e in win] + [amount_regexes(e["金额"]) for e in win]
-    if add("跨期汇总", q, a, kps, win, [role_rel(e) for e in win], "风险排查"):
+    if add("跨期汇总", q, a, kps, win, [role_rel(e) for e in win], "风险排查",
+           {"event_amounts": [e["金额"] for e in win]}):
         k += 1
 k = 0
 for code, party, m1, m2, win in windows:
@@ -308,6 +317,9 @@ for code, party, m1, m2, win in windows:
 # 4) 同行不同分行: two complete filings, same bank brand, different branch and different guaranteed party
 BRAND = re.compile(r"^(中国[一-龥]{2,4}银行|[一-龥]{2,4}银行)")
 brand_ev = C.defaultdict(list)
+all_lenders = C.defaultdict(list)
+for e in ALL_EVENTS:
+    all_lenders[e["doc_id"]].append(n(e["债权人"]))
 for e in events:
     m = BRAND.match(n(e["债权人"]))
     if m:
@@ -318,8 +330,7 @@ for (code, brand), evs in brand_ev.items():
         for j in range(i + 1, len(evs)):
             x, y = evs[i], evs[j]
             if (x["doc_id"] != y["doc_id"] and n(x["债权人"]) != n(y["债权人"]) and x["被担保方_canon"] != y["被担保方_canon"]
-                    and sum(BRAND.match(n(z["债权人"])) is not None and BRAND.match(n(z["债权人"])).group(1) == brand
-                            for z in by_doc[x["doc_id"]] + by_doc[y["doc_id"]]) == 2):
+                    and sum(brand in lenders for lenders in all_lenders[x["doc_id"]] + all_lenders[y["doc_id"]]) == 2):
                 pairs.append((brand, x, y))
 rng.shuffle(pairs)
 k = 0
@@ -387,6 +398,7 @@ for x, y, cur, total in pool:
         k += 1
 
 print("excluded counter-guarantee events:", len(EXCLUDED))
+review_questions(Path(WORK), Q)
 json.dump(Q, open(f"{WORK}/" + (os.environ.get("QOUT") or (f"questions{TAG}.json" if TAG else "questions_v2.json")), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("questions", len(Q), C.Counter(q["type"] for q in Q))
 print("companies", C.Counter(docs[ALL_EVENTS[int(q["source_events"][0][1:])]["doc_id"]]["company"] for q in Q))

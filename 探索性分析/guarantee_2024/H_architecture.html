@@ -2,7 +2,9 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>方案 H：锁定被担保方的检索架构</title>
+<link rel="icon" href="data:,">
+<title>担保公告的跨期检索 · FinRoleRAG</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
   :root {
     --ink: #1f2328; --muted: #656d76; --line: #d0d7de; --bg: #f6f8fa;
@@ -48,11 +50,141 @@
   .legend { font-size: 12px; color: var(--muted); }
   .dot { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
   @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } .branch { grid-template-columns: 1fr; } }
+
+  :root { --paper: #f8f9f5; --surface: #fff; --text: #172d29; --dim: #49615a; --rule: #cdd8ce; --green: #0d6750; }
+  html { scroll-padding-top: 16px; }
+  body { background: var(--paper); color: var(--text); font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; }
+  .mast, main { width: min(1180px, 100%); max-width: none; margin: auto; padding: 0 clamp(18px, 4vw, 52px); }
+  .mast { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
+  .masthead { border-bottom: 1px solid var(--rule); background: var(--surface); }
+  .brand { font: 700 22px Georgia, "Times New Roman", serif; letter-spacing: -.6px; color: var(--text); }
+  .mast nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+  .mast a, .resource { color: var(--green); font-size: 14px; text-underline-offset: 4px; }
+  .mast a { color: var(--dim); text-decoration: none; padding-block: 5px; }
+  .mast a:hover, .resource:hover { text-decoration: underline; }
+  a:focus-visible, summary:focus-visible { outline: 3px solid #965807; outline-offset: 4px; }
+  .intro { padding: clamp(32px, 6vw, 66px) 0 32px; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 26px; }
+  .intro h1 { font-family: Georgia, "Songti SC", SimSun, serif; font-size: clamp(34px, 4.4vw, 58px); line-height: 1.22; letter-spacing: -.045em; margin: 7px 0 13px; }
+  .intro p, .case-head p, .rule-list p, .panel-note, .case-note { color: var(--dim); }
+  .intro p { margin: 0; max-width: 40em; }
+  .intro .kicker { font-size: 13px; font-weight: 650; color: var(--green); }
+  .scope-numbers { display: flex; gap: clamp(14px, 2.2vw, 34px); padding: 0; margin: 0; }
+  .scope-numbers div { border-left: 1px solid var(--rule); padding-left: 13px; }
+  .scope-numbers dt { font-size: 13px; color: var(--dim); }
+  .scope-numbers dd { margin: 3px 0 0; font: 600 clamp(19px, 2.4vw, 30px)/1.2 Georgia, serif; font-variant-numeric: tabular-nums; }
+  .research-grid { display: grid; grid-template-columns: minmax(0, 1.17fr) minmax(0, .83fr); gap: clamp(25px, 4vw, 55px); padding: 32px 0; }
+  .research-grid h2, .case-head h2 { margin: 0; font-size: clamp(22px, 2.3vw, 28px); line-height: 1.35; }
+  .panel-note { margin: 5px 0 15px; font-size: 14px; }
+  .score-pair { display: grid; grid-template-columns: 1fr 1fr; margin: 12px 0 18px; border: 1px solid var(--rule); border-radius: 7px; overflow: hidden; }
+  .score-pair div { padding: 10px 16px; background: var(--surface); }
+  .score-pair div:last-child { background: #e2efe5; }
+  .score-pair span { display: block; font-size: 13px; color: var(--dim); }
+  .score-pair strong { display: block; font: 600 clamp(28px, 4vw, 43px)/1.25 Georgia, serif; color: var(--text); }
+  .score-pair div:last-child strong { color: var(--green); }
+  .score-pair small { font: 400 .48em/1.25 "Segoe UI", sans-serif; color: var(--dim); }
+  .metrics { font-size: 14px; font-variant-numeric: tabular-nums; }
+  .metrics caption { font-size: 14px; color: var(--text); text-align: left; font-weight: 650; padding-bottom: 5px; }
+  .metrics th, .metrics td { padding: 6px 7px; border-bottom: 1px solid var(--rule); }
+  .metrics thead th { color: var(--dim); font-weight: 500; }
+  .metrics tbody th { color: var(--text); font-weight: 500; }
+  .metrics .selected { background: #e2efe5; }
+  .metrics .selected th, .metrics .selected td { color: #064b39; font-weight: 700; }
+  .rule-list { margin: 12px 0; }
+  .rule-list div { border-top: 1px solid var(--rule); padding: 10px 0; }
+  .rule-list dt { font-size: 15px; font-weight: 650; }
+  .rule-list dd { margin: 2px 0 0; color: var(--dim); font-size: 14px; }
+  .notice { display: flex; align-items: baseline; gap: 10px; padding: 9px 12px; font-size: 13px; line-height: 1.6; color: #664916; background: #f4eddd; }
+  .notice strong { white-space: nowrap; }
+  .case-section { border-block: 1px solid var(--rule); padding: 28px 0; }
+  .case-head p { margin: 8px 0 16px; }
+  .evidence-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  .evidence { border: 1px solid var(--rule); border-top: 3px solid var(--green); border-radius: 5px; padding: 16px 18px; background: var(--surface); }
+  .evidence.other { border-top-color: #947043; }
+  .evidence header { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; color: var(--dim); font-size: 13px; }
+  .evidence h3 { font-size: 18px; margin: 6px 0 2px; }
+  .evidence p { font-size: 14px; margin: 3px 0 9px; }
+  .evidence details { border-top: 1px solid var(--rule); padding-top: 8px; }
+  summary { cursor: pointer; color: var(--green); }
+  .evidence summary { font-size: 14px; }
+  .evidence blockquote { margin: 10px 0 0; font: 15px/1.85 Georgia, "Songti SC", SimSun, serif; color: var(--text); }
+  .case-note { font-size: 14px; margin: 14px 0 0; }
+  .archive { margin: 25px 0 32px; padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
+  .archive > summary { font-size: 17px; font-weight: 650; padding-block: 8px; }
+  .archive .sub { font-size: 14px; margin: 0 0 18px; }
+  @media (max-width: 760px) {
+    .intro, .research-grid { grid-template-columns: 1fr; }
+    .scope-numbers { gap: 22px; }
+    .research-grid { gap: 28px; padding-block: 25px; }
+    .evidence-pair { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 450px) {
+    .mast { min-height: 58px; gap: 8px; } .mast nav { gap: 10px; } .mast a { font-size: 13px; }
+    .metrics { font-size: 12px; } .metrics th, .metrics td { padding: 6px 3px; }
+    .intro { padding-top: 25px; gap: 16px; } .intro p { font-size: 14px; }
+    .score-pair div { padding: 10px 12px; } .archive .layout { min-width: 0; }
+  }
 </style>
 </head>
 <body>
+<header class="masthead">
+  <div class="mast"><span class="brand" lang="en">FinRoleRAG</span>
+    <nav aria-label="本页导航"><a href="#results">评测结果</a><a href="#routing">选段规则</a><a href="#m11">M11 原文</a></nav>
+  </div>
+</header>
 <main>
-  <h1>方案 H：锁定被担保方的检索架构</h1>
+  <header class="intro">
+    <div><p class="kicker">担保公告研究 · 2024 年披露</p>
+      <h1>担保公告的跨期检索</h1>
+      <p>同一家上市公司会在多期公告中为同一子公司担保。怎样找到所问的那笔交易，又能找齐跨期汇总所需的公告？</p>
+    </div>
+    <dl class="scope-numbers"><div><dt>上市公司</dt><dd>30</dd></div><div><dt>公告</dt><dd>434</dd></div><div><dt>原文段落</dt><dd>4,167</dd></div></dl>
+  </header>
+  <div class="research-grid">
+    <section id="results" aria-labelledby="results-heading"><h2 id="results-heading">方案 H 的历史作答</h2>
+      <p class="panel-note">184 道题，Haiku 5.5 每题作答三次。两种评分使用相同的回答与引用段落。</p>
+<!-- frozen-scores -->
+<div class="score-pair" aria-label="方案 H 在同一批历史回答上的两次评分">
+<div><span>第 8 轮原评分</span><strong>437<small>/552</small></strong></div>
+<div><span>按现行标注重评</span><strong>469<small>/552</small></strong></div></div>
+<table class="metrics"><caption>五种检索方案的历史回答重评</caption><thead><tr>
+<th scope="col">方案</th><th scope="col">全部题·次</th><th scope="col">跨公告题·次</th><th scope="col">证据链找齐</th></tr></thead><tbody>
+<tr><th scope="row">A · 全库基线</th><td>331/552</td><td>64/189</td><td>119/184</td></tr>
+<tr><th scope="row">B · 全库前十段</th><td>382/552</td><td>89/189</td><td>138/184</td></tr>
+<tr><th scope="row">D · 公司与时间</th><td>429/552</td><td>107/189</td><td>152/184</td></tr>
+<tr class="selected"><th scope="row">H · 锁定被担保方</th><td>469/552</td><td>142/189</td><td>165/184</td></tr>
+<tr><th scope="row">I · 补充全库段落</th><td>458/552</td><td>130/189</td><td>167/184</td></tr>
+</tbody></table>
+<!-- /frozen-scores -->
+      <p class="panel-note">跨公告分组共 63 题。证据链找齐按题计数，每一跳都需命中原文。<a class="resource" href="work/bench_report.md">完整分组报告</a></p>
+    </section>
+    <section id="routing" aria-labelledby="rules-heading"><h2 id="rules-heading">新版如何选段</h2>
+      <p class="panel-note">从问题中的公司、被担保方和披露日期确定检索范围。</p>
+      <dl class="rule-list">
+        <div><dt>单笔交易 · 保留同公告多段</dt><dd>H 按相关度选段，条款可以接在交易概述之后。日期或月份没有对应公告时，回到该公司的公告中检索。</dd></div>
+        <div><dt>跨期比较 · 先覆盖不同公告</dt><dd>H 先取各公告排名最高的一段，再按相关度补齐，最多八段。I 另从全库补入最多两段，总数仍以八段为限。</dd></div>
+        <div><dt>单日交易追问持股或负债率 · 查此前披露</dt><dd>I 用交易公告内的主体别名回查同一公司此前的披露，最多补两段。例如 G17 的保函在 11 月 26 日披露，持股比例写在 4 月 20 日的公告中。</dd></div>
+      </dl>
+      <div class="notice"><strong>待在线实测</strong><span>新版 H、I 已有离线检索回放。线上重排与 Reader 的端到端得分待测。</span></div>
+    </section>
+  </div>
+  <section id="m11" class="case-section" aria-labelledby="m11-heading">
+    <div class="case-head"><h2 id="m11-heading">M11 · 同一公告里的两笔反担保</h2>
+      <p>题目问四川长虹 9 月 4 日为长虹网络向中国银行借款提供担保时，谁向谁提供反担保。10 月 9 日披露的公告里，另一笔交易也用了相同的反担保表述。</p>
+    </div>
+    <div class="evidence-pair">
+      <article class="evidence"><header><span>目标交易</span><code>c02</code></header>
+        <h3>9 月 4 日 · 中国银行绵阳分行</h3><p>最高本金 1,000 万元。长虹网络以资产向四川长虹提供等额反担保。</p>
+        <details><summary>查看 c02 原文节选</summary><blockquote>2024 年 9 月 4 日，为支持长虹网络的发展，公司与中国银行股份有限公司绵阳分行……签订了《最高额保证合同》……担保债权最高本金余额为1,000万元……本次担保由长虹网络用所有或者依法有权处分的全部资产对公司提供等额反担保。</blockquote></details>
+      </article>
+      <article class="evidence other"><header><span>同公告的另一笔交易</span><code>c04</code></header>
+        <h3>9 月 25 日 · 交通银行绵阳分行</h3><p>最高本金 10,000 万元。反担保双方相同，签约日、债权人和金额都不同。</p>
+        <details><summary>查看 c04 原文节选</summary><blockquote>2024 年 9 月 25 日，为支持长虹网络的发展，公司与交通银行股份有限公司绵阳分行……签订了《保证合同》……担保的主债权本金余额最高额为10,000万元……本次担保由长虹网络用所有或者依法有权处分的全部资产对公司提供等额反担保。</blockquote></details>
+      </article>
+    </div>
+    <p class="case-note">历史 H 取到 c04，三次均答“材料不足”。新版 H 的全库 BM25 离线回放将 c02 排在首位。
+      <a class="resource" href="https://static.cninfo.com.cn/finalpage/2024-10-09/1221343351.PDF">四川长虹公告原件（PDF）</a></p>
+  </section>
+  <details class="archive" id="archive"><summary>第 8 轮原始架构与实验记录</summary>
   <p class="sub">担保公告多主体多跳试点 · 第 8 轮最佳方案 · 30 家公司、434 份公告、4,167 段</p>
 
   <div class="layout">
@@ -179,6 +311,7 @@
       </div>
     </aside>
   </div>
+  </details>
 </main>
 </body>
 </html>

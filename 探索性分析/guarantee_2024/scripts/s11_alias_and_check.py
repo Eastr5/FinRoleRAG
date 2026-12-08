@@ -1,6 +1,10 @@
 """Step 11: build per-company alias table from "（以下简称“X”）" definitions, canonicalize fact entities,
 then run omission checks: known-fact recall and self-reported counts."""
 import sys, json, re, collections as C
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from guarantee_names import after_unmatched_close, usable_alias
+
 WORK = sys.argv[1]
 MODEL = sys.argv[2] if len(sys.argv) > 2 else "deepseek-v4-flash"
 n = lambda s: re.sub(r"\s+", "", str(s)).replace("(", "（").replace(")", "）")
@@ -13,7 +17,7 @@ SHIYI = re.compile(r"([\u4e00-\u9fa5A-Za-z]{2,12})指([\u4e00-\u9fa5（）()]{6,
 PREFIX = re.compile(r"^(?:.*?[，。；：、]|.*?）|公司|本公司|同意为|与|及|为|其|下属|全资|控股|子公司|孙公司|的)+")
 def clean_full(full):
     """drop leading clause noise such as '公司下属子公司' / '）与全资孙公司' / '（以上财务数据经审计）（十一）'."""
-    full = re.sub(r"^.*[）)](?=[一-龥A-Za-z])", lambda m: "" if not re.search(r"（[^）]*$", m.group(0)) else m.group(0), full) if full.count("）") > full.count("（") else full
+    full = after_unmatched_close(full)
     full = re.sub(r"^.*?(?:情况概述|事项概述|基本情况|概述)", "", full)
     prev = None
     while prev != full:
@@ -26,6 +30,8 @@ for d in docs:
     t = n(d["text"])
     for full, short in DEF.findall(t):
         full = clean_full(full)
+        if not usable_alias(full):
+            continue
         alias[d["code"]].setdefault(short, full)
         alias_doc[d["doc_id"]].setdefault(short, full)
     for short, full in SHIYI.findall(t):

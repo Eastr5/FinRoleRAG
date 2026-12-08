@@ -11,24 +11,41 @@
 - 规模：第一批 166 份公告、1,322 段；三批合计 434 份公告、4,167 段（约 450 字/段，按句切分，相邻段重叠一句）。每次追加新批次后，之前的段落逐字不变、顺序不变，原有题目的证据段 ID 仍然有效
 - 评测集：`work/guarantee_bench_v1.json`，184 道题（人工 28 道，两模型交叉核验后模板生成 156 道），每题记录每一跳的标准证据段、评分要点和角色字段，模板题附带来源事件的原文摘录
 
-## 评测集与当前最佳方案
+## 离线复查
 
 ```bash
-python -X utf8 scripts/s16_bench.py work build    # 由 6 个题目文件合并生成 guarantee_bench_v1.json
-python -X utf8 scripts/s16_bench.py work report   # 由已保存的检索和作答结果离线复算指标，写入 work/bench_report.md
-# 用评测集重新跑一遍（需要 API）
-QSETS=guarantee_bench_v1.json SEM=8 python -X utf8 scripts/s15_arch_compare.py work ../.. claude-haiku-5-5 --answer 3 --variants A_base,H_party_cov,I_party_dual
+python -X utf8 scripts/s16_bench.py work build
+python -X utf8 scripts/s16_bench.py work report
+python -X utf8 scripts/guarantee_scope.py work
 ```
 
-当前最佳是方案 H（按被担保方锁定检索范围），流程与效果见 [`H_architecture.html`](H_architecture.html)（本地用浏览器打开）。30 家公司库、Claude Haiku 5.5、每题 3 次：
+新拉取的仓库即可运行这三条命令。第一条由六份题目、冻结事件及 `bench_errata.json` 重建 184 题，并核对模板题每一跳的证据是否属于源公告。第二条用 `arch_chunk_index.json` 还原历史段落下标，按当前标注重评 2,760 条已保存的回答和关系字段，更新报告和实验展示页中的成绩。`rescore` 与 `report` 等价。第三条只删除 156 道模板题开头的上市公司名，比较两种公司路由规则。[离线报告](work/bench_report.md) · [实验展示](H_architecture.html)
+
+下表使用第 8 轮在 30 家公司库上保存的 Claude Haiku 5.5 回答，每题作答三次。H 在第 8 轮原评分中为 437/552。
 
 | 全对（题·次） | A 基线 | D 限定公司与时间 | **H 锁定被担保方** | I（H + 全库 2 段） |
 |---|---:|---:|---:|---:|
-| 全部 184 题 | 305/552 | 397/552 | **437/552** | 424/552 |
-| 跨公告 63 题 | 59/189 | 98/189 | **135/189** | 123/189 |
-| 单公告 99 题 | 196/297 | 252/297 | 254/297 | 255/297 |
+| 全部 184 题 | 331/552 | 429/552 | **469/552** | 458/552 |
+| 跨公告 63 题 | 64/189 | 107/189 | **142/189** | 130/189 |
+| 单公告 99 题 | 206/297 | 265/297 | 268/297 | 269/297 |
 
-## 复现
+## 在原语料上运行新版检索
+
+按冻结清单下载 PDF 可以保留全部 434 份公告及原始顺序。文本重建使用 `pdfplumber`（复查环境为 0.11.9）。前两批段数分别为 1,322、累计 2,576，全部切块后为 4,167 段。
+
+```bash
+python -X utf8 scripts/s2_download.py raw_pdf work/doc_meta.json --from-meta
+python -X utf8 scripts/s3_extract_text.py raw_pdf work/doc_meta.json work/docs_text.json
+python -X utf8 scripts/s5_chunk.py work/docs_text.json work/chunks.json
+python -X utf8 scripts/s15_arch_compare.py work ../.. --bm25
+python -X utf8 scripts/s15_arch_compare.py work ../.. claude-haiku-5-5 --answer 3 --variants A_base,H_party_cov,I_party_dual
+```
+
+`--bm25` 在本机按词项排序，输出整链召回，缓存写入 `work/runs/bm25-*/`。最后一条调用嵌入、重排和 Reader 服务。新版 H 对单笔业务保留同一公告内多个高排名段落，对跨期比较优先覆盖不同公告。新版 I 遇到跨期比较时最多补两段全库候选，遇到锚定单一披露日的持股或负债率追问时，优先从该公司此前的披露补两段。日期或月份匹配为空时，检索范围回到该公司的全部公告。将在线运行打印的检索与作答文件路径传给 `s16_bench.py work report` 即可生成该次运行的报告。
+
+## 第 1 至 8 轮实验步骤
+
+下列步骤记录历史数据生产过程。在独立工作目录中重做抽取及出题。新版 `s12` 会逐币种核对金额，结果可能改变事件的顺序。v1 题源中的 `eNNN` 引用原始顺序，`s16 build` 会校验三份冻结事件快照。
 
 在本目录下执行；调用模型的步骤需要仓库根目录的 `.env`：DeepSeek 密钥和接口地址（`DEEPSEEK_*`）、Qwen 的 OpenAI 兼容接口（`LLM_BASE_URL`、`LLM_API_KEY`），以及 SiliconFlow 密钥（嵌入和重排）。第 6 轮起改用 Claude Haiku 5.5 和 GPT-6.2-sol，需要 `CLAUDE_*`、`GPT_*`，思考强度由 `CLAUDE_READER_EFFORT` 设定（见 `.env.example`）。
 
@@ -117,5 +134,5 @@ QSETS=questions.json,questions_v2.json,questions_v3.json,questions_b2.json,quest
 | `work/arch_answers_claude-haiku-5-5_20co.json` / `arch_answers_claude-haiku-5-5.json` | 20 家公司库（第 7、8 轮）/ 30 家公司库（第 8 轮，184 题 × 5 方案 × 3 次）的作答 |
 | `work/guarantee_bench_v1.json` | 合并后的评测集（184 题），各题注明来源、公司批次、题型大类 |
 | `work/bench_report.md` | 评测集指标的离线报告（`s16_bench.py report` 生成） |
-| `H_architecture.html` | 方案 H 的架构图与效果 |
+| `H_architecture.html` | 历史作答重评、新版选段规则、M11 原文对照和第 8 轮架构存档 |
 | `RESULTS.md` | 试点结论（第 1–8 轮） |

@@ -45,3 +45,4 @@ results/**/logs/
 探索性分析/**/work/s10_cache_*.jsonl
 探索性分析/**/work/*.err
 探索性分析/**/work/s15_cache_*.jsonl
+探索性分析/**/work/runs/

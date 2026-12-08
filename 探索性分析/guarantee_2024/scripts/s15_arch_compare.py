@@ -8,61 +8,59 @@ Variants (same embeddings, BM25, reranker):
   E_scope_cov D's scope; rerank all scoped candidates, take the best chunk of every filing first, then fill, max 8
   F_dual      dual channel: 3 from the scoped channel + 2 from the global channel (A), deduplicated, total 5
   G_dual_cov  E's coverage list capped at 6 + 2 from the global channel, total <= 8
-  H_party_cov D's scope further restricted to chunks that mention the guaranteed party named in the question,
-              best chunk of every filing first, max 8
-  I_party_dual H capped at 6 + 2 from the global channel, total <= 8
+  H_party_cov restrict by borrower; balance filings for cross-filing questions, keep paragraph rank for one filing
+  I_party_dual adds up to 2 global hits for cross-filing comparisons, or prior issuer evidence for a dated background question
 
 Stage 1 (default): retrieval only -> per-hop recall and full-chain recall by question type.
+With --bm25, both retrieval stages keep local lexical order, with a separate run directory.
 Stage 2 (--answer N): answer with the reader (reasoning on by default) N times per variant, score as s9.
 
 Usage: python -X utf8 s15_arch_compare.py <work_dir> <repo_root> [model] [--answer N] [--variants A_base,D_scope]
 Env: QSETS=questions_agg.json limits the question files; retrieval is computed only for questions missing from
-     the cache, and answers are merged into arch_answers_<model>.json by (qid, variant).
+     the cache, and new retrieval/answer artifacts are written under work/runs/ (separate from the frozen runs).
 """
 from __future__ import annotations
 
+import argparse
 import asyncio
 import collections as C
-import hashlib
 import json
 import os
-import re
 import sys
 from pathlib import Path
 
 import numpy as np
 
-WORK, REPO = Path(sys.argv[1]), Path(sys.argv[2])
-MODEL = sys.argv[3] if len(sys.argv) > 3 and not sys.argv[3].startswith("--") else "deepseek-v4.1-flash"
-ANSWER = int(sys.argv[sys.argv.index("--answer") + 1]) if "--answer" in sys.argv else 0
-ONLY = sys.argv[sys.argv.index("--variants") + 1].split(",") if "--variants" in sys.argv else None
-os.environ.setdefault("DEEPSEEK_THINKING", "enabled")
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from finrolerag.config.llm import get_embedding_config, get_llm_config, get_model_extra_params, get_rerank_config
+from finrolerag.config.paths import load_env
+from finrolerag.eval.semantic import get_embeddings_batch
+from finrolerag.query.filing_index import SimpleHybridIndex, cached_embeddings
+from finrolerag.query.reranker import _call_siliconflow_rerank_sync
+from finrolerag.tracking.cache import code_fingerprint, fingerprint, public_model, write_json
 
-sys.path.insert(0, str(REPO))
-sys.path.insert(0, str(Path(__file__).parent))
-from finrolerag.config.paths import load_env  # noqa: E402
-
-load_env(REPO / ".env")
-from finrolerag.eval.semantic import get_embeddings_batch  # noqa: E402
-from finrolerag.query.filing_index import SimpleHybridIndex, cached_embeddings  # noqa: E402
-from finrolerag.query.reranker import _call_siliconflow_rerank_sync  # noqa: E402
-
-_argv, sys.argv = sys.argv, [sys.argv[0], str(WORK), str(REPO), MODEL]
-import s9_role_eval as S9  # noqa: E402  (prompt, parsing and scoring helpers)
-sys.argv = _argv
+import guarantee_scoring as scoring
+from guarantee_names import normalized
+from guarantee_questions import load_set
+from guarantee_scope import BACKGROUND_FIELD, CROSS_FILING, background_query, company_aliases, parse_scope, party_of, select_evidence
 
 VARIANTS = ["A_base", "B_k10", "C_doccap", "D_scope", "E_scope_cov", "F_dual", "G_dual_cov", "H_party_cov", "I_party_dual"]
 
 
-def load_questions():
+def load_questions(work):
     qs = []
-    files = os.environ.get("QSETS", "questions.json,questions_v2.json,questions_v3.json,questions_b2.json,questions_agg.json")
-    for f in files.split(","):
-        if not (WORK / f).exists():
-            continue
-        for q in json.loads((WORK / f).read_text(encoding="utf-8")):
+    default = "guarantee_bench_v1.json"
+    if not (work / default).exists():
+        files = ["questions.json", "questions_v2.json", "questions_v3.json", "questions_b2.json",
+                 "questions_agg.json", "questions_b3.json"]
+        default = ",".join(f for f in files if (work / f).exists())
+    files = os.environ.get("QSETS", default)
+    if not files:
+        raise FileNotFoundError(f"No guarantee question sets in {work}")
+    for f in map(str.strip, files.split(",")):
+        for q in load_set(work, f):
             if not q.get("exclude_reason"):
-                q["set"] = f
+                q.setdefault("set", f)
                 qs.append(q)
     return qs
 
@@ -78,24 +76,8 @@ def rerank(query, idx, texts, top_n):
     return sorted(out, key=lambda x: -x[1])[:top_n]
 
 
-def parse_scope(q, chunks, companies):
-    """company code + allowed disclosure dates parsed from the question text (None = no restriction)."""
-    text = q["question"]
-    code = next((c for name, c in sorted(companies.items(), key=lambda x: -len(x[0])) if name in text), None)
-    if not code:
-        return None, None
-    dates = sorted({c["date"] for c in chunks if c["code"] == code})
-    m = re.search(r"2024年(\d{1,2})月(?:至(\d{1,2})月)?(?!\d{0,2}日)", text)
-    days = re.findall(r"2024年(\d{1,2})月(\d{1,2})日", text)
-    if days:
-        wanted = {f"2024-{int(a):02d}-{int(b):02d}" for a, b in days}
-        hit = [d for d in dates if d in wanted]
-        if hit:                                            # only treat as disclosure dates if such filings exist
-            return code, set(hit)
-    if m and not days:
-        m1, m2 = int(m.group(1)), int(m.group(2) or m.group(1))
-        return code, {d for d in dates if m1 <= int(d[5:7]) <= m2}
-    return code, None
+def lexical_order(query, idx, texts, top_n):
+    return [(i, 0.0) for i in idx[:top_n]]  # search_rrf already sorted the BM25 candidates
 
 
 def merge(first, second, total):
@@ -108,40 +90,29 @@ def merge(first, second, total):
     return out
 
 
-def party_of(question):
-    m = re.search(r"为(.{2,40}?)(?:提供|新签|在[^，。]{2,30}的业务)", question)
-    return re.sub(r"（上市公司本身）", "", m.group(1)) if m else None
+def party_evidence(text, qv, index, chunks, texts, scope, aliases, scoped_rank, across, rank):
+    if not scope:
+        return []
+    party = normalized(party_of(text, aliases) or "")
+    matching = [i for i in scope if party and party in normalized(chunks[i]["text"])]
+    ranked = scoped_rank
+    if matching:
+        if across:
+            candidates = matching
+        else:
+            # Adjacent paragraphs in the same filing may use a pronoun or omit the borrower altogether.
+            docs = {chunks[i]["doc_id"] for i in matching}
+            candidates = [i for i in scope if chunks[i]["doc_id"] in docs]
+        if candidates != scope:
+            hits = index.search_rrf(text, qv, top_k=40, candidate_indices=candidates)
+            ranked = rank(text, [i for i, _ in hits], texts, 40)
+    return select_evidence(ranked, chunks, 8, across)
 
 
-def coverage(ranked, chunks, cap):
-    first, seen = [], set()
-    for i, _ in ranked:
-        if chunks[i]["doc_id"] not in seen:
-            first.append(i); seen.add(chunks[i]["doc_id"])
-    out = first[:cap]
-    for i, _ in ranked:
-        if len(out) >= cap:
-            break
-        if i not in out:
-            out.append(i)
-    return out
-
-
-def party_variants(q, qv, index, chunks, texts, scope, base):
-    party = party_of(q["question"])
-    norm = lambda t: re.sub(r"\s+", "", t)
-    pscope = [i for i in scope if party and norm(party) in norm(chunks[i]["text"])] if party else []
-    if not pscope:
-        return None
-    prrf = [i for i, _ in index.search_rrf(q["question"], qv, top_k=40, candidate_indices=pscope)]
-    prr = rerank(q["question"], prrf, texts, 40)
-    h = coverage(prr, chunks, 8)
-    return h, merge(h[:6], base, len(h[:6]) + 2)
-
-
-def retrieve(q, qv, index, chunks, texts, companies):
+def retrieve(q, qv, index, chunks, texts, companies, aliases, filing_aliases=None, rank=None):
+    rank = rank or rerank
     rrf = [i for i, _ in index.search_rrf(q["question"], qv, top_k=20)]
-    rr = rerank(q["question"], rrf, texts, 20)
+    rr = rank(q["question"], rrf, texts, 20)
     out = {"A_base": [i for i, _ in rr[:5]], "B_k10": [i for i, _ in rr[:10]]}
     cap, per = [], C.Counter()
     for i, _ in rr:
@@ -150,40 +121,40 @@ def retrieve(q, qv, index, chunks, texts, companies):
         if len(cap) == 5:
             break
     out["C_doccap"] = cap
-    code, dates = parse_scope(q, chunks, companies)
+    code, dates = parse_scope(q, chunks, companies, aliases)
     scope = [i for i, c in enumerate(chunks) if (code is None or c["code"] == code) and (dates is None or c["date"] in dates)]
     if code is None:
         for v in ("D_scope", "E_scope_cov", "F_dual", "G_dual_cov", "H_party_cov", "I_party_dual"):
             out[v] = out["A_base"]
         return out, {"code": None, "n_filings": None}
     srrf = [i for i, _ in index.search_rrf(q["question"], qv, top_k=40, candidate_indices=scope)]
-    srr = rerank(q["question"], srrf, texts, 40)
+    srr = rank(q["question"], srrf, texts, 40)
     out["D_scope"] = [i for i, _ in srr[:5]]
-    first, seen = [], set()
-    for i, _ in srr:                                       # best chunk of every filing first
-        if chunks[i]["doc_id"] not in seen:
-            first.append(i); seen.add(chunks[i]["doc_id"])
-    cov = first[:8]
-    for i, _ in srr:
-        if len(cov) >= 8:
-            break
-        if i not in cov:
-            cov.append(i)
+    cov = select_evidence(srr, chunks, 8, across_filings=True)
     out["E_scope_cov"] = cov
     out["F_dual"] = merge(out["D_scope"][:3], out["A_base"], 5)
     out["G_dual_cov"] = merge(cov[:6], out["A_base"], len(cov[:6]) + 2)
-    pv = party_variants(q, qv, index, chunks, texts, scope, out["A_base"])
-    out["H_party_cov"], out["I_party_dual"] = pv if pv else (out["E_scope_cov"], out["G_dual_cov"])
-    return out, {"code": code, "n_filings": len({chunks[i]["doc_id"] for i in scope}),
-                 "dates": sorted(dates) if dates else None}
-
-
-CHUNK_IDS = None
+    text = q["question"]
+    across = bool(CROSS_FILING.search(text))
+    h = party_evidence(text, qv, index, chunks, texts, scope, aliases, srr, across, rank)
+    filings = {chunks[i]["doc_id"] for i in scope}
+    supplement = out["A_base"] if across else []
+    if dates and len(dates) == 1 and BACKGROUND_FIELD.search(text):
+        anchor = next(iter(dates))
+        prior = [i for i, c in enumerate(chunks) if c["code"] == code and c["date"] < anchor]
+        if prior:
+            expanded = background_query(text, chunks[scope[0]]["company"], filings, filing_aliases or {})
+            hits = index.search_rrf(expanded, qv, top_k=20, candidate_indices=prior)
+            supplement = [i for i, _ in rank(expanded, [i for i, _ in hits], texts, 2)]
+    out["H_party_cov"] = h
+    # Keep both remaining H paragraphs if supplementation cannot fill the two slots.
+    out["I_party_dual"] = merge(merge(h[:6], supplement, len(h[:6]) + 2), h[6:], 8)
+    return out, {"code": code, "n_filings": len(filings),
+                 "dates": sorted(dates) if dates is not None else None}
 
 
 def hop_hits(q, ids):
-    s = {CHUNK_IDS[i] for i in ids}
-    return [bool(s & set(h["gold_chunks"])) for h in q["hops"]]
+    return [bool(set(ids).intersection(h["gold_chunks"])) for h in q["hops"]]
 
 
 def group(q):
@@ -192,28 +163,26 @@ def group(q):
     return q["type"]
 
 
-async def answer_all(qs, retrieved, chunks, reps):
+async def answer_all(qs, retrieved, by_id, reps, variants, model, cache_path, reader_key):
     from finrolerag.llm.client import call_llm_with_retry
     sem = asyncio.Semaphore(int(os.environ.get("SEM", "4")))
 
     done, failed = [0], [0]
     # resume cache: one line per finished call, keyed by prompt hash + repetition, so an interrupted run
     # loses nothing and a changed prompt (different retrieval or library) is never served from cache
-    cache_path = WORK / f"s15_cache_{MODEL}.jsonl"
     cache = {}
     if cache_path.exists():
         for line in cache_path.read_text(encoding="utf-8").splitlines():
             rec = json.loads(line)
             cache[rec["key"]] = rec["raw"]
-    cache_f = open(cache_path, "a", encoding="utf-8")
 
-    async def ask(p, r):
-        key = hashlib.sha1(p.encode("utf-8")).hexdigest() + f"|{r}"
+    async def ask(p, r, cache_f):
+        key = fingerprint(reader_key, p, r)
         if key in cache:
             return cache[key]
         async with sem:
             try:
-                out = await call_llm_with_retry(p, temperature=0.0, preferred_model=MODEL)
+                out = await call_llm_with_retry(p, temperature=0.0, preferred_model=model, allow_fallback=False)
             except Exception as exc:  # noqa: BLE001  not cached, so a rerun retries it
                 failed[0] += 1
                 print(f"[failed] {type(exc).__name__}: {str(exc)[:120]}", flush=True)
@@ -226,83 +195,83 @@ async def answer_all(qs, retrieved, chunks, reps):
         return out
     jobs = []
     for q in qs:
-        for v in (ONLY or VARIANTS):
-            ctx = S9.fmt([chunks[i] for i in retrieved[q["qid"]][v]])
-            p = S9.PROMPT_CTX.replace("{context}", ctx).replace("{question}", q["question"])
+        for v in variants:
+            ctx = scoring.fmt([by_id[i] for i in retrieved[q["qid"]][v]])
+            p = scoring.PROMPT_CTX.replace("{context}", ctx).replace("{question}", q["question"])
             jobs += [(q, v, r, p) for r in range(reps)]
-    raws = await asyncio.gather(*(ask(j[3], j[2]) for j in jobs))
+    prompts = list(dict.fromkeys((p, r) for _, _, r, p in jobs))
+    with cache_path.open("a", encoding="utf-8") as cache_f:
+        raws = await asyncio.gather(*(ask(p, r, cache_f) for p, r in prompts))
     if failed[0]:
-        print(f"[warn] {failed[0]} calls failed and were scored as empty answers; rerun to retry them", flush=True)
+        raise RuntimeError(f"{failed[0]} reader calls failed; successful responses have been cached")
     recs = []
-    for (q, v, r, _), raw in zip(jobs, raws):
-        obj = S9.parse_json(raw)
+    responses = dict(zip(prompts, raws))
+    for q, v, r, prompt in jobs:
+        obj = scoring.parse_json(responses[prompt, r])
         rec = {"qid": q["qid"], "group": group(q), "variant": v, "rep": r, "answer": obj["answer"],
-               "relations": obj["relations"], "key_hit": S9.key_hit(obj["answer"], q["key_points"])}
-        if q.get("gold_relations"):
-            rec["role"] = S9.score_relations(q["gold_relations"], obj["relations"])
-        rec["ok"] = rec["key_hit"][0] == rec["key_hit"][1] and (
-            "role" not in rec or rec["role"]["field_correct"] == rec["role"]["field_total"])
+               "relations": obj["relations"], "input_hash": fingerprint(q["question"], retrieved[q["qid"]][v])}
+        rec.update(scoring.score_answer(q, obj["answer"], obj["relations"]))
         recs.append(rec)
     return recs
 
 
-def add_party_variants(qs, retrieved, scopes, chunks, texts):
-    """extend a cached retrieval file with H/I without recomputing A-E."""
-    embs = cached_embeddings(texts, WORK / "emb_header_bge_m3.npy", "chunks", get_embeddings_batch)
-    qv = np.asarray(get_embeddings_batch([q["question"] for q in qs]), dtype=np.float32)
-    qv /= np.linalg.norm(qv, axis=1, keepdims=True)
-    index = SimpleHybridIndex(texts, embs)
-    for q, v in zip(qs, qv):
-        r, sc = retrieved[q["qid"]], scopes[q["qid"]]
-        if sc["code"] is None:
-            r["H_party_cov"] = r["I_party_dual"] = r["A_base"]
-            continue
-        dates = set(sc["dates"]) if sc.get("dates") else None
-        scope = [i for i, c in enumerate(chunks) if c["code"] == sc["code"] and (dates is None or c["date"] in dates)]
-        g = merge(r["E_scope_cov"][:6], r["A_base"], len(r["E_scope_cov"][:6]) + 2)
-        pv = party_variants(q, v, index, chunks, texts, scope, r["A_base"])
-        r["H_party_cov"], r["I_party_dual"] = pv if pv else (r["E_scope_cov"], g)
+def retrieve_questions(qs, chunks, alias_table, work, run, bm25=False):
+    cache = run / "arch_retrieval.json"
+    saved = json.loads(cache.read_text(encoding="utf-8")) if cache.exists() else {}
+    retrieved, scopes, questions = (saved.get(k, {}) for k in ("retrieved", "scopes", "questions"))
+    missing = [q for q in qs if questions.get(q["qid"]) != q["question"] or q["qid"] not in retrieved]
+    if missing:
+        texts = [c["text_with_header"] for c in chunks]
+        companies = {c["company"]: c["code"] for c in chunks}
+        aliases = company_aliases(alias_table)
+        embs, vectors, rank = None, [None] * len(missing), lexical_order
+        if not bm25:
+            embs = cached_embeddings(texts, work / "emb_header_bge_m3.npy", "chunks", get_embeddings_batch)
+            qv = np.asarray(get_embeddings_batch([q["question"] for q in missing]), dtype=np.float32)
+            norms = np.linalg.norm(qv, axis=1, keepdims=True)
+            if not np.isfinite(norms).all() or (norms == 0).any():
+                raise ValueError("Missing query embeddings; retry the embedding service")
+            vectors, rank = qv / norms, rerank
+        index = SimpleHybridIndex(texts, embs)
+        for q, vector in zip(missing, vectors):
+            hits, scope = retrieve(q, vector, index, chunks, texts, companies, aliases, alias_table.get("by_filing"), rank)
+            qid = q["qid"]
+            retrieved[qid] = {v: [chunks[i]["chunk_id"] for i in ids] for v, ids in hits.items()}
+            scopes[qid], questions[qid] = scope, q["question"]
+        write_json(cache, {"retrieved": retrieved, "scopes": scopes, "questions": questions})
+    return retrieved, scopes
+
+
+def retrieval_key(chunks, aliases, bm25=False):
+    scripts = Path(__file__).resolve().parent
+    package = scripts.parents[2] / "finrolerag"
+    version = code_fingerprint(Path(__file__), scripts / "guarantee_scope.py", scripts / "guarantee_names.py",
+                               package / "query/filing_index.py", package / "query/hybrid_store.py",
+                               package / "query/reranker.py", package / "eval/semantic.py")
+    if bm25:
+        return "bm25-" + fingerprint(chunks, aliases, version)
+    return fingerprint(chunks, aliases, version, public_model(get_embedding_config()), public_model(get_rerank_config()))
 
 
 def main():
-    qs = load_questions()
-    chunks = json.loads((WORK / "chunks.json").read_text(encoding="utf-8"))
-    texts = [c["text_with_header"] for c in chunks]
-    global CHUNK_IDS
-    CHUNK_IDS = [c["chunk_id"] for c in chunks]
-    companies = {c["company"]: c["code"] for c in chunks}
-    cache = WORK / "arch_retrieval.json"
-    if cache.exists():
-        saved = json.loads(cache.read_text(encoding="utf-8"))
-        retrieved, scopes = saved["retrieved"], saved["scopes"]
-        missing = [q for q in qs if q["qid"] not in retrieved]
-        if missing:                                        # new questions: retrieve only those
-            embs = cached_embeddings(texts, WORK / "emb_header_bge_m3.npy", "chunks", get_embeddings_batch)
-            qv = np.asarray(get_embeddings_batch([q["question"] for q in missing]), dtype=np.float32)
-            qv /= np.linalg.norm(qv, axis=1, keepdims=True)
-            index = SimpleHybridIndex(texts, embs)
-            for q, v in zip(missing, qv):
-                retrieved[q["qid"]], scopes[q["qid"]] = retrieve(q, v, index, chunks, texts, companies)
-            cache.write_text(json.dumps({"retrieved": retrieved, "scopes": scopes}, ensure_ascii=False), encoding="utf-8")
-            print(f"retrieved {len(missing)} new questions", flush=True)
-        if any("H_party_cov" not in r for r in retrieved.values()):
-            add_party_variants(qs, retrieved, scopes, chunks, texts)
-            cache.write_text(json.dumps({"retrieved": retrieved, "scopes": scopes}, ensure_ascii=False), encoding="utf-8")
-        for r in retrieved.values():
-            r["F_dual"] = merge(r["D_scope"][:3], r["A_base"], 5)
-            r["G_dual_cov"] = merge(r["E_scope_cov"][:6], r["A_base"], len(r["E_scope_cov"][:6]) + 2)
-    else:
-        embs = cached_embeddings(texts, WORK / "emb_header_bge_m3.npy", "chunks", get_embeddings_batch)
-        qv = np.asarray(get_embeddings_batch([q["question"] for q in qs]), dtype=np.float32)
-        qv /= np.linalg.norm(qv, axis=1, keepdims=True)
-        index = SimpleHybridIndex(texts, embs)
-        retrieved, scopes = {}, {}
-        for q, v in zip(qs, qv):
-            retrieved[q["qid"]], scopes[q["qid"]] = retrieve(q, v, index, chunks, texts, companies)
-        cache.write_text(json.dumps({"retrieved": retrieved, "scopes": scopes}, ensure_ascii=False), encoding="utf-8")
-
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("work", type=Path)
+    parser.add_argument("repo", type=Path)
+    parser.add_argument("model", nargs="?", default="deepseek-v4.1-flash")
+    parser.add_argument("--answer", type=int, default=0)
+    parser.add_argument("--bm25", action="store_true", help="use local BM25 in both retrieval stages")
+    parser.add_argument("--variants", type=lambda x: x.split(","), default=VARIANTS)
+    args = parser.parse_args()
+    load_env(args.repo / ".env")
+    os.environ.setdefault("DEEPSEEK_THINKING", "enabled")
+    qs = load_questions(args.work)
+    chunks = json.loads((args.work / "chunks.json").read_text(encoding="utf-8"))
+    alias_table = json.loads((args.work / "alias_table.json").read_text(encoding="utf-8"))
+    run = args.work / "runs" / retrieval_key(chunks, alias_table, args.bm25)
+    retrieved, scopes = retrieve_questions(qs, chunks, alias_table, args.work, run, args.bm25)
+    print(f"Retrieval: {(run / 'arch_retrieval.json').resolve()}")
     # ---- retrieval table ----
-    print(f"questions {len(qs)}  scope parsed for {sum(s['code'] is not None for s in scopes.values())}")
+    print(f"questions {len(qs)}  scope parsed for {sum(scopes[q['qid']]['code'] is not None for q in qs)}")
     groups = sorted({group(q) for q in qs})
     print("整链找齐（题）| " + " | ".join(VARIANTS) + " | 平均段数")
     for g in groups + ["合计"]:
@@ -312,16 +281,32 @@ def main():
     sizes = {v: round(float(np.mean([len(retrieved[q["qid"]][v]) for q in qs])), 1) for v in VARIANTS}
     print("平均送入段数:", sizes)
 
-    if ANSWER:
-        recs = asyncio.run(answer_all(qs, retrieved, chunks, ANSWER))
-        out = WORK / f"arch_answers_{MODEL}.json"
+    if args.answer:
+        reader = fingerprint(public_model(get_llm_config(args.model)), get_model_extra_params(args.model), 0.0)
+        out = run / f"arch_answers_{args.model}_{reader[:12]}.json"
+        by_id = {c["chunk_id"]: c for c in chunks}
+        recs = asyncio.run(answer_all(qs, retrieved, by_id, args.answer, args.variants, args.model,
+                                      run / f"s15_cache_{args.model}.jsonl", reader))
         old = json.loads(out.read_text(encoding="utf-8")) if out.exists() else []
+        print(f"Answers: {out.resolve()}")
         new_keys = {(x["qid"], x["variant"]) for x in recs}
-        keep = [r for r in old if (r["qid"], r["variant"]) not in new_keys]
-        out.write_text(json.dumps(keep + recs, ensure_ascii=False, indent=1), encoding="utf-8")
-        in_run = {q["qid"] for q in qs}                    # the table covers this run's questions only
+        in_run = {q["qid"]: q for q in qs}
+        keep = []
+        for r in old:
+            qid, variant = r["qid"], r["variant"]
+            if (qid, variant) in new_keys:
+                continue
+            if qid in in_run:
+                q = in_run[qid]
+                if r["input_hash"] != fingerprint(q["question"], retrieved[qid][variant]):
+                    continue
+                r.pop("event_hit", None)
+                r.pop("role", None)
+                r.update(scoring.score_answer(q, r["answer"], r["relations"]))
+            keep.append(r)
+        write_json(out, keep + recs)
         allrec = [r for r in keep + recs if r["qid"] in in_run]
-        vs =[v for v in VARIANTS if any(r["variant"] == v for r in allrec)]
+        vs = [v for v in VARIANTS if any(r["variant"] == v for r in allrec)]
         print("\n全对（题·次）| " + " | ".join(vs))
         for g in groups + ["合计"]:
             cells = []

@@ -15,150 +15,25 @@ Usage: python -X utf8 s9_role_eval.py <work_dir> <repo_root> [model] [repeats]
 """
 from __future__ import annotations
 
+import argparse
 import asyncio
 import json
 import os
-import re
 import sys
 from pathlib import Path
 
-WORK = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("work")
-REPO = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("../..")
-MODEL = sys.argv[3] if len(sys.argv) > 3 else "deepseek-v4-flash"
-QFILE = os.environ.get("QFILE", "questions.json")   # e.g. questions_v2.json
-TAG = os.environ.get("TAG", "")                       # suffix for output files, e.g. _v2
-REPEATS = int(sys.argv[4]) if len(sys.argv) > 4 else 3
-
-FIELDS = ["担保方", "被担保方", "债权人", "反担保方"]
-U = "未说明"
-GENERIC = {"公司", "本公司"}                       # only match when the prediction is exactly this word
-UNSTATED = {"", "未说明", "无", "不详", "未提及", "未披露", "未知", "none", "null", "-", "—", "无反担保", "不适用"}
-
-SCHEMA = """请只输出一个 JSON 对象，不要输出其他内容，格式如下：
-{"answer": "用不超过120字回答问题",
- "relations": [{"担保方": "", "被担保方": "", "债权人": "", "反担保方": "", "依据段落": [1]}]}
-relations 列出回答中涉及的每一笔担保关系（问题与担保关系无关时给空列表）。
-每个字段只填材料中明确写出的主体名称；材料没有写明的字段填 "未说明"，不要推断。"""
-
-PROMPT_CTX = """你是上市公司担保业务的分析助手。只根据下面给出的公告段落回答问题。
-涉及金额和日期时照原文写；如果段落中找不到答案，answer 填“材料不足”。
-
-公告段落：
-{context}
-
-问题：{question}
-
-""" + SCHEMA
-
-PROMPT_CLOSED = """你是上市公司担保业务的分析助手。请直接回答下面的问题；如果不知道，answer 填“不知道”。
-
-问题：{question}
-
-""" + SCHEMA
+from guarantee_questions import load_set
+from guarantee_scoring import PROMPT_CTX, PROMPT_CLOSED, fmt, parse_json, score_answer
 
 
-def norm(s: str) -> str:
-    s = str(s).lower().replace("（", "(").replace("）", ")")
-    return re.sub(r"\s+", "", s)
-
-
-def parse_json(raw: str) -> dict:
-    m = re.search(r"\{.*\}", raw, re.S)
-    try:
-        obj = json.loads(m.group(0)) if m else {}
-    except json.JSONDecodeError:
-        obj = {}
-    if not isinstance(obj, dict):
-        obj = {}
-    obj.setdefault("answer", raw if not obj else "")
-    rels = obj.get("relations") or []
-    obj["relations"] = [r for r in rels if isinstance(r, dict)]
-    return obj
-
-
-def build_resolver(gold_relations):
-    """alias -> entity key (first alias of its list); longest alias contained in the prediction wins."""
-    alias2ent = {}
-    for rel in gold_relations:
-        for f in FIELDS:
-            names = [a for a in rel[f] if a not in (U, "*")]
-            if names:
-                for a in names:
-                    alias2ent.setdefault(norm(a), names[0])
-
-    def resolve(pred) -> str:
-        p = norm(pred if isinstance(pred, str) else json.dumps(pred, ensure_ascii=False))
-        if p in {norm(x) for x in UNSTATED}:
-            return U
-        best, best_len = "其他", 0
-        for a, ent in alias2ent.items():
-            if (a == p or (a not in GENERIC and len(a) >= 2 and a in p)) and len(a) > best_len:
-                best, best_len = ent, len(a)
-        return best
-    return resolve
-
-
-def scored(rel):
-    return [f for f in FIELDS if rel[f] != ["*"]]
-
-
-def gold_entity(values) -> set:
-    names = [a for a in values if a != U]
-    return ({names[0]} if names else set()) | ({U} if U in values else set())
-
-
-def score_relations(gold_relations, pred_relations):
-    resolve = build_resolver(gold_relations)
-    preds = []
-    for r in pred_relations:                      # "A、B" in one field -> one relation per party
-        g_list = [x for x in re.split(r"[、，,；;]|和|及|与", str(r.get("担保方", U))) if x.strip()] or [U]
-        b_list = [x for x in re.split(r"[、，,；;]|和|及|与", str(r.get("被担保方", U))) if x.strip()] or [U]
-        for gx in g_list:
-            for bx in b_list:
-                preds.append({"担保方": resolve(gx), "被担保方": resolve(bx),
-                              "债权人": resolve(r.get("债权人", U)), "反担保方": resolve(r.get("反担保方", U))})
-    gold_ents = [{f: gold_entity(g[f]) for f in FIELDS} for g in gold_relations]
-    def overlap(p, ge):                          # parties shared regardless of direction (tie-break)
-        return len({p["担保方"], p["被担保方"]} & ((ge["担保方"] | ge["被担保方"]) - {U}))
-    pairs = sorted(((sum(p[f] in ge[f] for f in scored(gold_relations[i])), overlap(p, ge), i, j)
-                    for i, ge in enumerate(gold_ents) for j, p in enumerate(preds)), reverse=True)
-    match, used_g, used_p = {}, set(), set()
-    for hit, _, i, j in pairs:                   # greedy over all pairs, best first
-        if i not in used_g and j not in used_p:
-            match[i] = (j, hit); used_g.add(i); used_p.add(j)
-    correct, total, reversal, fabricated = 0, sum(len(scored(g)) for g in gold_relations), 0, 0
-    for i, ge in enumerate(gold_ents):
-        if i not in match:
-            continue
-        j, hit = match[i]
-        p = preds[j]
-        correct += hit
-        if p["担保方"] in ge["被担保方"] - {U} and p["被担保方"] in ge["担保方"] - {U}:
-            reversal += 1
-        for f in scored(gold_relations[i]):
-            if ge[f] == {U} and p[f] != U:
-                fabricated += 1
-    return {"field_correct": correct, "field_total": total, "reversal": reversal,
-            "fabricated": fabricated, "extra_relations": max(0, len(preds) - len(gold_relations)),
-            "resolved": preds}
-
-
-def key_hit(answer, key_points):
-    return sum(any(re.search(p, answer) for p in kp) for kp in key_points), len(key_points)
-
-
-def fmt(chunks):
-    return "\n\n".join(f"[{i+1}] {c['text_with_header']}" for i, c in enumerate(chunks))
-
-
-async def main():
-    sys.path.insert(0, str(REPO))
+async def main(args):
+    sys.path.insert(0, str(args.repo))
     from finrolerag.config.paths import load_env
-    load_env(REPO / ".env")
+    load_env(args.repo / ".env")
     from finrolerag.llm.client import call_llm_with_retry
-    qs = json.loads((WORK / QFILE).read_text(encoding="utf-8"))
-    by_id = {c["chunk_id"]: c for c in json.loads((WORK / "chunks.json").read_text(encoding="utf-8"))}
-    prev = {r["qid"]: r for r in json.loads((WORK / f"run_{MODEL}{TAG}.json").read_text(encoding="utf-8"))}
+    qs = load_set(args.work, args.qfile)
+    by_id = {c["chunk_id"]: c for c in json.loads((args.work / "chunks.json").read_text(encoding="utf-8"))}
+    prev = {r["qid"]: r for r in json.loads((args.work / f"run_{args.model}{args.tag}.json").read_text(encoding="utf-8"))}
 
     prompts = {}
     for q in qs:
@@ -173,9 +48,9 @@ async def main():
 
     async def ask(p):
         async with sem:
-            return await call_llm_with_retry(p, temperature=0.0, preferred_model=MODEL)
+            return await call_llm_with_retry(p, temperature=0.0, preferred_model=args.model)
 
-    keys = [(qid, cond, rep) for (qid, cond) in prompts for rep in range(REPEATS)]
+    keys = [(qid, cond, rep) for (qid, cond) in prompts for rep in range(args.repeats)]
     raws = await asyncio.gather(*(ask(prompts[(qid, cond)]) for qid, cond, _ in keys))
 
     records = []
@@ -184,38 +59,34 @@ async def main():
         q = qmap[qid]
         obj = parse_json(raw)
         rec = {"qid": qid, "type": q["type"], "cond": cond, "rep": rep, "raw": raw,
-               "answer": obj["answer"], "relations": obj["relations"],
-               "key_hit": key_hit(obj["answer"], q["key_points"])}
-        if q.get("gold_relations"):
-            rec["role"] = score_relations(q["gold_relations"], obj["relations"])
+               "answer": obj["answer"], "relations": obj["relations"]}
+        rec.update(score_answer(q, obj["answer"], obj["relations"]))
         records.append(rec)
-    (WORK / f"role_eval_{MODEL}{TAG}.json").write_text(json.dumps(records, ensure_ascii=False, indent=1), encoding="utf-8")
-    summarize(qs, records)
+    (args.work / f"role_eval_{args.model}{args.tag}.json").write_text(json.dumps(records, ensure_ascii=False, indent=1), encoding="utf-8")
+    summarize(qs, records, args)
 
 
-def rescore():
-    qs = json.loads((WORK / QFILE).read_text(encoding="utf-8"))
+def rescore(args):
+    qs = load_set(args.work, args.qfile)
     qmap = {q["qid"]: q for q in qs}
-    path = WORK / f"role_eval_{MODEL}{TAG}.json"
+    path = args.work / f"role_eval_{args.model}{args.tag}.json"
     records = json.loads(path.read_text(encoding="utf-8"))
     for rec in records:
         q = qmap[rec["qid"]]
-        rec["key_hit"] = key_hit(rec["answer"], q["key_points"])
         rec.pop("role", None)
-        if q.get("gold_relations"):
-            rec["role"] = score_relations(q["gold_relations"], rec["relations"])
+        rec.update(score_answer(q, rec["answer"], rec["relations"]))
     path.write_text(json.dumps(records, ensure_ascii=False, indent=1), encoding="utf-8")
-    summarize(qs, records)
+    summarize(qs, records, args)
 
 
-def summarize(qs, records):
+def summarize(qs, records, args):
     excluded = {q["qid"] for q in qs if q.get("exclude_reason")}
     qs = [q for q in qs if q["qid"] not in excluded]
     records = [r for r in records if r["qid"] not in excluded]
     if excluded:
         print("excluded:", sorted(excluded))
 
-    print(f"model={MODEL} repeats={REPEATS}")
+    print(f"model={args.model} repeats={args.repeats}")
     print("条件 | 要点全中(题·次) | 角色字段准确 | 角色题全对(题·次) | 反转 | 编造 | 多报关系")
     for cond in ["closed_book", "baseline", "oracle"]:
         rs = [r for r in records if r["cond"] == cond]
@@ -239,7 +110,16 @@ def summarize(qs, records):
 
 
 if __name__ == "__main__":
-    if "--rescore" in sys.argv:
-        rescore()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("work", nargs="?", type=Path, default=Path("work"))
+    parser.add_argument("repo", nargs="?", type=Path, default=Path("../.."))
+    parser.add_argument("model", nargs="?", default="deepseek-v4-flash")
+    parser.add_argument("repeats", nargs="?", type=int, default=3)
+    parser.add_argument("--rescore", action="store_true")
+    args = parser.parse_args()
+    args.qfile = os.environ.get("QFILE", "questions.json")
+    args.tag = os.environ.get("TAG", "")
+    if args.rescore:
+        rescore(args)
     else:
-        asyncio.run(main())
+        asyncio.run(main(args))
