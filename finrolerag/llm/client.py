@@ -35,8 +35,6 @@ from finrolerag.llm.rpm_limiter import acquire_rpm_slot
 # 开大到 256 (或 LLM_EXECUTOR_WORKERS), 让高并发评测的真实 HTTP 并行不被线程池卡住.
 # RPM 限速器仍独立生效 (小米等), 不受影响.
 _EXECUTOR_WORKERS = int(os.environ.get("LLM_EXECUTOR_WORKERS", "256"))
-# 单次 HTTP 读超时 (秒). 长公告全文抽取 + 推理可能超过 60s, 可用 LLM_TIMEOUT 调大.
-_TIMEOUT = float(os.environ.get("LLM_TIMEOUT", "60"))
 _LLM_EXECUTOR = ThreadPoolExecutor(max_workers=_EXECUTOR_WORKERS, thread_name_prefix="llm")
 
 # 同供应商内的回退顺序 (qwen35 放最后, 因为它容易卡住)
@@ -52,6 +50,11 @@ _FALLBACK_ORDER: dict[str, list[str]] = {
 def _is_missing_api_key(api_key: str | None, base_url: str = "") -> bool:
     """判断 API Key 是否缺失. 对于本机或环境变量声明的免鉴权网关, 不视为缺失."""
     return not clean_api_key(api_key) and not is_no_auth_endpoint(base_url)
+
+
+def _request_timeout() -> float:
+    """工作台启动时才加载 .env，因此在发送请求时读取秒数。"""
+    return float(os.environ.get("LLM_TIMEOUT", "").strip() or "60")
 
 
 async def call_llm_completion(
@@ -87,7 +90,7 @@ async def call_llm_completion(
     await acquire_rpm_slot(model)
 
     def _sync_call() -> str:
-        resp = _requests.post(url, headers=headers, json=payload, timeout=_TIMEOUT)
+        resp = _requests.post(url, headers=headers, json=payload, timeout=_request_timeout())
         resp.raise_for_status()
         data = resp.json()
         return data.get("choices", [{}])[0].get("message", {}).get("content", "")
@@ -129,7 +132,7 @@ async def call_llm_stream(
             f"{base_url.rstrip('/')}/chat/completions",
             headers=headers,
             json=payload,
-            timeout=_TIMEOUT,
+            timeout=_request_timeout(),
             stream=True,
         ) as resp:
             resp.raise_for_status()

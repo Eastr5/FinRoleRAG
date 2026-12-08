@@ -2,7 +2,7 @@ import asyncio
 import os
 import runpy
 from pathlib import Path
-from unittest.mock import AsyncMock, Mock
+from unittest.mock import AsyncMock, MagicMock, Mock
 
 import pytest
 import requests
@@ -93,6 +93,27 @@ def test_quoted_key_and_trailing_slash_are_normalized_for_transport(tmp_path, mo
     assert asyncio.run(client.call_llm_with_retry("q", preferred_model="deepseek-v4-pro")) == "ok"
     assert post.call_args.args == ("https://example.test/v1/chat/completions",)
     assert post.call_args.kwargs["headers"]["Authorization"] == "Bearer test-key"
+
+
+@pytest.mark.parametrize("transport", [client.call_llm_completion, client.call_llm_stream])
+def test_timeout_reads_env_loaded_after_import(transport, tmp_path, monkeypatch):
+    response = MagicMock()
+    response.__enter__.return_value = response
+    response.iter_lines.return_value = ['data: {"choices":[{"delta":{"content":"ok"}}]}']
+    response.json.return_value = {"choices": [{"message": {"content": "ok"}}]}
+    post = Mock(return_value=response)
+    monkeypatch.setattr(requests, "post", post)
+    path = tmp_path / ".env"
+    path.write_text("LLM_TIMEOUT=300\n", encoding="utf-8")
+    for expected in (60, 300):
+        if expected == 300:
+            load_env(path)
+        assert asyncio.run(transport("http://localhost/v1", "", "model", "q")) == "ok"
+        assert post.call_args.kwargs["timeout"] == expected
+    for blank in ("", "   "):
+        monkeypatch.setenv("LLM_TIMEOUT", blank)
+        assert asyncio.run(transport("http://localhost/v1", "", "model", "q")) == "ok"
+        assert post.call_args.kwargs["timeout"] == 60
 
 
 @pytest.mark.parametrize("status", [400, 401, 402, 403, 404, 429, 503])
