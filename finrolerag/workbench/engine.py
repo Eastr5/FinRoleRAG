@@ -7,7 +7,7 @@ from time import perf_counter
 
 from finrolerag.query.contracts import entity_match_count
 from .reader import compose
-from .retrieval import NAMES, capabilities, filing_event, search_text
+from .retrieval import FILING_BOOKS, NAMES, capabilities, filing_event, search_text
 
 
 async def run(library, question, corpus="auto", mode="local", previous="", document=""):
@@ -71,7 +71,7 @@ async def run(library, question, corpus="auto", mode="local", previous="", docum
     book = library.books[name]
     event = (
         filing_event(question, include_role=False)
-        if previous and document and name == "filings" else None
+        if previous and document and name in FILING_BOOKS else None
     )
     scope = await asyncio.to_thread(book.scope, effective, parsed, document, event)
     result["document"] = scope.document

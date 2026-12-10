@@ -32,6 +32,16 @@ EXAMPLES = [
         "question": "中电兴发2018年9月18日的回购公告中，回购股数和支付总金额是多少？",
     },
     {
+        "title": "晶科能源 · 担保进展",
+        "corpus": "guarantees",
+        "question": "晶科能源2024年6月22日披露的担保进展公告中，为玉环晶科提供的那笔担保，债权人是谁？担保金额是多少？",
+    },
+    {
+        "title": "美年健康 · 担保债权人",
+        "corpus": "guarantees",
+        "question": "美年健康2024年6月15日披露的担保进展公告中，为美年大健康提供的那笔担保，债权人是谁？担保金额是多少？",
+    },
+    {
         "title": "委托贷款 · 三方关系",
         "corpus": "contracts",
         "question": "丁公司委托中行银行向庚公司发放贷款，条款如何描述三方的委托关系？",
@@ -41,7 +51,7 @@ EXAMPLES = [
 
 class Query(BaseModel):
     question: str = Field(min_length=1, max_length=1000)
-    corpus: Literal["auto", "filings", "contracts"] = "auto"
+    corpus: Literal["auto", "filings", "contracts", "guarantees"] = "auto"
     mode: Literal["local", "online"] = "local"
     previous: str = Field(default="", max_length=1600)
     document: str = Field(default="", max_length=180)
@@ -80,7 +90,7 @@ def create_app(data_dir: Path | None = None, cache_dir: Path | None = None):
                 name: {"chunks": len(b.rows), "documents": len(b.docs)} for name, b in books.items()
             },
             "models": capabilities(),
-            "examples": EXAMPLES,
+            "examples": [e for e in EXAMPLES if e["corpus"] in books],
         }
 
     def lookup(corpus: str, chunk_id: str):

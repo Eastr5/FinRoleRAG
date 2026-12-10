@@ -6,7 +6,7 @@ const esc = (value = '') =>
     /[&<>"']/g,
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
   );
-const names = { auto: '自动路由', filings: '上市公告', contracts: '合同条款' };
+const names = { auto: '自动路由', filings: '上市公告', contracts: '合同条款', guarantees: '担保公告' };
 const historyKey = 'finrolerag.workbench.v1';
 let catalog, current, follow, controller, docController, sourceTrigger;
 let sequence = 0;
@@ -448,7 +448,7 @@ function renderResult() {
         const meta = [
           s.date || s.source_label || s.kind,
           '通道 ' + s.channel,
-          r.corpus === 'filings' ? '第 ' + s.section + '/' + s.total + ' 段' : '入库条款',
+          r.corpus === 'contracts' ? '入库条款' : '第 ' + s.section + '/' + s.total + ' 段',
         ];
         if (cited.has(s.ref)) meta.push('回答已引用');
         const quote = r.paragraphs.flatMap((p) => p.citations).find((c) => c.ref === s.ref)?.quote || '';
@@ -667,6 +667,12 @@ async function start() {
     catalog = await response.json();
     $('filing-count').textContent = catalog.corpora.filings.documents.toLocaleString() + ' 份';
     $('contract-count').textContent = catalog.corpora.contracts.chunks.toLocaleString() + ' 条';
+    // The guarantee corpus is optional; show it only when the server loaded it.
+    if (catalog.corpora.guarantees) {
+      $('guarantee-count').textContent = catalog.corpora.guarantees.documents.toLocaleString() + ' 份';
+      $('guarantee-inventory').hidden = false;
+      $('guarantee-switch').hidden = false;
+    }
     const models = Object.values(catalog.models).filter(Boolean);
     const online = $('mode').querySelector('[value="online"]');
     online.disabled = !models.length;

@@ -21,7 +21,7 @@
       <h2>最近查询</h2><div id="history"></div>
     </nav>
     <div class="inventory"><h2><i class="live-dot"></i> 已载入语料</h2>
-      <div>上市公司公告 <span id="filing-count">—</span></div><div>中英合同条款 <span id="contract-count">—</span></div>
+      <div>上市公司公告 <span id="filing-count">—</span></div><div>中英合同条款 <span id="contract-count">—</span></div><div id="guarantee-inventory" hidden>2024 担保公告 <span id="guarantee-count">—</span></div>
     </div>
   </aside>
   <div class="stage">
@@ -39,6 +39,7 @@
           <label><input type="radio" name="corpus" value="auto" checked><span>自动路由</span></label>
           <label><input type="radio" name="corpus" value="filings"><span>上市公告</span></label>
           <label><input type="radio" name="corpus" value="contracts"><span>合同条款</span></label>
+          <label id="guarantee-switch" hidden><input type="radio" name="corpus" value="guarantees"><span>担保公告</span></label>
         </fieldset><button class="submit" id="submit" type="submit">开始检索 <b aria-hidden="true">↗</b></button></div>
       </form>
       <div class="workspace">
