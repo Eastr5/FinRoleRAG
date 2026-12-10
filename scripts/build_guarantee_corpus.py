@@ -4,6 +4,7 @@ Reads the pilot's work files (rebuilt by its s2/s3/s5 scripts) and writes:
   data/guarantee_2024/chunks.json          chunks in the workbench schema; chunk ids match the benchmark
   data/guarantee_2024/documents.json.gz    cleaned filing bodies with the span of every chunk, for source pages
   data/guarantee_2024/questions.json       copy of guarantee_bench_v1.json (184 questions)
+  data/guarantee_2024/borrower_aliases.json    names from the filings mapped to issuer codes
 
 Usage: python -X utf8 scripts/build_guarantee_corpus.py [pilot_work_dir] [out_dir]
 """
@@ -18,6 +19,9 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from finrolerag.guarantees import company_aliases
+
 WORK = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "探索性分析/guarantee_2024/work"
 OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "data/guarantee_2024"
 FULL_NAME = re.compile(r"([一-龥]{2,30}股份有限公司)董事会")
@@ -107,7 +111,10 @@ def main():
     with gzip.open(OUT / "documents.json.gz", "wt", encoding="utf-8") as f:
         json.dump(documents, f, ensure_ascii=False)
     bench = WORK / "guarantee_bench_v1.json"
-    (OUT / "questions.json").write_text(bench.read_text(encoding="utf-8"), encoding="utf-8")
+    (OUT / "questions.json").write_bytes(bench.read_bytes())
+    aliases = company_aliases(json.loads((WORK / "alias_table.json").read_text(encoding="utf-8")))
+    (OUT / "borrower_aliases.json").write_bytes(json.dumps(
+        {name: sorted(codes) for name, codes in aliases.items()}, ensure_ascii=False).encode("utf-8"))
     print(stats, "| chunks not placed in their filing body:", unplaced)
     missing = sorted(code for code in {m["code"] for m in meta.values()} if code not in full_names)
     if missing:

@@ -21,7 +21,9 @@ from finrolerag.config.llm import (
     get_rerank_config,
     is_no_auth_endpoint,
 )
+from finrolerag.config.subject_settings import subject_settings
 from finrolerag.eval.semantic import get_embeddings_batch
+from finrolerag.guarantees import normalized
 from finrolerag.query.channels import merge_channels
 from finrolerag.query.contracts import (
     entity_match_count,
@@ -34,7 +36,12 @@ from finrolerag.query.filing_index import (
     date_similarity,
     enrich_chunk_text,
 )
-from finrolerag.query.filings import FilingCatalog, filing_event, filing_events, without_query_dates
+from finrolerag.query.filings import (
+    FilingCatalog,
+    filing_event,
+    filing_events,
+    without_query_dates,
+)
 from finrolerag.query.hybrid_store import HybridChunkStore, detect_query_language
 from finrolerag.query.reranker import siliconflow_rerank
 
@@ -72,11 +79,15 @@ def capabilities():
     reader = get_llm_config(model)
     local_reader = is_no_auth_endpoint(reader["base_url"])
     reranker, embedding = get_rerank_config(), get_embedding_config()
-    return {
+    models = {
         "reader": model if configured(reader) or local_reader else None,
         "reranker": reranker["model"] if configured(reranker) else None,
         "embedding": embedding["model"] if configured(embedding) else None,
     }
+    subjects = subject_settings()
+    if subjects.ready:
+        models["subject"] = subjects.model
+    return models
 
 
 @dataclass
@@ -101,6 +112,12 @@ class Corpus:
             idx: pos for indices in self.docs.values() for pos, idx in enumerate(indices)
         }
         self.catalog = FilingCatalog(self.rows) if name in FILING_BOOKS else None
+        self.borrower_aliases = {}
+        if name == "guarantees":
+            aliases = path.with_name("borrower_aliases.json")
+            if aliases.is_file():
+                self.borrower_aliases = json.loads(aliases.read_text(encoding="utf-8"))
+            self.bodies = [normalized(c["text"]) for c in self.rows]
         if self.catalog:
             self.texts = [enrich_chunk_text(c) for c in self.rows]
             self.index = SimpleHybridIndex(self.texts)
@@ -172,6 +189,31 @@ class Corpus:
             for doc in sorted(docs, reverse=True)
         ]
 
+    def names_in_question(self, question):
+        text = normalized(question)
+        return any(name in text for name in self.borrower_aliases)
+
+    def known_borrowers(self, names):
+        return all(name in self.borrower_aliases or any(name in body for body in self.bodies)
+                   for name in map(normalized, names))
+
+    def set_borrowers(self, parsed, borrowers):
+        parsed["borrowers"] = borrowers
+        if borrowers and not parsed["stock_codes"]:
+            owners = [set(self.borrower_aliases.get(normalized(name), ())) for name in borrowers]
+            codes = set.intersection(*owners)
+            if len(codes) == 1:
+                parsed["stock_codes"] = sorted(self.catalog.codes.get(codes.pop(), ()))
+
+    def borrower_filings(self, indices, borrowers):
+        # A coordinated question needs evidence for each name before narrowing its filing options.
+        matches = [{self.rows[i]["doc_id"] for i in indices if name in self.bodies[i]}
+                   for name in map(normalized, borrowers)]
+        if matches and all(matches):
+            docs = set.union(*matches)
+            return [i for i in indices if self.rows[i]["doc_id"] in docs]
+        return indices
+
     def scope(self, question, parsed, document, followup_event=None):
         if not self.catalog:
             targets = {e.lower() for e in parsed["entities"]}
@@ -192,6 +234,7 @@ class Corpus:
                 )
             return Scope(indices=indices)
 
+        borrowers = parsed.get("borrowers", []) if self.name == "guarantees" else []
         indices = self.catalog.scope(parsed)
         browse = bool(BROWSE.search(question))
         if not indices:
@@ -215,6 +258,8 @@ class Corpus:
                 return Scope(
                     status="insufficient", notice="库中没有找到指定披露日期的公告。请核对日期。"
                 )
+        if borrowers and document not in self.docs:
+            indices = self.borrower_filings(indices, borrowers)
         options = self.filing_options(indices)
         # A follow-up about a role (e.g. 质权人) can concern either a pledge or its release.
         if followup_event == "" and any(o["doc_id"] == document for o in options):
@@ -322,6 +367,10 @@ class Library:
             if not in_filings or GUARANTEE_TERMS.search(question):
                 return "guarantees"
         catalog = self.books["filings"].catalog
+        guarantee = self.books.get("guarantees")
+        if (guarantee and not catalog.parse(question)["stock_codes"]
+                and re.search(r"担保|保函|保证", question) and guarantee.names_in_question(question)):
+            return "guarantees"
         if catalog.parse(question)["stock_codes"] or FILING_TERMS.search(question):
             return "filings"
         if CONTRACT_TERMS.search(question) or extract_concrete_entities(question):

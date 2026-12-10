@@ -8,12 +8,13 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse, StreamingResponse
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, SecretStr, field_validator
 
 from finrolerag.config.paths import PROJECT_ROOT, load_env
+from finrolerag.config.subject_settings import SubjectEnvironment, is_loopback
 
 from .engine import run
 from .retrieval import Library, capabilities
@@ -64,7 +65,22 @@ class Query(BaseModel):
         return value.strip()
 
 
-def create_app(data_dir: Path | None = None, cache_dir: Path | None = None):
+class SubjectForm(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    enabled: bool
+    base_url: str = Field(max_length=2048)
+    model: str = Field(min_length=1, max_length=200)
+    api_key: SecretStr | None = None
+
+
+def local_settings_access(request):
+    origin = request.headers.get("origin")
+    if (not request.client or not is_loopback(request.client.host) or not is_loopback(request.url.hostname)
+            or (origin and origin != f"{request.url.scheme}://{request.url.netloc}")):
+        raise HTTPException(403, "请在运行服务的本机打开工作台设置。")
+
+
+def create_app(data_dir: Path | None = None, cache_dir: Path | None = None, *, env_file: Path | None = None):
     @asynccontextmanager
     async def lifespan(app):
         data = data_dir or (
@@ -72,7 +88,9 @@ def create_app(data_dir: Path | None = None, cache_dir: Path | None = None):
             if (Path.cwd() / "data/real_finann_bench/chunks.json").is_file()
             else PROJECT_ROOT / "data"
         )
-        load_env(data.parent / ".env")
+        env = env_file or data.parent / ".env"
+        app.state.subject_env = SubjectEnvironment(env)
+        load_env(env)
         app.state.library = Library(data, cache_dir or data.parent / "results/runs/workbench")
         yield
 
@@ -82,6 +100,36 @@ def create_app(data_dir: Path | None = None, cache_dir: Path | None = None):
     def index():
         return FileResponse(STATIC / "index.html")
 
+    @app.get("/settings")
+    def settings_page():
+        return FileResponse(STATIC / "settings.html")
+
+    @app.get("/api/settings/subjects")
+    def read_settings(request: Request):
+        local_settings_access(request)
+        return JSONResponse(app.state.subject_env.sync().public(), headers={"Cache-Control": "no-store"})
+
+    @app.put("/api/settings/subjects")
+    async def update_settings(request: Request):
+        local_settings_access(request)
+        try:
+            form = SubjectForm.model_validate(await request.json())
+            saved = app.state.subject_env.save(enabled=form.enabled, base_url=form.base_url, model=form.model,
+                                               api_key=form.api_key.get_secret_value() if form.api_key is not None else None)
+        except ValueError:
+            # A validation error may contain the submitted key. Send only a fixed message.
+            raise HTTPException(422, "请检查接口地址、模型 ID 和密钥格式。") from None
+        except OSError:
+            raise HTTPException(503, "无法写入本地 .env，请检查目录权限。") from None
+        return JSONResponse(saved.public(), headers={"Cache-Control": "no-store"})
+
+    def workspace_models():
+        app.state.subject_env.sync()
+        models = capabilities()
+        if "guarantees" not in app.state.library.books:
+            models.pop("subject", None)
+        return models
+
     @app.get("/api/workspace")
     def workspace():
         books = app.state.library.books
@@ -89,7 +137,7 @@ def create_app(data_dir: Path | None = None, cache_dir: Path | None = None):
             "corpora": {
                 name: {"chunks": len(b.rows), "documents": len(b.docs)} for name, b in books.items()
             },
-            "models": capabilities(),
+            "models": workspace_models(),
             "examples": [e for e in EXAMPLES if e["corpus"] in books],
         }
 
@@ -114,7 +162,7 @@ def create_app(data_dir: Path | None = None, cache_dir: Path | None = None):
 
     @app.post("/api/query")
     async def query(payload: Query):
-        if payload.mode == "online" and not any(capabilities().values()):
+        if payload.mode == "online" and not any(workspace_models().values()):
             raise HTTPException(409, "尚未配置模型服务，可使用本地检索。")
 
         async def stream():

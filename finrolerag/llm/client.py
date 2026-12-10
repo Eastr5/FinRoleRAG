@@ -63,6 +63,9 @@ async def call_llm_completion(
     model: str,
     prompt: str,
     temperature: float = 0.2,
+    response_format: dict | None = None,
+    *,
+    allow_redirects: bool = True,
 ) -> str:
     """
     非流式调用 OpenAI 兼容 `v1/chat/completions`.
@@ -83,6 +86,8 @@ async def call_llm_completion(
     if supports_temperature(model):
         payload["temperature"] = temperature
     payload.update(get_model_extra_params(model))  # 供应商特定参数 (如 MiMo 关闭推理)
+    if response_format is not None:
+        payload["response_format"] = response_format
 
     url = f"{base_url.rstrip('/')}/chat/completions"
 
@@ -90,10 +95,21 @@ async def call_llm_completion(
     await acquire_rpm_slot(model)
 
     def _sync_call() -> str:
-        resp = _requests.post(url, headers=headers, json=payload, timeout=_request_timeout())
+        resp = _requests.post(url, headers=headers, json=payload, timeout=_request_timeout(),
+                              allow_redirects=allow_redirects)
         resp.raise_for_status()
+        if not allow_redirects and resp.is_redirect:
+            raise ValueError("The configured endpoint redirected the request")
         data = resp.json()
-        return data.get("choices", [{}])[0].get("message", {}).get("content", "")
+        choices = data.get("choices") if isinstance(data, dict) else None
+        if not isinstance(choices, list) or not choices or not isinstance(choices[0], dict):
+            return ""
+        message = choices[0].get("message")
+        content = message.get("content") if isinstance(message, dict) else None
+        if isinstance(content, list):
+            return "".join(block["text"] for block in content if isinstance(block, dict)
+                           and block.get("type") == "text" and isinstance(block.get("text"), str))
+        return content if isinstance(content, str) else ""
 
     return await asyncio.get_running_loop().run_in_executor(_LLM_EXECUTOR, _sync_call)
 
@@ -104,6 +120,7 @@ async def call_llm_stream(
     model: str,
     prompt: str,
     temperature: float = 0.2,
+    response_format: dict | None = None,
 ) -> str:
     """
     流式调用 - 使用 requests + asyncio.to_thread, 避免 httpx 卡死.
@@ -122,6 +139,8 @@ async def call_llm_stream(
     if supports_temperature(model):
         payload["temperature"] = temperature
     payload.update(get_model_extra_params(model))  # 供应商特定参数 (如 MiMo 关闭推理)
+    if response_format is not None:
+        payload["response_format"] = response_format
 
     # RPM 限速: 预约时间槽, sleep 到时刻后发请求 (RPM=0 时 no-op)
     await acquire_rpm_slot(model)
@@ -166,6 +185,7 @@ async def call_llm_with_retry(
     use_p7: bool | None = None,  # 已废弃, 由 preferred_model 自动决定
     preferred_model: str = "yy_glm",
     allow_fallback: bool = True,
+    response_format: dict | None = None,
 ) -> str:
     """
     带重试机制的 LLM 调用 - 根据模型名自动路由到供应商.
@@ -187,6 +207,9 @@ async def call_llm_with_retry(
         model_base_url = cfg["base_url"]
         model_api_key = cfg["api_key"]
 
+        if not model_base_url:
+            last_error = RuntimeError(f"Missing endpoint for model '{model_name}'")
+            continue
         if _is_missing_api_key(model_api_key, model_base_url):
             last_error = RuntimeError(f"Missing API key for model '{model_name}'")
             print(f"    [WARN] {model_name} skipped: missing API key")
@@ -198,7 +221,7 @@ async def call_llm_with_retry(
                 call = call_llm_stream if os.environ.get("LLM_STREAM", "") == "1" else call_llm_completion
                 content = await call(
                     model_base_url, model_api_key, model_name,
-                    prompt, temperature,
+                    prompt, temperature, **({"response_format": response_format} if response_format is not None else {}),
                 )
                 if content and content.strip():
                     return content

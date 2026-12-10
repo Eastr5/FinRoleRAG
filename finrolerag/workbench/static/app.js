@@ -234,6 +234,10 @@ function renderTrace(changedStep) {
           '</p><div class="scope-chips">' +
           chips.map((x) => '<span>' + esc(x) + '</span>').join('') +
           '</div>';
+        if (p.subject_method) {
+          view += '<p>被担保方 · ' + esc(p.borrowers?.join('、') || '未锁定') +
+            '（' + esc(p.subject_method) + '）</p>';
+        }
       } else if (s.id === 'scope' && Number.isFinite(d.total)) {
         view =
           '<p>主体候选来自 ' +
@@ -660,7 +664,7 @@ document.addEventListener('click', (e) => {
   }
 });
 
-async function start() {
+async function start(refreshOnly = false) {
   try {
     const response = await fetch('/api/workspace');
     if (!response.ok) throw Error('工作台服务暂时不可用。');
@@ -676,8 +680,11 @@ async function start() {
     const models = Object.values(catalog.models).filter(Boolean);
     const online = $('mode').querySelector('[value="online"]');
     online.disabled = !models.length;
-    online.textContent = models.length ? '模型增强' : '模型增强（未配置）';
-    $('mode').title = models.length ? models.join(' / ') : '可在服务端配置 .env 启用模型增强';
+    online.textContent = !models.length ? '模型增强（未配置）' :
+      catalog.models.subject && models.length === 1 ? '模型增强（担保主体）' : '模型增强';
+    if (!models.length) $('mode').value = 'local';
+    $('mode').title = models.length ? models.join(' / ') : '可在模型设置中配置按需主体提取';
+    if (refreshOnly) return;
     renderNav();
     if (sequence) return;
     const draft = $('question').value;
@@ -702,4 +709,5 @@ async function start() {
 }
 renderResult();
 renderTrace();
+window.addEventListener('pageshow', (event) => { if (event.persisted) start(true); });
 start();

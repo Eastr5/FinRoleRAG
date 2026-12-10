@@ -1,0 +1,167 @@
+[
+  {
+    "qid": "P01",
+    "construction": "直接担保",
+    "question": "四川长虹为长虹网络提供的担保，有没有反担保？",
+    "expected": [
+      "长虹网络"
+    ],
+    "rule": [
+      "长虹网络"
+    ],
+    "routed": [
+      "长虹网络"
+    ],
+    "method": "题面规则",
+    "query_status": "clarify"
+  },
+  {
+    "qid": "P02",
+    "construction": "借款倒装",
+    "question": "长虹网络的借款由四川长虹担保，这笔业务有没有反担保？",
+    "expected": [
+      "长虹网络"
+    ],
+    "rule": [],
+    "routed": [
+      "长虹网络"
+    ],
+    "method": "deepseek-v4-1-flash-1017",
+    "query_status": "clarify"
+  },
+  {
+    "qid": "P03",
+    "construction": "显式角色",
+    "question": "这笔保函由海康机器人出具，被担保方是海康机器人欧洲，金额是多少？",
+    "expected": [
+      "海康机器人欧洲"
+    ],
+    "rule": [
+      "海康机器人欧洲"
+    ],
+    "routed": [
+      "海康机器人欧洲"
+    ],
+    "method": "题面规则",
+    "query_status": "clarify"
+  },
+  {
+    "qid": "P04",
+    "construction": "指代授信",
+    "question": "申请授信的是山东英科，中国银行青州支行是授信行，谁为这笔授信做了担保？",
+    "expected": [
+      "山东英科"
+    ],
+    "rule": [],
+    "routed": [
+      "山东英科"
+    ],
+    "method": "deepseek-v4-1-flash-1017",
+    "query_status": "clarify"
+  },
+  {
+    "qid": "P05",
+    "construction": "借款人前置",
+    "question": "安徽博世科装备向农业银行借的那笔钱，谁给它做了担保？",
+    "expected": [
+      "安徽博世科装备"
+    ],
+    "rule": [],
+    "routed": [
+      "安徽博世科装备"
+    ],
+    "method": "deepseek-v4-1-flash-1017",
+    "query_status": "clarify"
+  },
+  {
+    "qid": "P06",
+    "construction": "并列直述",
+    "question": "四川长虹为长虹医疗和为智慧健康提供的两笔担保各多少钱？",
+    "expected": [
+      "长虹医疗",
+      "智慧健康"
+    ],
+    "rule": [
+      "长虹医疗",
+      "智慧健康"
+    ],
+    "routed": [
+      "长虹医疗",
+      "智慧健康"
+    ],
+    "method": "题面规则",
+    "query_status": "clarify"
+  },
+  {
+    "qid": "P07",
+    "construction": "并列倒装",
+    "question": "长虹医疗、智慧健康各借了一笔钱，两笔都由四川长虹担保。金额分别多少？",
+    "expected": [
+      "长虹医疗",
+      "智慧健康"
+    ],
+    "rule": [],
+    "routed": [
+      "长虹医疗",
+      "智慧健康"
+    ],
+    "method": "deepseek-v4-1-flash-1017",
+    "query_status": "clarify"
+  },
+  {
+    "qid": "P08",
+    "construction": "担保余额",
+    "question": "英科医疗对安徽凯泽的担保余额增加了多少？",
+    "expected": [
+      "安徽凯泽"
+    ],
+    "rule": [
+      "安徽凯泽"
+    ],
+    "routed": [
+      "安徽凯泽"
+    ],
+    "method": "题面规则",
+    "query_status": "clarify"
+  },
+  {
+    "qid": "P09",
+    "construction": "仅点名保证对象",
+    "question": "对戴尔作出的保证是谁提供的？公告有没有指明被担保人？",
+    "expected": [],
+    "rule": [],
+    "routed": [],
+    "method": "保留原范围",
+    "query_status": "clarify"
+  },
+  {
+    "qid": "P10",
+    "construction": "仅说明代偿",
+    "question": "苏宁易购归还四川长虹的代偿款后，原担保关系里谁是什么角色？",
+    "expected": [],
+    "rule": [],
+    "routed": [],
+    "method": "保留原范围",
+    "query_status": "clarify"
+  },
+  {
+    "qid": "P11",
+    "construction": "询问两种角色",
+    "question": "四川长虹为谁提供了担保，谁为这笔债务提供反担保？",
+    "expected": [],
+    "rule": [],
+    "routed": [],
+    "method": "保留原范围",
+    "query_status": "clarify"
+  },
+  {
+    "qid": "P12",
+    "construction": "双方角色待定",
+    "question": "香港阳光与智利阳光在公告里各是什么担保角色？",
+    "expected": [],
+    "rule": [],
+    "routed": [],
+    "method": "保留原范围",
+    "query_status": "clarify"
+  }
+]

@@ -20,7 +20,7 @@ from finrolerag.workbench.retrieval import capabilities
 
 @pytest.fixture(autouse=True)
 def isolated_credentials(monkeypatch):
-    prefixes = ("LLM_", "DEEPSEEK_", "DASHSCOPE_", "SILICONFLOW_", "RERANK_", "EMBEDDING_", "YY_")
+    prefixes = ("LLM_", "DEEPSEEK_", "DASHSCOPE_", "SILICONFLOW_", "RERANK_", "EMBEDDING_", "YY_", "MISTRAL_")
     # load_env also sets variables that were previously absent and updates NO_PROXY.
     monkeypatch.setattr(os, "environ", {k: v for k, v in os.environ.items() if not k.startswith(prefixes)})
 
@@ -67,6 +67,31 @@ def test_placeholders_and_explicit_no_auth_hosts(monkeypatch):
     monkeypatch.setenv("LLM_NO_AUTH_HOSTS", "chat.internal")
     assert not client._is_missing_api_key("", "http://chat.internal:9000/v1")
     assert client._is_missing_api_key("", "https://other.example/localhost")
+
+
+@pytest.mark.parametrize("stream", ["0", "1"])
+def test_mistral_uses_its_own_credentials_and_structured_output(monkeypatch, stream):
+    model = "mistral-small-2603"
+    monkeypatch.setenv("LLM_BASE_URL", "https://another.example/v1")
+    monkeypatch.setenv("LLM_API_KEY", "generic-only")
+    assert get_llm_config(model) == {"model": model, "api_key": "", "base_url": ""}
+    monkeypatch.setenv("MISTRAL_API_KEY", "test-mistral")
+    monkeypatch.setenv("LLM_STREAM", stream)
+    response = MagicMock()
+    response.__enter__.return_value = response
+    response.json.return_value = {"choices": [{"message": {"content": "ok"}}]}
+    response.iter_lines.return_value = ['data: {"choices":[{"delta":{"content":"ok"}}]}']
+    post = Mock(return_value=response)
+    monkeypatch.setattr(requests, "post", post)
+    schema = {"type": "json_object"}
+    with pytest.raises(RuntimeError, match="Missing endpoint"):
+        asyncio.run(client.call_llm_with_retry("question", preferred_model=model, response_format=schema))
+    post.assert_not_called()
+    monkeypatch.setenv("MISTRAL_BASE_URL", "https://api.mistral.ai/v1")
+    assert asyncio.run(client.call_llm_with_retry("question", preferred_model=model, response_format=schema)) == "ok"
+    assert post.call_args.args == ("https://api.mistral.ai/v1/chat/completions",)
+    assert post.call_args.kwargs["headers"]["Authorization"] == "Bearer test-mistral"
+    assert post.call_args.kwargs["json"]["response_format"] == schema
 
 
 def test_imported_config_constants_respect_provider_endpoints(monkeypatch):

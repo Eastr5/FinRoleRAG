@@ -264,6 +264,23 @@ button[hidden],
 .stage {
   margin-left: 224px;
 }
+.topbar-tools { display: flex; align-items: center; gap: clamp(8px, 2vw, 24px); }
+.settings-link { color: var(--green); font-weight: 600; font-size: 13px; text-underline-offset: 3px; }
+.settings-bar { color: var(--rail); }
+main.settings-page { width: min(100%, 680px); margin: 0 auto; padding: 36px 20px; }
+.settings-card { margin-top: 22px; padding: clamp(18px, 4vw, 32px); background: #fff;
+  border: 1px solid var(--line); border-radius: 12px; }
+.settings-card fieldset { display: grid; min-width: 0; gap: 8px; border: 0; padding: 0; margin: 0; }
+.settings-card legend { padding: 0; font-size: 20px; font-weight: 650; }
+.settings-card label { margin-top: 8px; font-weight: 600; }
+.settings-card input:not([type=checkbox]) { width: 100%; min-width: 0; padding: 10px 12px; color: var(--ink);
+  background: var(--paper); border: 1px solid #a8b9ac; border-radius: 5px; }
+.settings-card input:focus-visible { outline: 3px solid #72ab80; outline-offset: 2px; }
+.settings-check { display: flex; align-items: center; gap: 7px; }
+.settings-check input { accent-color: var(--green); }
+.settings-help, .settings-status { margin: 4px 0; font-size: 13px; line-height: 1.65; color: var(--muted); }
+.settings-card .submit { margin-top: 14px; justify-self: start; }
+.settings-status { margin-top: 14px; }
 .topbar {
   height: 57px;
   display: flex;

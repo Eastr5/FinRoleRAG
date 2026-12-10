@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,"><link rel="stylesheet" href="/assets/style.css">
+  <title>模型设置 · FinRoleRAG</title>
+  <script defer src="/assets/settings.js"></script>
+</head>
+<body>
+  <header class="topbar settings-bar"><a class="settings-link" href="/">← 返回检索工作台</a><strong>FinRoleRAG</strong></header>
+  <main class="settings-page">
+    <div class="page-title"><h1>模型设置</h1><p>保存在本机项目的 .env 中，保存后对新查询生效。</p></div>
+    <form id="subject-settings" class="settings-card" autocomplete="off">
+      <fieldset id="controls" disabled>
+        <legend>担保公告主体提取</legend>
+        <p class="settings-help">模型增强模式先用规则识别被担保方。需要消解借款或授信关系时，才向所配接口发送当前问题。</p>
+        <label class="settings-check"><input id="enabled" type="checkbox"> 启用按需模型提取</label>
+        <label for="endpoint">接口地址</label>
+        <input id="endpoint" type="url" maxlength="2048" placeholder="https://api.mistral.ai/v1" spellcheck="false">
+        <label for="model-id">模型 ID</label>
+        <input id="model-id" required maxlength="200" spellcheck="false" placeholder="deepseek-v4-1-flash-1017">
+        <label for="api-key">API 密钥</label>
+        <input id="api-key" type="password" autocomplete="new-password" aria-describedby="key-hint" spellcheck="false">
+        <p class="settings-help" id="key-hint"></p>
+        <label class="settings-check" id="clear-row" hidden><input id="clear-key" type="checkbox"> 清除已保存的密钥</label>
+        <button class="submit" type="submit">保存设置</button>
+      </fieldset>
+      <p id="settings-status" class="settings-status" role="status">正在读取本机配置…</p>
+    </form>
+  </main>
+</body>
+</html>

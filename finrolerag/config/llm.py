@@ -71,10 +71,15 @@ CLAUDE_CHAT_MODELS = {
 GPT_CHAT_MODELS = {
     "gpt-6.2-sol": "GPT-6.2 sol (交叉核对抽取)",
 }
+MISTRAL_CHAT_MODELS = {
+    "deepseek-v4-1-flash-1017": "DeepSeek V4.1 Flash (Mistral)",
+    "mistral-small-2603": "Mistral Small 2603",
+    "mistral-small-latest": "Mistral Small (rolling alias)",
+}
 
 ALL_CHAT_MODELS = {**YY_CHAT_MODELS, **P7_CHAT_MODELS, **DEEPSEEK_CHAT_MODELS,
                    **DEEPSEEK_V4_MODELS, **XIAOMI_CHAT_MODELS, **DASHSCOPE_CHAT_MODELS,
-                   **CLAUDE_CHAT_MODELS, **GPT_CHAT_MODELS}
+                   **CLAUDE_CHAT_MODELS, **GPT_CHAT_MODELS, **MISTRAL_CHAT_MODELS}
 
 # 模型 -> 供应商路由
 MODEL_TO_PROVIDER: dict[str, str] = {}
@@ -92,6 +97,8 @@ for _m in CLAUDE_CHAT_MODELS:
     MODEL_TO_PROVIDER[_m] = "claude"
 for _m in GPT_CHAT_MODELS:
     MODEL_TO_PROVIDER[_m] = "gpt"
+for _m in MISTRAL_CHAT_MODELS:
+    MODEL_TO_PROVIDER[_m] = "mistral"
 
 
 def supports_temperature(model_name: str) -> bool:
@@ -180,6 +187,9 @@ def _endpoint(variable: str, default: str = "") -> str:
 
 def _get_provider_config(provider: str) -> dict[str, str]:
     """动态读取供应商配置, 确保拿到最新的环境变量值."""
+    if provider == "mistral":
+        return {"base_url": _endpoint("MISTRAL_BASE_URL"),
+                "api_key": clean_api_key(os.getenv("MISTRAL_API_KEY"))}
     if provider == "yy":
         generic_url = _endpoint("LLM_BASE_URL")
         base_url = _endpoint("YY_BASE_URL", generic_url)

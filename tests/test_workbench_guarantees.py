@@ -32,6 +32,8 @@ def test_benchmark_gold_chunks_exist_in_corpus(library):
     book = library.books["guarantees"]
     assert (len(book.docs), len(book.rows)) == (434, 4167)
     bench = json.loads((DATA / "guarantee_2024/questions.json").read_text(encoding="utf-8"))
+    frozen = ROOT / "探索性分析/guarantee_2024/work/guarantee_bench_v1.json"
+    assert bench == json.loads(frozen.read_text(encoding="utf-8"))
     assert len(bench) == 184
     gold = {c for q in bench for h in q["hops"] for c in h["gold_chunks"]}
     assert gold <= set(book.by_id)
@@ -116,3 +118,9 @@ def test_api_lists_the_corpus_and_its_examples(tmp_path, monkeypatch):
         assert result["corpus"] == "guarantees" and result["status"] == "completed"
         hit = result["sources"][0]["chunk_id"]
         assert web.get(f"/api/sources/guarantees/{hit}").json()["origin"]["kind"] == "document"
+        response = web.post("/api/query", json={"question": "为长虹网络提供的担保有没有反担保？"})
+        events = [json.loads(line) for line in response.iter_lines()]
+        parsed = next(e["details"]["parsed"] for e in events if e.get("id") == "route" and e["state"] == "done")
+        assert parsed["borrowers"] == ["长虹网络"] and len(parsed["stock_codes"]) == 1
+        assert parsed["stock_codes"][0].endswith("600839")
+        assert len(events[-1]["result"]["options"]) == 2

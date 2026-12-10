@@ -3,11 +3,50 @@
 from __future__ import annotations
 
 import asyncio
+import json
 from time import perf_counter
 
+from requests import RequestException
+
+from finrolerag.config.subject_settings import subject_settings
+from finrolerag.guarantees import (
+    FORMAT,
+    PROMPT,
+    grounded_borrowers,
+    needs_subject_model,
+    rule_borrowers,
+)
+from finrolerag.llm.client import call_llm_completion
 from finrolerag.query.contracts import entity_match_count
+
 from .reader import compose
 from .retrieval import FILING_BOOKS, NAMES, capabilities, filing_event, search_text
+
+
+async def guarantee_subject(book, question, effective, parsed, document, mode):
+    names = rule_borrowers(effective, book.borrower_aliases)
+    if names and book.known_borrowers(names):
+        return names, "题面规则"
+    if mode != "online" or document in book.docs or not needs_subject_model(question):
+        return [], "保留原范围"
+    config = subject_settings()
+    if not config.ready or not (parsed["stock_codes"] or parsed["orgs"] or book.names_in_question(question)):
+        return [], "保留原范围"
+    # If the issuer/date already identifies one filing, a borrower cannot refine the filing selection.
+    scope = await asyncio.to_thread(book.scope, effective, parsed, document)
+    if scope.status == "insufficient" or (scope.status == "ready" and
+            len({book.rows[i]["doc_id"] for i in scope.indices}) <= 1):
+        return [], "保留原范围"
+    try:
+        raw = await call_llm_completion(config.base_url, config.api_key, config.model,
+                                        PROMPT + json.dumps(question, ensure_ascii=False), 0.0,
+                                        response_format=FORMAT, allow_redirects=False)
+        names = grounded_borrowers(question, json.loads(raw)["borrowers"])
+    except (RequestException, ValueError, TypeError, KeyError, IndexError, RuntimeError):
+        return [], f"{config.model} 调用失败，保留原范围"
+    if names and book.known_borrowers(names):
+        return names, config.model
+    return [], f"{config.model} 未锁定主体，保留原范围"
 
 
 async def run(library, question, corpus="auto", mode="local", previous="", document=""):
@@ -52,6 +91,10 @@ async def run(library, question, corpus="auto", mode="local", previous="", docum
     yield step("route", "解析问题", "running")
     name, effective, parsed = library.resolve(question, corpus, previous, document)
     result.update(corpus=name or corpus, effective=effective)
+    if name == "guarantees":
+        book = library.books[name]
+        borrowers, parsed["subject_method"] = await guarantee_subject(book, question, effective, parsed, document, mode)
+        book.set_borrowers(parsed, borrowers)
     yield step(
         "route",
         "解析问题",

@@ -66,6 +66,22 @@ def configure_proxy_bypass() -> str:
     return merged
 
 
+def env_values(path: Path) -> dict[str, str]:
+    values = {}
+    if path.exists():
+        for line in path.read_text(encoding="utf-8-sig").splitlines():
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, _, val = line.partition("=")
+            key, val = key.strip(), val.strip()
+            if len(val) >= 2 and val[0] == val[-1] and val[0] in {"'", '"'}:
+                val = val[1:-1]
+            if key:
+                values.setdefault(key, val)
+    return values
+
+
 def load_env(env_file: Path | None = None) -> None:
     """
     将 .env 文件内容加载到 os.environ, 不覆盖已有变量.
@@ -75,17 +91,8 @@ def load_env(env_file: Path | None = None) -> None:
     加载后自动配置代理绕过 (见 configure_proxy_bypass).
     """
     target = env_file or (PROJECT_ROOT / ".env")
-    if target.exists():
-        for line in target.read_text(encoding="utf-8").splitlines():
-            line = line.strip()
-            if not line or line.startswith("#") or "=" not in line:
-                continue
-            key, _, val = line.partition("=")
-            key, val = key.strip(), val.strip()
-            if len(val) >= 2 and val[0] == val[-1] and val[0] in {"'", '"'}:
-                val = val[1:-1]
-            if key and key not in os.environ:
-                os.environ[key] = val
+    for key, value in env_values(target).items():
+        os.environ.setdefault(key, value)
     # 无论 .env 是否存在, 都配置代理绕过 (endpoint 有内置默认值)
     configure_proxy_bypass()
 
