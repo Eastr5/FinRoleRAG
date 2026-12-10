@@ -17,17 +17,20 @@
 python -X utf8 scripts/s16_bench.py work build
 python -X utf8 scripts/s16_bench.py work report
 python -X utf8 scripts/guarantee_scope.py work
+python -X utf8 scripts/s9_role_eval.py work ../.. deepseek-v4-flash 3 --rescore --output work/runs/s9_rescore.json
+python -X utf8 scripts/s16_bench.py work subjects
+python -X utf8 scripts/s16_bench.py work independence
 ```
 
-新拉取的仓库即可运行这三条命令。第一条由六份题目、冻结事件及 `bench_errata.json` 重建 184 题，并核对模板题每一跳的证据是否属于源公告。第二条用 `arch_chunk_index.json` 还原历史段落下标，按当前标注重评 2,760 条已保存的回答和关系字段，更新报告和实验展示页中的成绩。`rescore` 与 `report` 等价。第三条只删除 156 道模板题开头的上市公司名，比较两种公司路由规则。[离线报告](work/bench_report.md) · [实验展示](H_architecture.html)
+以上命令均可用仓库内的数据离线运行。`build` 由六份题源重建 184 题并校验来源公告。`report` 用轻量段落索引重评第 8 轮 2,760 条回答，更新报告和展示页。`guarantee_scope.py` 测量省略题首公司名后的路由。`s9_role_eval.py --rescore` 从原始模型输出检查第 2 轮协议，并将逐次判分写入单独文件。`subjects` 用题面标注核对规则与归档模型输出，逐题列出漏提及多提的主体。`independence` 输出数据切片的交集，以及按共享公告相连的题目分组。[复核结果](RESULTS.md#主体提取与验证集独立性) · [分组报告](work/bench_report.md) · [实验展示](H_architecture.html)
 
 下表使用第 8 轮在 30 家公司库上保存的 Claude Haiku 5.5 回答，每题作答三次。H 在第 8 轮原评分中为 437/552。
 
 | 全对（题·次） | A 基线 | D 限定公司与时间 | **H 锁定被担保方** | I（H + 全库 2 段） |
 |---|---:|---:|---:|---:|
-| 全部 184 题 | 331/552 | 429/552 | **469/552** | 458/552 |
-| 跨公告 63 题 | 64/189 | 107/189 | **142/189** | 130/189 |
-| 单公告 99 题 | 206/297 | 265/297 | 268/297 | 269/297 |
+| 全部 184 题 | 318/552 | 419/552 | **459/552** | 448/552 |
+| 跨公告 63 题 | 59/189 | 106/189 | **140/189** | 128/189 |
+| 单公告 99 题 | 198/297 | 256/297 | 260/297 | 261/297 |
 
 ## 在原语料上运行新版检索
 
@@ -42,6 +45,14 @@ python -X utf8 scripts/s15_arch_compare.py work ../.. claude-haiku-5-5 --answer 
 ```
 
 `--bm25` 在本机按词项排序，输出整链召回，缓存写入 `work/runs/bm25-*/`。最后一条调用嵌入、重排和 Reader 服务。新版 H 对单笔业务保留同一公告内多个高排名段落，对跨期比较优先覆盖不同公告。新版 I 遇到跨期比较时最多补两段全库候选，遇到锚定单一披露日的持股或负债率追问时，优先从该公司此前的披露补两段。日期或月份匹配为空时，检索范围回到该公司的全部公告。将在线运行打印的检索与作答文件路径传给 `s16_bench.py work report` 即可生成该次运行的报告。
+
+默认按规则提取被担保方。第一条命令使用已归档的 184 份 Mistral 提取结果回放检索。第二条显式选择逐题模型对照，运行前配置 `MISTRAL_BASE_URL` 和对应的 `MISTRAL_API_KEY` 并启用主体提取。每次请求只含一道题的题面，提取结果按模型、提示词和题面缓存。需要新预测时，配置不全或服务不可用会报错。工作台的自由查询另按候选范围和题面决定是否调用。[工作台配置](../../docs/run_guide.md#启动交互工作台)
+
+```bash
+python -X utf8 scripts/s15_arch_compare.py work ../.. --bm25 --party-predictions work/borrowers_mistral-small-2603.json
+python -X utf8 scripts/s15_arch_compare.py work ../.. --bm25 --party-model mistral-small-2603 --subject-output work/runs/new_subjects.json
+python -X utf8 scripts/s16_bench.py work subjects runs/new_subjects.json
+```
 
 ## 第 1 至 8 轮实验步骤
 

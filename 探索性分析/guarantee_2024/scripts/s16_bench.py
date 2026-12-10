@@ -64,6 +64,36 @@ def type_group(q: dict, set_name: str) -> str:
     return "单公告"
 
 
+def subject_report(bench, labels, saved, alias_table):
+    from guarantee_names import normalized
+    from guarantee_scope import company_aliases, rule_borrowers
+    aliases = company_aliases(alias_table)
+    by_id = {row["qid"]: row for row in labels}
+    slices = {"s9": [q for q in bench if q["set"] == "questions.json"],
+              "batch3": [q for q in bench if q["batch"] == 3]}
+    if len(by_id) != len(labels) or set(by_id) != {q["qid"] for rows in slices.values() for q in rows}:
+        raise ValueError("Borrower labels must cover every s9 and batch-3 question exactly once")
+    result = {}
+    for group, questions in slices.items():
+        metrics = {method: {"exact": 0, "questions": len(questions), "errors": []} for method in ("rule", "candidate")}
+        for q in questions:
+            qid, text = q["qid"], q["question"]
+            if by_id[qid]["question"] != text or saved["questions"].get(qid) != text:
+                raise ValueError(f"Missing or changed borrower question: {qid}")
+            gold = {normalized(name) for name in by_id[qid]["borrowers"]}
+            candidates = saved["scopes"].get(qid, {}).get("borrowers")
+            if not isinstance(candidates, list) or any(not isinstance(name, str) for name in candidates):
+                raise ValueError(f"Missing borrower prediction: {qid}")
+            for method, names in (("rule", rule_borrowers(text, aliases)), ("candidate", candidates)):
+                got = {normalized(name) for name in names}
+                if got == gold:
+                    metrics[method]["exact"] += 1
+                else:
+                    metrics[method]["errors"].append({"qid": qid, "missing": sorted(gold - got), "extra": sorted(got - gold)})
+        result[group] = metrics
+    return result
+
+
 def build(work):
     meta = {d["doc_id"]: d for d in json.loads((work / "doc_meta.json").read_text(encoding="utf-8"))}
     snapshots = {}
@@ -164,7 +194,7 @@ def update_score_panel(page, rows):
     panel = [
         '<div class="score-pair" aria-label="方案 H 在同一批历史回答上的两次评分">',
         '<div><span>第 8 轮原评分</span><strong>437<small>/552</small></strong></div>',
-        f'<div><span>按现行标注重评</span><strong>{numerator}<small>/{denominator}</small></strong></div></div>',
+        f'<div><span>现行内容评分</span><strong>{numerator}<small>/{denominator}</small></strong></div></div>',
         '<table class="metrics"><caption>五种检索方案的历史回答重评</caption><thead><tr>',
         '<th scope="col">方案</th><th scope="col">全部题·次</th><th scope="col">跨公告题·次</th>'
         '<th scope="col">证据链找齐</th></tr></thead><tbody>',
@@ -216,7 +246,7 @@ def report(work, ret_path, ans_path, output, legacy_chunks=None, frozen=False):
         return "\n".join(lines) + "\n"
 
     out = [f"# 担保评测集 v1 指标（{len(bench)} 题）", "",
-           f"检索：`{ret_path.name}`；作答：`{ans_path.name}`。按当前标注从保存的回答与关系字段重新评分。检索表使用该次运行保存的段落。", "",
+           f"检索来自 `{ret_path.name}`，作答来自 `{ans_path.name}`。内容全对要求答全要点，并在有角色标注时完整匹配关系列表。同一检索方案对同一题的重复作答共用证据。引用格式与字数另在 s9 原始输出中检查。", "",
            "## 检索：整条证据链找齐的题数", "",
            table("按题型大类", "type_group", "retrieval"), table("按公司批次", "batch", "retrieval"),
            "## 作答：全对的题·次", "",
@@ -236,7 +266,7 @@ def report(work, ret_path, ans_path, output, legacy_chunks=None, frozen=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("work", type=Path)
-    parser.add_argument("command", nargs="?", choices=("build", "report", "rescore"), default="report")
+    parser.add_argument("command", nargs="?", choices=("build", "report", "rescore", "independence", "subjects"), default="report")
     parser.add_argument("retrieval", nargs="?")
     parser.add_argument("answers", nargs="?")
     parser.add_argument("--legacy-chunks", type=Path)
@@ -244,6 +274,20 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.command == "build":
         build(args.work)
+    elif args.command in ("independence", "subjects"):
+        from finrolerag.tracking.cache import write_json
+        questions = read_json(args.work / "guarantee_bench_v1.json")
+        if args.command == "independence":
+            from guarantee_independence import independence_report
+            audit = independence_report(questions)
+        else:
+            predictions = read_json(args.work / (args.retrieval or "borrowers_mistral-small-2603.json"))
+            audit = subject_report(questions, read_json(args.work / "borrower_labels.json"), predictions,
+                                   read_json(args.work / "alias_table.json"))
+        if args.output:
+            write_json(args.output, audit)
+        else:
+            print(json.dumps(audit, indent=2, ensure_ascii=False))
     else:
         ret = args.work / (args.retrieval or "arch_retrieval.json")
         ans = args.work / (args.answers or "arch_answers_claude-haiku-5-5.json")

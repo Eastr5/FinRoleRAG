@@ -7,6 +7,7 @@ from guarantee_names import normalized, usable_alias
 
 FIELDS = ["担保方", "被担保方", "债权人", "反担保方"]
 U = "未说明"
+MISSING_FIELD = "缺少字段"
 GENERIC = {"公司", "本公司"}                       # only match when the prediction is exactly this word
 UNSTATED = {"", "未说明", "无", "不详", "未提及", "未披露", "未知", "none", "null", "-", "—", "无反担保", "不适用"}
 
@@ -34,17 +35,18 @@ PROMPT_CLOSED = """你是上市公司担保业务的分析助手。请直接回�
 
 
 def parse_json(raw: str) -> dict:
-    m = re.search(r"\{.*\}", raw, re.S)
+    # Read archived fenced JSON as well. Free prose is not an answer field.
+    text = raw.strip()
+    fence = re.fullmatch(r"\x60{3}(?:json)?\s*(.*?)\s*\x60{3}", text, re.S | re.I)
     try:
-        obj = json.loads(m.group(0)) if m else {}
+        obj = json.loads(fence[1] if fence else text)
     except json.JSONDecodeError:
         obj = {}
     if not isinstance(obj, dict):
         obj = {}
-    obj.setdefault("answer", raw if not obj else "")
-    rels = obj.get("relations") or []
-    obj["relations"] = [r for r in rels if isinstance(r, dict)]
-    return obj
+    answer, rels = obj.get("answer"), obj.get("relations")
+    return {"answer": answer if isinstance(answer, str) else "",
+            "relations": [r for r in rels if isinstance(r, dict)] if isinstance(rels, list) else []}
 
 
 def build_resolver(gold_relations):
@@ -62,6 +64,8 @@ def build_resolver(gold_relations):
     tokens = re.compile("|".join([re.escape(a) for a in aliases] + [r"[、,;和及与]"]))
 
     def resolve(pred) -> str:
+        if not isinstance(pred, str) or not pred.strip():
+            return MISSING_FIELD
         p = normalized(pred)
         if p in UNSTATED:
             return U
@@ -73,7 +77,9 @@ def build_resolver(gold_relations):
 
     def parties(value):
         if isinstance(value, list):
-            return [entity for item in value for entity in parties(item)] or [U]
+            return list(dict.fromkeys(entity for item in value for entity in parties(item))) or [MISSING_FIELD]
+        if not isinstance(value, str) or not value.strip():
+            return [MISSING_FIELD]
         p = normalized(value)
         start, parts = 0, []
         for token in tokens.finditer(p):
@@ -83,7 +89,7 @@ def build_resolver(gold_relations):
                 start = token.end()
         if start < len(p):
             parts.append(resolve(p[start:]))
-        return list(dict.fromkeys(parts)) or [U]
+        return list(dict.fromkeys(parts)) or [MISSING_FIELD]
 
     return resolve, parties
 
@@ -101,33 +107,47 @@ def score_relations(gold_relations, pred_relations):
     resolve, parties = build_resolver(gold_relations)
     preds = []
     for r in pred_relations:                      # "A、B" in one field -> one relation per party
-        for gx in parties(r.get("担保方", U)):
-            for bx in parties(r.get("被担保方", U)):
+        guarantors, borrowers = parties(r.get("担保方")), parties(r.get("被担保方"))
+        if len(guarantors) > 1 and len(borrowers) > 1:
+            # The row does not say which lender-side pair corresponds to which borrower.
+            guarantors = borrowers = [MISSING_FIELD]
+        for gx in guarantors:
+            for bx in borrowers:
                 preds.append({"担保方": gx, "被担保方": bx,
-                              "债权人": resolve(r.get("债权人", U)), "反担保方": resolve(r.get("反担保方", U))})
+                              "债权人": resolve(r.get("债权人")), "反担保方": resolve(r.get("反担保方"))})
     gold_ents = [{f: gold_entity(g[f]) for f in FIELDS} for g in gold_relations]
     def overlap(p, ge):                          # parties shared regardless of direction (tie-break)
         return len({p["担保方"], p["被担保方"]} & ((ge["担保方"] | ge["被担保方"]) - {U}))
-    pairs = sorted(((sum(p[f] in ge[f] for f in scored(gold_relations[i])), overlap(p, ge), i, j)
-                    for i, ge in enumerate(gold_ents) for j, p in enumerate(preds)), reverse=True)
-    match, used_g, used_p = {}, set(), set()
-    for hit, _, i, j in pairs:                   # greedy over all pairs, best first
-        if i not in used_g and j not in used_p:
-            match[i] = (j, hit); used_g.add(i); used_p.add(j)
+    # With up to four annotated rows per question, maximize correct fields over every one-to-one alignment.
+    # Ties prefer agreement on the two parties independent of direction, so reversals stay attributable.
+    states = {0: (0, 0, ())}
+    for j, p in enumerate(preds):
+        updated = states.copy()
+        for mask, (points, ties, pairs) in states.items():
+            for i, ge in enumerate(gold_ents):
+                if mask & (1 << i):
+                    continue
+                key = mask | (1 << i)
+                hit = sum(p[f] in ge[f] for f in scored(gold_relations[i]))
+                candidate = (points + hit, ties + overlap(p, ge), pairs + ((i, j),))
+                if key not in updated or candidate[:2] > updated[key][:2]:
+                    updated[key] = candidate
+        states = updated
+    _, (_, _, match) = max(states.items(), key=lambda item: (len(item[1][2]), item[1][:2]))
     correct, total, reversal, fabricated = 0, sum(len(scored(g)) for g in gold_relations), 0, 0
-    for i, ge in enumerate(gold_ents):
-        if i not in match:
-            continue
-        j, hit = match[i]
-        p = preds[j]
-        correct += hit
-        if p["担保方"] in ge["被担保方"] - {U} and p["被担保方"] in ge["担保方"] - {U}:
+    for i, j in match:
+        ge, p = gold_ents[i], preds[j]
+        correct += sum(p[f] in ge[f] for f in scored(gold_relations[i]))
+        if (p["担保方"] != p["被担保方"] and p["担保方"] in ge["被担保方"] - {U}
+                and p["被担保方"] in ge["担保方"] - {U}):
             reversal += 1
         for f in scored(gold_relations[i]):
-            if ge[f] == {U} and p[f] != U:
+            if ge[f] == {U} and p[f] not in (U, MISSING_FIELD):
                 fabricated += 1
+    extra = max(0, len(preds) - len(gold_relations))
     return {"field_correct": correct, "field_total": total, "reversal": reversal,
-            "fabricated": fabricated, "extra_relations": max(0, len(preds) - len(gold_relations)),
+            "fabricated": fabricated, "extra_relations": extra,
+            "exact": len(preds) == len(gold_relations) and correct == total and not reversal and not fabricated,
             "resolved": preds}
 
 
@@ -194,10 +214,10 @@ def score_answer(q, answer, relations):
         hit, total = key_hit(answer, points)
     result["key_hit"] = (hit, total)
     ok = hit == total
-    if q.get("gold_relations"):
+    if "gold_relations" in q:
         role = score_relations(q["gold_relations"], relations)
         result["role"] = role
-        ok = ok and role["field_correct"] == role["field_total"]
+        ok = ok and role["exact"]
     result["ok"] = ok
     return result
 

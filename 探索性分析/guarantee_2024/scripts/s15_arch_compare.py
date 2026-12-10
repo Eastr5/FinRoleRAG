@@ -42,7 +42,8 @@ from finrolerag.tracking.cache import code_fingerprint, fingerprint, public_mode
 import guarantee_scoring as scoring
 from guarantee_names import normalized
 from guarantee_questions import load_set
-from guarantee_scope import BACKGROUND_FIELD, CROSS_FILING, background_query, company_aliases, parse_scope, party_of, select_evidence
+from guarantee_scope import BACKGROUND_FIELD, CROSS_FILING, background_query, company_aliases, parse_scope, rule_borrowers, select_evidence
+from guarantee_subjects import extract_subjects, extractor_key, grounded_borrowers
 
 VARIANTS = ["A_base", "B_k10", "C_doccap", "D_scope", "E_scope_cov", "F_dual", "G_dual_cov", "H_party_cov", "I_party_dual"]
 
@@ -90,15 +91,22 @@ def merge(first, second, total):
     return out
 
 
-def party_evidence(text, qv, index, chunks, texts, scope, aliases, scoped_rank, across, rank):
+def party_evidence(text, qv, index, chunks, texts, scope, borrowers, scoped_rank, across, rank):
     if not scope:
         return []
-    party = normalized(party_of(text, aliases) or "")
-    matching = [i for i in scope if party and party in normalized(chunks[i]["text"])]
+    if not borrowers:
+        return select_evidence(scoped_rank, chunks, 8, across)
     ranked = scoped_rank
-    if matching:
+    mentions = {normalized(party): set() for party in borrowers}
+    for i in scope:
+        body = normalized(chunks[i]["text"])
+        for party, indices in mentions.items():
+            if party in body:
+                indices.add(i)
+    if all(mentions.values()):
+        matching = set.union(*mentions.values())
         if across:
-            candidates = matching
+            candidates = [i for i in scope if i in matching]
         else:
             # Adjacent paragraphs in the same filing may use a pronoun or omit the borrower altogether.
             docs = {chunks[i]["doc_id"] for i in matching}
@@ -109,7 +117,7 @@ def party_evidence(text, qv, index, chunks, texts, scope, aliases, scoped_rank, 
     return select_evidence(ranked, chunks, 8, across)
 
 
-def retrieve(q, qv, index, chunks, texts, companies, aliases, filing_aliases=None, rank=None):
+def retrieve(q, qv, index, chunks, texts, companies, aliases, filing_aliases=None, rank=None, borrowers=None):
     rank = rank or rerank
     rrf = [i for i, _ in index.search_rrf(q["question"], qv, top_k=20)]
     rr = rank(q["question"], rrf, texts, 20)
@@ -121,12 +129,14 @@ def retrieve(q, qv, index, chunks, texts, companies, aliases, filing_aliases=Non
         if len(cap) == 5:
             break
     out["C_doccap"] = cap
-    code, dates = parse_scope(q, chunks, companies, aliases)
+    if borrowers is None:
+        borrowers = rule_borrowers(q["question"], aliases)
+    code, dates = parse_scope(q, chunks, companies, aliases, borrowers)
     scope = [i for i, c in enumerate(chunks) if (code is None or c["code"] == code) and (dates is None or c["date"] in dates)]
     if code is None:
         for v in ("D_scope", "E_scope_cov", "F_dual", "G_dual_cov", "H_party_cov", "I_party_dual"):
             out[v] = out["A_base"]
-        return out, {"code": None, "n_filings": None}
+        return out, {"code": None, "n_filings": None, "borrowers": borrowers}
     srrf = [i for i, _ in index.search_rrf(q["question"], qv, top_k=40, candidate_indices=scope)]
     srr = rank(q["question"], srrf, texts, 40)
     out["D_scope"] = [i for i, _ in srr[:5]]
@@ -136,7 +146,7 @@ def retrieve(q, qv, index, chunks, texts, companies, aliases, filing_aliases=Non
     out["G_dual_cov"] = merge(cov[:6], out["A_base"], len(cov[:6]) + 2)
     text = q["question"]
     across = bool(CROSS_FILING.search(text))
-    h = party_evidence(text, qv, index, chunks, texts, scope, aliases, srr, across, rank)
+    h = party_evidence(text, qv, index, chunks, texts, scope, borrowers, srr, across, rank)
     filings = {chunks[i]["doc_id"] for i in scope}
     supplement = out["A_base"] if across else []
     if dates and len(dates) == 1 and BACKGROUND_FIELD.search(text):
@@ -149,7 +159,7 @@ def retrieve(q, qv, index, chunks, texts, companies, aliases, filing_aliases=Non
     out["H_party_cov"] = h
     # Keep both remaining H paragraphs if supplementation cannot fill the two slots.
     out["I_party_dual"] = merge(merge(h[:6], supplement, len(h[:6]) + 2), h[6:], 8)
-    return out, {"code": code, "n_filings": len(filings),
+    return out, {"code": code, "n_filings": len(filings), "borrowers": borrowers,
                  "dates": sorted(dates) if dates is not None else None}
 
 
@@ -215,7 +225,7 @@ async def answer_all(qs, retrieved, by_id, reps, variants, model, cache_path, re
     return recs
 
 
-def retrieve_questions(qs, chunks, alias_table, work, run, bm25=False):
+def retrieve_questions(qs, chunks, alias_table, work, run, bm25=False, party_model=None, subject_archive=None):
     cache = run / "arch_retrieval.json"
     saved = json.loads(cache.read_text(encoding="utf-8")) if cache.exists() else {}
     retrieved, scopes, questions = (saved.get(k, {}) for k in ("retrieved", "scopes", "questions"))
@@ -233,8 +243,18 @@ def retrieve_questions(qs, chunks, alias_table, work, run, bm25=False):
                 raise ValueError("Missing query embeddings; retry the embedding service")
             vectors, rank = qv / norms, rerank
         index = SimpleHybridIndex(texts, embs)
+        extracted = {}
+        if subject_archive is not None:
+            for q in missing:
+                qid, text = q["qid"], q["question"]
+                if subject_archive["questions"].get(qid) != text:
+                    raise ValueError(f"Missing or changed question in subject predictions: {qid}")
+                extracted[text] = grounded_borrowers(text, subject_archive["scopes"][qid]["borrowers"])
+        elif party_model:
+            extracted = asyncio.run(extract_subjects([q["question"] for q in missing], party_model, work / "runs"))
         for q, vector in zip(missing, vectors):
-            hits, scope = retrieve(q, vector, index, chunks, texts, companies, aliases, alias_table.get("by_filing"), rank)
+            hits, scope = retrieve(q, vector, index, chunks, texts, companies, aliases, alias_table.get("by_filing"),
+                                   rank, extracted.get(q["question"]))
             qid = q["qid"]
             retrieved[qid] = {v: [chunks[i]["chunk_id"] for i in ids] for v, ids in hits.items()}
             scopes[qid], questions[qid] = scope, q["question"]
@@ -242,12 +262,17 @@ def retrieve_questions(qs, chunks, alias_table, work, run, bm25=False):
     return retrieved, scopes
 
 
-def retrieval_key(chunks, aliases, bm25=False):
+def retrieval_key(chunks, aliases, bm25=False, party_model=None, subject_archive=None):
     scripts = Path(__file__).resolve().parent
     package = scripts.parents[2] / "finrolerag"
-    version = code_fingerprint(Path(__file__), scripts / "guarantee_scope.py", scripts / "guarantee_names.py",
+    version = code_fingerprint(Path(__file__), package / "guarantees.py", scripts / "guarantee_scope.py", scripts / "guarantee_names.py",
                                package / "query/filing_index.py", package / "query/hybrid_store.py",
                                package / "query/reranker.py", package / "eval/semantic.py")
+    if party_model:
+        version = fingerprint(version, extractor_key(party_model), code_fingerprint(scripts / "guarantee_subjects.py"))
+    if subject_archive is not None:
+        version = fingerprint(version, subject_archive["questions"], subject_archive["scopes"],
+                              code_fingerprint(scripts / "guarantee_subjects.py"))
     if bm25:
         return "bm25-" + fingerprint(chunks, aliases, version)
     return fingerprint(chunks, aliases, version, public_model(get_embedding_config()), public_model(get_rerank_config()))
@@ -260,6 +285,11 @@ def main():
     parser.add_argument("model", nargs="?", default="deepseek-v4.1-flash")
     parser.add_argument("--answer", type=int, default=0)
     parser.add_argument("--bm25", action="store_true", help="use local BM25 in both retrieval stages")
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--party-model", choices=("mistral-small-2603", "mistral-small-latest", "deepseek-v4-1-flash-1017"),
+                        help="extract named guaranteed parties from each question with Mistral")
+    source.add_argument("--party-predictions", type=Path, help="replay saved question-level predictions offline")
+    parser.add_argument("--subject-output", type=Path, help="save question-level borrower predictions for offline review")
     parser.add_argument("--variants", type=lambda x: x.split(","), default=VARIANTS)
     args = parser.parse_args()
     load_env(args.repo / ".env")
@@ -267,9 +297,17 @@ def main():
     qs = load_questions(args.work)
     chunks = json.loads((args.work / "chunks.json").read_text(encoding="utf-8"))
     alias_table = json.loads((args.work / "alias_table.json").read_text(encoding="utf-8"))
-    run = args.work / "runs" / retrieval_key(chunks, alias_table, args.bm25)
-    retrieved, scopes = retrieve_questions(qs, chunks, alias_table, args.work, run, args.bm25)
+    archive = json.loads(args.party_predictions.read_text(encoding="utf-8")) if args.party_predictions else None
+    run = args.work / "runs" / retrieval_key(chunks, alias_table, args.bm25, args.party_model, archive)
+    retrieved, scopes = retrieve_questions(qs, chunks, alias_table, args.work, run, args.bm25, args.party_model, archive)
     print(f"Retrieval: {(run / 'arch_retrieval.json').resolve()}")
+    if args.subject_output:
+        metadata = ({"extractor": args.party_model, "extractor_fingerprint": extractor_key(args.party_model)}
+                    if args.party_model else {"extractor": "rules"})
+        if archive is not None:
+            metadata = {k: archive[k] for k in ("extractor", "extractor_fingerprint") if k in archive}
+        write_json(args.subject_output, {**metadata, "run": run.name, "questions": {q["qid"]: q["question"] for q in qs},
+                   "scopes": {q["qid"]: {"borrowers": scopes[q["qid"]]["borrowers"]} for q in qs}})
     # ---- retrieval table ----
     print(f"questions {len(qs)}  scope parsed for {sum(scopes[q['qid']]['code'] is not None for q in qs)}")
     groups = sorted({group(q) for q in qs})

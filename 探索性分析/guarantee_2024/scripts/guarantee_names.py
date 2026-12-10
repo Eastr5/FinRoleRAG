@@ -1,16 +1,12 @@
 """Helpers for names taken from Chinese and bilingual guarantee filings."""
 import re
-import unicodedata
+import sys
+from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from finrolerag.guarantees import normalized, usable_alias
 
-def normalized(name):
-    return re.sub(r"\s+", "", unicodedata.normalize("NFKC", str(name))).casefold()
-
-
-def usable_alias(name):
-    stripped = re.sub(r"[\s.,]", "", normalized(name))
-    return stripped not in {"", "*", "co", "ltd", "limited", "coltd", "colimited", "llc", "inc", "spa",
-                            "有限公司", "股份有限公司", "有限责任公司"}
+__all__ = ["after_unmatched_close", "normalized", "usable_alias", "without_trailing_gloss"]
 
 
 def after_unmatched_close(text):

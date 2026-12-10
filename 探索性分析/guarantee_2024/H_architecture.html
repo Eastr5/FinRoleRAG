@@ -145,17 +145,17 @@
 <!-- frozen-scores -->
 <div class="score-pair" aria-label="方案 H 在同一批历史回答上的两次评分">
 <div><span>第 8 轮原评分</span><strong>437<small>/552</small></strong></div>
-<div><span>按现行标注重评</span><strong>469<small>/552</small></strong></div></div>
+<div><span>现行内容评分</span><strong>459<small>/552</small></strong></div></div>
 <table class="metrics"><caption>五种检索方案的历史回答重评</caption><thead><tr>
 <th scope="col">方案</th><th scope="col">全部题·次</th><th scope="col">跨公告题·次</th><th scope="col">证据链找齐</th></tr></thead><tbody>
-<tr><th scope="row">A · 全库基线</th><td>331/552</td><td>64/189</td><td>119/184</td></tr>
-<tr><th scope="row">B · 全库前十段</th><td>382/552</td><td>89/189</td><td>138/184</td></tr>
-<tr><th scope="row">D · 公司与时间</th><td>429/552</td><td>107/189</td><td>152/184</td></tr>
-<tr class="selected"><th scope="row">H · 锁定被担保方</th><td>469/552</td><td>142/189</td><td>165/184</td></tr>
-<tr><th scope="row">I · 补充全库段落</th><td>458/552</td><td>130/189</td><td>167/184</td></tr>
+<tr><th scope="row">A · 全库基线</th><td>318/552</td><td>59/189</td><td>119/184</td></tr>
+<tr><th scope="row">B · 全库前十段</th><td>365/552</td><td>86/189</td><td>138/184</td></tr>
+<tr><th scope="row">D · 公司与时间</th><td>419/552</td><td>106/189</td><td>152/184</td></tr>
+<tr class="selected"><th scope="row">H · 锁定被担保方</th><td>459/552</td><td>140/189</td><td>165/184</td></tr>
+<tr><th scope="row">I · 补充全库段落</th><td>448/552</td><td>128/189</td><td>167/184</td></tr>
 </tbody></table>
 <!-- /frozen-scores -->
-      <p class="panel-note">跨公告分组共 63 题。证据链找齐按题计数，每一跳都需命中原文。<a class="resource" href="work/bench_report.md">完整分组报告</a></p>
+      <p class="panel-note">跨公告分组共 63 题。证据链找齐按题计数，每一跳都需命中原文。不同问题可以引用同一公告，第 2 轮 17 题中有 11 题与其他题共享证据段。<a class="resource" href="work/bench_report.md">完整分组报告</a></p>
     </section>
     <section id="routing" aria-labelledby="rules-heading"><h2 id="rules-heading">新版如何选段</h2>
       <p class="panel-note">从问题中的公司、被担保方和披露日期确定检索范围。</p>
@@ -164,6 +164,7 @@
         <div><dt>跨期比较 · 先覆盖不同公告</dt><dd>H 先取各公告排名最高的一段，再按相关度补齐，最多八段。I 另从全库补入最多两段，总数仍以八段为限。</dd></div>
         <div><dt>单日交易追问持股或负债率 · 查此前披露</dt><dd>I 用交易公告内的主体别名回查同一公司此前的披露，最多补两段。例如 G17 的保函在 11 月 26 日披露，持股比例写在 4 月 20 日的公告中。</dd></div>
       </dl>
+      <p class="panel-note">在相同的 BM25 检索上，默认主体规则使 H 找齐 175/184 题的证据。逐题使用 Mistral Small 2603 提取后为 176/184，多找齐了安徽博世科装备借款的 M02。工作台仅在规则需要补充时调用已配置的模型。<a class="resource" href="RESULTS.md#主体提取与验证集独立性">主体提取实测与验证范围</a></p>
       <div class="notice"><strong>待在线实测</strong><span>新版 H、I 已有离线检索回放。线上重排与 Reader 的端到端得分待测。</span></div>
     </section>
   </div>

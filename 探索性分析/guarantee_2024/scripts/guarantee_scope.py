@@ -1,11 +1,18 @@
 """Query-visible company, counterparty and disclosure-window hints for the guarantee pilot."""
 import collections
 import re
+import sys
+from pathlib import Path
 
-from guarantee_names import normalized, usable_alias
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from finrolerag.guarantees import (
+    GENERIC_NAMES,
+    company_aliases,
+    normalized,
+    rule_borrowers,
+    usable_alias,
+)
 
-PARTY_END = r"(?:提供|新签|在|向|与|的(?:借款|贷款|饲料原料采购|采购|融资|授信))"
-PARTY = re.compile(r"[为给]([^，；。？、\n]{2,80}?)" + PARTY_END)
 CROSS_FILING = re.compile(
     r"(?:两|多|各|几)份.{0,15}公告|从.{0,30}公告到|先后|哪几笔|"
     r"(?:全年|年内|20\d{2}年(?!\s*\d{1,2}月)).{0,40}(?:一共|总共|共计|累计|合计|分别(?:是)?为(?:谁|哪些|哪家)|分别涉及)|"
@@ -17,46 +24,24 @@ CROSS_FILING = re.compile(
 BACKGROUND_FIELD = re.compile(r"资产负债率|持股(?!份)|持有.{0,15}股权|股权(?:比例|结构)")
 DAY = re.compile(r"(?:(20\d\d)年)?(\d{1,2})月(\d{1,2})日")
 DISCLOSURE = re.compile(r"(?:披露|的(?:子公司|担保|进展|公告)|那笔|公告|担保进展)")
-GENERIC_NAMES = {"公司", "本公司", "上市公司", "子公司", "全资子公司", "控股子公司", "本集团", "发行人",
-                 "客户", "智利客户", "美国客户", "供应商", "甲方", "乙方", "银行"}
 
 
 def party_of(question, names=()):
-    """Prefer a filing-defined name at the borrower position, including names containing 与/向/在."""
-    text = question.replace("（上市公司本身）", "")
-    for start in re.finditer("[为给]", text):
-        tail = normalized(text[start.end():])
-        for name in names:  # normalized, longest first
-            if tail.startswith(name) and re.match(PARTY_END, tail[len(name):]):
-                return name
-    match = PARTY.search(text)
-    if not match or "和为" in match[1]:
-        return None
-    return match[1].strip()
+    parties = rule_borrowers(question, names)
+    return parties[0] if len(parties) == 1 else None
 
 
-def company_aliases(table):
-    by_name = collections.defaultdict(set)
-    sources = list(table.get("by_company", {}).items())
-    sources.extend((did.split("_")[0], names) for did, names in table.get("by_filing", {}).items())
-    for code, names in sources:
-        for short, full in names.items():
-            for value in (short, full):
-                name = normalized(value)
-                if len(name) >= 2 and name not in GENERIC_NAMES and usable_alias(name):
-                    by_name[name].add(code)
-    return dict(sorted(by_name.items(), key=lambda item: -len(item[0])))
-
-
-def parse_scope(q, chunks, companies, aliases=None):
+def parse_scope(q, chunks, companies, aliases=None, borrowers=None):
     text = re.sub(r"\b(20\d\d)[./-](\d{1,2})[./-](\d{1,2})(?!\d)",
                   r"\1年\2月\3日", q["question"], flags=re.ASCII)
     code = next((companies[n] for n in sorted(companies, key=len, reverse=True) if n in text), None)
     if not code and aliases:
-        party = normalized(party_of(text, aliases) or "")
-        owners = aliases.get(party, set())
-        if len(owners) == 1:
-            code = next(iter(owners))
+        parties = rule_borrowers(text, aliases) if borrowers is None else borrowers
+        owners = [aliases.get(normalized(name), set()) for name in parties]
+        if owners:
+            shared = set.intersection(*owners)
+            if len(shared) == 1:
+                code = next(iter(shared))
     if not code:
         return None, None
     dates = {c["date"] for c in chunks if c["code"] == code}
@@ -131,7 +116,6 @@ def check_issuer_omission(questions, filings, alias_table):
 
 if __name__ == "__main__":
     import argparse
-    from pathlib import Path
 
     from guarantee_questions import read_json
 
